@@ -1,0 +1,13 @@
+{
+  "kind": "semalume.intentional-differences",
+  "schema_version": "1.0.0",
+  "language": "json",
+  "differences": [
+    {
+      "case": "numbers_edge",
+      "text": "1e3",
+      "themes": ["colorful"],
+      "reason": "Rouge's JSON lexer classifies exponent-only numbers (1e3) as Literal.Number.Integer; Semalume follows RFC 8259 and classifies it as number.float, so themes that style integer vs float differently render this token differently. The Semalume classification is the correct semantic one."
+    }
+  ]
+}

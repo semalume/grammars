@@ -1,0 +1,79 @@
+[
+  {
+    "name": "program",
+    "tags": [
+      "valid"
+    ],
+    "input": "  .bank 0\n  .org $C000\nreset:\n  SEI\n  CLD\n  LDX #$FF\n  TXS\n  lda #%00000000\n  STA $2000\n  JMP reset\n"
+  },
+  {
+    "name": "keywords",
+    "tags": [
+      "edge"
+    ],
+    "input": "ADC AND ASL BIT BRK CMP CPX CPY DEC EOR INC JMP JSR LDA LDX LDY LSR NOP ORA ROL ROR RTI RTS SBC STA STX STY TAX TXA DEX INX TAY TYA DEY INY BPL BMI BVC BVS BCC BCS BNE BEQ CLC SEC CLI SEI CLV CLD SED TXS TSX PHA PLA PHP PLP\nDB DW BYTE WORD\nINCBIN INCLUDE ORG BANK RSSET RS MACRO ENDM DS PROC ENDP PROCGROUP ENDPROCGROUP INCCHR DEFCHR ZP BSS CODE DATA IF IFDEF IFNDEF ELSE ENDIF FAIL INESPRG INESCHR INESMAP INESMIR FUNC\nIFDEFX IFX LDA: #LDA LOW(x) #HIGH(y) #LOW(c) foo: LDA #$01\n"
+  },
+  {
+    "name": "numbers",
+    "tags": [
+      "edge"
+    ],
+    "input": "LDA #$1f\nSTA $1f\nLDA #%1010\nLDA %0101\nLDA #10\nDB 10, 0x10, $\nLDA #$FF\nLDA #$ff\n"
+  },
+  {
+    "name": "strings",
+    "tags": [
+      "edge"
+    ],
+    "input": "DB \"hello\", \"a\\\"b\", \"\"\nDW 'A', 'x'\nLDA '\n'\nDB \"unterminated\nnext\n"
+  },
+  {
+    "name": "builtin_params",
+    "tags": [
+      "edge"
+    ],
+    "input": "\\1 \\?2 \\# \\@ \\9 \\0\n\\?a \\? \\#x\n"
+  },
+  {
+    "name": "operators",
+    "tags": [
+      "edge"
+    ],
+    "input": "~&*+=|?:<>/-\n() , . [ ]\n#(\nJMP ($FFFC)\nSTA $1234,x\n"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "; comment\n  LDA #1 ; trailing\n;; double ; comment\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "; café 😀\nLDA #1 ; ok\nDB \"café\"\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "  LDA #$01 ; load\r\n  STA $1234,x\r\n  DB \"hi\", 'A'\r\n"
+  },
+  {
+    "name": "recovery",
+    "tags": [
+      "recovery"
+    ],
+    "input": "#\n$\n'\nLDA \"unterminated\nnext\n"
+  }
+]

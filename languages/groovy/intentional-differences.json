@@ -1,0 +1,12 @@
+{
+  "kind": "semalume.intentional-differences",
+  "schema_version": "1.0.0",
+  "language": "groovy",
+  "differences": [
+    {
+      "case": "declarations",
+      "text": "int",
+      "reason": "Rouge's method-signature callback delegates with self.clone, which shallow-copies the lexer state stack. A class/interface/trait/enum/record keyword in the return-argument prefix leaks the :class state into the outer lexer, so the first word after '(' (here 'int' in a record component list) is misclassified as Name::Class. Semalume models the signature declaratively without leaking state and classifies 'int' as Keyword::Type."
+    }
+  ]
+}

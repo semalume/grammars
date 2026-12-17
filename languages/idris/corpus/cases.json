@@ -1,0 +1,117 @@
+[
+  {
+    "name": "module_import",
+    "tags": [
+      "valid"
+    ],
+    "input": "module Main\nimport Data.List\nimport Foo.Bar as Baz\nimport Foo (bar, baz)\nimport Foo(bar)\nimport \"lib\"\nimport foo.bar\n\nf : Nat -> Nat\nf x = x + 1\n"
+  },
+  {
+    "name": "directives",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "%default total\n%default partial\n%access public\n%access export\n%language foo bar\n%provide X with Y \n%provide foo\nwith bar\n"
+  },
+  {
+    "name": "signatures_and_prelude",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "f : Int -> Int\nfoo :\nType List IO Eq Maybe map  maxBound  div  negate x\nfoo bar Foo Bar Just Nothing True False LT GT\nif then else case of do let in where with type data class instance namespace infix infixl infixr _ _x\n"
+  },
+  {
+    "name": "numbers_and_ops",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "0x1F 0o77 1.5e+3 123 123abc 1.2.3 1e5 1E-5 1. 1..2\n\\x \\+x \\= <- :: -> => = :foo a:b a::b\n"
+  },
+  {
+    "name": "brackets_quasiquote",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "[] [ ] () ( ) [q|abc|] [foo|x\ny|] [Q|x|] [ q| [q|abc [q||] x [q|a|] y\n"
+  },
+  {
+    "name": "strings",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "\"abc\" \"a\\nb\" \"\\x41\" \"\\65\" \"\\o7\" \"\\^A\" \"\\NUL\" \"\\NULx\" \"\\q\" \"a\\\"b\" \"\\ \" \"\\\n\\\"\n"
+  },
+  {
+    "name": "chars",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "'a' '\\n' '\\x41' '\\65' '\\o101' 'ab' ''' '\\q' '\\''' '\\\\' '\\NUL' '\\^A' '\\1234' '\\xZZ'\n"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "-- hi\nx\n--x\n-->\n---\n||| doc\nx\na ||| no\n{--}\n{- a {- b -} c -}\n{- a {-# x #-} b -}\n"
+  },
+  {
+    "name": "recovery_unterminated_comment",
+    "tags": [
+      "recovery"
+    ],
+    "input": "{- unclosed comment with {- nested -} text\n"
+  },
+  {
+    "name": "recovery_unterminated_preproc",
+    "tags": [
+      "recovery"
+    ],
+    "input": "{-# unclosed preproc comment\n"
+  },
+  {
+    "name": "recovery_unterminated_strings",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\"unterminated string \\n \\q\nq ab \n"
+  },
+  {
+    "name": "funclist_comments",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "import Foo (bar {- c -} , baz (qux) quux)\nimport Foo_ (x)\n"
+  },
+  {
+    "name": "misc_errors",
+    "tags": [
+      "edge"
+    ],
+    "input": "1import 1Just 1Type 1Type x foo? x$ 0x % %default %access -- -- \\ \\ \\- a\\b a\\ b\n"
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "valid",
+      "unicode"
+    ],
+    "input": "é 😀 ́x αβ λ ⟶ ℕ [ q|ä😀|] _x\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "valid",
+      "crlf"
+    ],
+    "input": "module M\r\nf : Nat -> Nat\r\nf x = x -- c\r\n\"s\\n\"\r\n"
+  }
+]

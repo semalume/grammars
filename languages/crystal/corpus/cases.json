@@ -1,0 +1,140 @@
+[
+  {
+    "name": "program",
+    "tags": [
+      "valid"
+    ],
+    "input": "# sample crystal\nrequire \"json\"\nmodule App\n  @[Link(\"m\")]\n  class Greeter < Base\n    @@count = 0\n    def initialize(@name : String)\n      @items = [1, 2, 3]\n    end\n\n    def greet(x : Int32) : String\n      if x > 0\n        \"Hello, \\#{@name}! \\#{x}\"\n      else\n        \"Bye\"\n      end\n    end\n  end\nend\nputs App.new\n"
+  },
+  {
+    "name": "numbers",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "0 42 1_000 0o77 0x1F 0b101 1.5 1.5e-3 1.5_f32 1e5 1_f32 1_u32\n"
+  },
+  {
+    "name": "strings_double",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "a = \"simple\"\nb = \"a \\#{x} b\"\nc = \"esc \\n \\t \\x41 \\u1234 \\u{1F600} \\q\"\nd = \"#@x #@@y #$z\"\ne = \"multi\nline\"\nf = \"nested 'q' and # not interp\"\n"
+  },
+  {
+    "name": "strings_other",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "back = `backtick`\none = 'a'\nempty = ''\nesc = '\\n'\nu = \"café \\u00e9\"\n"
+  },
+  {
+    "name": "symbols",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": ":foo :@bar :@@baz :+ :[] :[]= :~ :=~ :\"dsym\" :'q' :sym! :sym?\n:Foo :_x\n"
+  },
+  {
+    "name": "sigils",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "%q(hello) %Q[hi \\#{x}] %r{abc}i %w<a b> %i[x y] %x|cmd| %q{a{b}c} %Q{a\\#{x}b}\n%q{a\\}b\\#c\\\\d} %Q(a\\)b\\#{x}c)\n%(plain)\n"
+  },
+  {
+    "name": "chars",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "a = ?x\nb = ?\\n\nc = ?\\x41\nd = ?\\101\ne = ?\\C-a\nf = ?\\M-\\C-b\n?ab ?a? ? \n"
+  },
+  {
+    "name": "regexes",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "r = /abc/i\nx = a / b\nr2 = /a#{x}b/\nr3 = /a#b/\nfoo /bar/\nfoo / bar\nfoo.bar / 2\ny = 1\n( /re/ )\n"
+  },
+  {
+    "name": "func_class",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "def foo\ndef Foo.bar\ndef <=>\ndef ==\ndef []=\ndef x?\ndef y!\ndef define\nmacro m\nclass Foo < Bar\nclass foo\n"
+  },
+  {
+    "name": "method_calls_ops",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "foo(1)\nfoo.bar\nfoo .bar\nfoo::bar\nfoo += 1\nfoo %= 2\nfoo %q(x)\nfoo %r{x}i\nfoo %Q[a]\na + b - c * d / e // f ** g\nx >= y <= z <=> w\np && q || r\ns =~ /x/\nt !~ /y/\nu = v << 2\nw >> 1\nk | j & i ^ h\n{% x %}\n"
+  },
+  {
+    "name": "ternary_labels",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "x = a ? b : c\ny = a ? b ? c : d : e\nz = a ? b :: c\nfoo(a: 1)\n{b: 2}\nx = {a: 3, \"b\": 4}\n"
+  },
+  {
+    "name": "comments_vars",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "# line\nx = 1 # trail\n=begin\nblock\n=end\n@@cls = 1\n@inst = 2\n$global = 3\n$~ $1 $! $? $-w\n@[Link(\"x\")]\n::Oper\n__END__\nrest here\n"
+  },
+  {
+    "name": "heredocs",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "x = <<-EOF\nhello \\#{name} \\n\nEOF\ny = <<~BAR\n  indented\n  BAR\nz = <<\"RAW\"\nraw \\#{x}\nRAW\nw = <<-'Q'\nquoted \\#{y}\nQ\n"
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "# café 😀 日本語\ncafé = 1\nπ = 2\n变量 = 3\ns = \"é 😀\"\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "x = 1\r\ny = \"hi\"\r\n# c\r\nz = /a/\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "recovery_unclosed",
+    "tags": [
+      "recovery"
+    ],
+    "input": "a = \"unterminated\nb = 'unterminated\nc = /unclosed\nd = %q{unclosed\ne = <<-EOF\nno terminator\n"
+  },
+  {
+    "name": "recovery_stray",
+    "tags": [
+      "recovery"
+    ],
+    "input": "! @ # ` ? \\ @@ :: % 0x 0b 0o 1__2\n=begin\nno end\n"
+  }
+]

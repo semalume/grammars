@@ -1,0 +1,396 @@
+{
+  "kind": "semalume.corpus",
+  "schema_version": "1.0.0",
+  "language": "escape",
+  "artifacts": {
+    "grammar_checksum": "sha256:c49200d833ae54b9d696fc5ec92406a274837eb7498eecaa636c8f35443ab720",
+    "semantics_checksum": "sha256:6c2a13007d53abe7c13d22f76ca0dc9d5a2140a38502f7f9b7692de29d6217cd"
+  },
+  "cases": [
+    {
+      "name": "plain_text",
+      "input": "hello world\nsecond line\n",
+      "tags": [
+        "valid"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 24,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "text"
+        }
+      ]
+    },
+    {
+      "name": "plain_specials",
+      "input": "a < b && c !> d\n",
+      "tags": [
+        "valid",
+        "edge"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 16,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "text"
+        }
+      ]
+    },
+    {
+      "name": "plain_unicode",
+      "input": "café 😀 naïve\n",
+      "tags": [
+        "utf8"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 18,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "text"
+        }
+      ]
+    },
+    {
+      "name": "plain_crlf",
+      "input": "line1\r\nline2\r\n",
+      "tags": [
+        "crlf"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 14,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "text"
+        }
+      ]
+    },
+    {
+      "name": "empty",
+      "input": "",
+      "tags": [
+        "edge"
+      ],
+      "tokens": []
+    },
+    {
+      "name": "inline_escape",
+      "input": "hello <!world!> bye\n",
+      "tags": [
+        "edge",
+        "recovery"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "text"
+        },
+        {
+          "column": 7,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 6,
+          "role": "string.delimiter"
+        },
+        {
+          "column": 9,
+          "length": 5,
+          "line": 1,
+          "modifiers": [],
+          "offset": 8,
+          "role": "string.escape"
+        },
+        {
+          "column": 14,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 13,
+          "role": "string.delimiter"
+        },
+        {
+          "column": 16,
+          "length": 5,
+          "line": 1,
+          "modifiers": [],
+          "offset": 15,
+          "role": "text"
+        }
+      ]
+    },
+    {
+      "name": "multiple_escapes",
+      "input": "a <!b!> c <!d!> e\n",
+      "tags": [
+        "edge",
+        "recovery"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "text"
+        },
+        {
+          "column": 3,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 2,
+          "role": "string.delimiter"
+        },
+        {
+          "column": 5,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 4,
+          "role": "string.escape"
+        },
+        {
+          "column": 6,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 5,
+          "role": "string.delimiter"
+        },
+        {
+          "column": 8,
+          "length": 3,
+          "line": 1,
+          "modifiers": [],
+          "offset": 7,
+          "role": "text"
+        },
+        {
+          "column": 11,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 10,
+          "role": "string.delimiter"
+        },
+        {
+          "column": 13,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 12,
+          "role": "string.escape"
+        },
+        {
+          "column": 14,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 13,
+          "role": "string.delimiter"
+        },
+        {
+          "column": 16,
+          "length": 3,
+          "line": 1,
+          "modifiers": [],
+          "offset": 15,
+          "role": "text"
+        }
+      ]
+    },
+    {
+      "name": "empty_escape",
+      "input": "<!!>\n",
+      "tags": [
+        "edge",
+        "recovery"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "string.delimiter"
+        },
+        {
+          "column": 3,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 2,
+          "role": "string.delimiter"
+        },
+        {
+          "column": 5,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 4,
+          "role": "text"
+        }
+      ]
+    },
+    {
+      "name": "nested_start_in_escape",
+      "input": "<!a <! b!> tail\n",
+      "tags": [
+        "edge",
+        "recovery"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "string.delimiter"
+        },
+        {
+          "column": 3,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 2,
+          "role": "string.escape"
+        },
+        {
+          "column": 9,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 8,
+          "role": "string.delimiter"
+        },
+        {
+          "column": 11,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 10,
+          "role": "text"
+        }
+      ]
+    },
+    {
+      "name": "escape_multiline",
+      "input": "<!line1\nline2!> done\n",
+      "tags": [
+        "edge",
+        "recovery"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "string.delimiter"
+        },
+        {
+          "column": 3,
+          "length": 11,
+          "line": 1,
+          "modifiers": [],
+          "offset": 2,
+          "role": "string.escape"
+        },
+        {
+          "column": 6,
+          "length": 2,
+          "line": 2,
+          "modifiers": [],
+          "offset": 13,
+          "role": "string.delimiter"
+        },
+        {
+          "column": 8,
+          "length": 6,
+          "line": 2,
+          "modifiers": [],
+          "offset": 15,
+          "role": "text"
+        }
+      ]
+    },
+    {
+      "name": "recovery_unterminated",
+      "input": "before <!never closed",
+      "tags": [
+        "recovery"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 7,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "text"
+        },
+        {
+          "column": 8,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 7,
+          "role": "string.delimiter"
+        },
+        {
+          "column": 10,
+          "length": 12,
+          "line": 1,
+          "modifiers": [],
+          "offset": 9,
+          "role": "string.escape"
+        }
+      ]
+    },
+    {
+      "name": "recovery_unterminated_nested_start",
+      "input": "<!a <!b",
+      "tags": [
+        "recovery"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "string.delimiter"
+        },
+        {
+          "column": 3,
+          "length": 5,
+          "line": 1,
+          "modifiers": [],
+          "offset": 2,
+          "role": "string.escape"
+        }
+      ]
+    }
+  ]
+}

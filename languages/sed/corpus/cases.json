@@ -1,0 +1,20 @@
+[
+  { "name": "substitute", "tags": ["valid"], "input": "s/foo/bar/g\n" },
+  { "name": "addresses", "tags": ["valid"], "input": "1,3d\n$!p\n/re/!d\n0~5p\n" },
+  { "name": "alt_delimiters", "tags": ["valid"], "input": "s|a|b|\ns#x#y#gp\ny,abc,def,\n\\,foo,d\n" },
+  { "name": "text_commands", "tags": ["valid"], "input": "a hello\np\nc changed\n" },
+  { "name": "multiline_text", "tags": ["edge"], "input": "i\\\ntext\nc\\\nmore\n" },
+  { "name": "regex_classes", "tags": ["valid"], "input": "s/[a-z][0-9]/X/gp\ns/(a)\\/b/c/\n" },
+  { "name": "escapes_replacement", "tags": ["edge"], "input": "s/a/&\\/\\\\&/g\ns/\\n/ /g\n" },
+  { "name": "labels_files", "tags": ["valid"], "input": ":start\nr file.txt\nw out.txt\ny/abc/xyz/\n1q 5\n" },
+  { "name": "quiet_numbers", "tags": ["edge"], "input": "q 5\nL 10\nQ 2\nl 3\n" },
+  { "name": "comments_semicolon", "tags": ["valid"], "input": "# header\n1d;2p\np;q\n" },
+  { "name": "whitespace_stack", "tags": ["edge"], "input": "1d\n2p\n" },
+  { "name": "commands_noarg", "tags": ["edge"], "input": "=\np\nd\nD\nG\nH\nn\nP\nx\n1{p\n}\n" },
+  { "name": "regex_newline", "tags": ["edge"], "input": "s/a\nb/c/\n" },
+  { "name": "unicode", "tags": ["utf8"], "input": "s/café/naïve/g\n# 注解 😀\na héllo\n" },
+  { "name": "crlf", "tags": ["crlf"], "input": "s/a/b/g\r\n1d\r\n" },
+  { "name": "empty", "tags": ["edge"], "input": "" },
+  { "name": "recovery_unterminated", "tags": ["recovery"], "input": "s/a/b\n# no newline" },
+  { "name": "recovery_partial", "tags": ["recovery"], "input": "q\ns/a\n\\,\n" }
+]

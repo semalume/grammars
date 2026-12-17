@@ -1,0 +1,79 @@
+[
+  {
+    "name": "program",
+    "tags": [
+      "valid"
+    ],
+    "input": "# Configuration example\n{ pkgs ? import <nixpkgs> {} }:\nlet\n  name = \"demo\";\n  version = \"1.0.${builtins.toString 2}\";\n  deps = [ pkgs.hello pkgs.\"world\" ];\nin\n  pkgs.stdenv.mkDerivation {\n    inherit name version;\n    src = ./src/main.nix;\n    meta = { description = \"A demo package\"; };\n    patch = ~/patches/fix.patch;\n    url = https://example.org/releases/foo.tar.gz;\n  }\n"
+  },
+  {
+    "name": "strings",
+    "tags": [
+      "valid"
+    ],
+    "input": "let\n  a = \"hello \\\"world\\\" \\n $$ ${name} ${(x: x + 1) 2}\";\n  b = ''single line ''$ ''\\t and ${x} $$ end'';\nin [ a b ]\n"
+  },
+  {
+    "name": "multiline_strings",
+    "tags": [
+      "valid"
+    ],
+    "input": "let\n  a = \"line one\nline two\";\n  b = ''\n    indented line\n    another line ${x}\n  '';\nin [ a b ]\n"
+  },
+  {
+    "name": "comment_block",
+    "tags": [
+      "valid"
+    ],
+    "input": "/* block comment\n   with two lines */\nlet x = 1; /* inline */ in x # trailing\n"
+  },
+  {
+    "name": "paths",
+    "tags": [
+      "valid"
+    ],
+    "input": "[ ./foo/bar /abs/path ~/home/x a/b/c http://example.org/foo/bar ]\n"
+  },
+  {
+    "name": "keywords_ops",
+    "tags": [
+      "valid"
+    ],
+    "input": "if a then b else c; assert x == 1 && y != 2 || !z;\nrec { a = 1; b = 2; }\nmap (x: x) [ 1 2 3 ]\nwith import <nixpkgs> {}; inherit (pkgs) hello;\nabort baseNameOf builtins derivation fetchTarball import isNull removeAttrs throw toString\n"
+  },
+  {
+    "name": "edge",
+    "tags": [
+      "edge"
+    ],
+    "input": "  \n\n\t\n0x1F .5 .. \"\" ''  '' ( ) [ ] { } ; , :\ntruex falsey nullx inheritx if_x let' rec-x\n"
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "# caf\u00e9 \ud83d\ude00\nlet s = \"caf\u00e9 \ud83d\ude00\"; in s\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "let x = 1;\r\nin x\r\n# comment\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "recovery",
+    "tags": [
+      "recovery"
+    ],
+    "input": "let x = (1 + { a = 2; ] \"unterminated\n"
+  }
+]

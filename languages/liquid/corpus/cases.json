@@ -1,0 +1,77 @@
+[
+  {
+    "name": "text_output",
+    "tags": ["valid"],
+    "input": "Hello {{ name }}!\nVisit {{ user.name }} for details.\n"
+  },
+  {
+    "name": "conditionals",
+    "tags": ["valid"],
+    "input": "{% if x == 1 and y %}{{ x }}{% elsif x < 0 %}{{ -1 }}{% else %}none{% endif %}\n"
+  },
+  {
+    "name": "loops",
+    "tags": ["valid"],
+    "input": "{% for item in items reversed %}{{ item.title }}{% endfor %}\n{% tablerow item in items cols: 2 %}{{ item }}{% endtablerow %}\n"
+  },
+  {
+    "name": "assign_capture",
+    "tags": ["valid"],
+    "input": "{% assign greeting = \"Hello\" | upcase %}{% capture block %}Hi {{ name }}{% endcapture %}{{ greeting }}\n"
+  },
+  {
+    "name": "filters",
+    "tags": ["valid"],
+    "input": "{{ user.name | upcase | truncate: 5 }}\n{{ a | default: \"x\", allow_false: true }}\n"
+  },
+  {
+    "name": "whitespace_control",
+    "tags": ["valid"],
+    "input": "{%- if x -%}{{ y }}{%- endif -%}\n{{- name -}}\n"
+  },
+  {
+    "name": "comment_raw",
+    "tags": ["valid"],
+    "input": "{% comment %}hidden {{ x }} {% endcomment %}{% raw %}{{ y }}{% endraw %}\n{% # inline comment %}\n"
+  },
+  {
+    "name": "liquid_block",
+    "tags": ["valid"],
+    "input": "{% liquid\nassign x = 1\nif x\n echo x\nendif\n%}\n"
+  },
+  {
+    "name": "include_render",
+    "tags": ["valid"],
+    "input": "{% include \"part\" with x %}\n{% render \"dir/a.b\" for item %}\n"
+  },
+  {
+    "name": "cycle_operators",
+    "tags": ["valid"],
+    "input": "{% cycle \"a\", \"b\" %}\n{% cycle row: 'x', 'y' %}\n{% case x %}{% when 1 %}one{% else %}other{% endcase %}\n{% unless x %}{% break %}{% continue %}{% endunless %}\n"
+  },
+  {
+    "name": "values_variables",
+    "tags": ["valid"],
+    "input": "{{ nil }} {{ true }} {{ false }} {{ 1.5 }} {{ -3 }} {{ empty }} {{ forloop.index }} {{ a.size }} {{ a[0].x }}\n"
+  },
+  {
+    "name": "range_include",
+    "tags": ["edge"],
+    "input": "{% assign r = (1..5) %}{% for i in (1..3) %}{{ i }}{% endfor %}\n{% include \"x\" %}\n"
+  },
+  {
+    "name": "unicode_content",
+    "tags": ["utf8"],
+    "input": "こんにちは {{ 名前 }} 😀\n{% if 条件 %}{{ 値 }}{% endif %}\n"
+  },
+  {
+    "name": "crlf_basic",
+    "tags": ["crlf"],
+    "input": "{% if x %}\r\n{{ y }}\r\n{% endif %}\r\n"
+  },
+  {
+    "name": "malformed_tags",
+    "tags": ["recovery"],
+    "input": "{% if x %}{{ name\n{% comment %} unclosed\n"
+  }
+]

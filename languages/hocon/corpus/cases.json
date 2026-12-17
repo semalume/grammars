@@ -1,0 +1,67 @@
+[
+  {
+    "name": "config_basic",
+    "tags": ["valid"],
+    "input": "// line comment\n# hash comment\napp.name = \"demo\"\napp.port : 8080\nenabled = true\ntimeout = 3.5\n"
+  },
+  {
+    "name": "object_and_array",
+    "tags": ["valid"],
+    "input": "obj = {\n  include = 1,\n  url: 2,\n  file { x = 3 },\n  classpath: 4\n}\narr = [1, \"two\", { k = 3 }, [4, 5]]\n"
+  },
+  {
+    "name": "strings_interpolation",
+    "tags": ["valid"],
+    "input": "a = ${VAR}\nb = ${?OPT}\nc = \"pre ${x.y} post\"\nd = ${}\ne = \"esc\"\n"
+  },
+  {
+    "name": "multiline_string",
+    "tags": ["valid"],
+    "input": "msg = \"\"\"hello\nworld ${name}\nend\"\"\"\nnext = 1\n"
+  },
+  {
+    "name": "numbers_and_literals",
+    "tags": ["edge"],
+    "input": "a = 10.0.0.1\nb = 10.0.0.1x\nc = 1.2.3\nd = 123.45\ne = -0.5\nf = 1e-3\ng = 1E+3\nh = 01\ni = -0.5e2\n"
+  },
+  {
+    "name": "quoted_keys",
+    "tags": ["edge"],
+    "input": "a : 1\n\"q k\" = 2\n\"esc\\\"k\" : 3\nplain-key.x = 4\n\"key\" { inner = true }\n"
+  },
+  {
+    "name": "value_name_quirks",
+    "tags": ["edge"],
+    "input": "e = a:b\nf = (x = 1)\ng = /path/file\nh = a;b\nk = a$b${c}\n"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "x = café\nkey = \"日本語 😀\"\n\"ключ\" = значение\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "x = 1\r\ny = \"v\"\r\nz = [1, 2]\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "recovery_unterminated_string",
+    "tags": ["recovery"],
+    "input": "a = \"unterminated\nb = 2\n"
+  },
+  {
+    "name": "recovery_unterminated_interpolation",
+    "tags": ["recovery"],
+    "input": "a = ${x\nb = 2\n"
+  },
+  {
+    "name": "recovery_unbalanced",
+    "tags": ["recovery"],
+    "input": "{ a = 1\narr = [1, 2\n"
+  }
+]

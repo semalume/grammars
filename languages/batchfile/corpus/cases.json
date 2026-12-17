@@ -1,0 +1,57 @@
+[
+  {
+    "name": "script",
+    "tags": ["valid"],
+    "input": "@echo off\nsetlocal enabledelayedexpansion\nrem Build script\n:: empty label\n:build\nif exist build.bat call build.bat\necho %PATH% !TEMP!\ndir /s /b *.txt\ncopy a.txt b.txt\ngoto :done\n:done\nendlocal\n"
+  },
+  {
+    "name": "commands_and_words",
+    "tags": ["valid"],
+    "input": "IF NOT DEFINED X echo no\nfor /f %%i in (list.txt) do echo %%i\nexist defined errorlevel cmdextversion not equ neq lss leq gtr geq\ncon prn aux nul com1 lpt9\nassoc attrib break chdir cls cmd color\naddusers admodcmd curl wmic\n"
+  },
+  {
+    "name": "strings_and_expansions",
+    "tags": ["edge"],
+    "input": "echo \"hello ^n %PATH% !var!\"\necho 'single ^' %x%'\necho `backtick ^` %y%`\necho \"unterminated % lone\n"
+  },
+  {
+    "name": "extensions_and_identifiers",
+    "tags": ["edge"],
+    "input": "foo.exe foo.EXE foo.com foo.bat bar.cmd qux.msi\ncon.exe dir.exe echo.exe SET set setx\nfoo%bar %a1 %~b2 %%i !x! %_% %$% %#% %@%\n"
+  },
+  {
+    "name": "numbers_operators_punct",
+    "tags": ["edge"],
+    "input": "echo 123 0x1F 0xZZ 42\nif a==b (echo eq) else (echo ne)\nx=1&y=2|z=3 > out.txt < in.txt\n+add -x --flag /opt a;b,c~d?e*f\n"
+  },
+  {
+    "name": "comments_and_bom",
+    "tags": ["edge"],
+    "input": "  :: indented not comment\n::comment\n@rem comment\nREM upper\nrem\nx@rem inline\n123rem notcomment\n(rem parenthesized)\n:\n"
+  },
+  {
+    "name": "utf8",
+    "tags": ["utf8"],
+    "input": "rem café 😀 配置\necho \"café 日本語\"\nfooé bar\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "@echo off\r\nrem comment\r\n:label\r\necho %PATH% \"x^y\"\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "recovery_unclosed_strings",
+    "tags": ["recovery"],
+    "input": "echo \"unterminated % lone\nplain text\n'also unterminated\n`tick`\n"
+  },
+  {
+    "name": "recovery_stray_tokens",
+    "tags": ["recovery"],
+    "input": "echo %%% !!! ^\n@@rem x\n--- flag\n= => ; : ::\n"
+  }
+]

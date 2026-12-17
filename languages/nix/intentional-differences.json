@@ -1,0 +1,17 @@
+{
+  "kind": "semalume.intentional-differences",
+  "schema_version": "1.0.0",
+  "language": "nix",
+  "differences": [
+    {
+      "case": "multiline_strings",
+      "text": "\n",
+      "reason": "Rouge's Nix string states match content with an unqualified '.' (which excludes newlines), so line breaks inside multi-line double-quoted and indented strings fall through to Error; Semalume classifies them as string content."
+    },
+    {
+      "case": "comment_block",
+      "text": "\n",
+      "reason": "Rouge's Nix multiline-comment state matches content with '.', so line breaks inside /* ... */ comments fall through to Error; Semalume classifies them as comment content."
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+[
+  {
+    "name": "program",
+    "tags": [
+      "valid"
+    ],
+    "input": "#lang racket\n(define (factorial n)\n  (if (= n 0) 1 (* n (factorial (- n 1)))))\n(define (map-list f xs)\n  (cond [(null? xs) '()]\n        [else (cons (f (car xs)) (map-list f (cdr xs)))]))\n"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "edge"
+    ],
+    "input": "#! /usr/bin/racket\n; line comment\n#| nested #| block |# comment |#\n#; (a b) c\n#;\"quoted comment\" x\n#; a\n"
+  },
+  {
+    "name": "numbers",
+    "tags": [
+      "edge"
+    ],
+    "input": "0 42 -17 3.14 -0.5 +inf.f -inf.0 -nan.0 -min.0 +max.0 #b1010 #o755 #d42 #x1f #Xdead #e1.5 #i2\n"
+  },
+  {
+    "name": "literals",
+    "tags": [
+      "edge"
+    ],
+    "input": "\"hello \\\"world\\\"\\n\" \"a\\\\b\" #\\space #\\( #\\? #\\a1 'symbol `quoted ,x ,@xs . #true #f #t #:keyword (quote x)\n"
+  },
+  {
+    "name": "command_context",
+    "tags": [
+      "edge"
+    ],
+    "input": "( define x)(lambda (y) (+ x y)) (let ([a 1] [b 2]) (begin (display a) b))\n'(a b) `(c d) #(e f) ( 1 2) (foo . bar)\n"
+  },
+  {
+    "name": "sexp_comments",
+    "tags": [
+      "edge"
+    ],
+    "input": "#; a\n#; (a) b\n#;(a)b c\n#;(a (b c) d) e\n#;(a \"b)\" c) e\n#||#\n#| unterminated\n"
+  },
+  {
+    "name": "symbols_and_bars",
+    "tags": [
+      "edge"
+    ],
+    "input": "foo#bar a.b a'b 'a λ (λ x) |a b| a|b (foo:bar 1) (-inf.f)\n"
+  },
+  {
+    "name": "deep_nesting",
+    "tags": [
+      "valid"
+    ],
+    "input": "(define (f x)\n  (let* ([y (+ x 1)]\n         [z (vector-ref v 0)])\n    (if (and (> y 0) (< z 10))\n        (begin (set! y (sub1 y)) y)\n        #f)))\n"
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "unicode"
+    ],
+    "input": "; café 😀\n(define café \"héllo 😀\")\n(λ (x) (display x))\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "; comment\r\n(define (f x)\r\n  (+ x 1))\r\n"
+  },
+  {
+    "name": "recovery",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\"unterminated\n(define x 1)\n#| unterminated\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  }
+]

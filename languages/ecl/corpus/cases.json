@@ -1,0 +1,72 @@
+[
+  {
+    "name": "program",
+    "tags": ["valid"],
+    "input": "// ECL sample\nIMPORT Std;\nrec := RECORD\n  STRING name;\n  UNSIGNED4 id;\nEND;\nds := DATASET([{'alice', 1}, {'bob', 2}], rec);\ncount := COUNT(ds);\nOUTPUT(COUNT(ds));\n"
+  },
+  {
+    "name": "types_and_keywords",
+    "tags": ["valid", "edge"],
+    "input": "STRING s; string12 t; data04 d; utf8 u; UNSIGNED8 n; integer08 i; integer9 j; real04 r; real8 q; real80 z;\nof set record rule token qstring unicode varstring varunicode ascii boolean decimal grouped linkcounted pattern streamed udecimal unsigned\nBEGIN END IF THEN ELSE CASE TRUE FALSE true false\nand or not in AND NOT OR IN\n"
+  },
+  {
+    "name": "functions_functions",
+    "tags": ["valid", "edge"],
+    "input": "ABS(x) COUNT(x) DEDUP(x) JOIN(x, y) TRIM(x) loadxml(x) IF(x, y, z) CHOOSE(x)\nabs(1) count(2) trim(3) sort(4) _token(5)\n"
+  },
+  {
+    "name": "numbers",
+    "tags": ["valid", "edge"],
+    "input": "0 42 1.5 12.34 1.5e+2 1.5E-3 1.2e x1a XDEAD 0x1f 0XFF 01x 0abcX 0b10 0B11 10b 01B 1.2.3\n"
+  },
+  {
+    "name": "strings_escapes",
+    "tags": ["valid", "edge"],
+    "input": "'plain' x'hex' D'dq' Q'q' U'u' V'v' 'a\\'b' 'multi\nline' 'tail\\\\'\n\\n \\123 \\x41 \\777 \\x\\hh \\\ncontinued\n"
+  },
+  {
+    "name": "comments",
+    "tags": ["valid", "edge"],
+    "input": "// line comment\nx := 1; // tail\n/* block\ncomment */ y := 2;\n/* one */ z := 3;\n"
+  },
+  {
+    "name": "operators_punct",
+    "tags": ["valid", "edge"],
+    "input": "a := 1 + 2 - 3 * 4 / 5 \\ 6 = 7 > 8 < 9 <> 10;\n[ { } ( ) ; , & . % ]\nif (a in b and c or not d) :=\n"
+  },
+  {
+    "name": "dotted_triples",
+    "tags": ["valid", "edge"],
+    "input": "std.file.debug std.audit.workunit std.date.email std.util.log std.file.x STD.file.debug x.file.debug\na.b.c a.b.c.d x1.y2.z3 1.2.3\n"
+  },
+  {
+    "name": "hash_templates",
+    "tags": ["valid", "edge"],
+    "input": "#if #IF #region #ifdefined #loadxml #workunit #endif #ifdef #if1 #include #_token #token #\n"
+  },
+  {
+    "name": "identifier_edges",
+    "tags": ["valid", "edge"],
+    "input": "1and and1 in1 xand a1b2 foo1bar foo123 foo_1 _token _foo\n1in x'q' foo'bar'\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "// comment\r\nx := 1.5 + 0xFF;\r\n/**/\r\n'str' \\n\r\nstd.file.debug\r\n"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "// café 😀\nx := '日本語 😀';\nfooé bar 变\n"
+  },
+  {
+    "name": "recovery_unterminated",
+    "tags": ["recovery"],
+    "input": "/* unterminated comment\nx := 'unterminated\n'y := 2;\n"
+  },
+  {
+    "name": "recovery_bad_chars",
+    "tags": ["recovery"],
+    "input": "1and x1g 0x \"quote\" $ @ ?\n"
+  }
+]

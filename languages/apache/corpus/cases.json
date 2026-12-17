@@ -1,0 +1,47 @@
+[
+  {
+    "name": "config",
+    "tags": ["valid"],
+    "input": "# Main server configuration\nServerName www.example.com\nListen 80\n<VirtualHost *:80>\n  DocumentRoot \"/var/www/html\"\n  AllowOverride All\n  Header set X-Test %{REQUEST_URI}\n</VirtualHost>\n"
+  },
+  {
+    "name": "directives_values",
+    "tags": ["valid"],
+    "input": "LISTEN 80\nLoadModule rewrite_module modules/mod_rewrite.so\nRewriteEngine On\nRewriteRule ^/old /new [R=301,L]\nErrorLog %{APACHE_LOG_DIR}/error.log\nOptions Indexes FollowSymLinks\nServerAdmin admin@example.com\n"
+  },
+  {
+    "name": "sections",
+    "tags": ["edge"],
+    "input": "  <Directory /var/www>\n    Require all granted\n  </Directory>\n<VirtualHost\n  *:443>\n  ServerName secure.example.com\n</VirtualHost>\n<FilesMatch \\.(cgi|pl)$>\n  Allow from all\n</FilesMatch>\n"
+  },
+  {
+    "name": "comments_and_unknown",
+    "tags": ["edge"],
+    "input": "# leading comment\r\nSomeUnknownDirective foo#bar baz # trailing\r\n<UnknownSection value>text</UnknownSection>\r\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "# crlf comment\r\nServerName example.com\r\n<VirtualHost *:80>\r\n  AllowOverride All\r\n  Visit %{HTTP_HOST}\r\n</VirtualHost>\r\n"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "# café 😀 配置\n<VirtualHost café.example>\n  ServerName café.example\n  # 日本語コメント\n  AddDefaultCharset UTF-8\n</VirtualHost>\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "recovery_unclosed_section",
+    "tags": ["recovery"],
+    "input": "<Location /var\n# no closing bracket\nraw !@# text\nServerName x\n"
+  },
+  {
+    "name": "recovery_broken_markers",
+    "tags": ["recovery"],
+    "input": "<> </> <VirtualHost *:80>\nServerName %{unterminated\n%{ok}\n</VirtualHost>\n"
+  }
+]

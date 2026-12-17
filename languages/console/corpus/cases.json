@@ -1,0 +1,77 @@
+[
+  {
+    "name": "basic_session",
+    "tags": ["valid"],
+    "input": "$ ls -la\nREADME.md\n$ echo hi\n"
+  },
+  {
+    "name": "prompt_variants",
+    "tags": ["valid", "edge"],
+    "input": "user@host:~$ cd /tmp\n> quoted\n; semi\n"
+  },
+  {
+    "name": "plain_output",
+    "tags": ["valid"],
+    "input": "plain output\nfoo\nbar\n"
+  },
+  {
+    "name": "elisions",
+    "tags": ["edge"],
+    "input": "...\n<...>\n  ...  \n"
+  },
+  {
+    "name": "hash_prompt_not_comment",
+    "tags": ["edge"],
+    "input": "# comment\n$ cp a b\noutput\n"
+  },
+  {
+    "name": "blank_and_prompt_only",
+    "tags": ["edge"],
+    "input": "\n$ \n$\n  \n"
+  },
+  {
+    "name": "shell_quotes",
+    "tags": ["valid"],
+    "input": "$ echo \"hi $name\" 'single' `date`\n"
+  },
+  {
+    "name": "shell_pipeline",
+    "tags": ["valid"],
+    "input": "$ grep -n foo bar.txt | sort && echo done\n"
+  },
+  {
+    "name": "shell_comment",
+    "tags": ["edge"],
+    "input": "$ # shell comment\n$ echo ok\n"
+  },
+  {
+    "name": "shell_expansion",
+    "tags": ["edge"],
+    "input": "$ x=1; echo $x ${x} $(echo y) $((1+2))\n"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "user@host:~$ echo \"café 😀\"\noutput café\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "$ ls\r\noutput\r\n"
+  },
+  {
+    "name": "no_trailing_newline",
+    "tags": ["edge"],
+    "input": "$ echo no-eol"
+  },
+  {
+    "name": "prompt_at_eof",
+    "tags": ["edge"],
+    "input": "$"
+  },
+  {
+    "name": "recovery_unterminated_quote",
+    "tags": ["recovery"],
+    "input": "$ echo \"unterminated\n"
+  }
+]

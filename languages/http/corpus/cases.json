@@ -1,0 +1,9 @@
+[
+  { "name": "get_request", "tags": ["valid"], "input": "GET /index.html HTTP/1.1\r\nHost: example.com\r\nAccept: */*\r\n\r\n" },
+  { "name": "post_with_body", "tags": ["valid"], "input": "POST /api HTTP/1.1\nHost: localhost\nContent-Type: application/json\n\n{\"a\": 1}\n" },
+  { "name": "unicode_value", "tags": ["utf8"], "input": "GET / HTTP/1.1\nX-Name: café 😀\n\n" },
+  { "name": "post_plain_body", "tags": ["valid"], "input": "POST /echo HTTP/1.1\nHost: localhost\nContent-Type: text/plain\n\nhello plain\n" },
+  { "name": "post_no_content_type", "tags": ["valid"], "input": "POST /raw HTTP/1.1\nHost: localhost\n\nraw body\n" },
+  { "name": "post_json_malformed", "tags": ["recovery"], "input": "POST /api HTTP/1.1\nHost: localhost\nContent-Type: application/json\n\n{\"a\": }\n" },
+  { "name": "unterminated", "tags": ["recovery"], "input": "GET / HTTP/1.1\nHost: example.com" }
+]

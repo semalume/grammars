@@ -1,0 +1,47 @@
+[
+  {
+    "name": "cdef_functions",
+    "tags": ["valid"],
+    "input": "cdef int foo(int x):\n    cdef int y = x\n    return y\n\ncpdef public int bar(unsigned int n) nogil:\n    # note\n    x = foo(n)\n    return x\n\nctypedef struct Point:\n    double x\n    double y\n\nfrom libc.stdio cimport printf\ncimport numpy as np\nstruct Foo:\n    int z\n"
+  },
+  {
+    "name": "cdef_class",
+    "tags": ["valid"],
+    "input": "cdef class Vec:\n    cdef public int x\n    cdef readonly int y\n    cpdef int norm(self):\n        return self.x + self.y\n\ndef plain(a, b):\n    return a + b\n"
+  },
+  {
+    "name": "imports_cimport",
+    "tags": ["valid"],
+    "input": "from libc.stdio cimport printf\nfrom libc.stdlib cimport malloc, free\ncimport numpy as np\nimport os.path\nfrom a.b import c\n"
+  },
+  {
+    "name": "pointers_arrays",
+    "tags": ["edge"],
+    "input": "cdef int *p\ncdef int arr[10]\ncdef unsigned long big = 0x1F\ncdef fused int_t:\n    int\n    long\ncdef extern from \"math.h\":\n    double sqrt(double x)\ncdef api inline void ignore(void):\n    pass\n"
+  },
+  {
+    "name": "python_features",
+    "tags": ["valid"],
+    "input": "@decorator\nclass Foo(Base):\n    def method(self, x=1):\n        s = f\"Hello, {x + 1}!\"\n        d = {'a': 1, 'b': [1, 2]}\n        return s, d\n\nx = 0x1F + 0b101 + 0o17 + 1.5e3j  # comment\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "# café 😀\ncdef int café(int x):\n    s = \"héllo\"\n    return x\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "cdef int foo(int x):\r\n    return x + 1\r\n\r\ncpdef int bar():\r\n    return 2\r\n"
+  },
+  {
+    "name": "recovery_indent",
+    "tags": ["recovery"],
+    "input": "cdef int foo(int x):\n    cdef int y = x\n  return y\n"
+  }
+]

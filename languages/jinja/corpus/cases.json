@@ -1,0 +1,128 @@
+[
+  {
+    "name": "template_valid",
+    "tags": [
+      "valid"
+    ],
+    "input": "<!DOCTYPE html>\n<html>\n<body>\n  {# page greeting #}\n  {% if user %}\n    <div class=\"greeting\" data-id=\"1\">Hello {{ user.name | upper }}!</div>\n  {% else %}\n    <p>No user{% raw %}{{ not_rendered }}{% endraw %}</p>\n  {% endif %}\n  ## line comment\n</body>\n</html>\n"
+  },
+  {
+    "name": "expressions_literals",
+    "tags": [
+      "edge"
+    ],
+    "input": "{{ \"double\" }} {{ 'single' }} {{ [1, 2] }} {{ a.b.c }} {{ x <= y }} {{ x === y }} {{ p != q }} {{ (a + b) * c }}\n{% set x = \"hi\" %}\n{% for item in items|filter(1, 2) %}\n  {{ item|default('none') }}\n{% endfor %}\n"
+  },
+  {
+    "name": "keywords_tests_pseudo",
+    "tags": [
+      "edge"
+    ],
+    "input": "{% macro m(a, b) %}{% trans %}{{ a }}{% endtrans %}{% endmacro %}\n{% with x = 1 %}{% include \"a.html\" ignore missing %}{% endwith %}\n{% for i in items recursive scoped %}{% if i is defined and i is not none %}{{ i }}{% endif %}{% endfor %}\n{% set flag = True %}{% call m(1) %}{% endcall %}\n{% filter upper %}shout{% endfilter %}\n{% autoescape false %}{% block b %}x{% endblock %}{% endautoescape %}\n{% import \"x\" as y %}{% from \"z\" import q %}{% extends \"base\" %}{% do something %}\n{% context %}{% reversed %}{% without x %}{% endwith %}\n"
+  },
+  {
+    "name": "raw_verbatim",
+    "tags": [
+      "edge"
+    ],
+    "input": "{% raw %}{{ not_evaluated }} {% if %}{% endraw %}\n{%- raw -%}  { braces }  {%- endraw -%}\n{% verbatim %}{{ also_kept() }}{% endverbatim %}\n{% raw %}{% endraw %}\n"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "edge"
+    ],
+    "input": "{# block comment with {{ x }} and # not closing #}\n## line comment {{ y }}\nnormal {# c #} text\na##b\n{# unclosed comment to eof\n"
+  },
+  {
+    "name": "strings_escapes",
+    "tags": [
+      "edge"
+    ],
+    "input": "{{ \"a\\\"b\" }} {{ 'it\\'s' }} {{ \"a\\\\\" }} {{ \"unclosed }}\n{{ \"line\\nbreak\" }} {{ 'plain' }}\n"
+  },
+  {
+    "name": "html_interleaved",
+    "tags": [
+      "edge"
+    ],
+    "input": "<div class=\"{{ cls }}\" id='a b' data-x=val>\n  <!-- comment with {{ expr }} inside -->\n  <p>Text &amp; &#123; &lt;tag&gt;</p>\n</div>\n<div {% if a %}class=\"b\"{% endif %}>\n  <span title=\"x{{ y }}z\">ok</span>\n</div>\n"
+  },
+  {
+    "name": "embedded_script_style",
+    "tags": [
+      "valid"
+    ],
+    "input": "<style>\np { color: red; margin: 1px; }\n</style>\n<script>\nvar x = 1 + 2;\n</script>\n"
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "{# café 😀 #}\n<p title=\"日本\">héllo {{ name }} — {% if café %}ok{% endif %}</p>\n{{ \"café\" }} {{ é }}\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "{% if x %}\r\n<div class=\"a\">Hi {{ x }}</div>\r\n{% endif %}\r\n## comment\r\n{# c #}\r\n{{ 'q' }}\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "filters_functions",
+    "tags": [
+      "edge"
+    ],
+    "input": "{{ a | b }} {{ a|b(1, 2) }} {{ a | 1 }} {{ x | }} {{ foo(bar) }} {{ a.b }} {{ a. b }}\n{% filter lower %}{{ x }}{% endfilter %}\n"
+  },
+  {
+    "name": "raw_lookalike",
+    "tags": [
+      "edge"
+    ],
+    "input": "{% raw-ish %}x{% endraw-ish %}\n{% rawx %}{ y }{% endraw %}\n"
+  },
+  {
+    "name": "recovery_unclosed",
+    "tags": [
+      "recovery"
+    ],
+    "input": "{{ unclosed expression\n{% unclosed statement\n{# unclosed comment\n{% raw %}unclosed raw\n<div class=\"unclosed attr>\n"
+  },
+  {
+    "name": "recovery_bad_chars",
+    "tags": [
+      "recovery"
+    ],
+    "input": "{{ % . ! }} {% if. %} {{ 42 }}x {{ x\t!}} {% endif. %}\n"
+  },
+  {
+    "name": "numbers_and_ops",
+    "tags": [
+      "edge"
+    ],
+    "input": "{{ 42 }} {{ 42}} {{ 42 }} {{ 1 + 2 - 3 * 4 / 2 // 2 ** 2 == 4 }} {{ 1 < 2 >= 3 <= 4 != 5 === 6 }}\n"
+  },
+  {
+    "name": "embedded_nested_code",
+    "tags": [
+      "valid"
+    ],
+    "input": "<article class=\"card\">\n  <style>\n    .card { color: #333; padding: 1em; }\n  </style>\n  <script>\n    const total = 1 + 2;\n    console.log(total);\n  </script>\n  <p>{{ total }}</p>\n</article>\n"
+  },
+  {
+    "name": "embedded_malformed",
+    "tags": [
+      "recovery"
+    ],
+    "input": "<div class=\"broken>\n  <script>\n    var x = ;\n  </script>\n  <style>\n    p { color: }\n  </style>\n  <p>{{ unclosed\n"
+  }
+]

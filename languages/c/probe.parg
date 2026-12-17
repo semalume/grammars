@@ -1,0 +1,8 @@
+grammar Probe version "1.0.0" edition 2 {
+  cat = %p{L}
+  w = ( !< %p{L} "x" ) as w
+  t = ( !< %x30-39 %x5F "y" ) as y
+  doc = *( w / t / ( ANY ) as z )
+  entry main: doc
+  test main { accept "xay" }
+}

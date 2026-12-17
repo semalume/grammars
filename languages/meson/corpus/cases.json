@@ -1,0 +1,77 @@
+[
+  {
+    "name": "project_build",
+    "tags": ["valid"],
+    "input": "project('demo', 'c', version: '1.0')\ncc = meson.get_compiler('c')\nif host_machine.system() == 'linux'\n  message('linux')\nelif build_machine.system() == 'darwin'\n  message('mac')\nelse\n  warning('other')\nendif\nforeach src : ['a.c', 'b.c']\n  executable('app', src)\nendforeach\n"
+  },
+  {
+    "name": "numbers_operators",
+    "tags": ["edge"],
+    "input": "a = 0b1010_01 + 0B_1 - 0o17 * 0O7 / 0xFF % 0xff_FF\nb = 0123 + 1_2_3 + 0_0 + 42\nc = a == b and a != b or not true\nd = x <= y + z >= w\ne = !x\na = b / c * d\n"
+  },
+  {
+    "name": "strings_basic",
+    "tags": ["edge"],
+    "input": "s1 = 'plain @ text'\ns2 = '''triple ' quote '' and text'''\ns3 = 'esc \\n \\t \\\\ \\' \\N{DASH} \\N{A B C} \\u1234 \\U0001F600 \\x1f \\777 \\q \\ '\ns4 = ''\ns5 = '\\u1234b \\U0001F600f \\x1fab'\ns6 = ''''''\ns7 = f''''''\n"
+  },
+  {
+    "name": "strings_interp",
+    "tags": ["edge"],
+    "input": "a = f'hello @name@ value @1 + 2@'\nb = F'@x@'\nc = f'@@'\nd = f'\\@x\\@'\ne = f'''multi @a + b@ line'''\nf = f'@project ('inner')@'\n"
+  },
+  {
+    "name": "strings_quotes_tricky",
+    "tags": ["edge"],
+    "input": "x = 'a''' + b'\ny = '''a' + b'''\nz = '''a''b'''\nw = '''a''''\nv = f'@'x'@'\n"
+  },
+  {
+    "name": "identifiers_functions",
+    "tags": ["edge"],
+    "input": "project ('space')\nproject('tight')\nfoo.bar(1)\nfoo.bar (1)\nx.in\niné = 1\nif(1)\nif : 2\nmeson.build\nmeson_build = 1\ntrue = 1\nfoo(1)bar\nproject\\t(2)\n"
+  },
+  {
+    "name": "colon_lookahead",
+    "tags": ["edge"],
+    "input": "foo1:\niff: 1\nifX: 2\nmesonX: 3\nfoo1 :\na1:\nx.foo1:\ntrue1:\n"
+  },
+  {
+    "name": "comments_whitespace",
+    "tags": ["edge"],
+    "input": "# comment\n\n##\n# with @ sign\n\na = 1   # trailing comment\nx = 1 \\\ny = 2 \\ 3\n"
+  },
+  {
+    "name": "interpolation_edge",
+    "tags": ["edge"],
+    "input": "a = f'@x@'\nb = f'@func('a')@'\nc = f'@\"a@b\"@'\nd = f'@# comment@x@'\n"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "# café 😀 中文\ncafé = 'héllo 😀'\n中文 = 1\niné = 2\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "# c\r\nproject('x')\r\nif true\r\n  message('y')\r\nendif\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "unterminated_strings",
+    "tags": ["recovery"],
+    "input": "a = 'unterminated\nb = f'@x\n"
+  },
+  {
+    "name": "bad_escape_line_break",
+    "tags": ["recovery"],
+    "input": "a = 'abc\\\ndef'\nb = 'ok \\n'\n"
+  },
+  {
+    "name": "stray_characters",
+    "tags": ["recovery"],
+    "input": "a = @ b ? $ ` ~ e\n!x\n"
+  }
+]

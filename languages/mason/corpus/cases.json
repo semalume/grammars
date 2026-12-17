@@ -1,0 +1,110 @@
+[
+  {
+    "name": "template_mixed",
+    "tags": [
+      "valid"
+    ],
+    "input": "<%perl>\nmy $x = 1;\n# perl comment\n</%perl>\n<html>\n<body>\n% my $title = \"Hello\";\n<h1><% $title %></h1>\n<p>Hello &amp; welcome</p>\n<%def footer>\n  <!-- footer comment -->\n  <div class=\"footer\">page <% $x + 1 %></div>\n</%def>\n<& footer &>\n</body>\n</html>\n"
+  },
+  {
+    "name": "component_calls",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "<% $a = 1; %>\n<% $b = $a + 2 %>\n<%if ($a) { print \"hi\"; }%>\n<%# seems like a comment? %>\n<% my @list = (1, 2, 3); %>\n"
+  },
+  {
+    "name": "perl_blocks",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "<%perl>\nmy $x = 1;\n# a comment line\nprint \"x=$x\\n\";\n</%perl>\n<%args>\n$x => 1\n</%args>\n<%init>\nmy $init = 42;\n</%init>\n<%once>\nour $once = 0;\n</%once>\n<%shared>\nmy $shared = 1;\n</%shared>\n<%cleanup>\n$dbh->disconnect;\n</%cleanup>\n<%filter>\n$text | h\n</%filter>\n<%attr>\nMethod => 'GET'\n</%attr>\n<%flags>\ninherit => undef\n</%flags>\n"
+  },
+  {
+    "name": "text_doc_blocks",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "<%text>\nSome literal text with <%notatag> and % lines\n# not a mason comment\n\"quotes\" and stuff\n</%text>\n<%doc>\nDocumentation for this component.\n% it is all a doc\n</%doc>\n<%text>inline text</%text>\n"
+  },
+  {
+    "name": "component_blocks",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "<%def greet($name)>\n  <div class=\"greet\">\n    Hello, <% $name %>!\n  </div>\n# a comment line\n</%def>\n<%method other>\n  <p>static</p>\n</%method>\n"
+  },
+  {
+    "name": "component_with_content",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "hello <& foo, 1 &> world\n<& /bar &>\n<&|with_content>\ninside <p>content</p>\n<% $x = 1 %>\n</&>\n<&|box>inline</&>\n"
+  },
+  {
+    "name": "html_content",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "<!DOCTYPE html>\n<html>\n<head>\n<title>Sample</title>\n<style>body { color: red; }</style>\n</head>\n<body class=\"main\" id='x'>\n<!-- a comment -->\n<p>Hello &amp; goodbye &lt;3</p>\n<br/>\n<?pi test?>\n</body>\n</html>\n"
+  },
+  {
+    "name": "case_insensitive_tags",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "<%TEXT>abc</%TEXT>\n<%Perl> $x = 1; </%Perl>\n<%DEF x>y</%DEF>\n<%METHOD x>y</%METHOD>\n<%Perl>x</%args>\n"
+  },
+  {
+    "name": "simple_hash",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "hello\n# c\n% x\n% if (1) {\n<p>hi</p>\n"
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "valid",
+      "utf8"
+    ],
+    "input": "héllo 😀 <% $x = \"日本\"; %> <p>café</p>\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "valid",
+      "crlf"
+    ],
+    "input": "<div>\r\n<% $a = 1; %>\r\n</div>\r\n% my $x = 1;\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "recovery_unclosed_constructs",
+    "tags": [
+      "recovery"
+    ],
+    "input": "<%text>abc\n<% $x = 1"
+  },
+  {
+    "name": "recovery_unterminated_perl_string",
+    "tags": [
+      "recovery"
+    ],
+    "input": "<% $x = \"unterminated %>\n<% more %>\n"
+  }
+]

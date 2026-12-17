@@ -1,0 +1,52 @@
+[
+  {
+    "name": "program",
+    "tags": ["valid"],
+    "input": "#!/usr/bin/env tclsh\n# demo module\nproc greet {name} {\n  set prefix \"Hello\"\n  if {$name ne \"\"} {\n    return \"$prefix, $name!\"\n  }\n  return \"$prefix, stranger!\"\n}\nputs [greet \"world\"]\n"
+  },
+  {
+    "name": "comments",
+    "tags": ["valid", "edge"],
+    "input": "# line comment\n# backslash continuation \\\ncontinued comment\n#\n# abc\n\nnext line\n"
+  },
+  {
+    "name": "strings_interpolation",
+    "tags": ["valid", "edge"],
+    "input": "set a \"x $v ${long name} \\n \\x41 \\u0041 \\q [cmd {arg}]\"\nset b \"$UPPER $1 $a.b:c-d $-\"\nset c \"\\123\\12\\1\\\\\\\"\"\n"
+  },
+  {
+    "name": "delimiters_keywords",
+    "tags": ["edge"],
+    "input": "set x [expr {1 + 2}]\nset y (a b)\nset z {a {b c} d}\nif{x} {puts y}\nputs {*}\nputs )bad\nputs ]bad\nputs }bad\nif {1} {set a 1} elseif {0} {set a 2} else {set a 3}\n"
+  },
+  {
+    "name": "strings_with_braces",
+    "tags": ["edge"],
+    "input": "set x {a \"b{c}d\" e}\n{ \"a{b}c\" }\nset y {a {b {c} d} e}\nset z \"a {b c} d\"\nset w {a \"[b]\" c}\n"
+  },
+  {
+    "name": "params_modes",
+    "tags": ["valid", "edge"],
+    "input": "a;else then\nstart\telse x\nstart\r else\nstart\felse\nif {x} {\n  set y 1\n} else {\n  set y 2\n}\nproc f {args} {\n  set r 0\n  foreach a $args {\n    incr r $a\n  }\n  return $r\n}\n"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "# café 😀 日本語\nset x \"héllo 世界 😀\"\nputs $x\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "# comment\r\nset a \"line1\r\nline2\"\r\nif {1} {\r\n  puts a\r\n}\r\n"
+  },
+  {
+    "name": "recovery_unterminated",
+    "tags": ["recovery"],
+    "input": "set a \"unterminated\n# comment without newline"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  }
+]

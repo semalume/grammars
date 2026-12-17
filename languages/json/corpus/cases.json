@@ -1,0 +1,83 @@
+[
+  {
+    "name": "object_mixed",
+    "tags": [
+      "valid"
+    ],
+    "input": "{\"a\": [1, true, null], \"b\": \"x\\n\"}"
+  },
+  {
+    "name": "numbers_edge",
+    "tags": [
+      "edge"
+    ],
+    "input": "[0, -0, 1e3, -1.5E-2, 1234567890]"
+  },
+  {
+    "name": "unicode_strings",
+    "tags": [
+      "utf8"
+    ],
+    "input": "{\"ключ\": \"значение 😀\"}"
+  },
+  {
+    "name": "crlf_object",
+    "tags": [
+      "crlf"
+    ],
+    "input": "{\r\n  \"a\": 1,\r\n  \"b\": \"z\"\r\n}"
+  },
+  {
+    "name": "empty_containers",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "{\"o\": {}, \"a\": []}"
+  },
+  {
+    "name": "trailing_garbage",
+    "tags": [
+      "recovery"
+    ],
+    "input": "{\"a\": 1} garbage"
+  },
+  {
+    "name": "unterminated_object",
+    "tags": [
+      "recovery"
+    ],
+    "input": "{\"a\": [1, 2, }"
+  },
+  {
+    "name": "unterminated_string",
+    "tags": [
+      "recovery"
+    ],
+    "input": "{\"a\": \"unterminated"
+  },
+  {
+    "name": "nested_objects",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "{\"outer\": {\"inner\": {\"leaf\": 1}, \"list\": [{\"x\": true}, {\"y\": null}]}, \"tail\": []}\n"
+  },
+  {
+    "name": "array_of_objects",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "[{\"a\": 1}, {\"b\": [2, 3]}, {\"c\": {\"d\": \"e\"}}]\n"
+  },
+  {
+    "name": "whitespace_before_colon",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "{\"a\" : 1 , \"b\"\t:\t[1 , 2] }\n"
+  }
+]

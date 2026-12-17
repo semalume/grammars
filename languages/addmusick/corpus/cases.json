@@ -1,0 +1,82 @@
+[
+  {
+    "name": "spc_block",
+    "tags": ["valid"],
+    "input": "#spc\n{\n#title \"Intro\"\n#author \"Me\"\n#game \"Demo\"\n#comment \"note\"\n}\n"
+  },
+  {
+    "name": "header_commands",
+    "tags": ["valid"],
+    "input": "#amk 5\n#option smwvtable\n#path \"samples/\"\n#tune:my_song\n"
+  },
+  {
+    "name": "echo_toggles",
+    "tags": ["valid"],
+    "input": "#legato/toggle\n#sustain/global-toggle\n#echo/toggle\n#amplify:12\n#echo/foo:bar\n#tuning:1A2b\n#incompatible:foo\n#bpm:120\n#arp/off\n"
+  },
+  {
+    "name": "adsr",
+    "tags": ["valid"],
+    "input": "#adsr:1,2,3,4\n#adsr:max-1,max,3,4\n#adsr:flat\n#adsr:reset\n"
+  },
+  {
+    "name": "arp_blocks",
+    "tags": ["valid"],
+    "input": "#arp[ 4 : +8 ]\n#gliss[ 1:2 ]\n#arp[ c4 : d4 ]\n"
+  },
+  {
+    "name": "notes_ties",
+    "tags": ["valid"],
+    "input": "c4 d4 ^8 e+4=8 r4 \\4 a4 b4 c4\n"
+  },
+  {
+    "name": "commands_and_intrinsics",
+    "tags": ["valid"],
+    "input": "t60 w120 v200 v-4 _8 y10 yL4 yR+3 yC i2 l3 u+4 h-2 o5 q1F\n"
+  },
+  {
+    "name": "tags_and_keywords",
+    "tags": ["valid"],
+    "input": "$FF @123 @volume #0 #main #samples #instruments #instrument #path #default #optimized #pack #foo #.label #.a-b\n"
+  },
+  {
+    "name": "namespaces_remote",
+    "tags": ["valid"],
+    "input": "( a-b )12 *12 * [[1] ]]2 [ ]]3 (1!2) (1!abc, 42 #kw 7)\n"
+  },
+  {
+    "name": "pitch_strings_punct",
+    "tags": ["valid"],
+    "input": "p1,2 p3,4,5 {},{}/<>~&'`| \"hello world\"\n"
+  },
+  {
+    "name": "macro_definition",
+    "tags": ["edge"],
+    "input": "\"foo=bar c4\"\n"
+  },
+  {
+    "name": "conditionals_comments",
+    "tags": ["edge"],
+    "input": "; leading comment\n#ifdef DEBUG\n#ifndef X\n"
+  },
+  {
+    "name": "last_state_persistence",
+    "tags": ["edge"],
+    "input": "a4 = 8 ^ 16 r4 ^ 8 \\4 ^ 8 #arp[ ^ 4 ] ^ 8\n"
+  },
+  {
+    "name": "unicode_content",
+    "tags": ["utf8"],
+    "input": "; コメント\n#spc {\n#title \"日本語 😀\"\n}\ncafé\n"
+  },
+  {
+    "name": "crlf_basic",
+    "tags": ["crlf"],
+    "input": "#spc\r\n{\r\n#title \"Hi\"\r\n}\r\nc4 ^8\r\n"
+  },
+  {
+    "name": "malformed_string_arp",
+    "tags": ["recovery"],
+    "input": "\"unterminated\n#arp[ 1:2\n"
+  }
+]

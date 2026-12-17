@@ -1,0 +1,44 @@
+[
+  {
+    "name": "program",
+    "tags": [
+      "valid"
+    ],
+    "input": "; sample program\n(ns demo.core)\n(defn factorial [n]\n  (if (<= n 1)\n    1\n    (* n (factorial (dec n)))))\n(def m {:a 1 :b 2.5 :c \"hello\\nworld\"})\n(let [xs '(1 2 3) c \\a]\n  (println (map inc xs) m c))\n"
+  },
+  {
+    "name": "literals_operators",
+    "tags": [
+      "edge"
+    ],
+    "input": "; literals and operators\n-12 3.14 -0.5 1. 0x1F 42abc\n\"escaped \\\"quote\\\" and \\\\\\\\ path\"\n'sym :kw ::ns/kw #a \\newline \\  ~@ ^ & @ ` ' ~\n(a+b c/d e.f map? - -> .. . * + / < = == > >= ! $ %)\n( foo   bar) ((baz) qux)\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "; café 😀\n(def greeting \"héllo 😀 wörld\")\n\\é\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "; comment\r\n(defn foo [x]\r\n  (+ x 1))\r\n"
+  },
+  {
+    "name": "recovery",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\"unterminated string\n: not-a-keyword\n\\\nλ (next line)\n"
+  }
+]

@@ -1,0 +1,7 @@
+[
+  { "name": "header_parser", "tags": ["valid"], "input": "#include <core.p4>\nheader ethernet_t { bit<48> dst; }\nparser P(packet_in p) { state start { transition accept; } }\n" },
+  { "name": "types_ops", "tags": ["edge"], "input": "control C() { apply { hdr.f1 = 0xFF; x = a + b; if (x != 0) { return; } } }\n" },
+  { "name": "comments_numbers", "tags": ["edge"], "input": "// line\n/* block */ const int N = 10;\n" },
+  { "name": "empty", "tags": ["edge"], "input": "" },
+  { "name": "unicode", "tags": ["utf8"], "input": "// café 😀\nheader h_t { bit<8> f; }\n" }
+]

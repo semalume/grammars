@@ -1,0 +1,109 @@
+[
+  {
+    "name": "document_basic",
+    "tags": [
+      "valid"
+    ],
+    "input": "<!DOCTYPE html>\n<html>\n<body>\n  <h1>{{title}}</h1>\n  <p class=\"lead\">Hello {{user.name}}!</p>\n</body>\n</html>\n"
+  },
+  {
+    "name": "expressions",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "{{ 42 }} {{ 1.5 }} {{ -3 }} {{ true }} {{ false }} {{ else }} {{ this }} {{ @index }} {{ (lookup . \"key\") }} {{ [a b] }} {{~ foo ~}} {{ foo | bar }} {{= }}\n"
+  },
+  {
+    "name": "blocks",
+    "tags": [
+      "valid"
+    ],
+    "input": "{{#if user}}Hi{{else}}Bye{{/if}}\n{{#each items}}{{@index}}: {{this}}{{/each}}\n{{#unless x}}{{^x}}{{/unless}}\n{{> partial}}\n{{& raw}}\n{{/if}}\n"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "{{! line comment }}\n{{!-- block {{ nested }} comment --}}\n{{!-- multi\nline --}}\n{{! unclosed inline? }}\n"
+  },
+  {
+    "name": "html_interleaved",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "<!-- html {{x}} comment -->\n<div data-x=\"{{a}}\" id={{b}} nope>Text &amp; more</div>\n<br/>\n<?xml version=\"1\"?>\n<![CDATA[raw]]>\n"
+  },
+  {
+    "name": "escapes",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "\\{{escaped}} \\\\{{double}}\n<div title=\"x\\{{y}}z\">a\\b</div>\n"
+  },
+  {
+    "name": "triple_stache",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "{{{raw}}} {{{#if x}}}text{{/if}}}\n{{~ x ~}}\n{{{ y }}}\n"
+  },
+  {
+    "name": "block_names",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "{{#if x}}a{{else}}b{{/if}} {{#iffy}} {{#if-x}} {{/if}} {{/each}} {{# unless y}}\n"
+  },
+  {
+    "name": "multiline",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "{{#if\n  user\n}}ok{{/if}}\n{{ x\n| y }}\n"
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "valid",
+      "unicode"
+    ],
+    "input": "<p>Café 😀 日本語 {{naïve}} {{@é}}</p>\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "valid",
+      "crlf"
+    ],
+    "input": "<div>\r\n{{x}}\r\n</div>\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "recovery_unclosed",
+    "tags": [
+      "recovery"
+    ],
+    "input": "{{!-- unclosed {{ nested }}\n{{ x\n<div class=\"broken\n{{ y }}"
+  },
+  {
+    "name": "recovery_bad_stache",
+    "tags": [
+      "recovery"
+    ],
+    "input": "{{! multi\nline }}\n{{#}}\n{{ ( }}\n{{ \"unterminated }}\n"
+  }
+]

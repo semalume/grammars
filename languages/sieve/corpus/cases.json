@@ -1,0 +1,7 @@
+[
+  { "name": "script", "tags": ["valid"], "input": "require [\"fileinto\", \"vacation\"];\nif header :contains \"subject\" \"spam\" {\n  fileinto \"Junk\";\n}\n" },
+  { "name": "extensions", "tags": ["edge"], "input": "require \"variables\";\nset \"x\" \"${name}\";\nkeep;\n" },
+  { "name": "comments", "tags": ["valid"], "input": "# line\n/* block */ stop;\n" },
+  { "name": "empty", "tags": ["edge"], "input": "" },
+  { "name": "unicode", "tags": ["utf8"], "input": "# café 😀\nfileinto \"café\";\n" }
+]

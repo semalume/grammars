@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://semalume.org/schema/corpus-1.0.0.json",
+  "title": "Semalume conformance corpus",
+  "description": "Shared cross-runtime corpus for one language: inputs, metadata, and expected canonical token streams.",
+  "type": "object",
+  "required": ["kind", "schema_version", "language", "artifacts", "cases"],
+  "properties": {
+    "kind": { "const": "semalume.corpus" },
+    "schema_version": { "const": "1.0.0" },
+    "language": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+    "artifacts": {
+      "type": "object",
+      "required": ["grammar_checksum", "semantics_checksum"],
+      "properties": {
+        "grammar_checksum": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+        "semantics_checksum": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+      },
+      "additionalProperties": false
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "input", "tags", "tokens"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "entry": { "type": "string" },
+          "input": { "type": "string" },
+          "tags": {
+            "type": "array",
+            "items": { "enum": ["valid", "edge", "recovery", "utf8", "crlf", "embedded"] }
+          },
+          "diagnostics": { "type": "array", "items": { "type": "object" } },
+          "tokens": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["offset", "length", "line", "column", "role", "modifiers"],
+              "properties": {
+                "offset": { "type": "integer", "minimum": 0 },
+                "length": { "type": "integer", "minimum": 0 },
+                "line": { "type": "integer", "minimum": 1 },
+                "column": { "type": "integer", "minimum": 1 },
+                "role": { "type": "string", "minLength": 1 },
+                "modifiers": { "type": "array", "items": { "type": "string" } },
+                "language": { "type": "string" },
+                "recovered": { "type": "boolean" }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

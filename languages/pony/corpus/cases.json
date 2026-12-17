@@ -1,0 +1,57 @@
+[
+  {
+    "name": "actor_program",
+    "tags": ["valid"],
+    "input": "actor Main\n  let limit: U32 = 100\n  var tag_: I64 = -42\n  new create(env: Env) =>\n    if limit > 0 then\n      env.out.print(\"hello\\n\")\n    end\n\nclass Counter is iso\n  var count: U64 = 0\n  fun ref inc(): U64 =>\n    count = count + 1\n    count\n"
+  },
+  {
+    "name": "keywords_and_identifiers",
+    "tags": ["valid", "edge"],
+    "input": "actor addressof and as be break class compiler_intrinsic consume continue do else elseif embed end error for fun if ifdef in interface is isnt lambda let match new not object primitive recover repeat return struct then this trait try type until use var where while with\nbox iso ref tag trn val\nNumber Signed Unsigned Float I8 I16 I32 I64 I128 U8 U32 U64 U128 F32 F64 EventID Align IntFormat NumberPrefix FloatFormat Type\ntrue false NULL truex true_ NULLx if1 IF _if box boxX fooBar\n"
+  },
+  {
+    "name": "numbers",
+    "tags": ["edge"],
+    "input": "0x1.2p3 0X1P-4 0xAF 0x_ 123.45e3 123. 123.e3 1. 1.e3 .5 0 01 1_000 123Lu 123UL 123u 999f 1i 0x1p3\n"
+  },
+  {
+    "name": "strings",
+    "tags": ["edge"],
+    "input": "\"a\\nb\\t\\\"c\\\\d\" \"\\x41\\x4f\\1234\\07\" \"\\u{41}\" \"\\x4\" \"stray\\z\" \"\" \"line\\\ncontinued\" \"multi\nline\" \"unterminated\n"
+  },
+  {
+    "name": "docstrings",
+    "tags": ["edge"],
+    "input": "\"\"\"Doc line 1\nDoc line 2 \"\"\" \"\"\"empty\"\"\" \"\"\"\" \"\"\"unterminated doc\nstill doc\n"
+  },
+  {
+    "name": "comments",
+    "tags": ["valid", "edge"],
+    "input": "// line comment\n// trailing\r\n/* block comment */ /**/ /***/ /* a * / b */ /* *\\\n/ tail */ /*\\\n*/ /* unterminated\n"
+  },
+  {
+    "name": "operators_and_punctuation",
+    "tags": ["valid", "edge"],
+    "input": "~ ! % ^ & * + = | ? : < > / - ( ) [ ] , . ' ; { } $ # @ `\nfoo.bar(1, 2); x[0] = y -> z\n"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "// café 😀 日本語\n\"\"\"doc café 😀\"\"\"\nlet s = \"café 😀\"\ntrueé\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "// crlf comment\r\nactor Crlf\r\n  let x: U32 = 0x1F\r\n  let s = \"hi\\t\"\r\n  /* block\r\n     comment */\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "recovery",
+    "tags": ["recovery"],
+    "input": "{{$#@`}\n\"unterminated\n/* unclosed comment\n\"\"\"unclosed doc\n"
+  }
+]

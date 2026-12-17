@@ -1,0 +1,19 @@
+[
+  { "name": "simple_template", "tags": ["valid"], "input": "<template>\n  <div class=\"x\">{{name}}</div>\n</template>\n" },
+  { "name": "attr_mustache", "tags": ["valid"], "input": "<template><div class=\"{{name}} {{x.y}}\" id=\"a-{{b}}\">hi &amp; {{#if ok}}yes{{else}}no{{/if}}</div></template>" },
+  { "name": "blocks", "tags": ["valid"], "input": "<template>{{#each items as |item|}}{{item}} {{@index}} {{this}} {{../x}} {{/each}}</template>" },
+  { "name": "literals", "tags": ["edge"], "input": "<template>{{1}} {{1 }} {{true}} {{true }} {{'s'}} {{\"d\"}} {{> partial}} {{{raw}}} {{.}} {{..}}</template>" },
+  { "name": "comments", "tags": ["valid"], "input": "<template><!-- c {{x}} --><br/><img src=\"a.png\">{{!-- block {{nested}} cmt --}}<span>t</span></template>" },
+  { "name": "line_comments", "tags": ["edge"], "input": "<template>{{! line }}{{! multi\nline }}</template>" },
+  { "name": "escaped", "tags": ["edge"], "input": "<template>\\{{escaped}} \\x {{x}}</template>" },
+  { "name": "unquoted_attr", "tags": ["edge"], "input": "<template><a href={{url}} title=\"x\">l</a></template>" },
+  { "name": "js_mixed", "tags": ["valid"], "input": "const el = 1;\n<template><ul><li>{{label}}</li></ul></template>\nconst after = 2;\n" },
+  { "name": "directives", "tags": ["edge"], "input": "<template>{{#if x}}{{^x}}{{&x}}{{~x}}{{/if}}{{else if x}}</template>" },
+  { "name": "html_doctype", "tags": ["valid"], "input": "<template><!DOCTYPE html><div>text</div></template>" },
+  { "name": "unicode", "tags": ["utf8"], "input": "<template><div title=\"café\">{{naïve}} 😀</div></template>\n" },
+  { "name": "crlf", "tags": ["crlf"], "input": "<template>\r\n  <div>{{x}}</div>\r\n</template>\r\n" },
+  { "name": "empty", "tags": ["edge"], "input": "" },
+  { "name": "empty_template", "tags": ["edge"], "input": "<template></template>" },
+  { "name": "recovery_unclosed_template", "tags": ["recovery"], "input": "before <template>content {{x}}" },
+  { "name": "recovery_no_close_js", "tags": ["recovery"], "input": "<template>abc" }
+]

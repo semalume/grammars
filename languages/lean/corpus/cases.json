@@ -1,0 +1,110 @@
+[
+  {
+    "name": "theory",
+    "tags": [
+      "valid"
+    ],
+    "input": "-- quadratic formula\nabbreviation sq (x : Nat) : Nat := x * x\n\ntheorem add_comm (a b : Nat) : a + b = b + a := by\n  simp [sq, Nat.add_comm]\n\n#check add_comm\n#print add_comm\n"
+  },
+  {
+    "name": "sorts_and_types",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "Sort Prop Type SortType TypeSort Prop1\nSort Prop Type\n"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "-- leading\n--\n--\nfoo -- tail\n  -- indented\nx--not\n-->x\n--x\n---\n-- doc\nline two after\n\n   \n-- after blank\n"
+  },
+  {
+    "name": "strings",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "\"plain\" \"with \\n \\r \\t \\\" \\\\ escape\" \"hex \\x41 \\xdead\" \"bad \\q\\5\\n\" \"x\\xZ\"\n"
+  },
+  {
+    "name": "numbers_and_dots",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "0 1 123 1.5 .5 1..2 1.x . .. ...\n"
+  },
+  {
+    "name": "operators",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "a + b - c * d / e @ f ! g & h | i ~ j = k < l > m _ n ; o ` p != && || == => <= >= <- -> :: :> ;; ::= λ\n"
+  },
+  {
+    "name": "unicode_operators",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "∀ x : ℕ, ∃ y : ℤ, x ≤ y ∧ y ≠ x ∨ ¬ (x ≈ y) × ⟨a⟩ ≡ ⌞b⌟ → c ↔ d ∧ e ∨ f ⊎ g ⬝ ▸ ⁻¹ Π αβ\n"
+  },
+  {
+    "name": "colon_text",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "x : T x := 1 f (a : Nat) : Prop\n"
+  },
+  {
+    "name": "words",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "abbreviation add_rewrite #check #eval #print #reduce theorem axiom def example begin end match fun have show calc_instance foo_bar a1 _x x'y #foo #12\n"
+  },
+  {
+    "name": "unicode_misc",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "é 😀 ́x ‹ › α β λ\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "valid",
+      "crlf"
+    ],
+    "input": "-- doc\r\nx := 1\r\n\"str\\n\"\r\n"
+  },
+  {
+    "name": "recovery_unterminated",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\"unterminated string with \\n escape \\q and 😀\nnext line\n"
+  },
+  {
+    "name": "recovery_escape",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\"str\\xZ bad\" \"end\\"
+  },
+  {
+    "name": "error_chars",
+    "tags": [
+      "edge"
+    ],
+    "input": "? $ % ^ ~ \\ @ #\n"
+  }
+]

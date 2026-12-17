@@ -1,0 +1,157 @@
+[
+  {
+    "name": "program",
+    "tags": [
+      "valid"
+    ],
+    "input": "#!/usr/bin/perl\nuse strict;\nuse warnings;\n\nmy %config = ( name => 'demo', count => 3, debug => 0 );\npackage My::App;\n\nsub greet {\n    my ($who) = @_;\n    return \"Hello, $who!\" if defined $who;\n    return 'Hello, world';\n}\n\nprint greet($config{name}), \"\\n\";\nfor my $i (1 .. 10) { print $i * 2; }\n"
+  },
+  {
+    "name": "regex_literals",
+    "tags": [
+      "valid"
+    ],
+    "input": "$x =~ /ab+c/i;\n$y =~ m{foo\\d+}x;\n$z =~ s/foo/bar/g;\n$w =~ s{alpha}{beta}g;\n$v =~ tr/a-z/A-Z/;\n$u =~ y{a}{b};\n$t =~ /a[^a-z]b{2,3}?(?:c|d)(?<=x)/msix;\n"
+  },
+  {
+    "name": "regex_escapes",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "$r =~ /a\\x41\\101\\n\\{foo\\}b/;\n$s =~ /a[]b[-c]d^e/;\n$t =~ /a\\\\b\\/c/;\n$u =~ /foo\nbar/;\n"
+  },
+  {
+    "name": "quote_strings",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "$a = q{hi {there} nested};\n$b = qq(alpha (beta) gamma $x);\n$c = qw<one two three>;\n$d = qr[regex];\n$e = qx!ls!;\n$f = q!bang!;\n$g = q#hash#;\n$h = q|pipe|;\n"
+  },
+  {
+    "name": "double_quoted",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "$a = \"plain $var ${braced} @arr text\";\n$b = \"esc \\n \\t \\\\ \\\" \\$ \\@ \\x41 \\x{41} \\101 \\o{101} \\cA \\N{EM DASH}\\q\";\n$c = \"multi\nline\";\n$d = \"$1 $ {not}\";\n"
+  },
+  {
+    "name": "single_backtick",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "$a = 'single \\' escape \\\\ and $notinterp';\n$b = `backtick $x ${y} \\n \\` text`;\n$c = 'unterminated? no';\n"
+  },
+  {
+    "name": "heredocs",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "my $a = <<EOS;\nbody line\nEOS\nmy $b = <<'EOF'\nraw $x\nEOF\nmy $c = <<\"END\"\ntext $y\nEND\nnext_code();\n"
+  },
+  {
+    "name": "format_pod",
+    "tags": [
+      "valid"
+    ],
+    "input": "format STDOUT =\n@<<<<  @>>>\n$name, $value\n.\nnext_code();\n\n=pod\n\nDocumentation here.\n=cut\nmore_code();\n"
+  },
+  {
+    "name": "variables_names",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "my $a = $1 + $_ + $^W + $! + $/ + $0;\nmy @list = @x;\nmy %hash = %y;\nmy $ref = &func + *glob;\nmy $env = $ENV{HOME};\n$obj->method($arg, @rest);\nFoo::Bar::baz();\nmy $x = STDIN;\n__DIE__ and __WARN__;\n"
+  },
+  {
+    "name": "numbers",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "my @n = (0, 42, 0777, 0_755, 0xFF, 0x1_f, 0b1010, 0b10_10, 1.5, .5, 10., 1_000.25, 1.5e-3, 2E+10, 1.5_0e2_0, 3.14e2);\n"
+  },
+  {
+    "name": "operators_control",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "my $y = $a <=> $b;\n$y = $a <= $b if $a != $b && $a =~ /x/ || $b !~ /y/;\n$y = $a <= $b ? $a : $b;\n@arr = (1, 2);\nmy $z = not $a and $b or $c;\n$y .= 'x'; $y += 1; $y **= 2; $y // $z;\n"
+  },
+  {
+    "name": "fat_comma",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "my %h = (\n  foo => 1,\n  bar_baz => 2, # trailing comment\n  qux => 'value',\n);\nmy $x = { a => 1 };\n"
+  },
+  {
+    "name": "comments_pod_edge",
+    "tags": [
+      "edge"
+    ],
+    "input": "# line comment\nmy $x = 1; # trailing\n=pod\n=cut\nmy $y = 2;\n"
+  },
+  {
+    "name": "q_dynamic",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "my $a = q!hello!;\nmy $b = q/word/;\nmy $c = q a b;\nmy $p = q~tilde~;\n"
+  },
+  {
+    "name": "unterminated_string",
+    "tags": [
+      "edge",
+      "recovery"
+    ],
+    "input": "my $x = \"unterminated string\nwith lines;\n"
+  },
+  {
+    "name": "unterminated_regex",
+    "tags": [
+      "edge",
+      "recovery"
+    ],
+    "input": "$x =~ /unterminated regex body\nmore text"
+  },
+  {
+    "name": "unterminated_heredoc",
+    "tags": [
+      "edge",
+      "recovery"
+    ],
+    "input": "my $x = <<EOS;\nbody without terminator\n"
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "valid",
+      "unicode"
+    ],
+    "input": "# café 😀 漢字\nmy $s = 'élan'; my $t = \"naïve 漢字\";\n$r =~ /café/i;\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "valid",
+      "crlf"
+    ],
+    "input": "# comment\r\nmy $x = 1;\r\nprint \"hi $x\";\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  }
+]

@@ -1,0 +1,85 @@
+[
+  {
+    "name": "scriptlet_expressions",
+    "tags": [
+      "valid"
+    ],
+    "input": "<%@ page contentType=\"text/html\" %>\n<% for (int i = 0; i < 2; i++) { %>\n<p>Hi <%= user.getName() %></p>\n<% } %>\n"
+  },
+  {
+    "name": "directives",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "<%@ page language=\"java\" contentType=\"text/html; charset=UTF-8\" %>\n<%@ include file=\"header.jspf\" %>\n<jsp:directive.page import=\"java.util.*\" />\n<div>body</div>\n"
+  },
+  {
+    "name": "jsp_actions",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "<jsp:scriptlet>int a = 1 + 2;</jsp:scriptlet>\n<jsp:expression>a * 3</jsp:expression>\n<jsp:declaration>private String label = \"x\";</jsp:declaration>\n"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "<%-- JSP comment --%>\n<%-- multi\nline comment --%>\n<p>visible</p>\n"
+  },
+  {
+    "name": "el_interpolation",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "<c:if test=\"${x > 0}\">Hi ${name}</c:if>\n<c:out value='${items[0]}'/>\n"
+  },
+  {
+    "name": "declarations",
+    "tags": [
+      "valid"
+    ],
+    "input": "<%! int counter = 0; %>\n<%= counter++ %>\n<p><%= \"value: \" + counter %></p>\n"
+  },
+  {
+    "name": "html_markup",
+    "tags": [
+      "valid"
+    ],
+    "input": "<!DOCTYPE html>\n<html>\n<head><title>JSP</title></head>\n<body>\n<!-- html comment -->\n<div class=\"box\" data-id=\"1\">Text &amp; entities</div>\n</body>\n</html>\n"
+  },
+  {
+    "name": "malformed_scriptlet",
+    "tags": [
+      "recovery"
+    ],
+    "input": "<p>before</p>\n<% int x = 1;\n<p>after</p>\n"
+  },
+  {
+    "name": "unclosed_comment",
+    "tags": [
+      "recovery"
+    ],
+    "input": "<%-- never closed\n<p>text</p>\n"
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "valid",
+      "unicode"
+    ],
+    "input": "<p>h\u00e9llo \ud83d\ude00 \u4e16\u754c</p>\n<% out.println(\"value\"); %>\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "valid",
+      "crlf"
+    ],
+    "input": "<%@ page pageEncoding=\"UTF-8\" %>\r\n<p>line</p>\r\n<% int n = 1; %>\r\n"
+  }
+]

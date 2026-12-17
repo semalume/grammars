@@ -1,0 +1,112 @@
+[
+  {
+    "name": "program",
+    "tags": [
+      "valid"
+    ],
+    "input": "# Nial sample program\nfactorial is op n { if n <= 1 then 1 else n * factorial (n - 1) endif };\nresult := each [1 2 3 4] factorial;\nsum is accumulate plus;\ntotal gets sum result;\ndisplay total;\n# end\n\n% multiline comment;\nphrase is \"hello world\";\nchars is `a`b;\nflag is true and not false;\nvalue := 12 + 3.5 - 2e3 + 0.5;\n"
+  },
+  {
+    "name": "numbers",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "0 007 -0 +5 1.0 1. 1e-2 1.2e3 -1.2E+3 1.ab 1lo lo_ lo lol o oo 0x 12abc\n"
+  },
+  {
+    "name": "strings_chars",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "'hello world' 'a''b' '' ''' 'unterminated\nline two\n`a`b` `\n\"sym\" \"a\\\"b\" \"\" ?err ? ?a;b\n"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "%first;\n%multi\nline;%adjacent;\n# a\n# b\n\nx # y\n#\n#only\nmore\n%a; %b;\n"
+  },
+  {
+    "name": "keywords_ops",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "IF Is GETS Op Tr and OR each Each grade bycols no_tr twig false NULL Pi TRUE\nend endcase endif endfor endwhile endrepeat repeat until begin with for while do case from else elseif then\nx := y; a:b {[()]},. ~= != <= >= << >> @ # ! = > < / | * - + .\n"
+  },
+  {
+    "name": "word_boundaries",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "1lo 1if x1 _a __ a_ a1 café café1 éx xé 变量 中文1 é1 1é _é oé loé lolé\nifx endcasey and_z op_x\n"
+  },
+  {
+    "name": "symbols_symbol_chars",
+    "tags": [
+      "edge"
+    ],
+    "input": "\"sym\" \"a\"b \"\" \"a;b \"a b\"\n?x ? ?a;b\n`x`y `\n`z\n"
+  },
+  {
+    "name": "punct_operators",
+    "tags": [
+      "valid"
+    ],
+    "input": ":= : ; , ( ) [ ] { } . ! # + * - / < > = <= >= >> << ~= @ |\n"
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "unicode"
+    ],
+    "input": "# café 变量 😀\nphrase is \"café 日本語 😀\";\n`é \"unicode\"\nname_é := 1;\nxé é1 _é é_ 变量 x变量 变量x\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "x is 1;\r\n# comment\r\n# block\r\n\r\ny := 'str';\r\nz := 2.5;\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "recovery_unterminated",
+    "tags": [
+      "recovery"
+    ],
+    "input": "x := 'unterminated string\nnext line is 2\n%unterminated comment\n"
+  },
+  {
+    "name": "recovery_malformed",
+    "tags": [
+      "recovery"
+    ],
+    "input": "$ & ^ ? ?bad\n` \n12abc\nlo_\n"
+  },
+  {
+    "name": "hash_comment_edges",
+    "tags": [
+      "edge"
+    ],
+    "input": "#a\n#b\n\n#\nx\n# c\n\n#d\n\n"
+  },
+  {
+    "name": "floats_edges",
+    "tags": [
+      "edge"
+    ],
+    "input": "-1. -1.5 1.e5 1.E+2 .5 1..2 1.x 1e 1e+ 1e+5abc 1_2\n"
+  }
+]

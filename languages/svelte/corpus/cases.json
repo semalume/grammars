@@ -1,0 +1,15 @@
+[
+  { "name": "component", "tags": ["valid"], "input": "<script>\nlet count = 0;\nfunction inc() {\n  count += 1;\n}\nconsole.log(\"hi\", count);\n</script>\n\n<div class=\"box\" data-id={count}>\n  <h1>Hello {name}!</h1>\n  {#if count > 0}\n    <p>Items: {count}</p>\n  {:else}\n    <p>Empty</p>\n  {/if}\n  <button on:click={inc}>Click</button>\n</div>\n" },
+  { "name": "control_blocks", "tags": ["valid"], "input": "{#each items as item}\n  <li>{item.name}</li>\n{:else}\n  <li>none</li>\n{/each}\n{#if a}\nA\n{:else if b}\nB\n{:else}\nC\n{/if}\n{#await promise then value}\n<p>{value}</p>\n{:catch err}\n<p>{err}</p>\n{/await}\n{@html content}\n{@debug user}\n" },
+  { "name": "interpolations", "tags": ["edge"], "input": "<p>a {b} c {#if d}e{/if}</p>\n<!-- {not} -->\na {b} &amp; {c}\n<p>{a + b} {foo(1)} {a && !b} {a ? b : c} {x++}</p>\n<p>{a + 1}</p>\n<p>{foo}</p>\n" },
+  { "name": "nested_braces", "tags": ["edge"], "input": "{{foo}}" },
+  { "name": "attributes", "tags": ["edge"], "input": "<div class={cls} title=\"{name}\" id=\"a {b}\" data-x={x} {src}></div>\n<div title=\" {name} x\"></div>\n<div title=\"{a} {b}\"></div>\n<div title='{name}' data-y='hi'></div>\n<div class = \"a b\" data-plain=value></div>\n" },
+  { "name": "tag_variants", "tags": ["edge"], "input": "<div a = \"x\" b='y' c=z d>\n< a/>\n</ a >\n<div/>\n<img src=a/b.png alt=hi/>\n<div {#if x}></div>\n<my-elem someProp={v}></my-elem>\n" },
+  { "name": "embedded_style", "tags": ["valid"], "input": "<style>\nbody { color: red; margin: 0; }\n.cls, #id:hover { color: #ff00aa; }\n</style>\n<p style=\"color: blue\">{text}</p>\n" },
+  { "name": "whitespace_shorthand_edge", "tags": ["edge"], "input": "<div {src} title=\"x\">t</div>\n<p>{#each items as item}{item}{/each}</p>\n" },
+  { "name": "unicode", "tags": ["utf8"], "input": "<div data-café=\"日本\" class=\"é\">café 😀 {名前}</div>\n<!-- naïve -->\n<script>let café = \"日本語\";</script>\n" },
+  { "name": "crlf", "tags": ["crlf"], "input": "<script>\r\nlet x = 1;\r\n</script>\r\n<div class=\"{x}\">a {b}</div>\r\n<!-- c -->\r\n" },
+  { "name": "empty", "tags": ["edge"], "input": "" },
+  { "name": "recovery_unclosed", "tags": ["recovery"], "input": "<div class={x\n<p>{#if a}\n<script>var x = \"oops\n<!-- unclosed\n" },
+  { "name": "recovery_malformed", "tags": ["recovery"], "input": "<div {src }>\n<p>{a</p>\n<a x= >\n{#if}\n" }
+]

@@ -1,0 +1,5322 @@
+{
+  "kind": "semalume.corpus",
+  "schema_version": "1.0.0",
+  "language": "supercollider",
+  "artifacts": {
+    "grammar_checksum": "sha256:19afdafd16f9db389f717db19b0457f9f7cd72768c0f3c49571213b36076a700",
+    "semantics_checksum": "sha256:08c24a1d706965c0a69330629786fa8b167a94ecdbaaec74c01046ef74f8d338"
+  },
+  "cases": [
+    {
+      "name": "program",
+      "input": "// SuperCollider example\n/*\n  nested /* block */ comment\n*/\nSynthDef(\\mySynth, { |out, freq = 440, amp = 0.1|\n    var sig, env;\n    env = EnvGen.kr(Env.perc(0.01, 1.0), doneAction: 2);\n    sig = SinOsc.ar(freq, 0, amp) * env;\n    Out.ar(out, sig);\n}).add;\n\n~synth = Synth(\\mySynth, [\\freq, 220, \\amp, 0.5]);\nx = [1, 2, 3].collect({ |i| i * 2 });\nif (x[0] > 0) { x.postln } { \"non-positive\".postln };\nthisThread: thisMethod;\nthisProcess.nowExecutingPath;\n",
+      "tags": [
+        "valid"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 24,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "comment.line"
+        },
+        {
+          "column": 25,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 24,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 2,
+          "line": 2,
+          "modifiers": [],
+          "offset": 25,
+          "role": "comment.block"
+        },
+        {
+          "column": 3,
+          "length": 10,
+          "line": 2,
+          "modifiers": [],
+          "offset": 27,
+          "role": "comment.block"
+        },
+        {
+          "column": 10,
+          "length": 2,
+          "line": 3,
+          "modifiers": [],
+          "offset": 37,
+          "role": "comment.block"
+        },
+        {
+          "column": 12,
+          "length": 7,
+          "line": 3,
+          "modifiers": [],
+          "offset": 39,
+          "role": "comment.block"
+        },
+        {
+          "column": 19,
+          "length": 2,
+          "line": 3,
+          "modifiers": [],
+          "offset": 46,
+          "role": "comment.block"
+        },
+        {
+          "column": 21,
+          "length": 9,
+          "line": 3,
+          "modifiers": [],
+          "offset": 48,
+          "role": "comment.block"
+        },
+        {
+          "column": 1,
+          "length": 2,
+          "line": 4,
+          "modifiers": [],
+          "offset": 57,
+          "role": "comment.block"
+        },
+        {
+          "column": 3,
+          "length": 1,
+          "line": 4,
+          "modifiers": [],
+          "offset": 59,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 8,
+          "line": 5,
+          "modifiers": [],
+          "offset": 60,
+          "role": "entity.name.class"
+        },
+        {
+          "column": 9,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 68,
+          "role": "punctuation"
+        },
+        {
+          "column": 10,
+          "length": 8,
+          "line": 5,
+          "modifiers": [],
+          "offset": 69,
+          "role": "string.other"
+        },
+        {
+          "column": 18,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 77,
+          "role": "punctuation"
+        },
+        {
+          "column": 19,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 78,
+          "role": "text"
+        },
+        {
+          "column": 20,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 79,
+          "role": "punctuation"
+        },
+        {
+          "column": 21,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 80,
+          "role": "text"
+        },
+        {
+          "column": 22,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 81,
+          "role": "operator"
+        },
+        {
+          "column": 23,
+          "length": 3,
+          "line": 5,
+          "modifiers": [],
+          "offset": 82,
+          "role": "entity.name"
+        },
+        {
+          "column": 26,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 85,
+          "role": "punctuation"
+        },
+        {
+          "column": 27,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 86,
+          "role": "text"
+        },
+        {
+          "column": 28,
+          "length": 4,
+          "line": 5,
+          "modifiers": [],
+          "offset": 87,
+          "role": "entity.name"
+        },
+        {
+          "column": 32,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 91,
+          "role": "text"
+        },
+        {
+          "column": 33,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 92,
+          "role": "operator"
+        },
+        {
+          "column": 34,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 93,
+          "role": "text"
+        },
+        {
+          "column": 35,
+          "length": 3,
+          "line": 5,
+          "modifiers": [],
+          "offset": 94,
+          "role": "number.float"
+        },
+        {
+          "column": 38,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 97,
+          "role": "punctuation"
+        },
+        {
+          "column": 39,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 98,
+          "role": "text"
+        },
+        {
+          "column": 40,
+          "length": 3,
+          "line": 5,
+          "modifiers": [],
+          "offset": 99,
+          "role": "entity.name"
+        },
+        {
+          "column": 43,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 102,
+          "role": "text"
+        },
+        {
+          "column": 44,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 103,
+          "role": "operator"
+        },
+        {
+          "column": 45,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 104,
+          "role": "text"
+        },
+        {
+          "column": 46,
+          "length": 3,
+          "line": 5,
+          "modifiers": [],
+          "offset": 105,
+          "role": "number.float"
+        },
+        {
+          "column": 49,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 108,
+          "role": "operator"
+        },
+        {
+          "column": 50,
+          "length": 5,
+          "line": 5,
+          "modifiers": [],
+          "offset": 109,
+          "role": "text"
+        },
+        {
+          "column": 5,
+          "length": 3,
+          "line": 6,
+          "modifiers": [],
+          "offset": 114,
+          "role": "keyword"
+        },
+        {
+          "column": 8,
+          "length": 1,
+          "line": 6,
+          "modifiers": [],
+          "offset": 117,
+          "role": "text"
+        },
+        {
+          "column": 9,
+          "length": 3,
+          "line": 6,
+          "modifiers": [],
+          "offset": 118,
+          "role": "entity.name"
+        },
+        {
+          "column": 12,
+          "length": 1,
+          "line": 6,
+          "modifiers": [],
+          "offset": 121,
+          "role": "punctuation"
+        },
+        {
+          "column": 13,
+          "length": 1,
+          "line": 6,
+          "modifiers": [],
+          "offset": 122,
+          "role": "text"
+        },
+        {
+          "column": 14,
+          "length": 3,
+          "line": 6,
+          "modifiers": [],
+          "offset": 123,
+          "role": "entity.name"
+        },
+        {
+          "column": 17,
+          "length": 1,
+          "line": 6,
+          "modifiers": [],
+          "offset": 126,
+          "role": "punctuation"
+        },
+        {
+          "column": 18,
+          "length": 5,
+          "line": 6,
+          "modifiers": [],
+          "offset": 127,
+          "role": "text"
+        },
+        {
+          "column": 5,
+          "length": 3,
+          "line": 7,
+          "modifiers": [],
+          "offset": 132,
+          "role": "entity.name"
+        },
+        {
+          "column": 8,
+          "length": 1,
+          "line": 7,
+          "modifiers": [],
+          "offset": 135,
+          "role": "text"
+        },
+        {
+          "column": 9,
+          "length": 1,
+          "line": 7,
+          "modifiers": [],
+          "offset": 136,
+          "role": "operator"
+        },
+        {
+          "column": 10,
+          "length": 1,
+          "line": 7,
+          "modifiers": [],
+          "offset": 137,
+          "role": "text"
+        },
+        {
+          "column": 11,
+          "length": 6,
+          "line": 7,
+          "modifiers": [],
+          "offset": 138,
+          "role": "entity.name.class"
+        },
+        {
+          "column": 17,
+          "length": 1,
+          "line": 7,
+          "modifiers": [],
+          "offset": 144,
+          "role": "punctuation"
+        },
+        {
+          "column": 18,
+          "length": 2,
+          "line": 7,
+          "modifiers": [],
+          "offset": 145,
+          "role": "entity.name"
+        },
+        {
+          "column": 20,
+          "length": 1,
+          "line": 7,
+          "modifiers": [],
+          "offset": 147,
+          "role": "punctuation"
+        },
+        {
+          "column": 21,
+          "length": 3,
+          "line": 7,
+          "modifiers": [],
+          "offset": 148,
+          "role": "entity.name.class"
+        },
+        {
+          "column": 24,
+          "length": 1,
+          "line": 7,
+          "modifiers": [],
+          "offset": 151,
+          "role": "punctuation"
+        },
+        {
+          "column": 25,
+          "length": 4,
+          "line": 7,
+          "modifiers": [],
+          "offset": 152,
+          "role": "entity.name"
+        },
+        {
+          "column": 29,
+          "length": 1,
+          "line": 7,
+          "modifiers": [],
+          "offset": 156,
+          "role": "punctuation"
+        },
+        {
+          "column": 30,
+          "length": 4,
+          "line": 7,
+          "modifiers": [],
+          "offset": 157,
+          "role": "number.float"
+        },
+        {
+          "column": 34,
+          "length": 1,
+          "line": 7,
+          "modifiers": [],
+          "offset": 161,
+          "role": "punctuation"
+        },
+        {
+          "column": 35,
+          "length": 1,
+          "line": 7,
+          "modifiers": [],
+          "offset": 162,
+          "role": "text"
+        },
+        {
+          "column": 36,
+          "length": 3,
+          "line": 7,
+          "modifiers": [],
+          "offset": 163,
+          "role": "number.float"
+        },
+        {
+          "column": 39,
+          "length": 1,
+          "line": 7,
+          "modifiers": [],
+          "offset": 166,
+          "role": "punctuation"
+        },
+        {
+          "column": 40,
+          "length": 1,
+          "line": 7,
+          "modifiers": [],
+          "offset": 167,
+          "role": "punctuation"
+        },
+        {
+          "column": 41,
+          "length": 1,
+          "line": 7,
+          "modifiers": [],
+          "offset": 168,
+          "role": "text"
+        },
+        {
+          "column": 42,
+          "length": 11,
+          "line": 7,
+          "modifiers": [],
+          "offset": 169,
+          "role": "entity.name.label"
+        },
+        {
+          "column": 53,
+          "length": 1,
+          "line": 7,
+          "modifiers": [],
+          "offset": 180,
+          "role": "text"
+        },
+        {
+          "column": 54,
+          "length": 1,
+          "line": 7,
+          "modifiers": [],
+          "offset": 181,
+          "role": "number.float"
+        },
+        {
+          "column": 55,
+          "length": 1,
+          "line": 7,
+          "modifiers": [],
+          "offset": 182,
+          "role": "punctuation"
+        },
+        {
+          "column": 56,
+          "length": 1,
+          "line": 7,
+          "modifiers": [],
+          "offset": 183,
+          "role": "punctuation"
+        },
+        {
+          "column": 57,
+          "length": 5,
+          "line": 7,
+          "modifiers": [],
+          "offset": 184,
+          "role": "text"
+        },
+        {
+          "column": 5,
+          "length": 3,
+          "line": 8,
+          "modifiers": [],
+          "offset": 189,
+          "role": "entity.name"
+        },
+        {
+          "column": 8,
+          "length": 1,
+          "line": 8,
+          "modifiers": [],
+          "offset": 192,
+          "role": "text"
+        },
+        {
+          "column": 9,
+          "length": 1,
+          "line": 8,
+          "modifiers": [],
+          "offset": 193,
+          "role": "operator"
+        },
+        {
+          "column": 10,
+          "length": 1,
+          "line": 8,
+          "modifiers": [],
+          "offset": 194,
+          "role": "text"
+        },
+        {
+          "column": 11,
+          "length": 6,
+          "line": 8,
+          "modifiers": [],
+          "offset": 195,
+          "role": "entity.name.class"
+        },
+        {
+          "column": 17,
+          "length": 1,
+          "line": 8,
+          "modifiers": [],
+          "offset": 201,
+          "role": "punctuation"
+        },
+        {
+          "column": 18,
+          "length": 2,
+          "line": 8,
+          "modifiers": [],
+          "offset": 202,
+          "role": "entity.name"
+        },
+        {
+          "column": 20,
+          "length": 1,
+          "line": 8,
+          "modifiers": [],
+          "offset": 204,
+          "role": "punctuation"
+        },
+        {
+          "column": 21,
+          "length": 4,
+          "line": 8,
+          "modifiers": [],
+          "offset": 205,
+          "role": "entity.name"
+        },
+        {
+          "column": 25,
+          "length": 1,
+          "line": 8,
+          "modifiers": [],
+          "offset": 209,
+          "role": "punctuation"
+        },
+        {
+          "column": 26,
+          "length": 1,
+          "line": 8,
+          "modifiers": [],
+          "offset": 210,
+          "role": "text"
+        },
+        {
+          "column": 27,
+          "length": 1,
+          "line": 8,
+          "modifiers": [],
+          "offset": 211,
+          "role": "number.float"
+        },
+        {
+          "column": 28,
+          "length": 1,
+          "line": 8,
+          "modifiers": [],
+          "offset": 212,
+          "role": "punctuation"
+        },
+        {
+          "column": 29,
+          "length": 1,
+          "line": 8,
+          "modifiers": [],
+          "offset": 213,
+          "role": "text"
+        },
+        {
+          "column": 30,
+          "length": 3,
+          "line": 8,
+          "modifiers": [],
+          "offset": 214,
+          "role": "entity.name"
+        },
+        {
+          "column": 33,
+          "length": 1,
+          "line": 8,
+          "modifiers": [],
+          "offset": 217,
+          "role": "punctuation"
+        },
+        {
+          "column": 34,
+          "length": 1,
+          "line": 8,
+          "modifiers": [],
+          "offset": 218,
+          "role": "text"
+        },
+        {
+          "column": 35,
+          "length": 1,
+          "line": 8,
+          "modifiers": [],
+          "offset": 219,
+          "role": "operator"
+        },
+        {
+          "column": 36,
+          "length": 1,
+          "line": 8,
+          "modifiers": [],
+          "offset": 220,
+          "role": "text"
+        },
+        {
+          "column": 37,
+          "length": 3,
+          "line": 8,
+          "modifiers": [],
+          "offset": 221,
+          "role": "entity.name"
+        },
+        {
+          "column": 40,
+          "length": 1,
+          "line": 8,
+          "modifiers": [],
+          "offset": 224,
+          "role": "punctuation"
+        },
+        {
+          "column": 41,
+          "length": 5,
+          "line": 8,
+          "modifiers": [],
+          "offset": 225,
+          "role": "text"
+        },
+        {
+          "column": 5,
+          "length": 3,
+          "line": 9,
+          "modifiers": [],
+          "offset": 230,
+          "role": "entity.name.class"
+        },
+        {
+          "column": 8,
+          "length": 1,
+          "line": 9,
+          "modifiers": [],
+          "offset": 233,
+          "role": "punctuation"
+        },
+        {
+          "column": 9,
+          "length": 2,
+          "line": 9,
+          "modifiers": [],
+          "offset": 234,
+          "role": "entity.name"
+        },
+        {
+          "column": 11,
+          "length": 1,
+          "line": 9,
+          "modifiers": [],
+          "offset": 236,
+          "role": "punctuation"
+        },
+        {
+          "column": 12,
+          "length": 3,
+          "line": 9,
+          "modifiers": [],
+          "offset": 237,
+          "role": "entity.name"
+        },
+        {
+          "column": 15,
+          "length": 1,
+          "line": 9,
+          "modifiers": [],
+          "offset": 240,
+          "role": "punctuation"
+        },
+        {
+          "column": 16,
+          "length": 1,
+          "line": 9,
+          "modifiers": [],
+          "offset": 241,
+          "role": "text"
+        },
+        {
+          "column": 17,
+          "length": 3,
+          "line": 9,
+          "modifiers": [],
+          "offset": 242,
+          "role": "entity.name"
+        },
+        {
+          "column": 20,
+          "length": 1,
+          "line": 9,
+          "modifiers": [],
+          "offset": 245,
+          "role": "punctuation"
+        },
+        {
+          "column": 21,
+          "length": 1,
+          "line": 9,
+          "modifiers": [],
+          "offset": 246,
+          "role": "punctuation"
+        },
+        {
+          "column": 22,
+          "length": 1,
+          "line": 9,
+          "modifiers": [],
+          "offset": 247,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 1,
+          "line": 10,
+          "modifiers": [],
+          "offset": 248,
+          "role": "punctuation"
+        },
+        {
+          "column": 2,
+          "length": 1,
+          "line": 10,
+          "modifiers": [],
+          "offset": 249,
+          "role": "punctuation"
+        },
+        {
+          "column": 3,
+          "length": 1,
+          "line": 10,
+          "modifiers": [],
+          "offset": 250,
+          "role": "punctuation"
+        },
+        {
+          "column": 4,
+          "length": 3,
+          "line": 10,
+          "modifiers": [],
+          "offset": 251,
+          "role": "entity.name"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 10,
+          "modifiers": [],
+          "offset": 254,
+          "role": "punctuation"
+        },
+        {
+          "column": 8,
+          "length": 2,
+          "line": 10,
+          "modifiers": [],
+          "offset": 255,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 6,
+          "line": 12,
+          "modifiers": [],
+          "offset": 257,
+          "role": "entity.name.variable.global"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 12,
+          "modifiers": [],
+          "offset": 263,
+          "role": "text"
+        },
+        {
+          "column": 8,
+          "length": 1,
+          "line": 12,
+          "modifiers": [],
+          "offset": 264,
+          "role": "operator"
+        },
+        {
+          "column": 9,
+          "length": 1,
+          "line": 12,
+          "modifiers": [],
+          "offset": 265,
+          "role": "text"
+        },
+        {
+          "column": 10,
+          "length": 5,
+          "line": 12,
+          "modifiers": [],
+          "offset": 266,
+          "role": "entity.name.class"
+        },
+        {
+          "column": 15,
+          "length": 1,
+          "line": 12,
+          "modifiers": [],
+          "offset": 271,
+          "role": "punctuation"
+        },
+        {
+          "column": 16,
+          "length": 8,
+          "line": 12,
+          "modifiers": [],
+          "offset": 272,
+          "role": "string.other"
+        },
+        {
+          "column": 24,
+          "length": 1,
+          "line": 12,
+          "modifiers": [],
+          "offset": 280,
+          "role": "punctuation"
+        },
+        {
+          "column": 25,
+          "length": 1,
+          "line": 12,
+          "modifiers": [],
+          "offset": 281,
+          "role": "text"
+        },
+        {
+          "column": 26,
+          "length": 1,
+          "line": 12,
+          "modifiers": [],
+          "offset": 282,
+          "role": "punctuation"
+        },
+        {
+          "column": 27,
+          "length": 5,
+          "line": 12,
+          "modifiers": [],
+          "offset": 283,
+          "role": "string.other"
+        },
+        {
+          "column": 32,
+          "length": 1,
+          "line": 12,
+          "modifiers": [],
+          "offset": 288,
+          "role": "punctuation"
+        },
+        {
+          "column": 33,
+          "length": 1,
+          "line": 12,
+          "modifiers": [],
+          "offset": 289,
+          "role": "text"
+        },
+        {
+          "column": 34,
+          "length": 3,
+          "line": 12,
+          "modifiers": [],
+          "offset": 290,
+          "role": "number.float"
+        },
+        {
+          "column": 37,
+          "length": 1,
+          "line": 12,
+          "modifiers": [],
+          "offset": 293,
+          "role": "punctuation"
+        },
+        {
+          "column": 38,
+          "length": 1,
+          "line": 12,
+          "modifiers": [],
+          "offset": 294,
+          "role": "text"
+        },
+        {
+          "column": 39,
+          "length": 4,
+          "line": 12,
+          "modifiers": [],
+          "offset": 295,
+          "role": "string.other"
+        },
+        {
+          "column": 43,
+          "length": 1,
+          "line": 12,
+          "modifiers": [],
+          "offset": 299,
+          "role": "punctuation"
+        },
+        {
+          "column": 44,
+          "length": 1,
+          "line": 12,
+          "modifiers": [],
+          "offset": 300,
+          "role": "text"
+        },
+        {
+          "column": 45,
+          "length": 3,
+          "line": 12,
+          "modifiers": [],
+          "offset": 301,
+          "role": "number.float"
+        },
+        {
+          "column": 48,
+          "length": 1,
+          "line": 12,
+          "modifiers": [],
+          "offset": 304,
+          "role": "punctuation"
+        },
+        {
+          "column": 49,
+          "length": 1,
+          "line": 12,
+          "modifiers": [],
+          "offset": 305,
+          "role": "punctuation"
+        },
+        {
+          "column": 50,
+          "length": 1,
+          "line": 12,
+          "modifiers": [],
+          "offset": 306,
+          "role": "punctuation"
+        },
+        {
+          "column": 51,
+          "length": 1,
+          "line": 12,
+          "modifiers": [],
+          "offset": 307,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 1,
+          "line": 13,
+          "modifiers": [],
+          "offset": 308,
+          "role": "entity.name"
+        },
+        {
+          "column": 2,
+          "length": 1,
+          "line": 13,
+          "modifiers": [],
+          "offset": 309,
+          "role": "text"
+        },
+        {
+          "column": 3,
+          "length": 1,
+          "line": 13,
+          "modifiers": [],
+          "offset": 310,
+          "role": "operator"
+        },
+        {
+          "column": 4,
+          "length": 1,
+          "line": 13,
+          "modifiers": [],
+          "offset": 311,
+          "role": "text"
+        },
+        {
+          "column": 5,
+          "length": 1,
+          "line": 13,
+          "modifiers": [],
+          "offset": 312,
+          "role": "punctuation"
+        },
+        {
+          "column": 6,
+          "length": 1,
+          "line": 13,
+          "modifiers": [],
+          "offset": 313,
+          "role": "number.float"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 13,
+          "modifiers": [],
+          "offset": 314,
+          "role": "punctuation"
+        },
+        {
+          "column": 8,
+          "length": 1,
+          "line": 13,
+          "modifiers": [],
+          "offset": 315,
+          "role": "text"
+        },
+        {
+          "column": 9,
+          "length": 1,
+          "line": 13,
+          "modifiers": [],
+          "offset": 316,
+          "role": "number.float"
+        },
+        {
+          "column": 10,
+          "length": 1,
+          "line": 13,
+          "modifiers": [],
+          "offset": 317,
+          "role": "punctuation"
+        },
+        {
+          "column": 11,
+          "length": 1,
+          "line": 13,
+          "modifiers": [],
+          "offset": 318,
+          "role": "text"
+        },
+        {
+          "column": 12,
+          "length": 1,
+          "line": 13,
+          "modifiers": [],
+          "offset": 319,
+          "role": "number.float"
+        },
+        {
+          "column": 13,
+          "length": 1,
+          "line": 13,
+          "modifiers": [],
+          "offset": 320,
+          "role": "punctuation"
+        },
+        {
+          "column": 14,
+          "length": 1,
+          "line": 13,
+          "modifiers": [],
+          "offset": 321,
+          "role": "punctuation"
+        },
+        {
+          "column": 15,
+          "length": 7,
+          "line": 13,
+          "modifiers": [],
+          "offset": 322,
+          "role": "entity.name"
+        },
+        {
+          "column": 22,
+          "length": 1,
+          "line": 13,
+          "modifiers": [],
+          "offset": 329,
+          "role": "punctuation"
+        },
+        {
+          "column": 23,
+          "length": 1,
+          "line": 13,
+          "modifiers": [],
+          "offset": 330,
+          "role": "punctuation"
+        },
+        {
+          "column": 24,
+          "length": 1,
+          "line": 13,
+          "modifiers": [],
+          "offset": 331,
+          "role": "text"
+        },
+        {
+          "column": 25,
+          "length": 1,
+          "line": 13,
+          "modifiers": [],
+          "offset": 332,
+          "role": "operator"
+        },
+        {
+          "column": 26,
+          "length": 1,
+          "line": 13,
+          "modifiers": [],
+          "offset": 333,
+          "role": "entity.name"
+        },
+        {
+          "column": 27,
+          "length": 1,
+          "line": 13,
+          "modifiers": [],
+          "offset": 334,
+          "role": "operator"
+        },
+        {
+          "column": 28,
+          "length": 1,
+          "line": 13,
+          "modifiers": [],
+          "offset": 335,
+          "role": "text"
+        },
+        {
+          "column": 29,
+          "length": 1,
+          "line": 13,
+          "modifiers": [],
+          "offset": 336,
+          "role": "entity.name"
+        },
+        {
+          "column": 30,
+          "length": 1,
+          "line": 13,
+          "modifiers": [],
+          "offset": 337,
+          "role": "text"
+        },
+        {
+          "column": 31,
+          "length": 1,
+          "line": 13,
+          "modifiers": [],
+          "offset": 338,
+          "role": "operator"
+        },
+        {
+          "column": 32,
+          "length": 1,
+          "line": 13,
+          "modifiers": [],
+          "offset": 339,
+          "role": "text"
+        },
+        {
+          "column": 33,
+          "length": 1,
+          "line": 13,
+          "modifiers": [],
+          "offset": 340,
+          "role": "number.float"
+        },
+        {
+          "column": 34,
+          "length": 1,
+          "line": 13,
+          "modifiers": [],
+          "offset": 341,
+          "role": "text"
+        },
+        {
+          "column": 35,
+          "length": 1,
+          "line": 13,
+          "modifiers": [],
+          "offset": 342,
+          "role": "punctuation"
+        },
+        {
+          "column": 36,
+          "length": 1,
+          "line": 13,
+          "modifiers": [],
+          "offset": 343,
+          "role": "punctuation"
+        },
+        {
+          "column": 37,
+          "length": 1,
+          "line": 13,
+          "modifiers": [],
+          "offset": 344,
+          "role": "punctuation"
+        },
+        {
+          "column": 38,
+          "length": 1,
+          "line": 13,
+          "modifiers": [],
+          "offset": 345,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 2,
+          "line": 14,
+          "modifiers": [],
+          "offset": 346,
+          "role": "keyword.reserved"
+        },
+        {
+          "column": 3,
+          "length": 1,
+          "line": 14,
+          "modifiers": [],
+          "offset": 348,
+          "role": "text"
+        },
+        {
+          "column": 4,
+          "length": 1,
+          "line": 14,
+          "modifiers": [],
+          "offset": 349,
+          "role": "punctuation"
+        },
+        {
+          "column": 5,
+          "length": 1,
+          "line": 14,
+          "modifiers": [],
+          "offset": 350,
+          "role": "entity.name"
+        },
+        {
+          "column": 6,
+          "length": 1,
+          "line": 14,
+          "modifiers": [],
+          "offset": 351,
+          "role": "punctuation"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 14,
+          "modifiers": [],
+          "offset": 352,
+          "role": "number.float"
+        },
+        {
+          "column": 8,
+          "length": 1,
+          "line": 14,
+          "modifiers": [],
+          "offset": 353,
+          "role": "punctuation"
+        },
+        {
+          "column": 9,
+          "length": 1,
+          "line": 14,
+          "modifiers": [],
+          "offset": 354,
+          "role": "text"
+        },
+        {
+          "column": 10,
+          "length": 1,
+          "line": 14,
+          "modifiers": [],
+          "offset": 355,
+          "role": "operator"
+        },
+        {
+          "column": 11,
+          "length": 1,
+          "line": 14,
+          "modifiers": [],
+          "offset": 356,
+          "role": "text"
+        },
+        {
+          "column": 12,
+          "length": 1,
+          "line": 14,
+          "modifiers": [],
+          "offset": 357,
+          "role": "number.float"
+        },
+        {
+          "column": 13,
+          "length": 1,
+          "line": 14,
+          "modifiers": [],
+          "offset": 358,
+          "role": "punctuation"
+        },
+        {
+          "column": 14,
+          "length": 1,
+          "line": 14,
+          "modifiers": [],
+          "offset": 359,
+          "role": "text"
+        },
+        {
+          "column": 15,
+          "length": 1,
+          "line": 14,
+          "modifiers": [],
+          "offset": 360,
+          "role": "punctuation"
+        },
+        {
+          "column": 16,
+          "length": 1,
+          "line": 14,
+          "modifiers": [],
+          "offset": 361,
+          "role": "text"
+        },
+        {
+          "column": 17,
+          "length": 1,
+          "line": 14,
+          "modifiers": [],
+          "offset": 362,
+          "role": "entity.name"
+        },
+        {
+          "column": 18,
+          "length": 1,
+          "line": 14,
+          "modifiers": [],
+          "offset": 363,
+          "role": "punctuation"
+        },
+        {
+          "column": 19,
+          "length": 6,
+          "line": 14,
+          "modifiers": [],
+          "offset": 364,
+          "role": "entity.name"
+        },
+        {
+          "column": 25,
+          "length": 1,
+          "line": 14,
+          "modifiers": [],
+          "offset": 370,
+          "role": "text"
+        },
+        {
+          "column": 26,
+          "length": 1,
+          "line": 14,
+          "modifiers": [],
+          "offset": 371,
+          "role": "punctuation"
+        },
+        {
+          "column": 27,
+          "length": 1,
+          "line": 14,
+          "modifiers": [],
+          "offset": 372,
+          "role": "text"
+        },
+        {
+          "column": 28,
+          "length": 1,
+          "line": 14,
+          "modifiers": [],
+          "offset": 373,
+          "role": "punctuation"
+        },
+        {
+          "column": 29,
+          "length": 1,
+          "line": 14,
+          "modifiers": [],
+          "offset": 374,
+          "role": "text"
+        },
+        {
+          "column": 30,
+          "length": 14,
+          "line": 14,
+          "modifiers": [],
+          "offset": 375,
+          "role": "string"
+        },
+        {
+          "column": 44,
+          "length": 1,
+          "line": 14,
+          "modifiers": [],
+          "offset": 389,
+          "role": "punctuation"
+        },
+        {
+          "column": 45,
+          "length": 6,
+          "line": 14,
+          "modifiers": [],
+          "offset": 390,
+          "role": "entity.name"
+        },
+        {
+          "column": 51,
+          "length": 1,
+          "line": 14,
+          "modifiers": [],
+          "offset": 396,
+          "role": "text"
+        },
+        {
+          "column": 52,
+          "length": 1,
+          "line": 14,
+          "modifiers": [],
+          "offset": 397,
+          "role": "punctuation"
+        },
+        {
+          "column": 53,
+          "length": 1,
+          "line": 14,
+          "modifiers": [],
+          "offset": 398,
+          "role": "punctuation"
+        },
+        {
+          "column": 54,
+          "length": 1,
+          "line": 14,
+          "modifiers": [],
+          "offset": 399,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 11,
+          "line": 15,
+          "modifiers": [],
+          "offset": 400,
+          "role": "entity.name.label"
+        },
+        {
+          "column": 12,
+          "length": 1,
+          "line": 15,
+          "modifiers": [],
+          "offset": 411,
+          "role": "text"
+        },
+        {
+          "column": 13,
+          "length": 10,
+          "line": 15,
+          "modifiers": [],
+          "offset": 412,
+          "role": "keyword.constant"
+        },
+        {
+          "column": 23,
+          "length": 1,
+          "line": 15,
+          "modifiers": [],
+          "offset": 422,
+          "role": "punctuation"
+        },
+        {
+          "column": 24,
+          "length": 1,
+          "line": 15,
+          "modifiers": [],
+          "offset": 423,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 11,
+          "line": 16,
+          "modifiers": [],
+          "offset": 424,
+          "role": "keyword.constant"
+        },
+        {
+          "column": 12,
+          "length": 1,
+          "line": 16,
+          "modifiers": [],
+          "offset": 435,
+          "role": "punctuation"
+        },
+        {
+          "column": 13,
+          "length": 16,
+          "line": 16,
+          "modifiers": [],
+          "offset": 436,
+          "role": "entity.name"
+        },
+        {
+          "column": 29,
+          "length": 1,
+          "line": 16,
+          "modifiers": [],
+          "offset": 452,
+          "role": "punctuation"
+        },
+        {
+          "column": 30,
+          "length": 1,
+          "line": 16,
+          "modifiers": [],
+          "offset": 453,
+          "role": "text"
+        }
+      ]
+    },
+    {
+      "name": "literals",
+      "input": "0 123 -42 +7 3.14 -2.5 1e3 1E-2 2.5e+10 1pi 2pi -pi pi pix 1e 1e+\n0x1F -0XdeadBEEF 16rFF.A 2r101 8r77.5 2rff.a 0xZZ 16r. 1.2.3 1-2 --1\n$a $\\n $\\\\ $ $ \"double \\\"quoted\\\" \\\\ string\" \"multi\nline\" 'sym' 'escaped\\'quote' 'multi\nline' \\symbol \\1 \\_ \\_x\nFoo Bar2 _func _ __ _1 a_ a1b\n~env ~synth ~x1\n.5 12. 1r0 1R 1r 16r 0r\n",
+      "tags": [
+        "valid",
+        "edge"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "number.float"
+        },
+        {
+          "column": 2,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 1,
+          "role": "text"
+        },
+        {
+          "column": 3,
+          "length": 3,
+          "line": 1,
+          "modifiers": [],
+          "offset": 2,
+          "role": "number.float"
+        },
+        {
+          "column": 6,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 5,
+          "role": "text"
+        },
+        {
+          "column": 7,
+          "length": 3,
+          "line": 1,
+          "modifiers": [],
+          "offset": 6,
+          "role": "number.float"
+        },
+        {
+          "column": 10,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 9,
+          "role": "text"
+        },
+        {
+          "column": 11,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 10,
+          "role": "number.float"
+        },
+        {
+          "column": 13,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 12,
+          "role": "text"
+        },
+        {
+          "column": 14,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 13,
+          "role": "number.float"
+        },
+        {
+          "column": 18,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 17,
+          "role": "text"
+        },
+        {
+          "column": 19,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 18,
+          "role": "number.float"
+        },
+        {
+          "column": 23,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 22,
+          "role": "text"
+        },
+        {
+          "column": 24,
+          "length": 3,
+          "line": 1,
+          "modifiers": [],
+          "offset": 23,
+          "role": "number.float"
+        },
+        {
+          "column": 27,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 26,
+          "role": "text"
+        },
+        {
+          "column": 28,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 27,
+          "role": "number.float"
+        },
+        {
+          "column": 32,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 31,
+          "role": "text"
+        },
+        {
+          "column": 33,
+          "length": 7,
+          "line": 1,
+          "modifiers": [],
+          "offset": 32,
+          "role": "number.float"
+        },
+        {
+          "column": 40,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 39,
+          "role": "text"
+        },
+        {
+          "column": 41,
+          "length": 3,
+          "line": 1,
+          "modifiers": [],
+          "offset": 40,
+          "role": "number.float"
+        },
+        {
+          "column": 44,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 43,
+          "role": "text"
+        },
+        {
+          "column": 45,
+          "length": 3,
+          "line": 1,
+          "modifiers": [],
+          "offset": 44,
+          "role": "number.float"
+        },
+        {
+          "column": 48,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 47,
+          "role": "text"
+        },
+        {
+          "column": 49,
+          "length": 3,
+          "line": 1,
+          "modifiers": [],
+          "offset": 48,
+          "role": "number.float"
+        },
+        {
+          "column": 52,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 51,
+          "role": "text"
+        },
+        {
+          "column": 53,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 52,
+          "role": "number.float"
+        },
+        {
+          "column": 55,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 54,
+          "role": "text"
+        },
+        {
+          "column": 56,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 55,
+          "role": "number.float"
+        },
+        {
+          "column": 58,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 57,
+          "role": "entity.name"
+        },
+        {
+          "column": 59,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 58,
+          "role": "text"
+        },
+        {
+          "column": 60,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 59,
+          "role": "number.float"
+        },
+        {
+          "column": 61,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 60,
+          "role": "entity.name"
+        },
+        {
+          "column": 62,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 61,
+          "role": "text"
+        },
+        {
+          "column": 63,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 62,
+          "role": "number.float"
+        },
+        {
+          "column": 64,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 63,
+          "role": "entity.name"
+        },
+        {
+          "column": 65,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 64,
+          "role": "operator"
+        },
+        {
+          "column": 66,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 65,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 4,
+          "line": 2,
+          "modifiers": [],
+          "offset": 66,
+          "role": "number.hex"
+        },
+        {
+          "column": 5,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 70,
+          "role": "text"
+        },
+        {
+          "column": 6,
+          "length": 11,
+          "line": 2,
+          "modifiers": [],
+          "offset": 71,
+          "role": "number.hex"
+        },
+        {
+          "column": 17,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 82,
+          "role": "text"
+        },
+        {
+          "column": 18,
+          "length": 7,
+          "line": 2,
+          "modifiers": [],
+          "offset": 83,
+          "role": "number.float"
+        },
+        {
+          "column": 25,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 90,
+          "role": "text"
+        },
+        {
+          "column": 26,
+          "length": 5,
+          "line": 2,
+          "modifiers": [],
+          "offset": 91,
+          "role": "number.float"
+        },
+        {
+          "column": 31,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 96,
+          "role": "text"
+        },
+        {
+          "column": 32,
+          "length": 6,
+          "line": 2,
+          "modifiers": [],
+          "offset": 97,
+          "role": "number.float"
+        },
+        {
+          "column": 38,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 103,
+          "role": "text"
+        },
+        {
+          "column": 39,
+          "length": 5,
+          "line": 2,
+          "modifiers": [],
+          "offset": 104,
+          "role": "number.float"
+        },
+        {
+          "column": 44,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 109,
+          "role": "entity.name"
+        },
+        {
+          "column": 45,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 110,
+          "role": "text"
+        },
+        {
+          "column": 46,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 111,
+          "role": "number.float"
+        },
+        {
+          "column": 47,
+          "length": 3,
+          "line": 2,
+          "modifiers": [],
+          "offset": 112,
+          "role": "entity.name"
+        },
+        {
+          "column": 50,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 115,
+          "role": "text"
+        },
+        {
+          "column": 51,
+          "length": 4,
+          "line": 2,
+          "modifiers": [],
+          "offset": 116,
+          "role": "number.float"
+        },
+        {
+          "column": 55,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 120,
+          "role": "text"
+        },
+        {
+          "column": 56,
+          "length": 3,
+          "line": 2,
+          "modifiers": [],
+          "offset": 121,
+          "role": "number.float"
+        },
+        {
+          "column": 59,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 124,
+          "role": "punctuation"
+        },
+        {
+          "column": 60,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 125,
+          "role": "number.float"
+        },
+        {
+          "column": 61,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 126,
+          "role": "text"
+        },
+        {
+          "column": 62,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 127,
+          "role": "number.float"
+        },
+        {
+          "column": 63,
+          "length": 2,
+          "line": 2,
+          "modifiers": [],
+          "offset": 128,
+          "role": "number.float"
+        },
+        {
+          "column": 65,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 130,
+          "role": "text"
+        },
+        {
+          "column": 66,
+          "length": 2,
+          "line": 2,
+          "modifiers": [],
+          "offset": 131,
+          "role": "operator"
+        },
+        {
+          "column": 68,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 133,
+          "role": "number.float"
+        },
+        {
+          "column": 69,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 134,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 2,
+          "line": 3,
+          "modifiers": [],
+          "offset": 135,
+          "role": "string.char"
+        },
+        {
+          "column": 3,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 137,
+          "role": "text"
+        },
+        {
+          "column": 4,
+          "length": 3,
+          "line": 3,
+          "modifiers": [],
+          "offset": 138,
+          "role": "string.char"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 141,
+          "role": "text"
+        },
+        {
+          "column": 8,
+          "length": 3,
+          "line": 3,
+          "modifiers": [],
+          "offset": 142,
+          "role": "string.char"
+        },
+        {
+          "column": 11,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 145,
+          "role": "text"
+        },
+        {
+          "column": 12,
+          "length": 2,
+          "line": 3,
+          "modifiers": [],
+          "offset": 146,
+          "role": "string.char"
+        },
+        {
+          "column": 14,
+          "length": 2,
+          "line": 3,
+          "modifiers": [],
+          "offset": 148,
+          "role": "string.char"
+        },
+        {
+          "column": 16,
+          "length": 29,
+          "line": 3,
+          "modifiers": [],
+          "offset": 150,
+          "role": "string"
+        },
+        {
+          "column": 45,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 179,
+          "role": "text"
+        },
+        {
+          "column": 46,
+          "length": 12,
+          "line": 3,
+          "modifiers": [],
+          "offset": 180,
+          "role": "string"
+        },
+        {
+          "column": 6,
+          "length": 1,
+          "line": 4,
+          "modifiers": [],
+          "offset": 192,
+          "role": "text"
+        },
+        {
+          "column": 7,
+          "length": 5,
+          "line": 4,
+          "modifiers": [],
+          "offset": 193,
+          "role": "string.other"
+        },
+        {
+          "column": 12,
+          "length": 1,
+          "line": 4,
+          "modifiers": [],
+          "offset": 198,
+          "role": "text"
+        },
+        {
+          "column": 13,
+          "length": 16,
+          "line": 4,
+          "modifiers": [],
+          "offset": 199,
+          "role": "string.other"
+        },
+        {
+          "column": 29,
+          "length": 1,
+          "line": 4,
+          "modifiers": [],
+          "offset": 215,
+          "role": "text"
+        },
+        {
+          "column": 30,
+          "length": 12,
+          "line": 4,
+          "modifiers": [],
+          "offset": 216,
+          "role": "string.other"
+        },
+        {
+          "column": 6,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 228,
+          "role": "text"
+        },
+        {
+          "column": 7,
+          "length": 7,
+          "line": 5,
+          "modifiers": [],
+          "offset": 229,
+          "role": "string.other"
+        },
+        {
+          "column": 14,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 236,
+          "role": "text"
+        },
+        {
+          "column": 15,
+          "length": 2,
+          "line": 5,
+          "modifiers": [],
+          "offset": 237,
+          "role": "string.other"
+        },
+        {
+          "column": 17,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 239,
+          "role": "text"
+        },
+        {
+          "column": 18,
+          "length": 2,
+          "line": 5,
+          "modifiers": [],
+          "offset": 240,
+          "role": "string.other"
+        },
+        {
+          "column": 20,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 242,
+          "role": "text"
+        },
+        {
+          "column": 21,
+          "length": 3,
+          "line": 5,
+          "modifiers": [],
+          "offset": 243,
+          "role": "string.other"
+        },
+        {
+          "column": 24,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 246,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 3,
+          "line": 6,
+          "modifiers": [],
+          "offset": 247,
+          "role": "entity.name.class"
+        },
+        {
+          "column": 4,
+          "length": 1,
+          "line": 6,
+          "modifiers": [],
+          "offset": 250,
+          "role": "text"
+        },
+        {
+          "column": 5,
+          "length": 4,
+          "line": 6,
+          "modifiers": [],
+          "offset": 251,
+          "role": "entity.name.class"
+        },
+        {
+          "column": 9,
+          "length": 1,
+          "line": 6,
+          "modifiers": [],
+          "offset": 255,
+          "role": "text"
+        },
+        {
+          "column": 10,
+          "length": 5,
+          "line": 6,
+          "modifiers": [],
+          "offset": 256,
+          "role": "entity.name.function"
+        },
+        {
+          "column": 15,
+          "length": 1,
+          "line": 6,
+          "modifiers": [],
+          "offset": 261,
+          "role": "text"
+        },
+        {
+          "column": 16,
+          "length": 1,
+          "line": 6,
+          "modifiers": [],
+          "offset": 262,
+          "role": "entity.name.builtin"
+        },
+        {
+          "column": 17,
+          "length": 1,
+          "line": 6,
+          "modifiers": [],
+          "offset": 263,
+          "role": "text"
+        },
+        {
+          "column": 18,
+          "length": 2,
+          "line": 6,
+          "modifiers": [],
+          "offset": 264,
+          "role": "entity.name.function"
+        },
+        {
+          "column": 20,
+          "length": 1,
+          "line": 6,
+          "modifiers": [],
+          "offset": 266,
+          "role": "text"
+        },
+        {
+          "column": 21,
+          "length": 2,
+          "line": 6,
+          "modifiers": [],
+          "offset": 267,
+          "role": "entity.name.function"
+        },
+        {
+          "column": 23,
+          "length": 1,
+          "line": 6,
+          "modifiers": [],
+          "offset": 269,
+          "role": "text"
+        },
+        {
+          "column": 24,
+          "length": 2,
+          "line": 6,
+          "modifiers": [],
+          "offset": 270,
+          "role": "entity.name"
+        },
+        {
+          "column": 26,
+          "length": 1,
+          "line": 6,
+          "modifiers": [],
+          "offset": 272,
+          "role": "text"
+        },
+        {
+          "column": 27,
+          "length": 3,
+          "line": 6,
+          "modifiers": [],
+          "offset": 273,
+          "role": "entity.name"
+        },
+        {
+          "column": 30,
+          "length": 1,
+          "line": 6,
+          "modifiers": [],
+          "offset": 276,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 4,
+          "line": 7,
+          "modifiers": [],
+          "offset": 277,
+          "role": "entity.name.variable.global"
+        },
+        {
+          "column": 5,
+          "length": 1,
+          "line": 7,
+          "modifiers": [],
+          "offset": 281,
+          "role": "text"
+        },
+        {
+          "column": 6,
+          "length": 6,
+          "line": 7,
+          "modifiers": [],
+          "offset": 282,
+          "role": "entity.name.variable.global"
+        },
+        {
+          "column": 12,
+          "length": 1,
+          "line": 7,
+          "modifiers": [],
+          "offset": 288,
+          "role": "text"
+        },
+        {
+          "column": 13,
+          "length": 3,
+          "line": 7,
+          "modifiers": [],
+          "offset": 289,
+          "role": "entity.name.variable.global"
+        },
+        {
+          "column": 16,
+          "length": 1,
+          "line": 7,
+          "modifiers": [],
+          "offset": 292,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 1,
+          "line": 8,
+          "modifiers": [],
+          "offset": 293,
+          "role": "punctuation"
+        },
+        {
+          "column": 2,
+          "length": 1,
+          "line": 8,
+          "modifiers": [],
+          "offset": 294,
+          "role": "number.float"
+        },
+        {
+          "column": 3,
+          "length": 1,
+          "line": 8,
+          "modifiers": [],
+          "offset": 295,
+          "role": "text"
+        },
+        {
+          "column": 4,
+          "length": 2,
+          "line": 8,
+          "modifiers": [],
+          "offset": 296,
+          "role": "number.float"
+        },
+        {
+          "column": 6,
+          "length": 1,
+          "line": 8,
+          "modifiers": [],
+          "offset": 298,
+          "role": "punctuation"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 8,
+          "modifiers": [],
+          "offset": 299,
+          "role": "text"
+        },
+        {
+          "column": 8,
+          "length": 3,
+          "line": 8,
+          "modifiers": [],
+          "offset": 300,
+          "role": "number.float"
+        },
+        {
+          "column": 11,
+          "length": 1,
+          "line": 8,
+          "modifiers": [],
+          "offset": 303,
+          "role": "text"
+        },
+        {
+          "column": 12,
+          "length": 1,
+          "line": 8,
+          "modifiers": [],
+          "offset": 304,
+          "role": "number.float"
+        },
+        {
+          "column": 13,
+          "length": 1,
+          "line": 8,
+          "modifiers": [],
+          "offset": 305,
+          "role": "entity.name.class"
+        },
+        {
+          "column": 14,
+          "length": 1,
+          "line": 8,
+          "modifiers": [],
+          "offset": 306,
+          "role": "text"
+        },
+        {
+          "column": 15,
+          "length": 2,
+          "line": 8,
+          "modifiers": [],
+          "offset": 307,
+          "role": "number.float"
+        },
+        {
+          "column": 17,
+          "length": 1,
+          "line": 8,
+          "modifiers": [],
+          "offset": 309,
+          "role": "text"
+        },
+        {
+          "column": 18,
+          "length": 3,
+          "line": 8,
+          "modifiers": [],
+          "offset": 310,
+          "role": "number.float"
+        },
+        {
+          "column": 21,
+          "length": 1,
+          "line": 8,
+          "modifiers": [],
+          "offset": 313,
+          "role": "text"
+        },
+        {
+          "column": 22,
+          "length": 2,
+          "line": 8,
+          "modifiers": [],
+          "offset": 314,
+          "role": "number.float"
+        },
+        {
+          "column": 24,
+          "length": 1,
+          "line": 8,
+          "modifiers": [],
+          "offset": 316,
+          "role": "text"
+        }
+      ]
+    },
+    {
+      "name": "keywords_and_labels",
+      "input": "var arg classvar const super this\ncase do for forBy loop if while new newCopyArgs\ntrue false nil inf thisThread thisMethod thisFunction thisProcess thisFunctionDef currentEnvironment topEnvironment\nvariable args classvariable constant supervisor thistle\ncases done forever forByloop looped iff whilex newer newCopyArgsX\ntruex falsen nilly infinity thisThreads thisFunctions\nfreq: amp: Foo: Foo:: _: _a: a: b:c foo:bar:\n",
+      "tags": [
+        "valid",
+        "edge"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 3,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "keyword"
+        },
+        {
+          "column": 4,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 3,
+          "role": "text"
+        },
+        {
+          "column": 5,
+          "length": 3,
+          "line": 1,
+          "modifiers": [],
+          "offset": 4,
+          "role": "keyword"
+        },
+        {
+          "column": 8,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 7,
+          "role": "text"
+        },
+        {
+          "column": 9,
+          "length": 8,
+          "line": 1,
+          "modifiers": [],
+          "offset": 8,
+          "role": "keyword"
+        },
+        {
+          "column": 17,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 16,
+          "role": "text"
+        },
+        {
+          "column": 18,
+          "length": 5,
+          "line": 1,
+          "modifiers": [],
+          "offset": 17,
+          "role": "keyword"
+        },
+        {
+          "column": 23,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 22,
+          "role": "text"
+        },
+        {
+          "column": 24,
+          "length": 5,
+          "line": 1,
+          "modifiers": [],
+          "offset": 23,
+          "role": "keyword"
+        },
+        {
+          "column": 29,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 28,
+          "role": "text"
+        },
+        {
+          "column": 30,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 29,
+          "role": "keyword"
+        },
+        {
+          "column": 34,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 33,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 4,
+          "line": 2,
+          "modifiers": [],
+          "offset": 34,
+          "role": "keyword.reserved"
+        },
+        {
+          "column": 5,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 38,
+          "role": "text"
+        },
+        {
+          "column": 6,
+          "length": 2,
+          "line": 2,
+          "modifiers": [],
+          "offset": 39,
+          "role": "keyword.reserved"
+        },
+        {
+          "column": 8,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 41,
+          "role": "text"
+        },
+        {
+          "column": 9,
+          "length": 3,
+          "line": 2,
+          "modifiers": [],
+          "offset": 42,
+          "role": "keyword.reserved"
+        },
+        {
+          "column": 12,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 45,
+          "role": "text"
+        },
+        {
+          "column": 13,
+          "length": 5,
+          "line": 2,
+          "modifiers": [],
+          "offset": 46,
+          "role": "keyword.reserved"
+        },
+        {
+          "column": 18,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 51,
+          "role": "text"
+        },
+        {
+          "column": 19,
+          "length": 4,
+          "line": 2,
+          "modifiers": [],
+          "offset": 52,
+          "role": "keyword.reserved"
+        },
+        {
+          "column": 23,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 56,
+          "role": "text"
+        },
+        {
+          "column": 24,
+          "length": 2,
+          "line": 2,
+          "modifiers": [],
+          "offset": 57,
+          "role": "keyword.reserved"
+        },
+        {
+          "column": 26,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 59,
+          "role": "text"
+        },
+        {
+          "column": 27,
+          "length": 5,
+          "line": 2,
+          "modifiers": [],
+          "offset": 60,
+          "role": "keyword.reserved"
+        },
+        {
+          "column": 32,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 65,
+          "role": "text"
+        },
+        {
+          "column": 33,
+          "length": 3,
+          "line": 2,
+          "modifiers": [],
+          "offset": 66,
+          "role": "keyword.reserved"
+        },
+        {
+          "column": 36,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 69,
+          "role": "text"
+        },
+        {
+          "column": 37,
+          "length": 11,
+          "line": 2,
+          "modifiers": [],
+          "offset": 70,
+          "role": "keyword.reserved"
+        },
+        {
+          "column": 48,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 81,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 4,
+          "line": 3,
+          "modifiers": [],
+          "offset": 82,
+          "role": "keyword.constant"
+        },
+        {
+          "column": 5,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 86,
+          "role": "text"
+        },
+        {
+          "column": 6,
+          "length": 5,
+          "line": 3,
+          "modifiers": [],
+          "offset": 87,
+          "role": "keyword.constant"
+        },
+        {
+          "column": 11,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 92,
+          "role": "text"
+        },
+        {
+          "column": 12,
+          "length": 3,
+          "line": 3,
+          "modifiers": [],
+          "offset": 93,
+          "role": "keyword.constant"
+        },
+        {
+          "column": 15,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 96,
+          "role": "text"
+        },
+        {
+          "column": 16,
+          "length": 3,
+          "line": 3,
+          "modifiers": [],
+          "offset": 97,
+          "role": "keyword.constant"
+        },
+        {
+          "column": 19,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 100,
+          "role": "text"
+        },
+        {
+          "column": 20,
+          "length": 10,
+          "line": 3,
+          "modifiers": [],
+          "offset": 101,
+          "role": "keyword.constant"
+        },
+        {
+          "column": 30,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 111,
+          "role": "text"
+        },
+        {
+          "column": 31,
+          "length": 10,
+          "line": 3,
+          "modifiers": [],
+          "offset": 112,
+          "role": "keyword.constant"
+        },
+        {
+          "column": 41,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 122,
+          "role": "text"
+        },
+        {
+          "column": 42,
+          "length": 12,
+          "line": 3,
+          "modifiers": [],
+          "offset": 123,
+          "role": "keyword.constant"
+        },
+        {
+          "column": 54,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 135,
+          "role": "text"
+        },
+        {
+          "column": 55,
+          "length": 11,
+          "line": 3,
+          "modifiers": [],
+          "offset": 136,
+          "role": "keyword.constant"
+        },
+        {
+          "column": 66,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 147,
+          "role": "text"
+        },
+        {
+          "column": 67,
+          "length": 15,
+          "line": 3,
+          "modifiers": [],
+          "offset": 148,
+          "role": "keyword.constant"
+        },
+        {
+          "column": 82,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 163,
+          "role": "text"
+        },
+        {
+          "column": 83,
+          "length": 18,
+          "line": 3,
+          "modifiers": [],
+          "offset": 164,
+          "role": "keyword.constant"
+        },
+        {
+          "column": 101,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 182,
+          "role": "text"
+        },
+        {
+          "column": 102,
+          "length": 14,
+          "line": 3,
+          "modifiers": [],
+          "offset": 183,
+          "role": "keyword.constant"
+        },
+        {
+          "column": 116,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 197,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 8,
+          "line": 4,
+          "modifiers": [],
+          "offset": 198,
+          "role": "entity.name"
+        },
+        {
+          "column": 9,
+          "length": 1,
+          "line": 4,
+          "modifiers": [],
+          "offset": 206,
+          "role": "text"
+        },
+        {
+          "column": 10,
+          "length": 4,
+          "line": 4,
+          "modifiers": [],
+          "offset": 207,
+          "role": "entity.name"
+        },
+        {
+          "column": 14,
+          "length": 1,
+          "line": 4,
+          "modifiers": [],
+          "offset": 211,
+          "role": "text"
+        },
+        {
+          "column": 15,
+          "length": 13,
+          "line": 4,
+          "modifiers": [],
+          "offset": 212,
+          "role": "entity.name"
+        },
+        {
+          "column": 28,
+          "length": 1,
+          "line": 4,
+          "modifiers": [],
+          "offset": 225,
+          "role": "text"
+        },
+        {
+          "column": 29,
+          "length": 8,
+          "line": 4,
+          "modifiers": [],
+          "offset": 226,
+          "role": "entity.name"
+        },
+        {
+          "column": 37,
+          "length": 1,
+          "line": 4,
+          "modifiers": [],
+          "offset": 234,
+          "role": "text"
+        },
+        {
+          "column": 38,
+          "length": 10,
+          "line": 4,
+          "modifiers": [],
+          "offset": 235,
+          "role": "entity.name"
+        },
+        {
+          "column": 48,
+          "length": 1,
+          "line": 4,
+          "modifiers": [],
+          "offset": 245,
+          "role": "text"
+        },
+        {
+          "column": 49,
+          "length": 7,
+          "line": 4,
+          "modifiers": [],
+          "offset": 246,
+          "role": "entity.name"
+        },
+        {
+          "column": 56,
+          "length": 1,
+          "line": 4,
+          "modifiers": [],
+          "offset": 253,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 5,
+          "line": 5,
+          "modifiers": [],
+          "offset": 254,
+          "role": "entity.name"
+        },
+        {
+          "column": 6,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 259,
+          "role": "text"
+        },
+        {
+          "column": 7,
+          "length": 4,
+          "line": 5,
+          "modifiers": [],
+          "offset": 260,
+          "role": "entity.name"
+        },
+        {
+          "column": 11,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 264,
+          "role": "text"
+        },
+        {
+          "column": 12,
+          "length": 7,
+          "line": 5,
+          "modifiers": [],
+          "offset": 265,
+          "role": "entity.name"
+        },
+        {
+          "column": 19,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 272,
+          "role": "text"
+        },
+        {
+          "column": 20,
+          "length": 9,
+          "line": 5,
+          "modifiers": [],
+          "offset": 273,
+          "role": "entity.name"
+        },
+        {
+          "column": 29,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 282,
+          "role": "text"
+        },
+        {
+          "column": 30,
+          "length": 6,
+          "line": 5,
+          "modifiers": [],
+          "offset": 283,
+          "role": "entity.name"
+        },
+        {
+          "column": 36,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 289,
+          "role": "text"
+        },
+        {
+          "column": 37,
+          "length": 3,
+          "line": 5,
+          "modifiers": [],
+          "offset": 290,
+          "role": "entity.name"
+        },
+        {
+          "column": 40,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 293,
+          "role": "text"
+        },
+        {
+          "column": 41,
+          "length": 6,
+          "line": 5,
+          "modifiers": [],
+          "offset": 294,
+          "role": "entity.name"
+        },
+        {
+          "column": 47,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 300,
+          "role": "text"
+        },
+        {
+          "column": 48,
+          "length": 5,
+          "line": 5,
+          "modifiers": [],
+          "offset": 301,
+          "role": "entity.name"
+        },
+        {
+          "column": 53,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 306,
+          "role": "text"
+        },
+        {
+          "column": 54,
+          "length": 12,
+          "line": 5,
+          "modifiers": [],
+          "offset": 307,
+          "role": "entity.name"
+        },
+        {
+          "column": 66,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 319,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 5,
+          "line": 6,
+          "modifiers": [],
+          "offset": 320,
+          "role": "entity.name"
+        },
+        {
+          "column": 6,
+          "length": 1,
+          "line": 6,
+          "modifiers": [],
+          "offset": 325,
+          "role": "text"
+        },
+        {
+          "column": 7,
+          "length": 6,
+          "line": 6,
+          "modifiers": [],
+          "offset": 326,
+          "role": "entity.name"
+        },
+        {
+          "column": 13,
+          "length": 1,
+          "line": 6,
+          "modifiers": [],
+          "offset": 332,
+          "role": "text"
+        },
+        {
+          "column": 14,
+          "length": 5,
+          "line": 6,
+          "modifiers": [],
+          "offset": 333,
+          "role": "entity.name"
+        },
+        {
+          "column": 19,
+          "length": 1,
+          "line": 6,
+          "modifiers": [],
+          "offset": 338,
+          "role": "text"
+        },
+        {
+          "column": 20,
+          "length": 8,
+          "line": 6,
+          "modifiers": [],
+          "offset": 339,
+          "role": "entity.name"
+        },
+        {
+          "column": 28,
+          "length": 1,
+          "line": 6,
+          "modifiers": [],
+          "offset": 347,
+          "role": "text"
+        },
+        {
+          "column": 29,
+          "length": 11,
+          "line": 6,
+          "modifiers": [],
+          "offset": 348,
+          "role": "entity.name"
+        },
+        {
+          "column": 40,
+          "length": 1,
+          "line": 6,
+          "modifiers": [],
+          "offset": 359,
+          "role": "text"
+        },
+        {
+          "column": 41,
+          "length": 13,
+          "line": 6,
+          "modifiers": [],
+          "offset": 360,
+          "role": "entity.name"
+        },
+        {
+          "column": 54,
+          "length": 1,
+          "line": 6,
+          "modifiers": [],
+          "offset": 373,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 5,
+          "line": 7,
+          "modifiers": [],
+          "offset": 374,
+          "role": "entity.name.label"
+        },
+        {
+          "column": 6,
+          "length": 1,
+          "line": 7,
+          "modifiers": [],
+          "offset": 379,
+          "role": "text"
+        },
+        {
+          "column": 7,
+          "length": 4,
+          "line": 7,
+          "modifiers": [],
+          "offset": 380,
+          "role": "entity.name.label"
+        },
+        {
+          "column": 11,
+          "length": 1,
+          "line": 7,
+          "modifiers": [],
+          "offset": 384,
+          "role": "text"
+        },
+        {
+          "column": 12,
+          "length": 4,
+          "line": 7,
+          "modifiers": [],
+          "offset": 385,
+          "role": "entity.name.label"
+        },
+        {
+          "column": 16,
+          "length": 1,
+          "line": 7,
+          "modifiers": [],
+          "offset": 389,
+          "role": "text"
+        },
+        {
+          "column": 17,
+          "length": 4,
+          "line": 7,
+          "modifiers": [],
+          "offset": 390,
+          "role": "entity.name.label"
+        },
+        {
+          "column": 21,
+          "length": 1,
+          "line": 7,
+          "modifiers": [],
+          "offset": 394,
+          "role": "operator"
+        },
+        {
+          "column": 22,
+          "length": 1,
+          "line": 7,
+          "modifiers": [],
+          "offset": 395,
+          "role": "text"
+        },
+        {
+          "column": 23,
+          "length": 2,
+          "line": 7,
+          "modifiers": [],
+          "offset": 396,
+          "role": "entity.name.label"
+        },
+        {
+          "column": 25,
+          "length": 1,
+          "line": 7,
+          "modifiers": [],
+          "offset": 398,
+          "role": "text"
+        },
+        {
+          "column": 26,
+          "length": 3,
+          "line": 7,
+          "modifiers": [],
+          "offset": 399,
+          "role": "entity.name.label"
+        },
+        {
+          "column": 29,
+          "length": 1,
+          "line": 7,
+          "modifiers": [],
+          "offset": 402,
+          "role": "text"
+        },
+        {
+          "column": 30,
+          "length": 2,
+          "line": 7,
+          "modifiers": [],
+          "offset": 403,
+          "role": "entity.name.label"
+        },
+        {
+          "column": 32,
+          "length": 1,
+          "line": 7,
+          "modifiers": [],
+          "offset": 405,
+          "role": "text"
+        },
+        {
+          "column": 33,
+          "length": 2,
+          "line": 7,
+          "modifiers": [],
+          "offset": 406,
+          "role": "entity.name.label"
+        },
+        {
+          "column": 35,
+          "length": 1,
+          "line": 7,
+          "modifiers": [],
+          "offset": 408,
+          "role": "entity.name"
+        },
+        {
+          "column": 36,
+          "length": 1,
+          "line": 7,
+          "modifiers": [],
+          "offset": 409,
+          "role": "text"
+        },
+        {
+          "column": 37,
+          "length": 4,
+          "line": 7,
+          "modifiers": [],
+          "offset": 410,
+          "role": "entity.name.label"
+        },
+        {
+          "column": 41,
+          "length": 4,
+          "line": 7,
+          "modifiers": [],
+          "offset": 414,
+          "role": "entity.name.label"
+        },
+        {
+          "column": 45,
+          "length": 1,
+          "line": 7,
+          "modifiers": [],
+          "offset": 418,
+          "role": "text"
+        }
+      ]
+    },
+    {
+      "name": "operators_punctuation",
+      "input": "{}()[];,.\n++ -- ** // & | % < > = => == <= >= += - * / ^ : # :: ::foo\na+b-c*d/e&f|g%h<i>j=k\na^b:c#d\nfoo_bar = { |x, y| x + y };\n",
+      "tags": [
+        "valid",
+        "edge"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "punctuation"
+        },
+        {
+          "column": 2,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 1,
+          "role": "punctuation"
+        },
+        {
+          "column": 3,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 2,
+          "role": "punctuation"
+        },
+        {
+          "column": 4,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 3,
+          "role": "punctuation"
+        },
+        {
+          "column": 5,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 4,
+          "role": "punctuation"
+        },
+        {
+          "column": 6,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 5,
+          "role": "punctuation"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 6,
+          "role": "punctuation"
+        },
+        {
+          "column": 8,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 7,
+          "role": "punctuation"
+        },
+        {
+          "column": 9,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 8,
+          "role": "punctuation"
+        },
+        {
+          "column": 10,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 9,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 2,
+          "line": 2,
+          "modifiers": [],
+          "offset": 10,
+          "role": "operator"
+        },
+        {
+          "column": 3,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 12,
+          "role": "text"
+        },
+        {
+          "column": 4,
+          "length": 2,
+          "line": 2,
+          "modifiers": [],
+          "offset": 13,
+          "role": "operator"
+        },
+        {
+          "column": 6,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 15,
+          "role": "text"
+        },
+        {
+          "column": 7,
+          "length": 2,
+          "line": 2,
+          "modifiers": [],
+          "offset": 16,
+          "role": "operator"
+        },
+        {
+          "column": 9,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 18,
+          "role": "text"
+        },
+        {
+          "column": 10,
+          "length": 50,
+          "line": 2,
+          "modifiers": [],
+          "offset": 19,
+          "role": "comment.line"
+        },
+        {
+          "column": 60,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 69,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 70,
+          "role": "entity.name"
+        },
+        {
+          "column": 2,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 71,
+          "role": "operator"
+        },
+        {
+          "column": 3,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 72,
+          "role": "entity.name"
+        },
+        {
+          "column": 4,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 73,
+          "role": "operator"
+        },
+        {
+          "column": 5,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 74,
+          "role": "entity.name"
+        },
+        {
+          "column": 6,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 75,
+          "role": "operator"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 76,
+          "role": "entity.name"
+        },
+        {
+          "column": 8,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 77,
+          "role": "operator"
+        },
+        {
+          "column": 9,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 78,
+          "role": "entity.name"
+        },
+        {
+          "column": 10,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 79,
+          "role": "operator"
+        },
+        {
+          "column": 11,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 80,
+          "role": "entity.name"
+        },
+        {
+          "column": 12,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 81,
+          "role": "operator"
+        },
+        {
+          "column": 13,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 82,
+          "role": "entity.name"
+        },
+        {
+          "column": 14,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 83,
+          "role": "operator"
+        },
+        {
+          "column": 15,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 84,
+          "role": "entity.name"
+        },
+        {
+          "column": 16,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 85,
+          "role": "operator"
+        },
+        {
+          "column": 17,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 86,
+          "role": "entity.name"
+        },
+        {
+          "column": 18,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 87,
+          "role": "operator"
+        },
+        {
+          "column": 19,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 88,
+          "role": "entity.name"
+        },
+        {
+          "column": 20,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 89,
+          "role": "operator"
+        },
+        {
+          "column": 21,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 90,
+          "role": "entity.name"
+        },
+        {
+          "column": 22,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 91,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 1,
+          "line": 4,
+          "modifiers": [],
+          "offset": 92,
+          "role": "entity.name"
+        },
+        {
+          "column": 2,
+          "length": 1,
+          "line": 4,
+          "modifiers": [],
+          "offset": 93,
+          "role": "operator"
+        },
+        {
+          "column": 3,
+          "length": 2,
+          "line": 4,
+          "modifiers": [],
+          "offset": 94,
+          "role": "entity.name.label"
+        },
+        {
+          "column": 5,
+          "length": 1,
+          "line": 4,
+          "modifiers": [],
+          "offset": 96,
+          "role": "entity.name"
+        },
+        {
+          "column": 6,
+          "length": 1,
+          "line": 4,
+          "modifiers": [],
+          "offset": 97,
+          "role": "operator"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 4,
+          "modifiers": [],
+          "offset": 98,
+          "role": "entity.name"
+        },
+        {
+          "column": 8,
+          "length": 1,
+          "line": 4,
+          "modifiers": [],
+          "offset": 99,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 7,
+          "line": 5,
+          "modifiers": [],
+          "offset": 100,
+          "role": "entity.name"
+        },
+        {
+          "column": 8,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 107,
+          "role": "text"
+        },
+        {
+          "column": 9,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 108,
+          "role": "operator"
+        },
+        {
+          "column": 10,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 109,
+          "role": "text"
+        },
+        {
+          "column": 11,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 110,
+          "role": "punctuation"
+        },
+        {
+          "column": 12,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 111,
+          "role": "text"
+        },
+        {
+          "column": 13,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 112,
+          "role": "operator"
+        },
+        {
+          "column": 14,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 113,
+          "role": "entity.name"
+        },
+        {
+          "column": 15,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 114,
+          "role": "punctuation"
+        },
+        {
+          "column": 16,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 115,
+          "role": "text"
+        },
+        {
+          "column": 17,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 116,
+          "role": "entity.name"
+        },
+        {
+          "column": 18,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 117,
+          "role": "operator"
+        },
+        {
+          "column": 19,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 118,
+          "role": "text"
+        },
+        {
+          "column": 20,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 119,
+          "role": "entity.name"
+        },
+        {
+          "column": 21,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 120,
+          "role": "text"
+        },
+        {
+          "column": 22,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 121,
+          "role": "operator"
+        },
+        {
+          "column": 23,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 122,
+          "role": "text"
+        },
+        {
+          "column": 24,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 123,
+          "role": "entity.name"
+        },
+        {
+          "column": 25,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 124,
+          "role": "text"
+        },
+        {
+          "column": 26,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 125,
+          "role": "punctuation"
+        },
+        {
+          "column": 27,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 126,
+          "role": "punctuation"
+        },
+        {
+          "column": 28,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 127,
+          "role": "text"
+        }
+      ]
+    },
+    {
+      "name": "comments",
+      "input": "// line comment at start\n/* simple block */\n/* nested /* deeper /* deepest */ back */ out */\n/**/ /*/ /**/ **/ /* /* */ */\nx = 1; // trailing comment\n\"// not a comment /* nor this */\"\n/* comment with // inside\n   and symbols \\foo 'bar' $c\n*/\n",
+      "tags": [
+        "valid",
+        "edge"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 24,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "comment.line"
+        },
+        {
+          "column": 25,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 24,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 2,
+          "line": 2,
+          "modifiers": [],
+          "offset": 25,
+          "role": "comment.block"
+        },
+        {
+          "column": 3,
+          "length": 14,
+          "line": 2,
+          "modifiers": [],
+          "offset": 27,
+          "role": "comment.block"
+        },
+        {
+          "column": 17,
+          "length": 2,
+          "line": 2,
+          "modifiers": [],
+          "offset": 41,
+          "role": "comment.block"
+        },
+        {
+          "column": 19,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 43,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 2,
+          "line": 3,
+          "modifiers": [],
+          "offset": 44,
+          "role": "comment.block"
+        },
+        {
+          "column": 3,
+          "length": 8,
+          "line": 3,
+          "modifiers": [],
+          "offset": 46,
+          "role": "comment.block"
+        },
+        {
+          "column": 11,
+          "length": 2,
+          "line": 3,
+          "modifiers": [],
+          "offset": 54,
+          "role": "comment.block"
+        },
+        {
+          "column": 13,
+          "length": 8,
+          "line": 3,
+          "modifiers": [],
+          "offset": 56,
+          "role": "comment.block"
+        },
+        {
+          "column": 21,
+          "length": 2,
+          "line": 3,
+          "modifiers": [],
+          "offset": 64,
+          "role": "comment.block"
+        },
+        {
+          "column": 23,
+          "length": 9,
+          "line": 3,
+          "modifiers": [],
+          "offset": 66,
+          "role": "comment.block"
+        },
+        {
+          "column": 32,
+          "length": 2,
+          "line": 3,
+          "modifiers": [],
+          "offset": 75,
+          "role": "comment.block"
+        },
+        {
+          "column": 34,
+          "length": 6,
+          "line": 3,
+          "modifiers": [],
+          "offset": 77,
+          "role": "comment.block"
+        },
+        {
+          "column": 40,
+          "length": 2,
+          "line": 3,
+          "modifiers": [],
+          "offset": 83,
+          "role": "comment.block"
+        },
+        {
+          "column": 42,
+          "length": 5,
+          "line": 3,
+          "modifiers": [],
+          "offset": 85,
+          "role": "comment.block"
+        },
+        {
+          "column": 47,
+          "length": 2,
+          "line": 3,
+          "modifiers": [],
+          "offset": 90,
+          "role": "comment.block"
+        },
+        {
+          "column": 49,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 92,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 2,
+          "line": 4,
+          "modifiers": [],
+          "offset": 93,
+          "role": "comment.block"
+        },
+        {
+          "column": 3,
+          "length": 2,
+          "line": 4,
+          "modifiers": [],
+          "offset": 95,
+          "role": "comment.block"
+        },
+        {
+          "column": 5,
+          "length": 1,
+          "line": 4,
+          "modifiers": [],
+          "offset": 97,
+          "role": "text"
+        },
+        {
+          "column": 6,
+          "length": 2,
+          "line": 4,
+          "modifiers": [],
+          "offset": 98,
+          "role": "comment.block"
+        },
+        {
+          "column": 8,
+          "length": 1,
+          "line": 4,
+          "modifiers": [],
+          "offset": 100,
+          "role": "comment.block"
+        },
+        {
+          "column": 9,
+          "length": 1,
+          "line": 4,
+          "modifiers": [],
+          "offset": 101,
+          "role": "comment.block"
+        },
+        {
+          "column": 10,
+          "length": 2,
+          "line": 4,
+          "modifiers": [],
+          "offset": 102,
+          "role": "comment.block"
+        },
+        {
+          "column": 12,
+          "length": 2,
+          "line": 4,
+          "modifiers": [],
+          "offset": 104,
+          "role": "comment.block"
+        },
+        {
+          "column": 14,
+          "length": 1,
+          "line": 4,
+          "modifiers": [],
+          "offset": 106,
+          "role": "comment.block"
+        },
+        {
+          "column": 15,
+          "length": 1,
+          "line": 4,
+          "modifiers": [],
+          "offset": 107,
+          "role": "comment.block"
+        },
+        {
+          "column": 16,
+          "length": 2,
+          "line": 4,
+          "modifiers": [],
+          "offset": 108,
+          "role": "comment.block"
+        },
+        {
+          "column": 18,
+          "length": 1,
+          "line": 4,
+          "modifiers": [],
+          "offset": 110,
+          "role": "text"
+        },
+        {
+          "column": 19,
+          "length": 2,
+          "line": 4,
+          "modifiers": [],
+          "offset": 111,
+          "role": "comment.block"
+        },
+        {
+          "column": 21,
+          "length": 1,
+          "line": 4,
+          "modifiers": [],
+          "offset": 113,
+          "role": "comment.block"
+        },
+        {
+          "column": 22,
+          "length": 2,
+          "line": 4,
+          "modifiers": [],
+          "offset": 114,
+          "role": "comment.block"
+        },
+        {
+          "column": 24,
+          "length": 1,
+          "line": 4,
+          "modifiers": [],
+          "offset": 116,
+          "role": "comment.block"
+        },
+        {
+          "column": 25,
+          "length": 2,
+          "line": 4,
+          "modifiers": [],
+          "offset": 117,
+          "role": "comment.block"
+        },
+        {
+          "column": 27,
+          "length": 1,
+          "line": 4,
+          "modifiers": [],
+          "offset": 119,
+          "role": "comment.block"
+        },
+        {
+          "column": 28,
+          "length": 2,
+          "line": 4,
+          "modifiers": [],
+          "offset": 120,
+          "role": "comment.block"
+        },
+        {
+          "column": 30,
+          "length": 1,
+          "line": 4,
+          "modifiers": [],
+          "offset": 122,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 123,
+          "role": "entity.name"
+        },
+        {
+          "column": 2,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 124,
+          "role": "text"
+        },
+        {
+          "column": 3,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 125,
+          "role": "operator"
+        },
+        {
+          "column": 4,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 126,
+          "role": "text"
+        },
+        {
+          "column": 5,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 127,
+          "role": "number.float"
+        },
+        {
+          "column": 6,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 128,
+          "role": "punctuation"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 129,
+          "role": "text"
+        },
+        {
+          "column": 8,
+          "length": 19,
+          "line": 5,
+          "modifiers": [],
+          "offset": 130,
+          "role": "comment.line"
+        },
+        {
+          "column": 27,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 149,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 33,
+          "line": 6,
+          "modifiers": [],
+          "offset": 150,
+          "role": "string"
+        },
+        {
+          "column": 34,
+          "length": 1,
+          "line": 6,
+          "modifiers": [],
+          "offset": 183,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 2,
+          "line": 7,
+          "modifiers": [],
+          "offset": 184,
+          "role": "comment.block"
+        },
+        {
+          "column": 3,
+          "length": 14,
+          "line": 7,
+          "modifiers": [],
+          "offset": 186,
+          "role": "comment.block"
+        },
+        {
+          "column": 17,
+          "length": 1,
+          "line": 7,
+          "modifiers": [],
+          "offset": 200,
+          "role": "comment.block"
+        },
+        {
+          "column": 18,
+          "length": 1,
+          "line": 7,
+          "modifiers": [],
+          "offset": 201,
+          "role": "comment.block"
+        },
+        {
+          "column": 19,
+          "length": 37,
+          "line": 7,
+          "modifiers": [],
+          "offset": 202,
+          "role": "comment.block"
+        },
+        {
+          "column": 1,
+          "length": 2,
+          "line": 9,
+          "modifiers": [],
+          "offset": 239,
+          "role": "comment.block"
+        },
+        {
+          "column": 3,
+          "length": 1,
+          "line": 9,
+          "modifiers": [],
+          "offset": 241,
+          "role": "text"
+        }
+      ]
+    },
+    {
+      "name": "strings_multiline",
+      "input": "\"a\\tb\\nc\\\\d\\\"e\"\n\"line one\nline two\"\n'single \\' quote'\n'line one\nline two'\n\"unbalanced \\ \nnext line part of string\"\n\\backslashSymbol \\1abc\n",
+      "tags": [
+        "valid",
+        "edge"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 15,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "string"
+        },
+        {
+          "column": 16,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 15,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 19,
+          "line": 2,
+          "modifiers": [],
+          "offset": 16,
+          "role": "string"
+        },
+        {
+          "column": 10,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 35,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 17,
+          "line": 4,
+          "modifiers": [],
+          "offset": 36,
+          "role": "string.other"
+        },
+        {
+          "column": 18,
+          "length": 1,
+          "line": 4,
+          "modifiers": [],
+          "offset": 53,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 19,
+          "line": 5,
+          "modifiers": [],
+          "offset": 54,
+          "role": "string.other"
+        },
+        {
+          "column": 10,
+          "length": 1,
+          "line": 6,
+          "modifiers": [],
+          "offset": 73,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 40,
+          "line": 7,
+          "modifiers": [],
+          "offset": 74,
+          "role": "string"
+        },
+        {
+          "column": 26,
+          "length": 1,
+          "line": 8,
+          "modifiers": [],
+          "offset": 114,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 16,
+          "line": 9,
+          "modifiers": [],
+          "offset": 115,
+          "role": "string.other"
+        },
+        {
+          "column": 17,
+          "length": 1,
+          "line": 9,
+          "modifiers": [],
+          "offset": 131,
+          "role": "text"
+        },
+        {
+          "column": 18,
+          "length": 5,
+          "line": 9,
+          "modifiers": [],
+          "offset": 132,
+          "role": "string.other"
+        },
+        {
+          "column": 23,
+          "length": 1,
+          "line": 9,
+          "modifiers": [],
+          "offset": 137,
+          "role": "text"
+        }
+      ]
+    },
+    {
+      "name": "unicode",
+      "input": "// café 😀 日本語\n\"café 😀 日本語\" 'café' // café\n\\symböl 变量 é\ncafé 变量\n",
+      "tags": [
+        "utf8"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 23,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "comment.line"
+        },
+        {
+          "column": 14,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 23,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 22,
+          "line": 2,
+          "modifiers": [],
+          "offset": 24,
+          "role": "string"
+        },
+        {
+          "column": 13,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 46,
+          "role": "text"
+        },
+        {
+          "column": 14,
+          "length": 7,
+          "line": 2,
+          "modifiers": [],
+          "offset": 47,
+          "role": "string.other"
+        },
+        {
+          "column": 20,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 54,
+          "role": "text"
+        },
+        {
+          "column": 21,
+          "length": 8,
+          "line": 2,
+          "modifiers": [],
+          "offset": 55,
+          "role": "comment.line"
+        },
+        {
+          "column": 28,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 63,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 5,
+          "line": 3,
+          "modifiers": [],
+          "offset": 64,
+          "role": "string.other"
+        },
+        {
+          "column": 6,
+          "length": 2,
+          "line": 3,
+          "modifiers": [],
+          "offset": 69,
+          "role": "invalid"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 71,
+          "role": "entity.name"
+        },
+        {
+          "column": 8,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 72,
+          "role": "text"
+        },
+        {
+          "column": 9,
+          "length": 3,
+          "line": 3,
+          "modifiers": [],
+          "offset": 73,
+          "role": "invalid"
+        },
+        {
+          "column": 10,
+          "length": 3,
+          "line": 3,
+          "modifiers": [],
+          "offset": 76,
+          "role": "invalid"
+        },
+        {
+          "column": 11,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 79,
+          "role": "text"
+        },
+        {
+          "column": 12,
+          "length": 2,
+          "line": 3,
+          "modifiers": [],
+          "offset": 80,
+          "role": "invalid"
+        },
+        {
+          "column": 13,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 82,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 3,
+          "line": 4,
+          "modifiers": [],
+          "offset": 83,
+          "role": "entity.name"
+        },
+        {
+          "column": 4,
+          "length": 2,
+          "line": 4,
+          "modifiers": [],
+          "offset": 86,
+          "role": "invalid"
+        },
+        {
+          "column": 5,
+          "length": 1,
+          "line": 4,
+          "modifiers": [],
+          "offset": 88,
+          "role": "text"
+        },
+        {
+          "column": 6,
+          "length": 3,
+          "line": 4,
+          "modifiers": [],
+          "offset": 89,
+          "role": "invalid"
+        },
+        {
+          "column": 7,
+          "length": 3,
+          "line": 4,
+          "modifiers": [],
+          "offset": 92,
+          "role": "invalid"
+        },
+        {
+          "column": 8,
+          "length": 1,
+          "line": 4,
+          "modifiers": [],
+          "offset": 95,
+          "role": "text"
+        }
+      ]
+    },
+    {
+      "name": "crlf",
+      "input": "// comment\r\nvar x = 1.5;\r\n/* nested\r\n /* inner */\r\n*/\r\n\"str\\n\"\r\n'sym'\r\n~env = \\sym;\r\n",
+      "tags": [
+        "crlf"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 11,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "comment.line"
+        },
+        {
+          "column": 12,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 11,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 3,
+          "line": 2,
+          "modifiers": [],
+          "offset": 12,
+          "role": "keyword"
+        },
+        {
+          "column": 4,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 15,
+          "role": "text"
+        },
+        {
+          "column": 5,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 16,
+          "role": "entity.name"
+        },
+        {
+          "column": 6,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 17,
+          "role": "text"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 18,
+          "role": "operator"
+        },
+        {
+          "column": 8,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 19,
+          "role": "text"
+        },
+        {
+          "column": 9,
+          "length": 3,
+          "line": 2,
+          "modifiers": [],
+          "offset": 20,
+          "role": "number.float"
+        },
+        {
+          "column": 12,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 23,
+          "role": "punctuation"
+        },
+        {
+          "column": 13,
+          "length": 2,
+          "line": 2,
+          "modifiers": [],
+          "offset": 24,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 2,
+          "line": 3,
+          "modifiers": [],
+          "offset": 26,
+          "role": "comment.block"
+        },
+        {
+          "column": 3,
+          "length": 10,
+          "line": 3,
+          "modifiers": [],
+          "offset": 28,
+          "role": "comment.block"
+        },
+        {
+          "column": 2,
+          "length": 2,
+          "line": 4,
+          "modifiers": [],
+          "offset": 38,
+          "role": "comment.block"
+        },
+        {
+          "column": 4,
+          "length": 7,
+          "line": 4,
+          "modifiers": [],
+          "offset": 40,
+          "role": "comment.block"
+        },
+        {
+          "column": 11,
+          "length": 2,
+          "line": 4,
+          "modifiers": [],
+          "offset": 47,
+          "role": "comment.block"
+        },
+        {
+          "column": 13,
+          "length": 2,
+          "line": 4,
+          "modifiers": [],
+          "offset": 49,
+          "role": "comment.block"
+        },
+        {
+          "column": 1,
+          "length": 2,
+          "line": 5,
+          "modifiers": [],
+          "offset": 51,
+          "role": "comment.block"
+        },
+        {
+          "column": 3,
+          "length": 2,
+          "line": 5,
+          "modifiers": [],
+          "offset": 53,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 7,
+          "line": 6,
+          "modifiers": [],
+          "offset": 55,
+          "role": "string"
+        },
+        {
+          "column": 8,
+          "length": 2,
+          "line": 6,
+          "modifiers": [],
+          "offset": 62,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 5,
+          "line": 7,
+          "modifiers": [],
+          "offset": 64,
+          "role": "string.other"
+        },
+        {
+          "column": 6,
+          "length": 2,
+          "line": 7,
+          "modifiers": [],
+          "offset": 69,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 4,
+          "line": 8,
+          "modifiers": [],
+          "offset": 71,
+          "role": "entity.name.variable.global"
+        },
+        {
+          "column": 5,
+          "length": 1,
+          "line": 8,
+          "modifiers": [],
+          "offset": 75,
+          "role": "text"
+        },
+        {
+          "column": 6,
+          "length": 1,
+          "line": 8,
+          "modifiers": [],
+          "offset": 76,
+          "role": "operator"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 8,
+          "modifiers": [],
+          "offset": 77,
+          "role": "text"
+        },
+        {
+          "column": 8,
+          "length": 4,
+          "line": 8,
+          "modifiers": [],
+          "offset": 78,
+          "role": "string.other"
+        },
+        {
+          "column": 12,
+          "length": 1,
+          "line": 8,
+          "modifiers": [],
+          "offset": 82,
+          "role": "punctuation"
+        },
+        {
+          "column": 13,
+          "length": 2,
+          "line": 8,
+          "modifiers": [],
+          "offset": 83,
+          "role": "text"
+        }
+      ]
+    },
+    {
+      "name": "empty",
+      "input": "",
+      "tags": [
+        "edge"
+      ],
+      "tokens": []
+    },
+    {
+      "name": "recovery_unclosed",
+      "input": "/* unclosed /* nested\n\"unterminated\n'unterminated\n\\ \n$ \nx = 1 + ;\n",
+      "tags": [
+        "recovery"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "comment.block"
+        },
+        {
+          "column": 3,
+          "length": 10,
+          "line": 1,
+          "modifiers": [],
+          "offset": 2,
+          "role": "comment.block"
+        },
+        {
+          "column": 13,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 12,
+          "role": "comment.block"
+        },
+        {
+          "column": 15,
+          "length": 52,
+          "line": 1,
+          "modifiers": [],
+          "offset": 14,
+          "role": "comment.block"
+        }
+      ]
+    },
+    {
+      "name": "recovery_malformed",
+      "input": "/*/ /* **/ \"a\\\nb\" 'a\\\nb'\n\\é \n$é\n_é __é\n",
+      "tags": [
+        "recovery"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "comment.block"
+        },
+        {
+          "column": 3,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 2,
+          "role": "comment.block"
+        },
+        {
+          "column": 4,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 3,
+          "role": "comment.block"
+        },
+        {
+          "column": 5,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 4,
+          "role": "comment.block"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 6,
+          "role": "comment.block"
+        },
+        {
+          "column": 8,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 7,
+          "role": "comment.block"
+        },
+        {
+          "column": 9,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 8,
+          "role": "comment.block"
+        },
+        {
+          "column": 11,
+          "length": 33,
+          "line": 1,
+          "modifiers": [],
+          "offset": 10,
+          "role": "comment.block"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "kind": "semalume.intentional-differences",
+  "schema_version": "1.0.0",
+  "language": "coffeescript",
+  "differences": [
+    {
+      "case": "recovery_bol_slash",
+      "text": "re",
+      "reason": "Rouge's null-scan guard after an invalid line-start slash turns the rest of the line into Error tokens; Semalume emits a single invalid marker for the slash and resumes root tokenization."
+    },
+    {
+      "case": "recovery_bol_comment",
+      "text": "!--x",
+      "reason": "Rouge's null-scan guard after a line-start '<!--' turns the rest of the line into Error tokens; Semalume emits a single invalid marker for '<' and resumes root tokenization."
+    }
+  ]
+}

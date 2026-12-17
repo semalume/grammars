@@ -1,0 +1,17 @@
+{
+  "kind": "semalume.intentional-differences",
+  "schema_version": "1.0.0",
+  "language": "docker",
+  "differences": [
+    {
+      "case": "dockerfile",
+      "text": "\n",
+      "reason": "Rouge's Docker :run state consumes a backslash-newline continuation as a single Str::Escape token (coloring the newline as string.escape). Semalume delegates the complete logical RUN line to the embedded Shell language, whose grammar tokenizes the line continuation as a string.escape backslash followed by a text newline. Only the newline character's color differs."
+    },
+    {
+      "case": "run_line_continuation",
+      "text": "\n",
+      "reason": "Rouge's Docker :run state consumes a backslash-newline continuation as a single Str::Escape token (coloring the newline as string.escape). Semalume delegates the complete logical RUN line to the embedded Shell language, whose grammar tokenizes the line continuation as a string.escape backslash followed by a text (or quoted-string) newline. Only the newline character's color differs."
+    }
+  ]
+}

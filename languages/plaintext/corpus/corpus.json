@@ -1,0 +1,70 @@
+{
+  "kind": "semalume.corpus",
+  "schema_version": "1.0.0",
+  "language": "plaintext",
+  "artifacts": {
+    "grammar_checksum": "sha256:006e0de56e413ca4b407a481b498018b8fbb5fbd5178b84df75fb26a24158ad8",
+    "semantics_checksum": "sha256:a4df56232413c023ef2e07831c56f6c72aa99735441692841c9add784b4af7fc"
+  },
+  "cases": [
+    {
+      "name": "prose",
+      "input": "Hello world.\nThis is plain text.\n",
+      "tags": [
+        "valid"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 33,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "text"
+        }
+      ]
+    },
+    {
+      "name": "empty",
+      "input": "",
+      "tags": [
+        "edge"
+      ],
+      "tokens": []
+    },
+    {
+      "name": "unicode",
+      "input": "Unicode 😀 café\n",
+      "tags": [
+        "utf8"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 19,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "text"
+        }
+      ]
+    },
+    {
+      "name": "crlf",
+      "input": "line one\r\nline two\r\n",
+      "tags": [
+        "crlf"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 20,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "text"
+        }
+      ]
+    }
+  ]
+}

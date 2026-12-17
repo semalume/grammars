@@ -1,0 +1,9 @@
+[
+  { "name": "module", "tags": ["valid"], "input": "// deploy storage\n@description('storage account')\nparam location string = 'westus'\nresource stg 'Microsoft.Storage/storageAccounts@2023-01-01' = {\n  name: 'acct${suffix}'\n  location: location\n  properties: {\n    supportsHttpsTrafficOnly: true\n  }\n}\n" },
+  { "name": "comments_literals", "tags": ["edge"], "input": "/* block comment\nspanning lines */\nvar x = 42 + 3\nvar s = 'a}b$c$${x}'\nvar t = '${'inner'}'\noutput arr array = [1, 2, 3]\n" },
+  { "name": "expressions_operators", "tags": ["edge"], "input": "var a = 1 <= 2\nvar b = 3 >= 4\nvar c = x ?? y\nvar d = cond ? null : true\nvar e = listAccountSas(base64ToJson('e30='))\n" },
+  { "name": "empty", "tags": ["edge"], "input": "" },
+  { "name": "unicode", "tags": ["utf8"], "input": "// café 😀\nvar s = 'café'\n" },
+  { "name": "crlf", "tags": ["crlf"], "input": "// c\r\nparam name string = 'x'\r\n" },
+  { "name": "unterminated_string", "tags": ["recovery"], "input": "var s = 'unterminated\nvar x = 1\n" }
+]

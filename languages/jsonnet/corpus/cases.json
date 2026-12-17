@@ -1,0 +1,52 @@
+[
+  {
+    "name": "config_object",
+    "tags": ["valid"],
+    "input": "// deployment config\nlocal util = function(x) x + 1;\nlocal base = import 'base.libsonnet';\n{\n  name: 'example',\n  replicas: 3,\n  ratio: 1.5,\n  enabled: true,\n  labels: {\n    env: self.name,\n    count: util(2),\n  },\n  items: [1, 2, 3],\n}\n"
+  },
+  {
+    "name": "keywords_builtins",
+    "tags": ["valid"],
+    "input": "local x = if true then null else error 'bad';\nlocal s = importstr 'x.txt';\nlocal y = std.map(abs, [-1, -2]);\nlocal z = self.super + $ + assert(true, 'ok');\nlocal f = function(a, b) a + b;\n"
+  },
+  {
+    "name": "numbers",
+    "tags": ["edge"],
+    "input": "1.5 1e+5 1e5 0 00 077 -5 - -0.5E-2 1.5e3 1.5e+3 0.5E-2 0x1 -0 1.\n"
+  },
+  {
+    "name": "strings_and_escapes",
+    "tags": ["edge"],
+    "input": "\"a\\nb\\\"c\\u1234\\u12\\q\\/\\b\" 'x\\'y\\|z' \"\" '' |||||| |||line1\nline2 \\| \\n | || end|||\n\"\\u1234b\"\n"
+  },
+  {
+    "name": "comments",
+    "tags": ["edge"],
+    "input": "// line comment\n# hash comment\n/* block\ncomment */\n/*a*/ x\n//\n#\n"
+  },
+  {
+    "name": "unterminated_constructs",
+    "tags": ["recovery"],
+    "input": "\"unterminated\n/* never closed\n{ a: 1 }\n"
+  },
+  {
+    "name": "stray_characters",
+    "tags": ["recovery"],
+    "input": "a @ b ? c ` d ~ e\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "// café 😀 中文\n{ greeting: \"héllo 😀\", emoji: 'ok' }\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "// c\r\n# h\r\n{\r\n  k: \"v\",\r\n  n: 1,\r\n}\r\n"
+  }
+]

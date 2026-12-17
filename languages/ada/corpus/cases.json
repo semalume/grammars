@@ -1,0 +1,77 @@
+[
+  {
+    "name": "program",
+    "tags": ["valid"],
+    "input": "with Ada.Text_IO; use Ada.Text_IO;\nprocedure Hello is\n  X : Integer := 16#FF# + 2#101#;\nbegin\n  Put_Line (\"Hello\"\" world\");\n  X := X + 1;\nend Hello;\n"
+  },
+  {
+    "name": "declarations",
+    "tags": ["valid"],
+    "input": "package body Foo.Bar is\n  type T is private;\n  subtype S is Integer range 1 .. 10;\n  function \"<=\" (Left, Right : Integer) return Boolean is\n  begin\n    return Left <= Right;\n  end \"<=\";\nend Foo.Bar;\n"
+  },
+  {
+    "name": "context_clauses",
+    "tags": ["valid"],
+    "input": "limited private with Ada.Text_IO;\nwith Ada.Integer.Foo, Ada.Strings;\nwith function Foo (X : Integer) return Integer;\n"
+  },
+  {
+    "name": "numbers",
+    "tags": ["valid"],
+    "input": "1.0 1.0E2 1.0e+2 1.0E-2 16#F.F# 16#F.F#E2 10#1.5#\n16#FF# 16#ff# 2#101# 8#77# 3#12# 16## 12#xy# 1_000 1__0 1_ 123abc\n"
+  },
+  {
+    "name": "strings_chars_attrs",
+    "tags": ["valid"],
+    "input": "'a' 'é' X'Length T'Range\nPut_Line (\"Hello\"\" world\");\nX' Length\n"
+  },
+  {
+    "name": "operators_punctuation",
+    "tags": ["valid"],
+    "input": "procedure P is\nbegin\n  A := B + C - D * E / F ** G;\n  if A <= B and then C >= D or else E /= F then\n    Lbl: <<Label>> null;\n  end if;\n  X := Y'Length@Z;\nend P;\n"
+  },
+  {
+    "name": "comments",
+    "tags": ["valid"],
+    "input": "-- line comment\nwith Ada;\n-- trailing no newline"
+  },
+  {
+    "name": "keyword_cases",
+    "tags": ["valid"],
+    "input": "SELECT select BoDy body with With LIMITED private INTEGER Integer\n"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "-- café 😀\nprocedure Café is\n  Élan : Wide_String := \"naïve\";\n  αβ : Integer := 1;\nbegin\n  null;\nend Café;\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "-- comment\r\nwith Ada.Text_IO;\r\nprocedure Hello is\r\nbegin\r\n  null;\r\nend Hello;\r\n"
+  },
+  {
+    "name": "boundary_edges",
+    "tags": ["edge"],
+    "input": "123_x 123a__b 1__0 a__b abc_ _x 1.0a 16#FF#E2 2#101#E-2 10#1.5# 12#xy# é_x ́_x ²_x\n"
+  },
+  {
+    "name": "unterminated_string",
+    "tags": ["edge"],
+    "input": "\"unterminated\nnext line"
+  },
+  {
+    "name": "quote_edges",
+    "tags": ["edge"],
+    "input": "'' 'a' ''' 'ab'\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "malformed_recovery",
+    "tags": ["recovery"],
+    "input": "procedure P is\n  X : Integer := $bad + \\ ;\n  S : String := \"open\nbegin\n  end P;\n"
+  }
+]

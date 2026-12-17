@@ -1,0 +1,109 @@
+[
+  {
+    "name": "digraph",
+    "tags": [
+      "valid"
+    ],
+    "input": "strict digraph G {\n  a -> b;\n  node [shape=box];\n  label=\"x\\\"y\";\n}\n"
+  },
+  {
+    "name": "attributes",
+    "tags": [
+      "valid"
+    ],
+    "input": "graph G {\n  a [label=\"A\", color=red; shape=circle];\n  edge [weight=2];\n  rank=same;\n}\n"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "# hash comment\n// slash comment\n/* block\n   comment */\nstrict graph G { a -- b }\n"
+  },
+  {
+    "name": "html_label",
+    "tags": [
+      "valid"
+    ],
+    "input": "digraph G {\n  a [label=<<B>bold</B>>];\n  b [label=<<TABLE BORDER=\"0\"><TR><TD>hi &amp; bye</TD></TR></TABLE>>];\n}\n"
+  },
+  {
+    "name": "literals",
+    "tags": [
+      "edge"
+    ],
+    "input": "digraph G { x = 1.5; y = 42; z = .5; s = \"a\\\\b\"; e = \"a\\\"b\"; }\n"
+  },
+  {
+    "name": "keywords_case",
+    "tags": [
+      "edge"
+    ],
+    "input": "STRICT GrApH dIgRaPh SubGraph NODE edge graph_ graph1 1strict\n"
+  },
+  {
+    "name": "html_plain",
+    "tags": [
+      "edge"
+    ],
+    "input": "graph G {\n  n [label=<hello>];\n  m [label=< <I>text</I> >];\n  p [label=<<FONT POINT-SIZE=\"10\">x</FONT>>];\n}\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "// crlf comment\r\nstrict digraph G {\r\n  a -> b; # tail\r\n  node [shape=box];\r\n}\r\n"
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "// café 😀\ndigraph G {\n  a [label=\"café\"];\n  b [label=<<B>日本語</B>>];\n}\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "recovery_unclosed_comment",
+    "tags": [
+      "recovery"
+    ],
+    "input": "graph G {\n  /* unterminated comment\n  a -> b;\n}\n"
+  },
+  {
+    "name": "recovery_unclosed_string",
+    "tags": [
+      "recovery"
+    ],
+    "input": "graph G {\n  label=\"unterminated\n  a -> b;\n}\n"
+  },
+  {
+    "name": "recovery_unclosed_list",
+    "tags": [
+      "recovery"
+    ],
+    "input": "graph G {\n  node [shape=box\n  a -> b;\n}\n"
+  },
+  {
+    "name": "html_label_embedded",
+    "tags": [
+      "valid",
+      "embedded"
+    ],
+    "input": "digraph G {\n  a [label=<<div class=\"x\"><script>var x = 1 + 2;</script><style>p { color: red; }</style></div>>];\n}\n"
+  },
+  {
+    "name": "html_label_recovery",
+    "tags": [
+      "recovery",
+      "embedded"
+    ],
+    "input": "graph G {\n  n [label=<<B>bold <I>unclosed>];\n}\n"
+  }
+]

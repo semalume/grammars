@@ -1,0 +1,13 @@
+[
+  { "name": "document", "tags": ["valid"], "input": "TAP version 13\n1..3\nok 1 - first test\nnot ok 2 - second test\nok 3 - third test\n# diagnostic output\n" },
+  { "name": "plan_directives", "tags": ["valid"], "input": "1..3 # TODO later\nok 1 # SKIP: not ready\nok 2 # todo\n" },
+  { "name": "directive_variants", "tags": ["edge"], "input": "ok 1 # TODO\nok 2 # skip reason\nok 3 # TODOx\nok 4 # SKIP: x\n" },
+  { "name": "bail_out", "tags": ["edge"], "input": "Bail out! database unavailable\n" },
+  { "name": "comments_and_text", "tags": ["valid"], "input": "# diagnostic line\nunrecognized text line\n\n" },
+  { "name": "partial_lines", "tags": ["edge"], "input": "ok\nnot ok\nok 1" },
+  { "name": "plan_malformed", "tags": ["edge"], "input": "1..3 junk\n1..4 x" },
+  { "name": "crlf", "tags": ["crlf"], "input": "TAP version 13\r\n1..2\r\nok 1 - a\r\nnot ok 2 - b\r\n" },
+  { "name": "unicode", "tags": ["utf8"], "input": "# café 😀\nok 1 café\nnot ok 2 - naïve\n" },
+  { "name": "recovery", "tags": ["recovery"], "input": "TAP version 13\n1..2 junk\nok 1 # TODO\nnot a valid test line" },
+  { "name": "empty", "tags": ["edge"], "input": "" }
+]

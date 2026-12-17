@@ -1,0 +1,103 @@
+[
+  {
+    "name": "template_basic",
+    "tags": [
+      "valid"
+    ],
+    "input": "<!DOCTYPE html>\n<html>\n<body>\n  <h1>Hello <%= user.name %></h1>\n  <% if admin? do %>\n    <p>Welcome back!</p>\n  <% end %>\n  <%# a template comment %>\n</body>\n</html>\n"
+  },
+  {
+    "name": "expressions",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "<%= 1 + 2 * 3 %>\n<%= 1.5e3 - 0x1F + 0o17 + 0b1010 %>\n<%= [1, 2, 3] ++ [4] %>\n<%= {:ok, 42} %>\n<%= :error %>\n<%= nil %>\n<%= true %>\n<%= false %>\n<%= Foo.Bar %>\n<%= %{} %>\n"
+  },
+  {
+    "name": "strings_escapes",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "<%= \"hello #{name}!\" %>\n<%= \"line\\nbreak\\t\\\"quoted\\\"\" %>\n<%= 'single #{x}' %>\n<%= ?a %>\n<%= ~r/[a-z]+/im %>\n"
+  },
+  {
+    "name": "keywords_ops",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "<%= if x, do: :yes, else: :no %>\n<%= fn a, b -> a + b end %>\n<%= import Foo %>\n<%= x when y and not z %>\n<%= cond do %>\n  <%= true -> :ok %>\n<%= end %>\n"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "<%# single line comment %>\n<%# multi\nline comment %>after\n<% x = 1 # trailing comment\n%>\n"
+  },
+  {
+    "name": "html_interleaved",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "<div class=\"<%= cls %>\" id='main'>\n  <p>Hello &amp; welcome, &#169;</p>\n  <!-- <%= hidden %> -->\n</div>\n"
+  },
+  {
+    "name": "delimiters",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "<%% x %%>\n<% %>\n<%=x%>\n<%#note%>\n"
+  },
+  {
+    "name": "multiline",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "<%=\n  user\n  |> Enum.map(&upcase/1)\n%>\n"
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "valid",
+      "utf8"
+    ],
+    "input": "<html><body>\n<p title=\"café\">héllo <%= user %> 😀 — 日本語</p>\n<%= \"café ☕\" %>\n</body></html>\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "valid",
+      "crlf"
+    ],
+    "input": "<p>Hi <%= user %></p>\r\n<% if x do %>\r\nok\r\n<% end %>\r\n<%# c %>\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "recovery_unclosed",
+    "tags": [
+      "recovery"
+    ],
+    "input": "<p>start <%= 1 + </p>\n<%# unclosed comment\n<% if x do\n<div class=\"broken\n"
+  },
+  {
+    "name": "delegated_sigils_docs",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "<%= ~s(sigil #{name}) %>\n<%= ~w(alpha beta) %>\n<%= @doc \"\"\"\ndoc string\n\"\"\" %>\n<%= ?x %>\n"
+  }
+]
