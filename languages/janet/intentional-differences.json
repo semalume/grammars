@@ -2,5 +2,10 @@
   "kind": "semalume.intentional-differences",
   "schema_version": "1.0.0",
   "language": "janet",
-  "differences": []
+  "differences": [
+    {
+      "case": "heredoc_bt_bound",
+      "reason": "Rouge's heredoc regex backtracks the opener backtick run on malformed input; Semalume models this with 64 enumerated longest-first fallbacks after the arbitrary-length state-slot match, so opener runs longer than 64 backticks with an unmatched closer still fall back to maximal-run tokenization."
+    }
+  ]
 }
