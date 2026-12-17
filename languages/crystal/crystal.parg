@@ -99,7 +99,7 @@ grammar Crystal version "1.0.0" edition 2 {
   question_item = punct_question expr_start_region ternary_region
 
   interp_close_tok = ( "}" ) as string_interp_close
-  in_interp_region = *( !( "}" ) root_item ) [ interp_close_tok ]
+  in_interp_region = sig_depth_inc *( !( "}" ) root_item ) [ interp_close_tok ] sig_depth_dec
 
   defexpr_paren_item = ( ( "(" ) as punct_defexpr_paren ) expr_start_region defexpr_region
   defexpr_close_item = ( ( ")" ) as punct_defexpr_close [ ( "." / "::" ) as operator_defexpr_dot ] )
@@ -556,8 +556,8 @@ grammar Crystal version "1.0.0" edition 2 {
   hq_fallback = ( !( %x0A ) ANY ) as root_error_tok
   root_item = ( ri_ws_inline / ri_ws_newline / ri_comment_line / ri_comment_block / ri_end / ri_num_oct / ri_num_hex / ri_num_bin / ri_num_float_d / ri_num_float_e / ri_num_float_f / ri_num_int / ri_decorator / ri_var_class / ri_var_inst / ri_var_global_word / ri_var_global_special / ri_var_global_flag / ri_cc / ri_symbol_id / ri_symbol_special / ri_symbol_sq / ri_symbol_dq / ri_label / ri_double_string / ri_backtick / ri_single_string / ri_keyword / ri_pseudo / ri_module / ri_def / ri_class / ri_builtin_q / ri_builtin_b / ri_builtin_g / ri_heredoc / ri_range / ri_constant / ri_member / ri_name_bang / ri_name / ri_operator_a / ri_pct_brace / ri_operator_b / question_item / ri_punct_open / ri_punct_close / root_fallback )
   root_seq = ( root_item ( root_seq ) as root_tail / &( !( ANY ) ) )
-  keep_switches = ( &( ANY ) !( ANY ) hd_guard_true hd_guard_no_ws hd_guard_false )
-  document = expr_start_region root_seq [ keep_switches ]
+  keep_switches = ( &( ANY ) !( ANY ) hd_guard_true hd_guard_no_ws hd_guard_false sig_depth_set_0 sig_depth_set_1 sig_depth_set_2 sig_depth_set_3 sig_depth_set_4 sig_depth_set_5 sig_depth_set_6 sig_depth_set_7 sig_gen_plain_open_d0 sig_gen_plain_open_d1 sig_gen_plain_open_d2 sig_gen_plain_open_d3 sig_gen_plain_open_d4 sig_gen_plain_open_d5 sig_gen_plain_open_d6 sig_gen_plain_open_d7 sig_gen_interp_open_d0 sig_gen_interp_open_d1 sig_gen_interp_open_d2 sig_gen_interp_open_d3 sig_gen_interp_open_d4 sig_gen_interp_open_d5 sig_gen_interp_open_d6 sig_gen_interp_open_d7 sig_gen_regex_open_d0 sig_gen_regex_open_d1 sig_gen_regex_open_d2 sig_gen_regex_open_d3 sig_gen_regex_open_d4 sig_gen_regex_open_d5 sig_gen_regex_open_d6 sig_gen_regex_open_d7 sig_gen_esc_d0 sig_gen_esc_d1 sig_gen_esc_d2 sig_gen_esc_d3 sig_gen_esc_d4 sig_gen_esc_d5 sig_gen_esc_d6 sig_gen_esc_d7 sig_gen_other_close_d0 sig_gen_other_close_d1 sig_gen_other_close_d2 sig_gen_other_close_d3 sig_gen_other_close_d4 sig_gen_other_close_d5 sig_gen_other_close_d6 sig_gen_other_close_d7 sig_gen_regex_close_d0 sig_gen_regex_close_d1 sig_gen_regex_close_d2 sig_gen_regex_close_d3 sig_gen_regex_close_d4 sig_gen_regex_close_d5 sig_gen_regex_close_d6 sig_gen_regex_close_d7 sig_hit_d0 sig_hit_d1 sig_hit_d2 sig_hit_d3 sig_hit_d4 sig_hit_d5 sig_hit_d6 sig_hit_d7 )
+  document = ( set interp_depth = "0" ) expr_start_region root_seq [ keep_switches ]
 
   # ---- sigil strings ----
   sig_plain_esc_0 = ( "\\" ( "\\" / "#" / "!" ) ) as sig_escape_tok
@@ -745,19 +745,90 @@ grammar Crystal version "1.0.0" edition 2 {
   sig_regex_branches = ( ( ( ( "%r" "!" ) as sig_regex_open ) sig_regex_body_0 [ ( 1*( flag_char ) ) as sig_regex_flags ] ) / ( ( ( "%r" "\"" ) as sig_regex_open ) sig_regex_body_1 [ ( 1*( flag_char ) ) as sig_regex_flags ] ) / ( ( ( "%r" "#" ) as sig_regex_open ) sig_regex_body_2 [ ( 1*( flag_char ) ) as sig_regex_flags ] ) / ( ( ( "%r" "$" ) as sig_regex_open ) sig_regex_body_3 [ ( 1*( flag_char ) ) as sig_regex_flags ] ) / ( ( ( "%r" "%" ) as sig_regex_open ) sig_regex_body_4 [ ( 1*( flag_char ) ) as sig_regex_flags ] ) / ( ( ( "%r" "&" ) as sig_regex_open ) sig_regex_body_5 [ ( 1*( flag_char ) ) as sig_regex_flags ] ) / ( ( ( "%r" "'" ) as sig_regex_open ) sig_regex_body_6 [ ( 1*( flag_char ) ) as sig_regex_flags ] ) / ( ( ( "%r" "(" ) as sig_regex_open ) sig_regex_body_7 [ ( 1*( flag_char ) ) as sig_regex_flags ] ) / ( ( ( "%r" ")" ) as sig_regex_open ) sig_regex_body_8 [ ( 1*( flag_char ) ) as sig_regex_flags ] ) / ( ( ( "%r" "*" ) as sig_regex_open ) sig_regex_body_9 [ ( 1*( flag_char ) ) as sig_regex_flags ] ) / ( ( ( "%r" "+" ) as sig_regex_open ) sig_regex_body_10 [ ( 1*( flag_char ) ) as sig_regex_flags ] ) / ( ( ( "%r" "," ) as sig_regex_open ) sig_regex_body_11 [ ( 1*( flag_char ) ) as sig_regex_flags ] ) / ( ( ( "%r" "-" ) as sig_regex_open ) sig_regex_body_12 [ ( 1*( flag_char ) ) as sig_regex_flags ] ) / ( ( ( "%r" "." ) as sig_regex_open ) sig_regex_body_13 [ ( 1*( flag_char ) ) as sig_regex_flags ] ) / ( ( ( "%r" "/" ) as sig_regex_open ) sig_regex_body_14 [ ( 1*( flag_char ) ) as sig_regex_flags ] ) / ( ( ( "%r" ":" ) as sig_regex_open ) sig_regex_body_15 [ ( 1*( flag_char ) ) as sig_regex_flags ] ) / ( ( ( "%r" ";" ) as sig_regex_open ) sig_regex_body_16 [ ( 1*( flag_char ) ) as sig_regex_flags ] ) / ( ( ( "%r" "<" ) as sig_regex_open ) sig_regex_body_17 [ ( 1*( flag_char ) ) as sig_regex_flags ] ) / ( ( ( "%r" "=" ) as sig_regex_open ) sig_regex_body_18 [ ( 1*( flag_char ) ) as sig_regex_flags ] ) / ( ( ( "%r" ">" ) as sig_regex_open ) sig_regex_body_19 [ ( 1*( flag_char ) ) as sig_regex_flags ] ) / ( ( ( "%r" "?" ) as sig_regex_open ) sig_regex_body_20 [ ( 1*( flag_char ) ) as sig_regex_flags ] ) / ( ( ( "%r" "@" ) as sig_regex_open ) sig_regex_body_21 [ ( 1*( flag_char ) ) as sig_regex_flags ] ) / ( ( ( "%r" "[" ) as sig_regex_open ) sig_regex_body_22 [ ( 1*( flag_char ) ) as sig_regex_flags ] ) / ( ( ( "%r" "\\" ) as sig_regex_open ) sig_regex_body_23 [ ( 1*( flag_char ) ) as sig_regex_flags ] ) / ( ( ( "%r" "]" ) as sig_regex_open ) sig_regex_body_24 [ ( 1*( flag_char ) ) as sig_regex_flags ] ) / ( ( ( "%r" "^" ) as sig_regex_open ) sig_regex_body_25 [ ( 1*( flag_char ) ) as sig_regex_flags ] ) / ( ( ( "%r" "`" ) as sig_regex_open ) sig_regex_body_26 [ ( 1*( flag_char ) ) as sig_regex_flags ] ) / ( ( ( "%r" "{" ) as sig_regex_open ) sig_regex_body_27 [ ( 1*( flag_char ) ) as sig_regex_flags ] ) / ( ( ( "%r" "|" ) as sig_regex_open ) sig_regex_body_28 [ ( 1*( flag_char ) ) as sig_regex_flags ] ) / ( ( ( "%r" "~" ) as sig_regex_open ) sig_regex_body_29 [ ( 1*( flag_char ) ) as sig_regex_flags ] ) )
   # ---- generic sigil strings: delimiter any non-word, non-space, non-"}" char ----
   # Rouge's sigil rule accepts any such delimiter (not just the ASCII ones
-  # enumerated above). The delimiter is held in state slot `sig_gen_delim`
-  # and matched verbatim for escapes, content stops, and the closer.
+  # enumerated above). The delimiter is held in per-interpolation-depth state
+  # slots `sig_gen_delim_0..7` (depth tracked in `interp_depth`) so a nested
+  # generic-delimiter sigil inside an interpolation does not clobber the outer
+  # delimiter. Arm rules carry capture names bound in crystal.smls.
   sig_gen_delim_char = ( !( "}" ) !( ws_any ) !( word_boundary ) ANY )
-  sig_gen_plain_esc = ( "\\" ( "\\" / "#" / ( state sig_gen_delim ) ) ) as sig_escape_tok
-  sig_gen_plain_body = ( ( sig_gen_plain_esc ( sig_gen_plain_body ) as sig_tail_a ) / ( ( state sig_gen_delim ) as sig_other_close ) / ( ( ( "\\" / "#" ) ) as sig_other_bs ( sig_gen_plain_body ) as sig_tail_a ) / ( ( 1*( !( "#" / "\\" / ( state sig_gen_delim ) ) ANY ) ) as sig_other_content ( sig_gen_plain_body ) as sig_tail_a ) / ( !( ANY ) ) )
-  sig_gen_interp_esc = ( "\\" ( "\\" / "#" / ( state sig_gen_delim ) ) ) as sig_escape_tok
-  sig_gen_interp_body = ( ( sig_gen_interp_esc ( sig_gen_interp_body ) as sig_tail_a ) / ( ( state sig_gen_delim ) as sig_other_close ) / ( string_intp_item ( sig_gen_interp_body ) as sig_tail_a ) / ( ( "#" ) as sig_other_hash ( sig_gen_interp_body ) as sig_tail_a ) / ( ( 1*( !( "#" / "\\" / ( state sig_gen_delim ) ) ANY ) ) as sig_other_content ( sig_gen_interp_body ) as sig_tail_a ) / ( ( "\\" ) as sig_err_bs ( sig_gen_interp_body ) as sig_tail_a ) / ( !( ANY ) ) )
-  sig_gen_regex_esc = ( "\\" ( "\\" / "#" / ( state sig_gen_delim ) ) ) as sig_escape_tok
-  sig_gen_regex_body = ( ( sig_gen_regex_esc ( sig_gen_regex_body ) as sig_tail_a ) / ( ( state sig_gen_delim ) as sig_regex_close ) / ( string_intp_item ( sig_gen_regex_body ) as sig_tail_a ) / ( ( "#" ) as sig_regex_hash ( sig_gen_regex_body ) as sig_tail_a ) / ( ( 1*( !( "#" / "\\" / ( state sig_gen_delim ) ) ANY ) ) as sig_regex_content ( sig_gen_regex_body ) as sig_tail_a ) / ( ( "\\" ) as sig_err_bs ( sig_gen_regex_body ) as sig_tail_a ) / ( !( ANY ) ) )
-  sig_gen_delim_open = ( set sig_gen_delim = ( sig_gen_delim_char ) )
-  sig_gen_plain_branch = ( ( "%" [ ( "q" / "s" / "w" / "i" ) ] sig_gen_delim_open ) as sig_other_open ) sig_gen_plain_body
-  sig_gen_interp_branch = ( ( "%" ( "Q" / "W" / "x" / "I" ) sig_gen_delim_open ) as sig_other_open ) sig_gen_interp_body
-  sig_gen_regex_branch = ( ( "%r" sig_gen_delim_open ) as sig_regex_open ) sig_gen_regex_body [ ( 1*( flag_char ) ) as sig_regex_flags ]
+  sig_depth_set_0 = ( set interp_depth = "0" )
+  sig_depth_set_1 = ( set interp_depth = "1" )
+  sig_depth_set_2 = ( set interp_depth = "2" )
+  sig_depth_set_3 = ( set interp_depth = "3" )
+  sig_depth_set_4 = ( set interp_depth = "4" )
+  sig_depth_set_5 = ( set interp_depth = "5" )
+  sig_depth_set_6 = ( set interp_depth = "6" )
+  sig_depth_set_7 = ( set interp_depth = "7" )
+  sig_depth_inc = switch interp_depth { "0" -> sig_depth_set_1 "1" -> sig_depth_set_2 "2" -> sig_depth_set_3 "3" -> sig_depth_set_4 "4" -> sig_depth_set_5 "5" -> sig_depth_set_6 "6" -> sig_depth_set_7 _ -> hd_guard_true }
+  sig_depth_dec = switch interp_depth { "1" -> sig_depth_set_0 "2" -> sig_depth_set_1 "3" -> sig_depth_set_2 "4" -> sig_depth_set_3 "5" -> sig_depth_set_4 "6" -> sig_depth_set_5 "7" -> sig_depth_set_6 _ -> hd_guard_true }
+  sig_gen_plain_open_d0 = ( "%" [ ( "q" / "s" / "w" / "i" ) ] ( set sig_gen_delim_0 = ( sig_gen_delim_char ) ) )
+  sig_gen_plain_open_d1 = ( "%" [ ( "q" / "s" / "w" / "i" ) ] ( set sig_gen_delim_1 = ( sig_gen_delim_char ) ) )
+  sig_gen_plain_open_d2 = ( "%" [ ( "q" / "s" / "w" / "i" ) ] ( set sig_gen_delim_2 = ( sig_gen_delim_char ) ) )
+  sig_gen_plain_open_d3 = ( "%" [ ( "q" / "s" / "w" / "i" ) ] ( set sig_gen_delim_3 = ( sig_gen_delim_char ) ) )
+  sig_gen_plain_open_d4 = ( "%" [ ( "q" / "s" / "w" / "i" ) ] ( set sig_gen_delim_4 = ( sig_gen_delim_char ) ) )
+  sig_gen_plain_open_d5 = ( "%" [ ( "q" / "s" / "w" / "i" ) ] ( set sig_gen_delim_5 = ( sig_gen_delim_char ) ) )
+  sig_gen_plain_open_d6 = ( "%" [ ( "q" / "s" / "w" / "i" ) ] ( set sig_gen_delim_6 = ( sig_gen_delim_char ) ) )
+  sig_gen_plain_open_d7 = ( "%" [ ( "q" / "s" / "w" / "i" ) ] ( set sig_gen_delim_7 = ( sig_gen_delim_char ) ) )
+  sig_gen_interp_open_d0 = ( "%" ( "Q" / "W" / "x" / "I" ) ( set sig_gen_delim_0 = ( sig_gen_delim_char ) ) )
+  sig_gen_interp_open_d1 = ( "%" ( "Q" / "W" / "x" / "I" ) ( set sig_gen_delim_1 = ( sig_gen_delim_char ) ) )
+  sig_gen_interp_open_d2 = ( "%" ( "Q" / "W" / "x" / "I" ) ( set sig_gen_delim_2 = ( sig_gen_delim_char ) ) )
+  sig_gen_interp_open_d3 = ( "%" ( "Q" / "W" / "x" / "I" ) ( set sig_gen_delim_3 = ( sig_gen_delim_char ) ) )
+  sig_gen_interp_open_d4 = ( "%" ( "Q" / "W" / "x" / "I" ) ( set sig_gen_delim_4 = ( sig_gen_delim_char ) ) )
+  sig_gen_interp_open_d5 = ( "%" ( "Q" / "W" / "x" / "I" ) ( set sig_gen_delim_5 = ( sig_gen_delim_char ) ) )
+  sig_gen_interp_open_d6 = ( "%" ( "Q" / "W" / "x" / "I" ) ( set sig_gen_delim_6 = ( sig_gen_delim_char ) ) )
+  sig_gen_interp_open_d7 = ( "%" ( "Q" / "W" / "x" / "I" ) ( set sig_gen_delim_7 = ( sig_gen_delim_char ) ) )
+  sig_gen_regex_open_d0 = ( "%r" ( set sig_gen_delim_0 = ( sig_gen_delim_char ) ) )
+  sig_gen_regex_open_d1 = ( "%r" ( set sig_gen_delim_1 = ( sig_gen_delim_char ) ) )
+  sig_gen_regex_open_d2 = ( "%r" ( set sig_gen_delim_2 = ( sig_gen_delim_char ) ) )
+  sig_gen_regex_open_d3 = ( "%r" ( set sig_gen_delim_3 = ( sig_gen_delim_char ) ) )
+  sig_gen_regex_open_d4 = ( "%r" ( set sig_gen_delim_4 = ( sig_gen_delim_char ) ) )
+  sig_gen_regex_open_d5 = ( "%r" ( set sig_gen_delim_5 = ( sig_gen_delim_char ) ) )
+  sig_gen_regex_open_d6 = ( "%r" ( set sig_gen_delim_6 = ( sig_gen_delim_char ) ) )
+  sig_gen_regex_open_d7 = ( "%r" ( set sig_gen_delim_7 = ( sig_gen_delim_char ) ) )
+  sig_gen_plain_open = switch interp_depth { "0" -> sig_gen_plain_open_d0 "1" -> sig_gen_plain_open_d1 "2" -> sig_gen_plain_open_d2 "3" -> sig_gen_plain_open_d3 "4" -> sig_gen_plain_open_d4 "5" -> sig_gen_plain_open_d5 "6" -> sig_gen_plain_open_d6 "7" -> sig_gen_plain_open_d7 _ -> sig_gen_plain_open_d7 }
+  sig_gen_interp_open = switch interp_depth { "0" -> sig_gen_interp_open_d0 "1" -> sig_gen_interp_open_d1 "2" -> sig_gen_interp_open_d2 "3" -> sig_gen_interp_open_d3 "4" -> sig_gen_interp_open_d4 "5" -> sig_gen_interp_open_d5 "6" -> sig_gen_interp_open_d6 "7" -> sig_gen_interp_open_d7 _ -> sig_gen_interp_open_d7 }
+  sig_gen_regex_open = switch interp_depth { "0" -> sig_gen_regex_open_d0 "1" -> sig_gen_regex_open_d1 "2" -> sig_gen_regex_open_d2 "3" -> sig_gen_regex_open_d3 "4" -> sig_gen_regex_open_d4 "5" -> sig_gen_regex_open_d5 "6" -> sig_gen_regex_open_d6 "7" -> sig_gen_regex_open_d7 _ -> sig_gen_regex_open_d7 }
+  sig_gen_esc_d0 = ( "\\" ( "\\" / "#" / ( state sig_gen_delim_0 ) ) )
+  sig_gen_esc_d1 = ( "\\" ( "\\" / "#" / ( state sig_gen_delim_1 ) ) )
+  sig_gen_esc_d2 = ( "\\" ( "\\" / "#" / ( state sig_gen_delim_2 ) ) )
+  sig_gen_esc_d3 = ( "\\" ( "\\" / "#" / ( state sig_gen_delim_3 ) ) )
+  sig_gen_esc_d4 = ( "\\" ( "\\" / "#" / ( state sig_gen_delim_4 ) ) )
+  sig_gen_esc_d5 = ( "\\" ( "\\" / "#" / ( state sig_gen_delim_5 ) ) )
+  sig_gen_esc_d6 = ( "\\" ( "\\" / "#" / ( state sig_gen_delim_6 ) ) )
+  sig_gen_esc_d7 = ( "\\" ( "\\" / "#" / ( state sig_gen_delim_7 ) ) )
+  sig_gen_esc = switch interp_depth { "0" -> sig_gen_esc_d0 "1" -> sig_gen_esc_d1 "2" -> sig_gen_esc_d2 "3" -> sig_gen_esc_d3 "4" -> sig_gen_esc_d4 "5" -> sig_gen_esc_d5 "6" -> sig_gen_esc_d6 "7" -> sig_gen_esc_d7 _ -> sig_gen_esc_d7 }
+  sig_gen_other_close_d0 = ( state sig_gen_delim_0 )
+  sig_gen_other_close_d1 = ( state sig_gen_delim_1 )
+  sig_gen_other_close_d2 = ( state sig_gen_delim_2 )
+  sig_gen_other_close_d3 = ( state sig_gen_delim_3 )
+  sig_gen_other_close_d4 = ( state sig_gen_delim_4 )
+  sig_gen_other_close_d5 = ( state sig_gen_delim_5 )
+  sig_gen_other_close_d6 = ( state sig_gen_delim_6 )
+  sig_gen_other_close_d7 = ( state sig_gen_delim_7 )
+  sig_gen_other_close = switch interp_depth { "0" -> sig_gen_other_close_d0 "1" -> sig_gen_other_close_d1 "2" -> sig_gen_other_close_d2 "3" -> sig_gen_other_close_d3 "4" -> sig_gen_other_close_d4 "5" -> sig_gen_other_close_d5 "6" -> sig_gen_other_close_d6 "7" -> sig_gen_other_close_d7 _ -> sig_gen_other_close_d7 }
+  sig_gen_regex_close_d0 = ( state sig_gen_delim_0 )
+  sig_gen_regex_close_d1 = ( state sig_gen_delim_1 )
+  sig_gen_regex_close_d2 = ( state sig_gen_delim_2 )
+  sig_gen_regex_close_d3 = ( state sig_gen_delim_3 )
+  sig_gen_regex_close_d4 = ( state sig_gen_delim_4 )
+  sig_gen_regex_close_d5 = ( state sig_gen_delim_5 )
+  sig_gen_regex_close_d6 = ( state sig_gen_delim_6 )
+  sig_gen_regex_close_d7 = ( state sig_gen_delim_7 )
+  sig_gen_regex_close = switch interp_depth { "0" -> sig_gen_regex_close_d0 "1" -> sig_gen_regex_close_d1 "2" -> sig_gen_regex_close_d2 "3" -> sig_gen_regex_close_d3 "4" -> sig_gen_regex_close_d4 "5" -> sig_gen_regex_close_d5 "6" -> sig_gen_regex_close_d6 "7" -> sig_gen_regex_close_d7 _ -> sig_gen_regex_close_d7 }
+  sig_hit_d0 = ( state sig_gen_delim_0 )
+  sig_hit_d1 = ( state sig_gen_delim_1 )
+  sig_hit_d2 = ( state sig_gen_delim_2 )
+  sig_hit_d3 = ( state sig_gen_delim_3 )
+  sig_hit_d4 = ( state sig_gen_delim_4 )
+  sig_hit_d5 = ( state sig_gen_delim_5 )
+  sig_hit_d6 = ( state sig_gen_delim_6 )
+  sig_hit_d7 = ( state sig_gen_delim_7 )
+  sig_gen_delim_here = switch interp_depth { "0" -> sig_hit_d0 "1" -> sig_hit_d1 "2" -> sig_hit_d2 "3" -> sig_hit_d3 "4" -> sig_hit_d4 "5" -> sig_hit_d5 "6" -> sig_hit_d6 "7" -> sig_hit_d7 _ -> sig_hit_d7 }
+  sig_gen_plain_body = ( ( sig_gen_esc ( sig_gen_plain_body ) as sig_tail_a ) / sig_gen_other_close / ( ( ( "\\" / "#" ) ) as sig_other_bs ( sig_gen_plain_body ) as sig_tail_a ) / ( ( 1*( !( "#" / "\\" / sig_gen_delim_here ) ANY ) ) as sig_other_content ( sig_gen_plain_body ) as sig_tail_a ) / ( !( ANY ) ) )
+  sig_gen_interp_body = ( ( sig_gen_esc ( sig_gen_interp_body ) as sig_tail_a ) / sig_gen_other_close / ( string_intp_item ( sig_gen_interp_body ) as sig_tail_a ) / ( ( "#" ) as sig_other_hash ( sig_gen_interp_body ) as sig_tail_a ) / ( ( 1*( !( "#" / "\\" / sig_gen_delim_here ) ANY ) ) as sig_other_content ( sig_gen_interp_body ) as sig_tail_a ) / ( ( "\\" ) as sig_err_bs ( sig_gen_interp_body ) as sig_tail_a ) / ( !( ANY ) ) )
+  sig_gen_regex_body = ( ( sig_gen_esc ( sig_gen_regex_body ) as sig_tail_a ) / sig_gen_regex_close / ( string_intp_item ( sig_gen_regex_body ) as sig_tail_a ) / ( ( "#" ) as sig_regex_hash ( sig_gen_regex_body ) as sig_tail_a ) / ( ( 1*( !( "#" / "\\" / sig_gen_delim_here ) ANY ) ) as sig_regex_content ( sig_gen_regex_body ) as sig_tail_a ) / ( ( "\\" ) as sig_err_bs ( sig_gen_regex_body ) as sig_tail_a ) / ( !( ANY ) ) )
+  sig_gen_plain_branch = sig_gen_plain_open sig_gen_plain_body
+  sig_gen_interp_branch = sig_gen_interp_open sig_gen_interp_body
+  sig_gen_regex_branch = sig_gen_regex_open sig_gen_regex_body [ ( 1*( flag_char ) ) as sig_regex_flags ]
   sig_gen_branches = ( sig_gen_plain_branch / sig_gen_interp_branch / sig_gen_regex_branch )
   sigil_any = ( sig_plain_branches / sig_interp_branches / sig_regex_branches / sig_gen_branches )
 

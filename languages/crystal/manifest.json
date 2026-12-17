@@ -25,11 +25,11 @@
   "artifacts": {
     "grammar": {
       "path": "crystal.parg",
-      "source_hash": "sha256:f5533d2e76f3f58ed1bdd1caeb91dd483e49754d5cdcab6ce9a70465b473cbf3"
+      "source_hash": "sha256:aa5f02e9823b6a204812a09a74d479180e895047ceb1f44a8d204e11be50813c"
     },
     "semantics": {
       "path": "crystal.smls",
-      "source_hash": "sha256:066a017e212b17cc05b0e1b2a0f44e915860f704ca52b3d27f7242ca1781ac97"
+      "source_hash": "sha256:ca4da88107f1320c5526b1721bcde5e113be059327b6680760a143cf46952f14"
     }
   },
   "vocabulary_version": "1.0.0",
@@ -92,8 +92,7 @@
     "deviations": [
       "Up to 16 heredocs opened on one line are queued in PARG state slots and resolved FIFO; Rouge uses an unbounded @heredoc_queue.",
       "Sigil-string delimiters are any non-word, non-space, non-} character: the four paired openers ({, [, (, <) keep their enumerated nesting rules, and all other delimiters use a state-slot capture (state slot shared per parse; sigils are not recognized inside interpolation regions in Rouge either).",
-      "Rouge's backtick-run regex backtracks the opener run on malformed input; Semalume captures the maximal run and requires the closer to match it verbatim.",
-      "Generic sigil delimiters share one state slot: a nested generic-delimiter sigil inside an interpolation overwrites the outer delimiter for the rest of that string (nested ASCII sigils are unaffected)."
+      "Rouge's backtick-run regex backtracks the opener run on malformed input; Semalume captures the maximal run and requires the closer to match it verbatim."
     ]
   },
   "license": [

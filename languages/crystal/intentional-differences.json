@@ -10,10 +10,6 @@
     {
       "case": "heredoc_unbalanced_tick_run",
       "reason": "Rouge's `(`+).*?\\1` regex backtracks the opener run on malformed input (e.g. 13 opening backticks followed by a 12-backtick run); Semalume captures the maximal run length and requires the closer to match it verbatim."
-    },
-    {
-      "case": "sigil_generic_nested_in_interpolation",
-      "reason": "Generic (non-ASCII) sigil delimiters are held in one PARG state slot. A nested generic-delimiter sigil opened inside an interpolation overwrites the outer delimiter, so after the interpolation the outer string no longer finds its closer (the remainder of the input stays string.other). Nested ASCII-delimiter sigils are unaffected."
     }
   ]
 }
