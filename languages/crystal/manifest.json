@@ -25,11 +25,11 @@
   "artifacts": {
     "grammar": {
       "path": "crystal.parg",
-      "source_hash": "sha256:aa5f02e9823b6a204812a09a74d479180e895047ceb1f44a8d204e11be50813c"
+      "source_hash": "sha256:4517136fe706106db01a30628f7e4d520cc9f331245724efea0d6aebd465c50a"
     },
     "semantics": {
       "path": "crystal.smls",
-      "source_hash": "sha256:ca4da88107f1320c5526b1721bcde5e113be059327b6680760a143cf46952f14"
+      "source_hash": "sha256:066a017e212b17cc05b0e1b2a0f44e915860f704ca52b3d27f7242ca1781ac97"
     }
   },
   "vocabulary_version": "1.0.0",
@@ -91,7 +91,7 @@
     "ported_at": "2026-12-16",
     "deviations": [
       "Up to 16 heredocs opened on one line are queued in PARG state slots and resolved FIFO; Rouge uses an unbounded @heredoc_queue.",
-      "Sigil-string delimiters are any non-word, non-space, non-} character: the four paired openers ({, [, (, <) keep their enumerated nesting rules, and all other delimiters use per-interpolation-depth state slots (interp_depth), so a nested generic-delimiter sigil inside an interpolation keeps the outer delimiter."
+      "Sigil-string delimiters are any non-word, non-space, non-} character: the four paired openers ({, [, (, <) keep their enumerated nesting rules, and all other delimiters are matched via PARG stack state atoms (push/peek/pop), so nested generic-delimiter sigils keep the outer delimiter."
     ]
   },
   "license": [
