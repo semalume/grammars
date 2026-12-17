@@ -6,10 +6,6 @@
     {
       "case": "rouge_brace_count_nil_crash",
       "reason": "Rouge's Tcl lexer raises NoMethodError (@brace_count -= 1 when @brace_count is nil) on a `}` inside a string before any string has contained `{`. Semalume starts the shared counter at 0 and tokenizes the character as String.Double."
-    },
-    {
-      "case": "brace_count_bound",
-      "reason": "The shared @brace_count is held in a state slot bounded to -128..+128; Rouge's counter is unbounded. Text beyond the bound keeps the boundary value."
     }
   ]
 }
