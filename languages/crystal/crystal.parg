@@ -395,36 +395,35 @@ grammar Crystal version "1.0.0" edition 2 {
   hd_dirty = ( ( string_intp_item ( hd_dirty ) as hd_tail ) / ( hd_nl_tok ( hd_line ) as hd_tail ) / ( hd_hash_bs_tok ( hd_dirty ) as hd_tail ) / ( hd_content_run ( hd_dirty ) as hd_tail ) / ( !( ANY ) ) )
   # -- multi-heredoc resolution chain: bodies follow opener order (FIFO) --
   hd_guard_any = ( &( ANY ) / !( ANY ) )
-  hd_guard_false = !( hd_guard_any )
-  hd_after_term_1 = [ ( switch hopen2 { "T" -> hd_guard_true _ -> hd_guard_false } hd_body_2 ) ]
+  hd_after_term_1 = switch hopen2 { "T" -> hd_body_2 _ -> hd_guard_any }
   hd_body_2 = ( hd_nl_tok ( hd_line_2 ) as hd_tail )
-  hd_after_term_2 = [ ( switch hopen3 { "T" -> hd_guard_true _ -> hd_guard_false } hd_body_3 ) ]
+  hd_after_term_2 = switch hopen3 { "T" -> hd_body_3 _ -> hd_guard_any }
   hd_body_3 = ( hd_nl_tok ( hd_line_3 ) as hd_tail )
-  hd_after_term_3 = [ ( switch hopen4 { "T" -> hd_guard_true _ -> hd_guard_false } hd_body_4 ) ]
+  hd_after_term_3 = switch hopen4 { "T" -> hd_body_4 _ -> hd_guard_any }
   hd_body_4 = ( hd_nl_tok ( hd_line_4 ) as hd_tail )
-  hd_after_term_4 = [ ( switch hopen5 { "T" -> hd_guard_true _ -> hd_guard_false } hd_body_5 ) ]
+  hd_after_term_4 = switch hopen5 { "T" -> hd_body_5 _ -> hd_guard_any }
   hd_body_5 = ( hd_nl_tok ( hd_line_5 ) as hd_tail )
-  hd_after_term_5 = [ ( switch hopen6 { "T" -> hd_guard_true _ -> hd_guard_false } hd_body_6 ) ]
+  hd_after_term_5 = switch hopen6 { "T" -> hd_body_6 _ -> hd_guard_any }
   hd_body_6 = ( hd_nl_tok ( hd_line_6 ) as hd_tail )
-  hd_after_term_6 = [ ( switch hopen7 { "T" -> hd_guard_true _ -> hd_guard_false } hd_body_7 ) ]
+  hd_after_term_6 = switch hopen7 { "T" -> hd_body_7 _ -> hd_guard_any }
   hd_body_7 = ( hd_nl_tok ( hd_line_7 ) as hd_tail )
-  hd_after_term_7 = [ ( switch hopen8 { "T" -> hd_guard_true _ -> hd_guard_false } hd_body_8 ) ]
+  hd_after_term_7 = switch hopen8 { "T" -> hd_body_8 _ -> hd_guard_any }
   hd_body_8 = ( hd_nl_tok ( hd_line_8 ) as hd_tail )
-  hd_after_term_8 = [ ( switch hopen9 { "T" -> hd_guard_true _ -> hd_guard_false } hd_body_9 ) ]
+  hd_after_term_8 = switch hopen9 { "T" -> hd_body_9 _ -> hd_guard_any }
   hd_body_9 = ( hd_nl_tok ( hd_line_9 ) as hd_tail )
-  hd_after_term_9 = [ ( switch hopen10 { "T" -> hd_guard_true _ -> hd_guard_false } hd_body_10 ) ]
+  hd_after_term_9 = switch hopen10 { "T" -> hd_body_10 _ -> hd_guard_any }
   hd_body_10 = ( hd_nl_tok ( hd_line_10 ) as hd_tail )
-  hd_after_term_10 = [ ( switch hopen11 { "T" -> hd_guard_true _ -> hd_guard_false } hd_body_11 ) ]
+  hd_after_term_10 = switch hopen11 { "T" -> hd_body_11 _ -> hd_guard_any }
   hd_body_11 = ( hd_nl_tok ( hd_line_11 ) as hd_tail )
-  hd_after_term_11 = [ ( switch hopen12 { "T" -> hd_guard_true _ -> hd_guard_false } hd_body_12 ) ]
+  hd_after_term_11 = switch hopen12 { "T" -> hd_body_12 _ -> hd_guard_any }
   hd_body_12 = ( hd_nl_tok ( hd_line_12 ) as hd_tail )
-  hd_after_term_12 = [ ( switch hopen13 { "T" -> hd_guard_true _ -> hd_guard_false } hd_body_13 ) ]
+  hd_after_term_12 = switch hopen13 { "T" -> hd_body_13 _ -> hd_guard_any }
   hd_body_13 = ( hd_nl_tok ( hd_line_13 ) as hd_tail )
-  hd_after_term_13 = [ ( switch hopen14 { "T" -> hd_guard_true _ -> hd_guard_false } hd_body_14 ) ]
+  hd_after_term_13 = switch hopen14 { "T" -> hd_body_14 _ -> hd_guard_any }
   hd_body_14 = ( hd_nl_tok ( hd_line_14 ) as hd_tail )
-  hd_after_term_14 = [ ( switch hopen15 { "T" -> hd_guard_true _ -> hd_guard_false } hd_body_15 ) ]
+  hd_after_term_14 = switch hopen15 { "T" -> hd_body_15 _ -> hd_guard_any }
   hd_body_15 = ( hd_nl_tok ( hd_line_15 ) as hd_tail )
-  hd_after_term_15 = [ ( switch hopen16 { "T" -> hd_guard_true _ -> hd_guard_false } hd_body_16 ) ]
+  hd_after_term_15 = switch hopen16 { "T" -> hd_body_16 _ -> hd_guard_any }
   hd_body_16 = ( hd_nl_tok ( hd_line_16 ) as hd_tail )
   hd_guard_choose_2 = switch htol2 { "T" -> hd_guard_true "F" -> hd_guard_no_ws }
   hd_term_item_2 = ( hd_guard_choose_2 [ ( 1*( ws_sl ) ) as constant_term_ws ] &( state hname2 *( ws_sl ) &( %x0A / !( ANY ) ) ) ( 1*( !( %x0A / ws_sl ) ANY ) ) as constant_term_name [ ( 1*( ws_sl ) ) as constant_term_ws2 ] )
@@ -520,21 +519,21 @@ grammar Crystal version "1.0.0" edition 2 {
   heredoc_resolve = ( hd_nl_tok ( hd_line ) as hd_tail )
   hq_inline_ws = text_ws_inline
   hq_item = ( hq_inline_ws / ri_comment_line / ri_comment_block / ri_end / ri_num_oct / ri_num_hex / ri_num_bin / ri_num_float_d / ri_num_float_e / ri_num_float_f / ri_num_int / ri_decorator / ri_var_class / ri_var_inst / ri_var_global_word / ri_var_global_special / ri_var_global_flag / ri_cc / ri_symbol_id / ri_symbol_special / ri_symbol_sq / ri_symbol_dq / ri_label / ri_double_string / ri_backtick / ri_single_string / ri_keyword / ri_pseudo / ri_module / ri_def / ri_class / ri_builtin_q / ri_builtin_b / ri_builtin_g / ri_range / ri_constant / ri_member / ri_name_bang / ri_name / ri_operator_a / ri_pct_brace / ri_operator_b / question_item / ri_punct_open / ri_punct_close / hq_fallback )
-  hq_open_at_2 = ( switch hopen2 { "T" -> hd_guard_false _ -> hd_guard_true } heredoc_open_item_2 )
-  hq_open_at_3 = ( switch hopen3 { "T" -> hd_guard_false _ -> hd_guard_true } heredoc_open_item_3 )
-  hq_open_at_4 = ( switch hopen4 { "T" -> hd_guard_false _ -> hd_guard_true } heredoc_open_item_4 )
-  hq_open_at_5 = ( switch hopen5 { "T" -> hd_guard_false _ -> hd_guard_true } heredoc_open_item_5 )
-  hq_open_at_6 = ( switch hopen6 { "T" -> hd_guard_false _ -> hd_guard_true } heredoc_open_item_6 )
-  hq_open_at_7 = ( switch hopen7 { "T" -> hd_guard_false _ -> hd_guard_true } heredoc_open_item_7 )
-  hq_open_at_8 = ( switch hopen8 { "T" -> hd_guard_false _ -> hd_guard_true } heredoc_open_item_8 )
-  hq_open_at_9 = ( switch hopen9 { "T" -> hd_guard_false _ -> hd_guard_true } heredoc_open_item_9 )
-  hq_open_at_10 = ( switch hopen10 { "T" -> hd_guard_false _ -> hd_guard_true } heredoc_open_item_10 )
-  hq_open_at_11 = ( switch hopen11 { "T" -> hd_guard_false _ -> hd_guard_true } heredoc_open_item_11 )
-  hq_open_at_12 = ( switch hopen12 { "T" -> hd_guard_false _ -> hd_guard_true } heredoc_open_item_12 )
-  hq_open_at_13 = ( switch hopen13 { "T" -> hd_guard_false _ -> hd_guard_true } heredoc_open_item_13 )
-  hq_open_at_14 = ( switch hopen14 { "T" -> hd_guard_false _ -> hd_guard_true } heredoc_open_item_14 )
-  hq_open_at_15 = ( switch hopen15 { "T" -> hd_guard_false _ -> hd_guard_true } heredoc_open_item_15 )
-  hq_open_at_16 = ( switch hopen16 { "T" -> hd_guard_false _ -> hd_guard_true } heredoc_open_item_16 )
+  hq_open_at_2 = ( !( eq hopen2 = "T" ) heredoc_open_item_2 )
+  hq_open_at_3 = ( !( eq hopen3 = "T" ) heredoc_open_item_3 )
+  hq_open_at_4 = ( !( eq hopen4 = "T" ) heredoc_open_item_4 )
+  hq_open_at_5 = ( !( eq hopen5 = "T" ) heredoc_open_item_5 )
+  hq_open_at_6 = ( !( eq hopen6 = "T" ) heredoc_open_item_6 )
+  hq_open_at_7 = ( !( eq hopen7 = "T" ) heredoc_open_item_7 )
+  hq_open_at_8 = ( !( eq hopen8 = "T" ) heredoc_open_item_8 )
+  hq_open_at_9 = ( !( eq hopen9 = "T" ) heredoc_open_item_9 )
+  hq_open_at_10 = ( !( eq hopen10 = "T" ) heredoc_open_item_10 )
+  hq_open_at_11 = ( !( eq hopen11 = "T" ) heredoc_open_item_11 )
+  hq_open_at_12 = ( !( eq hopen12 = "T" ) heredoc_open_item_12 )
+  hq_open_at_13 = ( !( eq hopen13 = "T" ) heredoc_open_item_13 )
+  hq_open_at_14 = ( !( eq hopen14 = "T" ) heredoc_open_item_14 )
+  hq_open_at_15 = ( !( eq hopen15 = "T" ) heredoc_open_item_15 )
+  hq_open_at_16 = ( !( eq hopen16 = "T" ) heredoc_open_item_16 )
   hq_rest_item = ( hq_open_at_2 / hq_open_at_3 / hq_open_at_4 / hq_open_at_5 / hq_open_at_6 / hq_open_at_7 / hq_open_at_8 / hq_open_at_9 / hq_open_at_10 / hq_open_at_11 / hq_open_at_12 / hq_open_at_13 / hq_open_at_14 / hq_open_at_15 / hq_open_at_16 / hq_item )
   hq_region = *( hq_rest_item ) ( heredoc_resolve / &( !( ANY ) ) )
   ri_range = ( ( "..." / ".." ) as operator_range ) expr_start_region
@@ -556,8 +555,7 @@ grammar Crystal version "1.0.0" edition 2 {
   hq_fallback = ( !( %x0A ) ANY ) as root_error_tok
   root_item = ( ri_ws_inline / ri_ws_newline / ri_comment_line / ri_comment_block / ri_end / ri_num_oct / ri_num_hex / ri_num_bin / ri_num_float_d / ri_num_float_e / ri_num_float_f / ri_num_int / ri_decorator / ri_var_class / ri_var_inst / ri_var_global_word / ri_var_global_special / ri_var_global_flag / ri_cc / ri_symbol_id / ri_symbol_special / ri_symbol_sq / ri_symbol_dq / ri_label / ri_double_string / ri_backtick / ri_single_string / ri_keyword / ri_pseudo / ri_module / ri_def / ri_class / ri_builtin_q / ri_builtin_b / ri_builtin_g / ri_heredoc / ri_range / ri_constant / ri_member / ri_name_bang / ri_name / ri_operator_a / ri_pct_brace / ri_operator_b / question_item / ri_punct_open / ri_punct_close / root_fallback )
   root_seq = ( root_item ( root_seq ) as root_tail / &( !( ANY ) ) )
-  keep_switches = ( &( ANY ) !( ANY ) hd_guard_true hd_guard_no_ws hd_guard_false )
-  document = expr_start_region root_seq [ keep_switches ]
+  document = expr_start_region root_seq
 
   # ---- sigil strings ----
   sig_plain_esc_0 = ( "\\" ( "\\" / "#" / "!" ) ) as sig_escape_tok
