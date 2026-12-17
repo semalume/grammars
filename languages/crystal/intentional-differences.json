@@ -1,0 +1,15 @@
+{
+  "kind": "semalume.intentional-differences",
+  "schema_version": "1.0.0",
+  "language": "crystal",
+  "differences": [
+    {
+      "case": "heredoc_queue_bound",
+      "reason": "Up to 8 heredocs opened on one line are queued and resolved FIFO via state slots; Rouge uses an unbounded queue. Inputs with more than 8 heredocs on a single opener line fall back to ordinary tokenization after the eighth."
+    },
+    {
+      "case": "heredoc_unbalanced_tick_run",
+      "reason": "Rouge's `(`+).*?\\1` regex backtracks the opener run on malformed input (e.g. 13 opening backticks followed by a 12-backtick run); Semalume captures the maximal run length and requires the closer to match it verbatim."
+    }
+  ]
+}

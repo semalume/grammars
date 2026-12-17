@@ -136,5 +136,15 @@
       "recovery"
     ],
     "input": "! @ # ` ? \\ @@ :: % 0x 0b 0o 1__2\n=begin\nno end\n"
+  },
+  {
+    "name": "heredocs_multi",
+    "tags": ["valid", "edge"],
+    "input": "x = <<-A <<-B <<-C\na body\n  A\nb body\nB\nc body\nC\ny = <<E1 <<~E2\ne1 #{x} end\nE1\n  e2 line\n  E2\nz = 2\n"
+  },
+  {
+    "name": "sigils_generic",
+    "tags": ["valid", "edge"],
+    "input": "x = %§hello § world§\ny = %Q§hi #{x} §\nz = %r§a+§im\nw = %q§a\\§b§\n"
   }
 ]

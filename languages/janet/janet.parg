@@ -4,8 +4,8 @@
 # Rouge's Janet lexer is a small state machine (root, string, function,
 # quote, quasiquote). States are modeled as recursive regions; the
 # function state's absorbing goto-root transition consumes the root
-# remainder, matching Rouge's stack semantics. The heredoc delimiter is
-# matched with the PARG state slot, matching Ruby's backreference.
+# remainder, matching Rouge's stack semantics. The heredoc delimiter run is
+# captured in a PARG state slot and matched verbatim on the closer (Ruby's \1).
 grammar Janet version "1.0.0" edition 2 {
 
   # ---- character classes ----
@@ -54,16 +54,10 @@ grammar Janet version "1.0.0" edition 2 {
   j_string_error = ( "\\" ) as j_string_error
   j_string_region = j_string_open *( j_string_escape_specific / j_string_escape_generic / j_string_error / j_string_text ) [ j_string_close ]
 
-  # ---- heredoc (backtick delimiter; supports runs of 1..8 backticks) ----
-  j_heredoc_8 = ( [ "@" ] "````````" *( !( "````````" ) ANY ) "````````" ) as j_heredoc_8
-  j_heredoc_7 = ( [ "@" ] "```````" *( !( "```````" ) ANY ) "```````" ) as j_heredoc_7
-  j_heredoc_6 = ( [ "@" ] "``````" *( !( "``````" ) ANY ) "``````" ) as j_heredoc_6
-  j_heredoc_5 = ( [ "@" ] "`````" *( !( "`````" ) ANY ) "`````" ) as j_heredoc_5
-  j_heredoc_4 = ( [ "@" ] "````" *( !( "````" ) ANY ) "````" ) as j_heredoc_4
-  j_heredoc_3 = ( [ "@" ] "```" *( !( "```" ) ANY ) "```" ) as j_heredoc_3
-  j_heredoc_2 = ( [ "@" ] "``" *( !( "``" ) ANY ) "``" ) as j_heredoc_2
-  j_heredoc_1 = ( [ "@" ] "`" *( !( "`" ) ANY ) "`" ) as j_heredoc_1
-  j_heredoc = j_heredoc_8 / j_heredoc_7 / j_heredoc_6 / j_heredoc_5 / j_heredoc_4 / j_heredoc_3 / j_heredoc_2 / j_heredoc_1
+  # ---- heredoc (backtick run held in a state slot; arbitrary length) ----
+  j_heredoc_ticks = ( set j_heredoc_ticks = ( 1*( "`" ) ) )
+  j_heredoc_close = state j_heredoc_ticks
+  j_heredoc = ( [ "@" ] j_heredoc_ticks *( !( j_heredoc_close ) ANY ) j_heredoc_close ) as j_heredoc
 
   # ---- punctuation / macro operators ----
   j_paren_open = ( "(" ) as j_paren_open

@@ -25,7 +25,7 @@
   "artifacts": {
     "grammar": {
       "path": "crystal.parg",
-      "source_hash": "sha256:2a5b5c39614cf68da05de57763d8e8719d8fc439e42daf42da5ad7a89e943e77"
+      "source_hash": "sha256:ca871aede5f2c88f6c3abccd01335408ce1533d03367c9618a36fbbb0e67d594"
     },
     "semantics": {
       "path": "crystal.smls",
@@ -89,7 +89,11 @@
     "pygments_notice": true,
     "ported_by": "Ronald Tse",
     "ported_at": "2026-12-16",
-    "deviations": []
+    "deviations": [
+      "Up to 8 heredocs opened on one line are queued in PARG state slots and resolved FIFO; Rouge uses an unbounded @heredoc_queue.",
+      "Sigil-string delimiters are any non-word, non-space, non-} character: the four paired openers ({, [, (, <) keep their enumerated nesting rules, and all other delimiters use a state-slot capture (state slot shared per parse; sigils are not recognized inside interpolation regions in Rouge either).",
+      "Rouge's backtick-run regex backtracks the opener run on malformed input; Semalume captures the maximal run and requires the closer to match it verbatim."
+    ]
   },
   "license": [
     "MIT",

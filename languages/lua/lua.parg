@@ -2,8 +2,8 @@
 # Port of Rouge::Lexers::Lua (Rouge 5.1.0).
 # Stateful lexer states (function_name, gsub, regex/regex_sq/regex_dq,
 # regex_end, regex_group, string escapes) are modeled as recursive regions.
-# Long bracket comments/strings are expanded for delimiter levels 0..16
-# equals signs (Rouge matches the same run of '=' on the closer).
+# Long bracket comments/strings capture the '=' run in a PARG state slot and
+# match the same run on the closer (Rouge's \1 backreference).
 grammar Lua version "1.0.0" edition 2 {
   ws_char = ( %x09 / %x0A / %x0B / %x0C / %x0D / %x20 )
   digit = %x30-39
@@ -20,24 +20,12 @@ grammar Lua version "1.0.0" edition 2 {
   # ---- spacing / comments ----
   spacing = ( 1*( ws_char ) ) as lua_spacing
   comment_line = ( "--" *( !( %x0A ) ANY ) ) as lua_comment_line
-  comment_long_0 = ( "--" "[" "[" *( !( "]]" ) ANY ) "]]" ) as lua_comment_long
-  comment_long_1 = ( "--" "[" "=" "[" *( !( "]" "=" "]" ) ANY ) "]" "=" "]" ) as lua_comment_long
-  comment_long_2 = ( "--" "[" "==" "[" *( !( "]" "==" "]" ) ANY ) "]" "==" "]" ) as lua_comment_long
-  comment_long_3 = ( "--" "[" "===" "[" *( !( "]" "===" "]" ) ANY ) "]" "===" "]" ) as lua_comment_long
-  comment_long_4 = ( "--" "[" "====" "[" *( !( "]" "====" "]" ) ANY ) "]" "====" "]" ) as lua_comment_long
-  comment_long_5 = ( "--" "[" "=====" "[" *( !( "]" "=====" "]" ) ANY ) "]" "=====" "]" ) as lua_comment_long
-  comment_long_6 = ( "--" "[" "======" "[" *( !( "]" "======" "]" ) ANY ) "]" "======" "]" ) as lua_comment_long
-  comment_long_7 = ( "--" "[" "=======" "[" *( !( "]" "=======" "]" ) ANY ) "]" "=======" "]" ) as lua_comment_long
-  comment_long_8 = ( "--" "[" "========" "[" *( !( "]" "========" "]" ) ANY ) "]" "========" "]" ) as lua_comment_long
-  comment_long_9 = ( "--" "[" "=========" "[" *( !( "]" "=========" "]" ) ANY ) "]" "=========" "]" ) as lua_comment_long
-  comment_long_10 = ( "--" "[" "==========" "[" *( !( "]" "==========" "]" ) ANY ) "]" "==========" "]" ) as lua_comment_long
-  comment_long_11 = ( "--" "[" "===========" "[" *( !( "]" "===========" "]" ) ANY ) "]" "===========" "]" ) as lua_comment_long
-  comment_long_12 = ( "--" "[" "============" "[" *( !( "]" "============" "]" ) ANY ) "]" "============" "]" ) as lua_comment_long
-  comment_long_13 = ( "--" "[" "=============" "[" *( !( "]" "=============" "]" ) ANY ) "]" "=============" "]" ) as lua_comment_long
-  comment_long_14 = ( "--" "[" "==============" "[" *( !( "]" "==============" "]" ) ANY ) "]" "==============" "]" ) as lua_comment_long
-  comment_long_15 = ( "--" "[" "===============" "[" *( !( "]" "===============" "]" ) ANY ) "]" "===============" "]" ) as lua_comment_long
-  comment_long_16 = ( "--" "[" "================" "[" *( !( "]" "================" "]" ) ANY ) "]" "================" "]" ) as lua_comment_long
-  comment_long = ( comment_long_0 / comment_long_1 / comment_long_2 / comment_long_3 / comment_long_4 / comment_long_5 / comment_long_6 / comment_long_7 / comment_long_8 / comment_long_9 / comment_long_10 / comment_long_11 / comment_long_12 / comment_long_13 / comment_long_14 / comment_long_15 / comment_long_16 )
+  # Long brackets open with "[" eqs "[" and close with "]" eqs "]";
+  # the "=" run is held in state slot lua_long_eq (arbitrary length).
+  long_bracket_open = ( "[" ( set lua_long_eq = ( *( "=" ) ) ) "[" )
+  long_bracket_close = ( "]" state lua_long_eq "]" )
+  long_bracket_body = *( !( long_bracket_close ) ANY )
+  comment_long = ( "--" long_bracket_open long_bracket_body long_bracket_close ) as lua_comment_long
 
   # ---- numbers ----
   exp_part = ( ( "e" / "E" ) [ ( "+" / "-" ) ] 1*( digit ) )
@@ -46,25 +34,7 @@ grammar Lua version "1.0.0" edition 2 {
   hex_num = ( "0" ( "x" / "X" ) *( hex_digit ) ) as lua_hex
   integer_num = ( 1*( digit ) ) as lua_integer
 
-  # ---- long bracket strings (levels 0..16 equals) ----
-  string_long_0 = ( "[" "[" *( !( "]]" ) ANY ) "]]" ) as lua_long_string
-  string_long_1 = ( "[" "=" "[" *( !( "]" "=" "]" ) ANY ) "]" "=" "]" ) as lua_long_string
-  string_long_2 = ( "[" "==" "[" *( !( "]" "==" "]" ) ANY ) "]" "==" "]" ) as lua_long_string
-  string_long_3 = ( "[" "===" "[" *( !( "]" "===" "]" ) ANY ) "]" "===" "]" ) as lua_long_string
-  string_long_4 = ( "[" "====" "[" *( !( "]" "====" "]" ) ANY ) "]" "====" "]" ) as lua_long_string
-  string_long_5 = ( "[" "=====" "[" *( !( "]" "=====" "]" ) ANY ) "]" "=====" "]" ) as lua_long_string
-  string_long_6 = ( "[" "======" "[" *( !( "]" "======" "]" ) ANY ) "]" "======" "]" ) as lua_long_string
-  string_long_7 = ( "[" "=======" "[" *( !( "]" "=======" "]" ) ANY ) "]" "=======" "]" ) as lua_long_string
-  string_long_8 = ( "[" "========" "[" *( !( "]" "========" "]" ) ANY ) "]" "========" "]" ) as lua_long_string
-  string_long_9 = ( "[" "=========" "[" *( !( "]" "=========" "]" ) ANY ) "]" "=========" "]" ) as lua_long_string
-  string_long_10 = ( "[" "==========" "[" *( !( "]" "==========" "]" ) ANY ) "]" "==========" "]" ) as lua_long_string
-  string_long_11 = ( "[" "===========" "[" *( !( "]" "===========" "]" ) ANY ) "]" "===========" "]" ) as lua_long_string
-  string_long_12 = ( "[" "============" "[" *( !( "]" "============" "]" ) ANY ) "]" "============" "]" ) as lua_long_string
-  string_long_13 = ( "[" "=============" "[" *( !( "]" "=============" "]" ) ANY ) "]" "=============" "]" ) as lua_long_string
-  string_long_14 = ( "[" "==============" "[" *( !( "]" "==============" "]" ) ANY ) "]" "==============" "]" ) as lua_long_string
-  string_long_15 = ( "[" "===============" "[" *( !( "]" "===============" "]" ) ANY ) "]" "===============" "]" ) as lua_long_string
-  string_long_16 = ( "[" "================" "[" *( !( "]" "================" "]" ) ANY ) "]" "================" "]" ) as lua_long_string
-  long_string = ( string_long_0 / string_long_1 / string_long_2 / string_long_3 / string_long_4 / string_long_5 / string_long_6 / string_long_7 / string_long_8 / string_long_9 / string_long_10 / string_long_11 / string_long_12 / string_long_13 / string_long_14 / string_long_15 / string_long_16 )
+  long_string = ( long_bracket_open long_bracket_body long_bracket_close ) as lua_long_string
 
   # ---- operators and punctuation ----
   operator = ( "==" / "~=" / "<=" / ">=" / "..." / ".." / ( "=" / "+" / "-" / "*" / "/" / "%" / "^" / "<" / ">" / "#" ) ) as lua_operator

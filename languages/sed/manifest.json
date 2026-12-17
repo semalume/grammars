@@ -22,7 +22,7 @@
   "artifacts": {
     "grammar": {
       "path": "sed.parg",
-      "source_hash": "sha256:0ee4a56a988fb5e11f464836dd6dec7142a717d1c0f6837b004cb515fac9a6b8"
+      "source_hash": "sha256:d5ec29ff8da85c6d9037787c65d7f15f6125458c38d755468a70f98307ce6a4b"
     },
     "semantics": {
       "path": "sed.smls",
@@ -87,9 +87,8 @@
     "ported_by": "Ronald Tse",
     "ported_at": "2026-12-16",
     "deviations": [
-      "Rouge's flags-state w/W rule calls token() three times with no argument, emitting three copies of the whole match (Keyword, Text, Name) so its token stream does not reconstruct the input. Semalume models the syntactic parts once (keyword, whitespace, filename); inputs using flags-state w/W are excluded from the corpus and documented here.",
-      "Rouge's delegated Regex sub-lexer keeps its :brackets/:brackets_int state across delegated chunks; the port tokenizes each chunk from the regex root state, so an unterminated '[' at the end of one pattern does not carry over into a later delegated regex chunk.",
-      "Rouge's slash and alternate-delimiter address regexes cannot cross a newline and use lazy regex backtracking over (\\\\.|.) to locate the closing delimiter; the port's shared regex chunk parser accepts newline (as the delegate's Error token) and scans delimiters deterministically, so address patterns containing newlines or a backslash directly before the only closing delimiter can differ.",
+      "Rouge's flags-state w/W rule calls token() three times with no argument, emitting three copies of the whole match (Keyword, Text, Name) so its token stream does not reconstruct the input. Semalume models the syntactic parts once (keyword, whitespace, filename); inputs using flags-state w/W are excluded from the corpus.",
+      "Rouge's slash and alternate-delimiter address regexes cannot cross a newline and use lazy regex backtracking over (\\\\.|.) to locate the closing delimiter; the port's shared regex chunk parser accepts newline (as the delegate's Error token) and scans delimiters deterministically, so address patterns with embedded newlines differ.",
       "Rouge whitespace is emitted as Text; the port captures whitespace explicitly and classifies it as text to preserve theme styling parity."
     ]
   },

@@ -1,0 +1,11 @@
+{
+  "kind": "semalume.intentional-differences",
+  "schema_version": "1.0.0",
+  "language": "sed",
+  "differences": [
+    {
+      "case": "flags_write_multi_emit",
+      "reason": "Rouge's Sed :flags rule for w/W calls token() three times with the same matched slice (Keyword, Text, Name for identical bytes), so its output does not reconstruct the input. Semalume's stream is lossless and non-overlapping: it emits keyword, whitespace, and filename once."
+    }
+  ]
+}

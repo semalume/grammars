@@ -5,8 +5,10 @@
 # states plus two delegated sub-lexers (Regex and Replacement). The main
 # state stack never grows beyond [root] plus one transient state
 # (command/flags/text), so regions are modeled recursively here. Dynamic
-# delimiters are carried with PARG state slots (`set` / `state`). Every leaf
-# capture has a unique name and classification maps each to its canonical
+# delimiters are carried with PARG state slots (`set` / `state`); the Regex
+# sub-lexer's bracket state persists across delegated chunks via a state slot
+# (Rouge keeps the sub-lexer's state stack across delegate() calls). Every
+# leaf capture has a unique name and classification maps each to its canonical
 # semantic role.
 grammar Sed version "1.0.0" edition 2 {
   ws_char = ( %x09 / %x0A / %x0B / %x0C / %x0D / %x20 )
@@ -32,8 +34,20 @@ grammar Sed version "1.0.0" edition 2 {
 
   # ---- delegated Regex sub-lexer (state :root), tokenized inside a chunk ----
   # Chunk boundary is the main delimiter held in state slot `delim`; a
-  # backslash escapes the following character for chunk splitting.
-  rx_root_chunk = *( rx_root_unit )
+  # backslash escapes the following character for chunk splitting. Rouge's
+  # Regex sub-lexer instance keeps its :brackets / :brackets_int state stack
+  # across delegated chunks, so the bracket state is held in state slot
+  # `rx_state` ("root", "bracket" just after "[", "brackets_int" inside "[...") and
+  # re-entered at the start of every chunk.
+  rx_noop = ( &( ANY ) / !( ANY ) )
+  rx_guard_false = !( rx_noop )
+  # StateSwitch arms resolve to Named atoms, which the compiler only
+  # synthesizes for capture-free rules — so the switch arms are zero-width
+  # guards and the capture-bearing resume rules follow the guard.
+  rx_chunk_entry = ( switch rx_state { "bracket" -> rx_noop _ -> rx_guard_false } rx_resume_bracket / switch rx_state { "brackets_int" -> rx_noop _ -> rx_guard_false } rx_resume_brackets_int / rx_noop )
+  rx_resume_bracket = rx_bracket_caret ( set rx_state = "brackets_int" ) rx_bracket_content / &( state delim ) / ( set rx_state = "brackets_int" ) rx_bracket_content
+  rx_resume_brackets_int = rx_bracket_content
+  rx_root_chunk = rx_chunk_entry *( rx_root_unit )
   rx_root_unit = !( state delim ) ( rx_root_escape / rx_bracket_region / rx_root_operator / rx_root_punct / rx_root_regex / rx_root_newline )
 
   rx_root_escape_plain = ( "\\" !%x0A ANY ) as rx_root_escape_plain
@@ -48,11 +62,15 @@ grammar Sed version "1.0.0" edition 2 {
   rx_root_newline = ( %x0A ) as rx_root_newline
 
   # ---- delegated Regex sub-lexer (:brackets / :brackets_int) ----
-  rx_bracket_region = rx_bracket_open [ rx_bracket_caret ] rx_bracket_content
+  # After "[": Rouge's :brackets state first tests "^", else zero-width
+  # goto :brackets_int. When the chunk ends right after "[", the state
+  # must stay "bracket" for the next chunk to retry the caret test.
+  rx_bracket_region = rx_bracket_open ( set rx_state = "bracket" ) rx_bracket_after_open
+  rx_bracket_after_open = rx_bracket_caret ( set rx_state = "brackets_int" ) rx_bracket_content / &( state delim ) / ( set rx_state = "brackets_int" ) rx_bracket_content
   rx_bracket_open = ( "[" ) as rx_bracket_open
   rx_bracket_caret = !( state delim ) ( "^" ) as rx_bracket_caret
   rx_bracket_content = *( rx_bracket_item ) [ rx_bracket_close ]
-  rx_bracket_close = !( state delim ) ( "]" ) as rx_bracket_close
+  rx_bracket_close = !( state delim ) ( "]" ) as rx_bracket_close ( set rx_state = "root" )
 
   rx_bracket_item = !( state delim ) ( rx_bracket_range / rx_bracket_pair_nl / rx_bracket_pair_regex / rx_bracket_bs_alone / rx_bracket_regex / rx_bracket_newline )
   rx_bracket_range = ( !%x0A ANY !( state delim ) "-" !( state delim ) !%x0A ANY ) as rx_bracket_range
@@ -130,7 +148,8 @@ grammar Sed version "1.0.0" edition 2 {
 
   # ---- root document ----
   root_item = spacing / comment / semicolon / addr_number / addr_punct / addr_slash_regex / addr_alt_regex / command_region
-  document = ( set delim = "/" ) *( root_item )
+  keep_switches = ( &( ANY ) !( ANY ) rx_noop rx_guard_false )
+  document = ( set delim = "/" ) ( set rx_state = "root" ) *( root_item ) [ keep_switches ]
 
   entry main: document
 

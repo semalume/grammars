@@ -44,8 +44,8 @@ grammar Tcl version "1.0.0" edition 2 {
   tcl_string_open = ( %x22 ) as tcl_string_open
   tcl_string_close = ( %x22 ) as tcl_string_close
   tcl_string_text = ( 1*( !( %x5C / "[" / "$" / %x22 / "{" / "}" ) ANY ) ) as tcl_string_text
-  tcl_string_lbrace_tok = ( "{" ) as tcl_string_lbrace
-  tcl_string_rbrace_tok = ( "}" ) as tcl_string_rbrace
+  tcl_string_lbrace_tok = ( ( "{" ) as tcl_string_lbrace ) sb_inc
+  tcl_string_rbrace_tok = ( ( "}" ) as tcl_string_rbrace ) sb_dec
 
   # ---- interp primitive order ----
   tcl_interp_common = ( tcl_var_name / tcl_var_braced / tcl_dollar / tcl_escape_octal / tcl_escape_hex / tcl_escape_uni / tcl_escape_any )
@@ -70,6 +70,81 @@ grammar Tcl version "1.0.0" edition 2 {
   tcl_comment_region = *( tcl_comment_step ) [ tcl_comment_end ]
   tcl_comment = tcl_comment_hash tcl_comment_region
 
+  # ---- Rouge @brace_count emulation (string state, per-lexer counter) ----
+  # Rouge increments @brace_count on "{" inside a string and decrements on
+  # "}" (shared across strings for the lexer instance). The counter lives in
+  # state slot `str_brace_depth`, bounded to +/-32.
+  sb_cnt_m32 = ( set str_brace_depth = "-32" )
+  sb_cnt_m31 = ( set str_brace_depth = "-31" )
+  sb_cnt_m30 = ( set str_brace_depth = "-30" )
+  sb_cnt_m29 = ( set str_brace_depth = "-29" )
+  sb_cnt_m28 = ( set str_brace_depth = "-28" )
+  sb_cnt_m27 = ( set str_brace_depth = "-27" )
+  sb_cnt_m26 = ( set str_brace_depth = "-26" )
+  sb_cnt_m25 = ( set str_brace_depth = "-25" )
+  sb_cnt_m24 = ( set str_brace_depth = "-24" )
+  sb_cnt_m23 = ( set str_brace_depth = "-23" )
+  sb_cnt_m22 = ( set str_brace_depth = "-22" )
+  sb_cnt_m21 = ( set str_brace_depth = "-21" )
+  sb_cnt_m20 = ( set str_brace_depth = "-20" )
+  sb_cnt_m19 = ( set str_brace_depth = "-19" )
+  sb_cnt_m18 = ( set str_brace_depth = "-18" )
+  sb_cnt_m17 = ( set str_brace_depth = "-17" )
+  sb_cnt_m16 = ( set str_brace_depth = "-16" )
+  sb_cnt_m15 = ( set str_brace_depth = "-15" )
+  sb_cnt_m14 = ( set str_brace_depth = "-14" )
+  sb_cnt_m13 = ( set str_brace_depth = "-13" )
+  sb_cnt_m12 = ( set str_brace_depth = "-12" )
+  sb_cnt_m11 = ( set str_brace_depth = "-11" )
+  sb_cnt_m10 = ( set str_brace_depth = "-10" )
+  sb_cnt_m9 = ( set str_brace_depth = "-9" )
+  sb_cnt_m8 = ( set str_brace_depth = "-8" )
+  sb_cnt_m7 = ( set str_brace_depth = "-7" )
+  sb_cnt_m6 = ( set str_brace_depth = "-6" )
+  sb_cnt_m5 = ( set str_brace_depth = "-5" )
+  sb_cnt_m4 = ( set str_brace_depth = "-4" )
+  sb_cnt_m3 = ( set str_brace_depth = "-3" )
+  sb_cnt_m2 = ( set str_brace_depth = "-2" )
+  sb_cnt_m1 = ( set str_brace_depth = "-1" )
+  sb_cnt_z = ( set str_brace_depth = "0" )
+  sb_cnt_p1 = ( set str_brace_depth = "1" )
+  sb_cnt_p2 = ( set str_brace_depth = "2" )
+  sb_cnt_p3 = ( set str_brace_depth = "3" )
+  sb_cnt_p4 = ( set str_brace_depth = "4" )
+  sb_cnt_p5 = ( set str_brace_depth = "5" )
+  sb_cnt_p6 = ( set str_brace_depth = "6" )
+  sb_cnt_p7 = ( set str_brace_depth = "7" )
+  sb_cnt_p8 = ( set str_brace_depth = "8" )
+  sb_cnt_p9 = ( set str_brace_depth = "9" )
+  sb_cnt_p10 = ( set str_brace_depth = "10" )
+  sb_cnt_p11 = ( set str_brace_depth = "11" )
+  sb_cnt_p12 = ( set str_brace_depth = "12" )
+  sb_cnt_p13 = ( set str_brace_depth = "13" )
+  sb_cnt_p14 = ( set str_brace_depth = "14" )
+  sb_cnt_p15 = ( set str_brace_depth = "15" )
+  sb_cnt_p16 = ( set str_brace_depth = "16" )
+  sb_cnt_p17 = ( set str_brace_depth = "17" )
+  sb_cnt_p18 = ( set str_brace_depth = "18" )
+  sb_cnt_p19 = ( set str_brace_depth = "19" )
+  sb_cnt_p20 = ( set str_brace_depth = "20" )
+  sb_cnt_p21 = ( set str_brace_depth = "21" )
+  sb_cnt_p22 = ( set str_brace_depth = "22" )
+  sb_cnt_p23 = ( set str_brace_depth = "23" )
+  sb_cnt_p24 = ( set str_brace_depth = "24" )
+  sb_cnt_p25 = ( set str_brace_depth = "25" )
+  sb_cnt_p26 = ( set str_brace_depth = "26" )
+  sb_cnt_p27 = ( set str_brace_depth = "27" )
+  sb_cnt_p28 = ( set str_brace_depth = "28" )
+  sb_cnt_p29 = ( set str_brace_depth = "29" )
+  sb_cnt_p30 = ( set str_brace_depth = "30" )
+  sb_cnt_p31 = ( set str_brace_depth = "31" )
+  sb_cnt_p32 = ( set str_brace_depth = "32" )
+  sb_inc = switch str_brace_depth { "-32" -> sb_cnt_m31 "-31" -> sb_cnt_m30 "-30" -> sb_cnt_m29 "-29" -> sb_cnt_m28 "-28" -> sb_cnt_m27 "-27" -> sb_cnt_m26 "-26" -> sb_cnt_m25 "-25" -> sb_cnt_m24 "-24" -> sb_cnt_m23 "-23" -> sb_cnt_m22 "-22" -> sb_cnt_m21 "-21" -> sb_cnt_m20 "-20" -> sb_cnt_m19 "-19" -> sb_cnt_m18 "-18" -> sb_cnt_m17 "-17" -> sb_cnt_m16 "-16" -> sb_cnt_m15 "-15" -> sb_cnt_m14 "-14" -> sb_cnt_m13 "-13" -> sb_cnt_m12 "-12" -> sb_cnt_m11 "-11" -> sb_cnt_m10 "-10" -> sb_cnt_m9 "-9" -> sb_cnt_m8 "-8" -> sb_cnt_m7 "-7" -> sb_cnt_m6 "-6" -> sb_cnt_m5 "-5" -> sb_cnt_m4 "-4" -> sb_cnt_m3 "-3" -> sb_cnt_m2 "-2" -> sb_cnt_m1 "-1" -> sb_cnt_z "0" -> sb_cnt_p1 "1" -> sb_cnt_p2 "2" -> sb_cnt_p3 "3" -> sb_cnt_p4 "4" -> sb_cnt_p5 "5" -> sb_cnt_p6 "6" -> sb_cnt_p7 "7" -> sb_cnt_p8 "8" -> sb_cnt_p9 "9" -> sb_cnt_p10 "10" -> sb_cnt_p11 "11" -> sb_cnt_p12 "12" -> sb_cnt_p13 "13" -> sb_cnt_p14 "14" -> sb_cnt_p15 "15" -> sb_cnt_p16 "16" -> sb_cnt_p17 "17" -> sb_cnt_p18 "18" -> sb_cnt_p19 "19" -> sb_cnt_p20 "20" -> sb_cnt_p21 "21" -> sb_cnt_p22 "22" -> sb_cnt_p23 "23" -> sb_cnt_p24 "24" -> sb_cnt_p25 "25" -> sb_cnt_p26 "26" -> sb_cnt_p27 "27" -> sb_cnt_p28 "28" -> sb_cnt_p29 "29" -> sb_cnt_p30 "30" -> sb_cnt_p31 "31" -> sb_cnt_p32 _ -> sd_guard_any }
+  sb_dec = switch str_brace_depth { "-31" -> sb_cnt_m32 "-30" -> sb_cnt_m31 "-29" -> sb_cnt_m30 "-28" -> sb_cnt_m29 "-27" -> sb_cnt_m28 "-26" -> sb_cnt_m27 "-25" -> sb_cnt_m26 "-24" -> sb_cnt_m25 "-23" -> sb_cnt_m24 "-22" -> sb_cnt_m23 "-21" -> sb_cnt_m22 "-20" -> sb_cnt_m21 "-19" -> sb_cnt_m20 "-18" -> sb_cnt_m19 "-17" -> sb_cnt_m18 "-16" -> sb_cnt_m17 "-15" -> sb_cnt_m16 "-14" -> sb_cnt_m15 "-13" -> sb_cnt_m14 "-12" -> sb_cnt_m13 "-11" -> sb_cnt_m12 "-10" -> sb_cnt_m11 "-9" -> sb_cnt_m10 "-8" -> sb_cnt_m9 "-7" -> sb_cnt_m8 "-6" -> sb_cnt_m7 "-5" -> sb_cnt_m6 "-4" -> sb_cnt_m5 "-3" -> sb_cnt_m4 "-2" -> sb_cnt_m3 "-1" -> sb_cnt_m2 "0" -> sb_cnt_m1 "1" -> sb_cnt_z "2" -> sb_cnt_p1 "3" -> sb_cnt_p2 "4" -> sb_cnt_p3 "5" -> sb_cnt_p4 "6" -> sb_cnt_p5 "7" -> sb_cnt_p6 "8" -> sb_cnt_p7 "9" -> sb_cnt_p8 "10" -> sb_cnt_p9 "11" -> sb_cnt_p10 "12" -> sb_cnt_p11 "13" -> sb_cnt_p12 "14" -> sb_cnt_p13 "15" -> sb_cnt_p14 "16" -> sb_cnt_p15 "17" -> sb_cnt_p16 "18" -> sb_cnt_p17 "19" -> sb_cnt_p18 "20" -> sb_cnt_p19 "21" -> sb_cnt_p20 "22" -> sb_cnt_p21 "23" -> sb_cnt_p22 "24" -> sb_cnt_p23 "25" -> sb_cnt_p24 "26" -> sb_cnt_p25 "27" -> sb_cnt_p26 "28" -> sb_cnt_p27 "29" -> sb_cnt_p28 "30" -> sb_cnt_p29 "31" -> sb_cnt_p30 "32" -> sb_cnt_p31 _ -> sd_guard_any }
+  sd_guard_any = ( &( ANY ) / !( ANY ) )
+  sd_guard_false = !( sd_guard_any )
+  sb_nonzero = switch str_brace_depth { "0" -> sd_guard_false _ -> sd_guard_any }
+
   # ---- strings ----
   string_n = tcl_string_open tcl_string_n_body
   tcl_string_n_item = ( tcl_interp_n / tcl_string_text / tcl_string_lbrace_tok / tcl_string_rbrace_tok )
@@ -78,7 +153,8 @@ grammar Tcl version "1.0.0" edition 2 {
   tcl_string_b_block = tcl_string_lbrace_tok tcl_string_b_nested tcl_string_rbrace_tok
   tcl_string_b_nested_item = ( tcl_interp_b / tcl_string_text / tcl_string_b_block / tcl_string_lbrace_tok )
   tcl_string_b_nested = *( tcl_string_b_nested_item )
-  tcl_string_b_item = ( tcl_interp_b / tcl_string_text / tcl_string_b_block / tcl_string_lbrace_tok )
+  tcl_string_b_rbrace = ( sb_nonzero tcl_string_rbrace_tok )
+  tcl_string_b_item = ( tcl_interp_b / tcl_string_text / tcl_string_lbrace_tok / tcl_string_b_rbrace )
   tcl_string_b_body = *( tcl_string_b_item ) [ tcl_string_close ]
 
   # ---- brackets ----
@@ -136,7 +212,8 @@ grammar Tcl version "1.0.0" edition 2 {
   tcl_root_p_to_c = ( tcl_semicolon_tok tcl_root_c ) / ( tcl_newline_tok tcl_root_c )
   tcl_root_p = *( tcl_root_p_item ) [ tcl_root_p_to_c ]
 
-  document = tcl_root_c
+  keep_switches = ( &( ANY ) !( ANY ) sd_guard_any sd_guard_false sb_cnt_m32 sb_cnt_m31 sb_cnt_m30 sb_cnt_m29 sb_cnt_m28 sb_cnt_m27 sb_cnt_m26 sb_cnt_m25 sb_cnt_m24 sb_cnt_m23 sb_cnt_m22 sb_cnt_m21 sb_cnt_m20 sb_cnt_m19 sb_cnt_m18 sb_cnt_m17 sb_cnt_m16 sb_cnt_m15 sb_cnt_m14 sb_cnt_m13 sb_cnt_m12 sb_cnt_m11 sb_cnt_m10 sb_cnt_m9 sb_cnt_m8 sb_cnt_m7 sb_cnt_m6 sb_cnt_m5 sb_cnt_m4 sb_cnt_m3 sb_cnt_m2 sb_cnt_m1 sb_cnt_z sb_cnt_p1 sb_cnt_p2 sb_cnt_p3 sb_cnt_p4 sb_cnt_p5 sb_cnt_p6 sb_cnt_p7 sb_cnt_p8 sb_cnt_p9 sb_cnt_p10 sb_cnt_p11 sb_cnt_p12 sb_cnt_p13 sb_cnt_p14 sb_cnt_p15 sb_cnt_p16 sb_cnt_p17 sb_cnt_p18 sb_cnt_p19 sb_cnt_p20 sb_cnt_p21 sb_cnt_p22 sb_cnt_p23 sb_cnt_p24 sb_cnt_p25 sb_cnt_p26 sb_cnt_p27 sb_cnt_p28 sb_cnt_p29 sb_cnt_p30 sb_cnt_p31 sb_cnt_p32 )
+  document = ( set str_brace_depth = "0" ) tcl_root_c [ keep_switches ]
 
   entry main: document
   test main {

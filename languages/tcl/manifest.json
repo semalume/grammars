@@ -25,7 +25,7 @@
   "artifacts": {
     "grammar": {
       "path": "tcl.parg",
-      "source_hash": "sha256:4fb56b8dff273785630933908e20bce4cd178ec1d7739f0d88f53bcf9e7ce73d"
+      "source_hash": "sha256:60ac52de6cbf9d8149755f9bfad0eacd625ebbca259d10ae2719513d8073b57a"
     },
     "semantics": {
       "path": "tcl.smls",
@@ -90,9 +90,8 @@
     "ported_by": "Ronald Tse",
     "ported_at": "2026-12-16",
     "deviations": [
-      "Rouge's @brace_count is per-lexer instance state shared across all strings; Semalume models balanced brace nesting locally within each string, so strings that leave the counter unbalanced across later strings are not modeled identically.",
-      "Aborting '}' from a nested string or command inside params_in_paren/params_in_bracket is modeled by the params state's Error token instead of Rouge's direct pop-to-brace callback; deep stack-abort propagation through those params states is not modeled.",
-      "Rouge raises NoMethodError (nil -= 1) on '}' in a double-quoted string with no enclosing brace before any '{' has been seen in a string; Semalume tokenizes it as a string body character instead."
+      "Rouge's @brace_count is per-lexer-instance state shared across all strings; Semalume keeps the same shared counter in a PARG state slot bounded to -32..+32.",
+      "Rouge raises NoMethodError (nil -= 1) on '}' in a double-quoted string when no string has contained '{' yet; Semalume starts the counter at 0 and tokenizes the character as a string body character."
     ]
   },
   "license": [
