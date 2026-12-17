@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://semalume.org/schema/language-manifest-1.0.0.json",
+  "title": "Semalume language manifest",
+  "description": "LanguageModel: identity, selectors, entries, artifact references, capabilities, provenance and license for one Semalume language.",
+  "type": "object",
+  "required": [
+    "kind",
+    "schema_version",
+    "id",
+    "title",
+    "version",
+    "entries",
+    "artifacts",
+    "service_model",
+    "provenance",
+    "license"
+  ],
+  "properties": {
+    "kind": { "const": "semalume.language" },
+    "schema_version": { "const": "1.0.0" },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "description": "Stable lowercase language identifier; matches the artifact language field."
+    },
+    "title": { "type": "string", "minLength": 1 },
+    "description": { "type": "string" },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Language model version; breaking changes bump major."
+    },
+    "aliases": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "filenames": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true,
+      "description": "Filename globs as exposed by the upstream lexer metadata."
+    },
+    "mimetypes": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "detection": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "value"],
+        "properties": {
+          "kind": { "enum": ["shebang", "prefix", "magic"] },
+          "value": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      },
+      "description": "Optional deterministic detection hints. Never a substitute for explicit selection."
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "grammar_entry"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "grammar_entry": { "type": "string", "minLength": 1 },
+          "description": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "default_entry": { "type": "string", "minLength": 1 },
+    "artifacts": {
+      "type": "object",
+      "required": ["grammar", "semantics"],
+      "properties": {
+        "grammar": { "$ref": "#/$defs/sourceRef" },
+        "semantics": { "$ref": "#/$defs/sourceRef" }
+      },
+      "additionalProperties": false
+    },
+    "vocabulary_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "service_model": {
+      "type": "object",
+      "required": ["capabilities"],
+      "properties": {
+        "capabilities": {
+          "type": "object",
+          "required": ["highlighting"],
+          "additionalProperties": {
+            "type": "object",
+            "required": ["status"],
+            "properties": {
+              "status": { "enum": ["available", "deferred", "not-applicable"] },
+              "component": { "type": "string" },
+              "notes": { "type": "string" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "version"],
+            "properties": {
+              "name": { "type": "string" },
+              "version": { "type": "string" },
+              "capabilities": { "type": "array", "items": { "type": "string" } }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["upstream", "upstream_version", "upstream_class", "license"],
+      "properties": {
+        "upstream": { "type": "string", "minLength": 1 },
+        "upstream_version": { "type": "string", "minLength": 1 },
+        "upstream_checksum": { "type": "string" },
+        "upstream_class": { "type": "string", "minLength": 1 },
+        "upstream_file": { "type": "string" },
+        "license": {
+          "oneOf": [
+            { "type": "string" },
+            { "type": "array", "items": { "type": "string" } }
+          ]
+        },
+        "attribution": { "type": "string" },
+        "pygments_notice": { "type": "boolean" },
+        "ported_by": { "type": "string" },
+        "ported_at": { "type": "string" },
+        "deviations": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "license": {
+      "oneOf": [
+        { "type": "string" },
+        { "type": "array", "items": { "type": "string" } }
+      ]
+    },
+    "corpus": { "type": "string", "description": "Repository-relative path to the conformance corpus." },
+    "tags": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "sourceRef": {
+      "type": "object",
+      "required": ["path"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1, "description": "DSL source path relative to the language directory." },
+        "source_hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

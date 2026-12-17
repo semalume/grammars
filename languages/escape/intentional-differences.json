@@ -1,0 +1,42 @@
+{
+  "kind": "semalume.intentional-differences",
+  "schema_version": "1.0.0",
+  "language": "escape",
+  "differences": [
+    {
+      "case": "inline_escape",
+      "text": "<!",
+      "reason": "Rouge's Escape lexer consumes and drops the <! / !> delimiters (its token stream does not reconstruct the input). Semalume requires total byte coverage, so the delimiters are emitted as string.delimiter tokens; the escaped content still carries string.escape."
+    },
+    {
+      "case": "multiple_escapes",
+      "text": "<!",
+      "reason": "Rouge's Escape lexer consumes and drops the <! / !> delimiters; Semalume emits them as string.delimiter tokens for total byte coverage."
+    },
+    {
+      "case": "empty_escape",
+      "text": "<!!>",
+      "reason": "Rouge's Escape lexer emits no token at all for an empty <!!> section (delimiters and empty body dropped); Semalume emits the delimiters as string.delimiter tokens."
+    },
+    {
+      "case": "nested_start_in_escape",
+      "text": "<!",
+      "reason": "Rouge's Escape lexer consumes and drops the <! / !> delimiters; Semalume emits them as string.delimiter tokens. A nested <! inside the escaped region remains part of the Escape text, matching Rouge."
+    },
+    {
+      "case": "escape_multiline",
+      "text": "<!",
+      "reason": "Rouge's Escape lexer consumes and drops the <! / !> delimiters; Semalume emits them as string.delimiter tokens for total byte coverage."
+    },
+    {
+      "case": "recovery_unterminated",
+      "text": "<!",
+      "reason": "Rouge consumes and drops an unterminated start delimiter and emits the remaining text as Escape; Semalume emits the delimiter token explicitly and classifies the unterminated section as string.escape."
+    },
+    {
+      "case": "recovery_unterminated_nested_start",
+      "text": "<!",
+      "reason": "Rouge consumes and drops the unterminated start delimiter and emits the remaining text as Escape; Semalume emits the delimiter token explicitly."
+    }
+  ]
+}

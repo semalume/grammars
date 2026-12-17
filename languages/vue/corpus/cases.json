@@ -1,0 +1,79 @@
+[
+  {
+    "name": "sfc_basic",
+    "tags": [
+      "valid"
+    ],
+    "input": "<template>\n  <div class=\"box\" @click=\"inc\">{{ count }}</div>\n</template>\n<script>\nvar x = 1 + 2;\nif (x > 0) {\n  console.log(\"hi\");\n}\n</script>\n<style>\n.box { color: red; }\n</style>\n"
+  },
+  {
+    "name": "template_directives",
+    "tags": [
+      "valid"
+    ],
+    "input": "<template>\n  <!-- list -->\n  <ul id=\"list\" :class=\"{ active: on }\" #slot>\n    <li v-for=\"item in items\" :key=\"item.id\" @click.stop=\"pick(item)\">{{ item.name }} &amp; {{ count + 1 }}</li>\n  </ul>\n  <input :value=\"msg\" (event)=\"fn('x')\" [prop]=\"a\">\n  <span>{{ user.name }} {{ fn(\"hi\") }}</span>\n</template>\n"
+  },
+  {
+    "name": "script_and_style",
+    "tags": [
+      "valid"
+    ],
+    "input": "<script>\n// note\nvar x = 1 + 2;\nif (x > 0) {\n  console.log(\"hi\");\n}\nvar s = \"a\\\"b\\n\"; var t = 'c\\'d';\nvar n = 0xFF; var f = 1.5e2;\n</script>\n<style>\n/* note */\nbody { color: red; margin: 0; }\nh1, .cls, #id:hover { color: #ff00aa; margin: 1.5em 0 10px; }\na { color: red !important; width: 50%; background: url(foo.png); --x: 1; }\n</style>\n"
+  },
+  {
+    "name": "lang_ts_script",
+    "tags": [
+      "edge"
+    ],
+    "input": "<script setup lang=\"ts\">\nconst x: number = 1\n</script>\n"
+  },
+  {
+    "name": "lang_postcss_style",
+    "tags": [
+      "edge"
+    ],
+    "input": "<style lang='postcss'>\nbody { color: blue; }\n</style>\n"
+  },
+  {
+    "name": "lang_html_template",
+    "tags": [
+      "edge"
+    ],
+    "input": "<template lang=\"html\">\n  <div class=\"x\">{{ y }}</div>\n</template>\n"
+  },
+  {
+    "name": "spacing_edge",
+    "tags": [
+      "edge"
+    ],
+    "input": "<template lang = \"html\">\n  <p>a &amp; b</p>\n</template>\n<script lang=ts>\nplain text < here\n</script>\n<style>\n.a { content: \"x\"; }\n</style>\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "<template>\n  <p title=\"café\">héllo 😀 {{ café }}</p>\n</template>\n<script>\nvar s = \"café\";\n</script>\n<style>\nbody { font-family: \"café\"; }\n</style>\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "<template>\r\n  <div class=\"a\">hi</div>\r\n</template>\r\n<script>\r\nvar x = 1;\r\n</script>\r\n<style>\r\n.a { color: red; }\r\n</style>\r\n"
+  },
+  {
+    "name": "recovery_unclosed",
+    "tags": [
+      "recovery"
+    ],
+    "input": "<template>\n  <div class=\"oops\">hi\n"
+  }
+]

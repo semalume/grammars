@@ -1,0 +1,72 @@
+[
+  {
+    "name": "bindings",
+    "tags": ["valid"],
+    "input": "f = \\x -> x\ng :: Int -> Int\nf = forall a. a -> a\nf = letrec x = 1 in x\nf = case scrut of y -> y\nf = join j = 1\n"
+  },
+  {
+    "name": "rule_labels_and_comments",
+    "tags": ["valid", "edge"],
+    "input": "\"lbl\" = e\n-- line comment\nx -- trailing\n===== Section x =====\n2020-01-01 00:00:00.123 UTC\n=====only\n==========\n"
+  },
+  {
+    "name": "result_size",
+    "tags": ["valid", "edge"],
+    "input": "Result size of Foo\n{some stuff}\nResult size of Bar x\na{b}c{d}e\nResult size of Baz\nx\n"
+  },
+  {
+    "name": "rec_bindings",
+    "tags": ["valid"],
+    "input": "Rec { x }\nend Rec }\nRec{y}\nend   Rec   }\n"
+  },
+  {
+    "name": "annotations",
+    "tags": ["valid", "edge"],
+    "input": "[outer [inner] rest]\n[unclosed [nested\nf = [note [inner]] x\nf = [Char] [a] + [b]\n"
+  },
+  {
+    "name": "literals",
+    "tags": ["valid", "edge"],
+    "input": "f = 1.5## 12## 123# \"str\"# 'a'# __DEFAULT\nf = \"a b\"# \"x\" \"y\"#\n"
+  },
+  {
+    "name": "names",
+    "tags": ["valid", "edge"],
+    "input": "f = Foo.Bar baz qux(,)end (,) ghc-prim-0.5.3:x\nf = x@(y) A.B __X\n"
+  },
+  {
+    "name": "operators_punctuation",
+    "tags": ["valid", "edge"],
+    "input": "f = (a, b); {c} => d -> e :: F @ \\ x\nf = case x of y -> let z = 1 in z\nf = 1,2;3\n"
+  },
+  {
+    "name": "expression_errors",
+    "tags": ["valid", "edge"],
+    "input": "f =\t1\nx=1\nf = 1\n"
+  },
+  {
+    "name": "toplevel_text",
+    "tags": ["valid", "edge"],
+    "input": "  plain text line\nFoo\nx\n"
+  },
+  {
+    "name": "recovery_unterminated",
+    "tags": ["recovery"],
+    "input": "[unclosed [nested\nf = \"abc\nf = 'x#\nf = \"bad\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "f = 1\r\nx = Foo\r\n-- c\r\n===== x =====\r\n"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "f = \"café 😀\"# naïve\né中文😀\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  }
+]

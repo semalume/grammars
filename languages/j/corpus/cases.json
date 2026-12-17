@@ -1,0 +1,114 @@
+[
+  {
+    "name": "script",
+    "tags": [
+      "valid"
+    ],
+    "input": "NB. sample script\nx =: 1 + 2\nfoo =: 3 : 0\n  y + 1\n)\nfoo 5\n"
+  },
+  {
+    "name": "explicit_quote",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "3 : 'x + y'\n4 : 'a''b'\n13 : 'monad'\n"
+  },
+  {
+    "name": "noun_body",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "0 : 0\nline one\nline two\n)\nnext\n"
+  },
+  {
+    "name": "defines",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "verb define\n  y + 1\n)\nnoun define\ntext body\n)\nadverb define\n x\n)\nconjunction define\n z\n)\nmonad define\n w\n)\ndyad define\n v\n)\n"
+  },
+  {
+    "name": "primitives",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "( ) , ; & = =: < > + - * % $ | , # ^ ~ \" . : @ /  ! [ ] { } ` ? '\na. a: a.. a:: a...\ni. i: L. S: x. y: m n u v x y\n"
+  },
+  {
+    "name": "control_words",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "if. x do. y else. z end.\nfor_i. i. 10 do. i + 1 end.\ngoto_lbl. label_name.\nassert. break. case. catch. catchd. catcht. continue. elseif. fcase. return. select. throw. try. while. whilst.\nfoo. foo: foo.. foo...\n"
+  },
+  {
+    "name": "numbers_colon",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "1 12 123 12.3 12.. _ 1_2 _1: 1: 1:. 12: 12:. _1: _1:.\n"
+  },
+  {
+    "name": "strings",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "'abc' 'a''b' '''' 'x\nnext' 'unterminated\nafter\n"
+  },
+  {
+    "name": "notes",
+    "tags": [
+      "edge"
+    ],
+    "input": "Note hi\ncomment line one\ncomment line two\n)\nafter\nNote another\nmore\n)\n"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "edge"
+    ],
+    "input": "NB. single line comment\nx + 1 NB. trailing\nNB. only comment\n"
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "NB. café comment\n'naïve 😀 日本語'\nNote café\ncomment\n)\nx =: 1\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "NB. comment\r\nx =: 1 + 2\r\n3 : 0\r\n  y\r\n)\r\nafter\r\n"
+  },
+  {
+    "name": "recovery",
+    "tags": [
+      "recovery"
+    ],
+    "input": "3 : 'unterminated\nnext\n'also unterminated\n)\n@@@\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "edges",
+    "tags": [
+      "edge"
+    ],
+    "input": "a. a: a.. a...\nx=(1)\n3 :1: 'x'\nNote  =.\ntext\n)\n"
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "name": "script",
+    "tags": ["valid"],
+    "input": "#!/bin/bash\n# build script\nset -euo pipefail\nNAME=\"world\"\nexport PATH=\"$HOME/bin:$PATH\"\nif [ -f \"$NAME.txt\" ]; then\n  echo \"hello $NAME\"\n  cat --verbose -n file.txt | grep -q pattern\nelse\n  printf '%s\\n' 'single quoted'\nfi\n"
+  },
+  {
+    "name": "case_and_loops",
+    "tags": ["valid"],
+    "input": "for f in *.txt; do\n  case \"$f\" in\n    a) echo one ;;\n    b|c) echo two ;;\n    *) echo other ;;\n  esac\ndone\nwhile read -r line; do\n  echo \"$line\"\ndone < input.txt\n"
+  },
+  {
+    "name": "interpolation",
+    "tags": ["edge"],
+    "input": "echo $(date) `whoami` ${HOME:-/tmp} ${#ITEMS} $((1 + 2 * 3))\necho \"nested $(echo (x)) and \\\"escaped\\\" $var\"\necho ${x|y} ${a\"b\"} ${c$(d)} $# $@ $1 $*\necho \\\"root-escape\\\" $'ansi\\n\\t' 'raw $notvar'\n"
+  },
+  {
+    "name": "heredoc",
+    "tags": ["edge"],
+    "input": "cat <<EOF\nhello $USER\n  world\nEOF\necho after\ncat <<'END'\nliteral $x\nEND\ncat <<- `not-interp`\nbody\n-EOF-not\nEOF\n"
+  },
+  {
+    "name": "heredoc_quoted_bs",
+    "tags": ["edge"],
+    "input": "cat <<\\EOF\n$HOME and `cmd`\nEOF\ncat <<\"END\"\nvalue $NAME\nEND\n"
+  },
+  {
+    "name": "operators_and_errors",
+    "tags": ["edge"],
+    "input": "a=1 b=2 && echo $a || echo $b\n./script.sh --flag -o value; arr=(x y \"z\")\necho unclosed $\necho $#\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "#!/bin/sh\r\necho \"hi $name\"\r\nif [ -f x ]; then\r\n  echo ok\r\nfi\r\n"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "# café 😀 配置\necho \"héllo wörld\" 日本語\nVAR=café\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "recovery_unclosed",
+    "tags": ["recovery"],
+    "input": "echo \"unclosed $var\necho ${broken\necho $(\necho `backtick\ncat <<EOF\nbody without end\n"
+  },
+  {
+    "name": "recovery_heredoc_unclosed",
+    "tags": ["recovery"],
+    "input": "cat <<EOF\nline one\nline two\n"
+  }
+]

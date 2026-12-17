@@ -1,0 +1,67 @@
+[
+  {
+    "name": "basic_query",
+    "tags": ["valid"],
+    "input": "SELECT id, COUNT(*) FROM users WHERE name = 'O''Reilly' -- note\n  AND flag = TRUE;\nINSERT INTO \"orders\" VALUES (100, 'open');\n"
+  },
+  {
+    "name": "nested_comments",
+    "tags": ["valid"],
+    "input": "/* outer /* nested */ still outer */\nSELECT 1; /* trailing */\n"
+  },
+  {
+    "name": "strings_escapes",
+    "tags": ["valid"],
+    "input": "SELECT 'it\\'s', 'a''b', \"say \"\"hi\"\"\", `col``umn`, 'line\\nbreak';\n"
+  },
+  {
+    "name": "keyword_types",
+    "tags": ["valid"],
+    "input": "select ABORT absolute BIGINT numeric varchar Date TIME from t;\n"
+  },
+  {
+    "name": "operators_punctuation",
+    "tags": ["valid"],
+    "input": "SELECT a+b*c/d<e>=f~g!h@i#j%k&l|m?n^o-p FROM t WHERE x IN (1, 2, 3) AND y <> z;\n"
+  },
+  {
+    "name": "numbers_identifiers",
+    "tags": ["valid"],
+    "input": "SELECT 123, 123abc, foo_1, _under, SELECTX, select_ FROM t;\n"
+  },
+  {
+    "name": "unterminated_string",
+    "tags": ["edge"],
+    "input": "SELECT 'unterminated\nmore text"
+  },
+  {
+    "name": "unterminated_comment",
+    "tags": ["edge"],
+    "input": "/* outer /* nested still open"
+  },
+  {
+    "name": "backslash_newline",
+    "tags": ["edge"],
+    "input": "'a\\\nb' \"c\\\nd\" `e\\\nf`"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "-- café 😀\nSELECT 'élan' FROM t WHERE name = \"naïve\";\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "-- comment\r\nSELECT 1;\r\n/* block */\r\n"
+  },
+  {
+    "name": "malformed_recovery",
+    "tags": ["recovery"],
+    "input": "SELECT $bad, 'open\\\nFROM t; /* unclosed\n"
+  }
+]

@@ -1,0 +1,121 @@
+[
+  {
+    "name": "valid_demo",
+    "tags": [
+      "valid"
+    ],
+    "input": "// Cypher Mode for Rouge\nCREATE (john:Person {name: 'John'})\nMATCH (user)-[:friend]->(follower)\nWHERE user.name IN ['Joe', 'John', 'Sara', 'Maria', 'Steve'] AND follower.name =~ 'S.*'\nRETURN user.name, follower.name\n"
+  },
+  {
+    "name": "valid_match_return",
+    "tags": [
+      "valid"
+    ],
+    "input": "MATCH (n:Person {name: \"Alice\", age: 30})\nWHERE n.age > 30\nRETURN n.name, count(n) AS total\n"
+  },
+  {
+    "name": "edge_keywords_predicates",
+    "tags": [
+      "edge"
+    ],
+    "input": "MATCH (n)\nWHERE n.x STARTS WITH 'a' AND n.y ENDS WITH 'b' OR n.z CONTAINS 'c'\nRETURN DISTINCT n ORDER BY n.name DESC SKIP 1 LIMIT 5\n"
+  },
+  {
+    "name": "edge_numbers",
+    "tags": [
+      "edge"
+    ],
+    "input": "RETURN 0x1F, 0X1f, 0755, 08, 3.14, .5, 1., 1.e5, 1e3, 1E+3, 1.5e-3, 1..5, 1...5, -5\n"
+  },
+  {
+    "name": "edge_labels_properties",
+    "tags": [
+      "edge"
+    ],
+    "input": "MATCH (a:Person)-[r:KNOWS]->(b)\nRETURN a.name, b:123, 1:2, x:y, :Class, a.b.c:7\n"
+  },
+  {
+    "name": "edge_functions",
+    "tags": [
+      "edge"
+    ],
+    "input": "RETURN abs(-1), COUNT(n), upper('x'), toUpper('y'), e(), endnode, relationship(r), foo(1), 123 (\n"
+  },
+  {
+    "name": "edge_strings",
+    "tags": [
+      "edge"
+    ],
+    "input": "RETURN \"hello \\\"world\\\"\", 'it\\'s', `back tick`, \"a\\\\b\", \"\", ''\n"
+  },
+  {
+    "name": "edge_multiline_string",
+    "tags": [
+      "edge"
+    ],
+    "input": "RETURN \"line1\nline2\"\n"
+  },
+  {
+    "name": "edge_comments",
+    "tags": [
+      "edge"
+    ],
+    "input": "// single line comment\n/* block /* nested */ comment */\nMATCH (n) RETURN n /* inline */ // trailing\n"
+  },
+  {
+    "name": "edge_operators_symbols",
+    "tags": [
+      "edge"
+    ],
+    "input": "MATCH (n)-[r]->(m) WHERE n.x * 2 + 1 >= 3 AND n.y <> 4 OR n.z % 2 = 0 RETURN [n, m]; {a: 1}\n"
+  },
+  {
+    "name": "utf8",
+    "tags": [
+      "utf8"
+    ],
+    "input": "// café ☕\nMATCH (n:人) WHERE n.name = \"José 😀\" RETURN n\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "MATCH (n)\r\n// comment\r\nRETURN n.name\r\n"
+  },
+  {
+    "name": "recovery_unterminated_string",
+    "tags": [
+      "recovery"
+    ],
+    "input": "RETURN \"abc\nMATCH (n)\n"
+  },
+  {
+    "name": "recovery_unterminated_comment",
+    "tags": [
+      "recovery"
+    ],
+    "input": "MATCH (n) /* unclosed"
+  },
+  {
+    "name": "recovery_unmatched",
+    "tags": [
+      "recovery"
+    ],
+    "input": "MATCH (n) RETURN : @ ! # {n}\n"
+  },
+  {
+    "name": "recovery_unterminated_backtick",
+    "tags": [
+      "recovery"
+    ],
+    "input": "RETURN `abc"
+  },
+  {
+    "name": "edge_empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  }
+]

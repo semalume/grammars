@@ -1,0 +1,583 @@
+{
+  "kind": "semalume.vocabulary",
+  "schema_version": "1.0.0",
+  "version": "1.0.0",
+  "description": "Canonical semantic role and modifier vocabulary for Semalume classification sources, themes, and runtimes.",
+  "roles": [
+    {
+      "name": "text",
+      "parent": null,
+      "lsp_type": null,
+      "description": "Plain text with no stronger classification (default fallback)."
+    },
+    {
+      "name": "whitespace",
+      "parent": "text",
+      "lsp_type": null,
+      "description": "Whitespace and line breaks consumed as trivia."
+    },
+    {
+      "name": "invalid",
+      "parent": null,
+      "lsp_type": null,
+      "description": "Source text that is lexically or syntactically invalid."
+    },
+    {
+      "name": "unparsed",
+      "parent": null,
+      "lsp_type": null,
+      "description": "Source span not covered by the grammar; explicitly unparsed."
+    },
+    {
+      "name": "other",
+      "parent": null,
+      "lsp_type": null,
+      "description": "Content with no more specific role."
+    },
+    {
+      "name": "comment",
+      "parent": null,
+      "lsp_type": "comment",
+      "description": "Commentary in source."
+    },
+    {
+      "name": "comment.line",
+      "parent": "comment",
+      "lsp_type": null,
+      "description": "Single-line comment."
+    },
+    {
+      "name": "comment.block",
+      "parent": "comment",
+      "lsp_type": null,
+      "description": "Block or nested comment."
+    },
+    {
+      "name": "comment.documentation",
+      "parent": "comment",
+      "lsp_type": null,
+      "description": "Documentation comment."
+    },
+    {
+      "name": "comment.hashbang",
+      "parent": "comment",
+      "lsp_type": null,
+      "description": "Hashbang / shebang line."
+    },
+    {
+      "name": "comment.preprocessor",
+      "parent": "comment",
+      "lsp_type": null,
+      "description": "Preprocessor directive."
+    },
+    {
+      "name": "comment.preprocessor.file",
+      "parent": "comment",
+      "lsp_type": null,
+      "description": "Preprocessor file include."
+    },
+    {
+      "name": "comment.special",
+      "parent": "comment",
+      "lsp_type": null,
+      "description": "Special comment form."
+    },
+    {
+      "name": "keyword",
+      "parent": null,
+      "lsp_type": "keyword",
+      "description": "Language keyword."
+    },
+    {
+      "name": "keyword.control",
+      "parent": "keyword",
+      "lsp_type": null,
+      "description": "Control-flow keyword."
+    },
+    {
+      "name": "keyword.declaration",
+      "parent": "keyword",
+      "lsp_type": null,
+      "description": "Declaration keyword."
+    },
+    {
+      "name": "keyword.namespace",
+      "parent": "keyword",
+      "lsp_type": null,
+      "description": "Namespace/import keyword."
+    },
+    {
+      "name": "keyword.reserved",
+      "parent": "keyword",
+      "lsp_type": null,
+      "description": "Reserved word."
+    },
+    {
+      "name": "keyword.pseudo",
+      "parent": "keyword",
+      "lsp_type": null,
+      "description": "Pseudo-keyword."
+    },
+    {
+      "name": "keyword.type",
+      "parent": "keyword",
+      "lsp_type": "type",
+      "description": "Built-in type keyword."
+    },
+    {
+      "name": "keyword.constant",
+      "parent": "keyword",
+      "lsp_type": null,
+      "description": "Constant keyword (true, nil, null)."
+    },
+    {
+      "name": "keyword.variable",
+      "parent": "keyword",
+      "lsp_type": null,
+      "description": "Variable keyword (self, this)."
+    },
+    {
+      "name": "operator",
+      "parent": null,
+      "lsp_type": "operator",
+      "description": "Operator symbol."
+    },
+    {
+      "name": "operator.word",
+      "parent": "operator",
+      "lsp_type": null,
+      "description": "Word operator."
+    },
+    {
+      "name": "punctuation",
+      "parent": null,
+      "lsp_type": null,
+      "description": "Punctuation."
+    },
+    {
+      "name": "punctuation.indicator",
+      "parent": "punctuation",
+      "lsp_type": null,
+      "description": "Punctuation that indicates a construct."
+    },
+    {
+      "name": "punctuation.delimiter",
+      "parent": "punctuation",
+      "lsp_type": null,
+      "description": "Delimiter punctuation."
+    },
+    {
+      "name": "literal",
+      "parent": null,
+      "lsp_type": null,
+      "description": "Literal value with no stronger classification."
+    },
+    {
+      "name": "literal.date",
+      "parent": "literal",
+      "lsp_type": null,
+      "description": "Date or time literal."
+    },
+    {
+      "name": "string",
+      "parent": "literal",
+      "lsp_type": "string",
+      "description": "String literal."
+    },
+    {
+      "name": "string.quoted",
+      "parent": "string",
+      "lsp_type": null,
+      "description": "Quoted string literal."
+    },
+    {
+      "name": "string.quoted.single",
+      "parent": "string.quoted",
+      "lsp_type": null,
+      "description": "Single-quoted string."
+    },
+    {
+      "name": "string.quoted.double",
+      "parent": "string.quoted",
+      "lsp_type": null,
+      "description": "Double-quoted string."
+    },
+    {
+      "name": "string.quoted.backtick",
+      "parent": "string.quoted",
+      "lsp_type": null,
+      "description": "Backtick string or command substitution."
+    },
+    {
+      "name": "string.regexp",
+      "parent": "string",
+      "lsp_type": "regexp",
+      "description": "Regular-expression literal."
+    },
+    {
+      "name": "string.heredoc",
+      "parent": "string",
+      "lsp_type": null,
+      "description": "Heredoc literal."
+    },
+    {
+      "name": "string.symbol",
+      "parent": "string",
+      "lsp_type": null,
+      "description": "Symbol or atom literal."
+    },
+    {
+      "name": "string.char",
+      "parent": "string",
+      "lsp_type": null,
+      "description": "Character literal."
+    },
+    {
+      "name": "string.escape",
+      "parent": "string",
+      "lsp_type": null,
+      "description": "Escape sequence."
+    },
+    {
+      "name": "string.interpolation",
+      "parent": "string",
+      "lsp_type": null,
+      "description": "Interpolation delimiter or expression."
+    },
+    {
+      "name": "string.affix",
+      "parent": "string",
+      "lsp_type": null,
+      "description": "String affix (prefix/suffix)."
+    },
+    {
+      "name": "string.delimiter",
+      "parent": "string",
+      "lsp_type": null,
+      "description": "String delimiter."
+    },
+    {
+      "name": "string.documentation",
+      "parent": "string",
+      "lsp_type": null,
+      "description": "Documentation string."
+    },
+    {
+      "name": "string.other",
+      "parent": "string",
+      "lsp_type": null,
+      "description": "Other string form."
+    },
+    {
+      "name": "number",
+      "parent": "literal",
+      "lsp_type": "number",
+      "description": "Numeric literal."
+    },
+    {
+      "name": "number.integer",
+      "parent": "number",
+      "lsp_type": null,
+      "description": "Integer literal."
+    },
+    {
+      "name": "number.integer.long",
+      "parent": "number.integer",
+      "lsp_type": null,
+      "description": "Long integer literal."
+    },
+    {
+      "name": "number.float",
+      "parent": "number",
+      "lsp_type": null,
+      "description": "Floating-point literal."
+    },
+    {
+      "name": "number.hex",
+      "parent": "number",
+      "lsp_type": null,
+      "description": "Hexadecimal literal."
+    },
+    {
+      "name": "number.octal",
+      "parent": "number",
+      "lsp_type": null,
+      "description": "Octal literal."
+    },
+    {
+      "name": "number.binary",
+      "parent": "number",
+      "lsp_type": null,
+      "description": "Binary literal."
+    },
+    {
+      "name": "number.other",
+      "parent": "number",
+      "lsp_type": null,
+      "description": "Other numeric literal."
+    },
+    {
+      "name": "entity",
+      "parent": null,
+      "lsp_type": null,
+      "description": "Named entity."
+    },
+    {
+      "name": "entity.name",
+      "parent": "entity",
+      "lsp_type": null,
+      "description": "Identifier or name."
+    },
+    {
+      "name": "entity.name.function",
+      "parent": "entity.name",
+      "lsp_type": "function",
+      "description": "Function name."
+    },
+    {
+      "name": "entity.name.function.magic",
+      "parent": "entity.name.function",
+      "lsp_type": null,
+      "description": "Magic function name."
+    },
+    {
+      "name": "entity.name.class",
+      "parent": "entity.name",
+      "lsp_type": "class",
+      "description": "Class name."
+    },
+    {
+      "name": "entity.name.namespace",
+      "parent": "entity.name",
+      "lsp_type": "namespace",
+      "description": "Namespace or module name."
+    },
+    {
+      "name": "entity.name.type",
+      "parent": "entity.name",
+      "lsp_type": "type",
+      "description": "Type name."
+    },
+    {
+      "name": "entity.name.tag",
+      "parent": "entity.name",
+      "lsp_type": null,
+      "description": "Markup tag name."
+    },
+    {
+      "name": "entity.name.attribute",
+      "parent": "entity.name",
+      "lsp_type": null,
+      "description": "Attribute name."
+    },
+    {
+      "name": "entity.name.label",
+      "parent": "entity.name",
+      "lsp_type": null,
+      "description": "Label name."
+    },
+    {
+      "name": "entity.name.constant",
+      "parent": "entity.name",
+      "lsp_type": null,
+      "description": "Constant name."
+    },
+    {
+      "name": "entity.name.builtin",
+      "parent": "entity.name",
+      "lsp_type": null,
+      "description": "Built-in name."
+    },
+    {
+      "name": "entity.name.builtin.pseudo",
+      "parent": "entity.name.builtin",
+      "lsp_type": null,
+      "description": "Built-in pseudo name."
+    },
+    {
+      "name": "entity.name.decorator",
+      "parent": "entity.name",
+      "lsp_type": "decorator",
+      "description": "Decorator or annotation name."
+    },
+    {
+      "name": "entity.name.exception",
+      "parent": "entity.name",
+      "lsp_type": null,
+      "description": "Exception or error class name."
+    },
+    {
+      "name": "entity.name.entity",
+      "parent": "entity.name",
+      "lsp_type": null,
+      "description": "Entity reference (markup)."
+    },
+    {
+      "name": "entity.name.property",
+      "parent": "entity.name",
+      "lsp_type": "property",
+      "description": "Property name."
+    },
+    {
+      "name": "entity.name.variable",
+      "parent": "entity.name",
+      "lsp_type": "variable",
+      "description": "Variable name."
+    },
+    {
+      "name": "entity.name.variable.global",
+      "parent": "entity.name.variable",
+      "lsp_type": null,
+      "description": "Global variable name."
+    },
+    {
+      "name": "entity.name.variable.instance",
+      "parent": "entity.name.variable",
+      "lsp_type": null,
+      "description": "Instance variable name."
+    },
+    {
+      "name": "entity.name.variable.class",
+      "parent": "entity.name.variable",
+      "lsp_type": null,
+      "description": "Class variable name."
+    },
+    {
+      "name": "entity.name.variable.magic",
+      "parent": "entity.name.variable",
+      "lsp_type": null,
+      "description": "Magic variable name."
+    },
+    {
+      "name": "entity.name.other",
+      "parent": "entity.name",
+      "lsp_type": null,
+      "description": "Other name."
+    },
+    {
+      "name": "markup",
+      "parent": null,
+      "lsp_type": null,
+      "description": "Markup or diff text."
+    },
+    {
+      "name": "markup.heading",
+      "parent": "markup",
+      "lsp_type": null,
+      "description": "Markup heading."
+    },
+    {
+      "name": "markup.subheading",
+      "parent": "markup",
+      "lsp_type": null,
+      "description": "Markup subheading."
+    },
+    {
+      "name": "markup.emphasis",
+      "parent": "markup",
+      "lsp_type": null,
+      "description": "Emphasized markup text."
+    },
+    {
+      "name": "markup.emphasis.strong",
+      "parent": "markup.emphasis",
+      "lsp_type": null,
+      "description": "Strongly emphasized markup text."
+    },
+    {
+      "name": "markup.strong",
+      "parent": "markup",
+      "lsp_type": null,
+      "description": "Strong markup text."
+    },
+    {
+      "name": "markup.inserted",
+      "parent": "markup",
+      "lsp_type": null,
+      "description": "Inserted (diff) text."
+    },
+    {
+      "name": "markup.deleted",
+      "parent": "markup",
+      "lsp_type": null,
+      "description": "Deleted (diff) text."
+    },
+    {
+      "name": "markup.error",
+      "parent": "markup",
+      "lsp_type": null,
+      "description": "Error markup text."
+    },
+    {
+      "name": "markup.output",
+      "parent": "markup",
+      "lsp_type": null,
+      "description": "Program output."
+    },
+    {
+      "name": "markup.prompt",
+      "parent": "markup",
+      "lsp_type": null,
+      "description": "Program prompt."
+    },
+    {
+      "name": "markup.linenumber",
+      "parent": "markup",
+      "lsp_type": null,
+      "description": "Line number."
+    },
+    {
+      "name": "markup.traceback",
+      "parent": "markup",
+      "lsp_type": null,
+      "description": "Traceback text."
+    },
+    {
+      "name": "markup.link",
+      "parent": "markup",
+      "lsp_type": null,
+      "description": "Link or URL in markup."
+    },
+    {
+      "name": "markup.list",
+      "parent": "markup",
+      "lsp_type": null,
+      "description": "List marker in markup."
+    }
+  ],
+  "modifiers": [
+    {
+      "name": "declaration"
+    },
+    {
+      "name": "definition"
+    },
+    {
+      "name": "readonly"
+    },
+    {
+      "name": "static"
+    },
+    {
+      "name": "deprecated"
+    },
+    {
+      "name": "abstract"
+    },
+    {
+      "name": "async"
+    },
+    {
+      "name": "modification"
+    },
+    {
+      "name": "documentation"
+    },
+    {
+      "name": "defaultLibrary"
+    },
+    {
+      "name": "recovered"
+    }
+  ]
+}

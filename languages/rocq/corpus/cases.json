@@ -1,0 +1,134 @@
+[
+  {
+    "name": "theory_and_proof",
+    "tags": [
+      "valid"
+    ],
+    "input": "From Coq Require Import List.\nLemma add_comm : forall a b, a + b = b + a.\nProof.\n  intros a b; rewrite Nat.add_comm; reflexivity.\nQed.\n"
+  },
+  {
+    "name": "definitions_operators",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "Definition x := 1.\nFixpoint f (n : nat) : nat := match n with O => 0 | S k => k end.\nTheorem t : P -> P /\\ P \\/ P.\nA := B. A :: B. A :> B. A => B. A ; B. A <- B. A ~ B. A -> B.\n"
+  },
+  {
+    "name": "unicode_logic",
+    "tags": [
+      "valid",
+      "unicode"
+    ],
+    "input": "∀ x . x ∈ l ⇒ x ⊆ l ∧ x ≠ y ∨ ¬ (x ≡ y) → ⊤ ⊢ ⊨ ⊥ ∃ z, z.\nλ x . x.\n"
+  },
+  {
+    "name": "proof_script",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "Proof.\n  1: { auto. }\n  1,2: simple; auto. Qed.\nProof. all: auto. Qed. Proof. par: auto. Qed. Proof. !: auto. Qed.\nProof. --- ++ ** {} -+ *- auto. Qed.\nProof. [goal]: { auto. } Qed.\nProof. [ x ]: auto. Qed.\nProof. [x] auto. Qed.\n"
+  },
+  {
+    "name": "proof_nested",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "Proof. Proof. auto. Qed. Qed. Proof. Lemma foo : True. Qed. Next.\nProof. Qed . x. Proof. Qed.  \n"
+  },
+  {
+    "name": "module_setopts",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "Module Type X.\nModule X.\nSet Printing All.\nUnset Printing Notations.\nSet Universe Polymorphism.\nSet Printing.\nSet Foo All.\nSet Printing Foo.\nLocal Set Universe Polymorphism.\n"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "(* c1 (* c2 *) c3 *)\nx (* a *) .\n(* a (* b (* c *) d *) e *)\nA (* comment *) B.\n"
+  },
+  {
+    "name": "identifiers_dotted",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "Require Import Coq.Lists.List.\nx . y\nx. y\nx.y. z\nFoo.bar.\nFoo.bar baz.\na.b.c.\nA a1 a_1 a'1 _a _1 _' __ _.\n"
+  },
+  {
+    "name": "strings_chars",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "A \"str\" \"\" \"a\"\"b\" \"unclosed\nA '\\n' '\\123' '\\xAB' '\\xZZ' '\\q' 'ab' ''' ' .\n"
+  },
+  {
+    "name": "numbers",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "A 1 -2 -0 1_0 1__2 - 1 1.5 1.5e3 1.5e+3 1.5e-3 1e3 1E3 1.e3 1x5e3 -2 2e3 1.5e-2 1_0.5e2 1_0e2 1e2e3 1e 1x2e3 1..2e3.\n"
+  },
+  {
+    "name": "punctuation_operators",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "A { } [ ] ( ) ; , ` ? . ~ ! @ ^ | # % / & \\ < > = + * - : :: := => :> _ `{ *  -> /\\ \\/ <= >= <> ; ;; |=.\n"
+  },
+  {
+    "name": "keywords_constants",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "A If if IF iF Forall FORALL Type type Set set Prop prop coq Ltac Proof Qed exact reflexivity assumption apply rewrite destruct split intro intros unfold simpl try repeat first solve omega congruence.\n"
+  },
+  {
+    "name": "variables",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "A ?x ~y ? ~ x? ?1 ~_ a?.\n"
+  },
+  {
+    "name": "recovery_comment",
+    "tags": [
+      "recovery"
+    ],
+    "input": "(* unclosed comment with (* nested *) text\n"
+  },
+  {
+    "name": "recovery_malformed",
+    "tags": [
+      "recovery"
+    ],
+    "input": "(*)\n\"unterminated string here\nProof. [x] auto. Qed.\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "valid",
+      "crlf"
+    ],
+    "input": "Lemma a : True.\r\nProof. auto. Qed.\r\n(* c *)\r\n"
+  },
+  {
+    "name": "whitespace_errors",
+    "tags": [
+      "edge"
+    ],
+    "input": "123 1.5 1_000 0x10 => -> /\\ <= >= <> ∀ !_@^|~#.%/\n{ } [ ] ( ) ; ,\n"
+  }
+]

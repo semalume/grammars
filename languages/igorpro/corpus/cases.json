@@ -1,0 +1,15 @@
+[
+  { "name": "program", "tags": ["valid"], "input": "// Simple Igor Pro program\nFunction MyFunc(a, b)\n  variable a, b\n  variable result = a + b\n  String msg = \"sum = \"\n  Make /wave=w result\n  return result\nEnd\n\n#pragma rtGlobals=3\n#include \"IgorPro\"\n\nFunction/S GetName()\n  return \"x\"\nEnd\n" },
+  { "name": "variables_and_assignments", "tags": ["valid"], "input": "Variable x = 5, y = 10\nString s = \"hello\\n\"\nvariable z = (x + y)\nvariable k = 0x1F\nvariable f = 1.5e3\nvariable n = 1_000\nvariable w = rest\nvariable q = 'single'\n" },
+  { "name": "operations_and_flags", "tags": ["valid"], "input": "Make /wave=w x\nDisplay /W=(0,0,100,100) /K=1 graph0\nIntegrate /W=w1 /D=d1 wave\nMake as output\nMake /T /wave = w2\n" },
+  { "name": "preprocessor_and_comments", "tags": ["edge"], "input": "// line comment\n/// @brief documentation tag\n//// @param x value\n// / @tag inline\n#define FOO 1\n#pragma rtGlobals=3\n#foo\n#\n" },
+  { "name": "keywords_and_builtins", "tags": ["valid"], "input": "if (x)\n  break\nelseif (y)\n  continue\nelse\n  return 0\nendif\nfor (i = 0; i < 10; i += 1)\n  Print sin(x), cos(x), abs(x)\nendfor\nSwitch (x)\ncase 1\n  Do\n  while (0)\n  Try\n  catch\n  EndTry\nendswitch\n" },
+  { "name": "strings_and_escapes", "tags": ["valid"], "input": "String a = \"plain\"\nString b = \"a\\n b\\t c\\\" d\\\\ e%sf\"\nString c = \"percent %s %1 %_ end\"\nString d = ''\nString e = 'single quoted'\n" },
+  { "name": "comments_edge", "tags": ["edge"], "input": "// / @tag\nnext\n//@tag\n//x/\n/@y\n/**/ @x\n" },
+  { "name": "crlf", "tags": ["crlf"], "input": "variable x = 5\r\nFunction foo(a, b)\r\n  // comment\r\n  Make /wave=w x\r\nEnd\r\n" },
+  { "name": "unicode", "tags": ["utf8"], "input": "// café 😀 naïve\nvariable héllo = \"wörld\"\nString s = \"日本語 %s\"\nFunction f(α)\n  return α\nEnd\n" },
+  { "name": "empty", "tags": ["edge"], "input": "" },
+  { "name": "recovery_unclosed_string", "tags": ["recovery"], "input": "variable x = \"unterminated\nString y = \"ok\"\n" },
+  { "name": "recovery_unclosed_states", "tags": ["recovery"], "input": "Function foo(a,\nvariable x = (\nMake /W=\nvariable y = 1\n" },
+  { "name": "recovery_trailing_backslash", "tags": ["recovery"], "input": "variable a = 1 \\\nconstant b \\   \nString c = 'abc\n" }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "name": "program",
+    "tags": ["valid"],
+    "input": "_method my_class.my_method(a, b)\n  _local x << 1\n  _if a _is _maybe\n    _return a.foo + b\n  _endif\n_endmethod\n"
+  },
+  {
+    "name": "keywords",
+    "tags": ["valid", "edge"],
+    "input": "_package _pragma _block _endblock _handling _default _protect _protection _endprotect _try _with _when _endtry _catch _endcatch _throw _lock _endlock _if _then _elif _else _endif _for _over _while _loop _finally _endloop _loopbody _continue _leave _return _class _local _constant _recursive _global _dynamic _import _private _iter _abstract _method _endmethod _proc _endproc _gather _scatter _allresults _optional _thisthread _self _clone _super _primitive _unset _true _false _maybe _is _isnt _not _and _or _xor _cf _andif _orif _div _mod\n"
+  },
+  {
+    "name": "keyword_edges",
+    "tags": ["edge"],
+    "input": "_isnt _is _orif _or _andif _and _loopbody _loop _endblockx _endblock _ENDIF _If 12_endif\n"
+  },
+  {
+    "name": "numbers",
+    "tags": ["valid", "edge"],
+    "input": "12 3.5 2r1010 1e5 1&2 12.e5 12. 12e 12& 12r 1.2.3 0r7 r1\n"
+  },
+  {
+    "name": "strings",
+    "tags": ["valid", "edge"],
+    "input": "\"double\" 'single' \"with 'quote'\" 'with \"quote\"' \"multi\nline\" \"unterminated\n x\n"
+  },
+  {
+    "name": "names_symbols",
+    "tags": ["valid", "edge"],
+    "input": "a.b |a.b| |a b| :sym :a.b @x @ x @x:y @  a:b a\\ b x? y! 12 @ @: []\n"
+  },
+  {
+    "name": "method_name",
+    "tags": ["valid", "edge"],
+    "input": "_method foo.bar\n_method foo\n_method  a.b.c _method x.y\n"
+  },
+  {
+    "name": "comments",
+    "tags": ["valid", "edge"],
+    "input": "## doc comment\n# line comment\n### three\n##\n#\nx ## tail \n"
+  },
+  {
+    "name": "operators_punct",
+    "tags": ["valid", "edge"],
+    "input": "[ ] { } ( ) . , ; $ << >> <<= ^<< - ~ + \\ / * % = & ^ < > != !x\n"
+  },
+  {
+    "name": "char_literals",
+    "tags": ["edge"],
+    "input": "%u0041 %u0041x %u12 %U00ab %ab.c %abc % x\n"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "# café comment\n\"café 😀\" _local x # naïve\né\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "## doc\r\n_method a.b\r\n_local x << 1 # tail\r\n\"s\"\r\n"
+  },
+  {
+    "name": "recovery",
+    "tags": ["recovery"],
+    "input": "\"unterminated\n_method\n x y \n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  }
+]

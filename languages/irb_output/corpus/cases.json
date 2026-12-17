@@ -1,0 +1,20 @@
+[
+  { "name": "basic_session", "tags": ["valid"], "input": "1 + 1\n=> 2\n" },
+  { "name": "output_then_arrow", "tags": ["valid"], "input": "foo\nbar\n=> nil\n" },
+  { "name": "inspect_result", "tags": ["valid"], "input": "=> #<Object:0x123>\n" },
+  { "name": "ruby_expr", "tags": ["valid"], "input": "=> x = [1, 2]; puts \"hi\"\n" },
+  { "name": "error_line", "tags": ["edge"], "input": "NameError: undefined local variable\n  from foo\n=> nil\n" },
+  { "name": "error_empty_line", "tags": ["edge"], "input": "NameError: x\n\nbar\n" },
+  { "name": "output_no_arrow", "tags": ["valid"], "input": "abc\n" },
+  { "name": "bare_newlines", "tags": ["edge"], "input": "\n\n" },
+  { "name": "arrow_mid_line", "tags": ["edge"], "input": "a => b\n" },
+  { "name": "arrow_only", "tags": ["edge"], "input": "=>\n" },
+  { "name": "error_no_prefix", "tags": ["edge"], "input": "Error: no prefix\n=> 1\n" },
+  { "name": "word_error", "tags": ["edge"], "input": "fooError: x\nRuntimeException: y\n" },
+  { "name": "nested_object", "tags": ["edge"], "input": "=> #<Foo:0x1 #<Bar:0x2>>\n" },
+  { "name": "heredoc_after_arrow", "tags": ["edge"], "input": "=> <<~EOS\n  hi\nEOS\n" },
+  { "name": "unicode", "tags": ["utf8"], "input": "=> \"café\" # 😀\n" },
+  { "name": "crlf", "tags": ["crlf"], "input": "1 + 1\r\n=> 2\r\n" },
+  { "name": "empty", "tags": ["edge"], "input": "" },
+  { "name": "recovery_error_eof", "tags": ["recovery"], "input": "NoMethodError: x" }
+]

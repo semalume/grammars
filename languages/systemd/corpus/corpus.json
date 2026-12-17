@@ -1,0 +1,213 @@
+{
+  "kind": "semalume.corpus",
+  "schema_version": "1.0.0",
+  "language": "systemd",
+  "artifacts": {
+    "grammar_checksum": "sha256:71c4d8f7f4d7b3695f5d77b841bfcf07816133feaad1785fce3cdcd0d1884b96",
+    "semantics_checksum": "sha256:632486ec11f7cacbdb75ccae5a98f227ee446602189e50c91fa1c82160956628"
+  },
+  "cases": [
+    {
+      "name": "unit",
+      "input": "[Unit]\nDescription=Hello world\nExecStart=/bin/echo one \\\ntwo \\\nthree\n# comment\n",
+      "tags": [
+        "valid"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "keyword"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 6,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 11,
+          "line": 2,
+          "modifiers": [],
+          "offset": 7,
+          "role": "entity.name.tag"
+        },
+        {
+          "column": 12,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 18,
+          "role": "punctuation"
+        },
+        {
+          "column": 13,
+          "length": 11,
+          "line": 2,
+          "modifiers": [],
+          "offset": 19,
+          "role": "text"
+        },
+        {
+          "column": 24,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 30,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 9,
+          "line": 3,
+          "modifiers": [],
+          "offset": 31,
+          "role": "entity.name.tag"
+        },
+        {
+          "column": 10,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 40,
+          "role": "punctuation"
+        },
+        {
+          "column": 11,
+          "length": 14,
+          "line": 3,
+          "modifiers": [],
+          "offset": 41,
+          "role": "text"
+        },
+        {
+          "column": 25,
+          "length": 2,
+          "line": 3,
+          "modifiers": [],
+          "offset": 55,
+          "role": "string.escape"
+        },
+        {
+          "column": 1,
+          "length": 4,
+          "line": 4,
+          "modifiers": [],
+          "offset": 57,
+          "role": "text"
+        },
+        {
+          "column": 5,
+          "length": 2,
+          "line": 4,
+          "modifiers": [],
+          "offset": 61,
+          "role": "string.escape"
+        },
+        {
+          "column": 1,
+          "length": 5,
+          "line": 5,
+          "modifiers": [],
+          "offset": 63,
+          "role": "text"
+        },
+        {
+          "column": 6,
+          "length": 1,
+          "line": 5,
+          "modifiers": [],
+          "offset": 68,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 9,
+          "line": 6,
+          "modifiers": [],
+          "offset": 69,
+          "role": "comment"
+        },
+        {
+          "column": 10,
+          "length": 1,
+          "line": 6,
+          "modifiers": [],
+          "offset": 78,
+          "role": "text"
+        }
+      ]
+    },
+    {
+      "name": "empty",
+      "input": "",
+      "tags": [
+        "edge"
+      ],
+      "tokens": []
+    },
+    {
+      "name": "unicode",
+      "input": "[Service]\nDescription=café 😀\n",
+      "tags": [
+        "utf8"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 9,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "keyword"
+        },
+        {
+          "column": 10,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 9,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 11,
+          "line": 2,
+          "modifiers": [],
+          "offset": 10,
+          "role": "entity.name.tag"
+        },
+        {
+          "column": 12,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 21,
+          "role": "punctuation"
+        },
+        {
+          "column": 13,
+          "length": 10,
+          "line": 2,
+          "modifiers": [],
+          "offset": 22,
+          "role": "text"
+        },
+        {
+          "column": 19,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 32,
+          "role": "text"
+        }
+      ]
+    }
+  ]
+}

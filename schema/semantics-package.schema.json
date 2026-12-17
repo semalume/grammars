@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://semalume.org/schema/semantics-package-1.0.0.json",
+  "title": "Semalume semantics package (.smls.json)",
+  "description": "Compiled semantics package built from a .smls DSL source (build output; never authored) and paired with a compiled PARG grammar package.",
+  "type": "object",
+  "required": [
+    "kind",
+    "schema_version",
+    "language",
+    "vocabulary_version",
+    "compiler",
+    "grammar",
+    "source",
+    "defaults",
+    "bindings",
+    "checksum"
+  ],
+  "properties": {
+    "kind": {
+      "const": "semalume.semantics"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "language": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "language_version": {
+      "type": "string"
+    },
+    "vocabulary_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "compiler": {
+      "type": "object",
+      "required": [
+        "name",
+        "version"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "grammar": {
+      "type": "object",
+      "required": [
+        "file",
+        "entry",
+        "checksum",
+        "source_hash"
+      ],
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "entry": {
+          "type": "string"
+        },
+        "checked_entries": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "checksum": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "source_hash": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "file",
+        "hash"
+      ],
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "hash": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "defaults": {
+      "type": "object",
+      "required": [
+        "role",
+        "whitespace_role",
+        "unparsed_role",
+        "invalid_role"
+      ],
+      "properties": {
+        "role": {
+          "type": "string"
+        },
+        "whitespace_role": {
+          "type": "string"
+        },
+        "unparsed_role": {
+          "type": "string"
+        },
+        "invalid_role": {
+          "type": "string"
+        },
+        "modifiers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "bindings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "selector",
+          "role"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "rule",
+              "path"
+            ]
+          },
+          "selector": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "modifiers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "language": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "embedded": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "selector",
+          "language",
+          "entry"
+        ],
+        "properties": {
+          "selector": {
+            "type": "string",
+            "minLength": 1
+          },
+          "selector_kind": {
+            "enum": [
+              "rule",
+              "path"
+            ]
+          },
+          "language": {
+            "type": "string",
+            "minLength": 1
+          },
+          "entry": {
+            "type": "string",
+            "minLength": 1
+          },
+          "max_depth": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "tests": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "checksum": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    }
+  },
+  "additionalProperties": false
+}

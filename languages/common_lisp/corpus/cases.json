@@ -1,0 +1,100 @@
+[
+  {
+    "name": "program",
+    "tags": [
+      "valid"
+    ],
+    "input": "(defun hello (name)\n  (format t \"Hello, ~A!~%\" name))\n(defun sum (xs)\n  (if (null xs) 0 (+ (car xs) (sum (cdr xs)))))\n"
+  },
+  {
+    "name": "symbols_and_keywords",
+    "tags": [
+      "edge"
+    ],
+    "input": "car defun if &rest &key declare string integer format setf let cond lambda :keyword 'sym `x ,@y ,z .\n"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "edge"
+    ],
+    "input": "; line comment\n#| nested #| block |# comment |#\n#1Y encoding comment\n#nil (a (b) c) d\n##nil (x) y\n"
+  },
+  {
+    "name": "strings",
+    "tags": [
+      "edge"
+    ],
+    "input": "\"hello \\\"world\\\"\\n\" \"multi\nline\" #p\"/tmp/x\" #P\"a\\\"b\"\n"
+  },
+  {
+    "name": "characters",
+    "tags": [
+      "edge"
+    ],
+    "input": "#\\a #\\Space #\\  #\\( #\\; #\\, #\\λ\n"
+  },
+  {
+    "name": "numbers",
+    "tags": [
+      "edge"
+    ],
+    "input": "0 123 -45 +6 3.14 -2.5e3 1d4 1.5d+3 1f4 1/2 +3/4 123. 123 \n"
+  },
+  {
+    "name": "hash_syntax",
+    "tags": [
+      "edge"
+    ],
+    "input": "#b101 #b-10/11 #o77 #o+1/7 #x1F #xFF/AB #c(1 2) #1a(1 2) #s(foo) #'car #:uninterned #2# #1= #. #+ #- #1*01 #16A(3)\n"
+  },
+  {
+    "name": "global_variables",
+    "tags": [
+      "edge"
+    ],
+    "input": "*global* *a*b* *x* *|a b|* *a*b **\n"
+  },
+  {
+    "name": "unbalanced_parens",
+    "tags": [
+      "edge"
+    ],
+    "input": "(a)))((b) (setf (car x) 'a)\n"
+  },
+  {
+    "name": "symbols_and_bars",
+    "tags": [
+      "edge"
+    ],
+    "input": "foo#bar x.y |a b| foo|bar|baz 'a'b '|a b| t nil true nilx\n"
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "unicode"
+    ],
+    "input": "café 😀 λ ; 日本語\n(defun café () 1)\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "(setf (car x) 'a)\r\n(a b)\r\n"
+  },
+  {
+    "name": "recovery",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\"unterminated\n(unclosed\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  }
+]

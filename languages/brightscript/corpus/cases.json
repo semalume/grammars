@@ -1,0 +1,62 @@
+[
+  {
+    "name": "program",
+    "tags": ["valid"],
+    "input": "sub Main()\n  x = 1 + 2.5\n  print \"Hello\"; x\n  if x > 0 and x < 10 then\n    y = roArray()\n  else\n    y = roAppInfo\n  end if\nend sub\n"
+  },
+  {
+    "name": "types_and_keywords",
+    "tags": ["valid", "edge"],
+    "input": "dim s as string\ndim i as integer\nv = true and false or not invalid\nt = type 12\nu = roBoolean + roAppInfo + ROAPPINFO + STRING + String\nc = class const public\ny = createobject \"x\"\nx = mod\nw = endifx + endif\n"
+  },
+  {
+    "name": "builtins_case",
+    "tags": ["valid", "edge"],
+    "input": "a = roArray\nb = ROARRAY\nc = roarray\nd = roArrayx\ne = String\nf = string\ng = STRINGI\nh = STR\ni = STRTOI\nj = roInvalid + roInt + rota\n"
+  },
+  {
+    "name": "operators_punct",
+    "tags": ["valid", "edge"],
+    "input": "a = b + c - d * e / f % g ^ h\np = (a, b, [1, 2]); q = {x: 1}\nr = a <> b >= c <= d > e < f\ns = a = b & c | d ~ e ! f ? g : h\n"
+  },
+  {
+    "name": "numbers_strings",
+    "tags": ["valid", "edge"],
+    "input": "a = 0\nb = 3.14\nc = .5\nd = 1.\ne = 12.5e10\nf = 12.5E-3\ng = 1l\nh = 1LU\ni = 1u\nj = \"hello \"\nk = \"a\"\"b\"\nl = \"tab\there\"\nm = \"abc\\\"def\"\n"
+  },
+  {
+    "name": "function_lookahead",
+    "tags": ["valid", "edge"],
+    "input": "foo (1)\nbar(2)\nbaz\nif (x)\nprint (y)\na.b(1)\nfoo\t(3)\nfoo\n(4)\n$fn(5)\n"
+  },
+  {
+    "name": "comments",
+    "tags": ["valid", "edge"],
+    "input": "' single quote comment\n'no space\nREM uppercase rem comment\nrem lower case\nRem mixed\nREMOVE all rest\nx = 1 ' trailing\ny = \"a ' b\" ' string not comment\n' final"
+  },
+  {
+    "name": "utf8",
+    "tags": ["utf8"],
+    "input": "' café 😀 日本語\nx = \"café 😀 日本語\"\ny = café\nz = 変数\ná = 1\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "sub Main()\r\n  x = 1\r\n  ' comment\r\n  print \"hi\"\r\nend sub\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "recovery_unterminated",
+    "tags": ["recovery"],
+    "input": "x = \"unterminated\nsub Foo()\n  ' comment\n  y = 2\n"
+  },
+  {
+    "name": "recovery_malformed",
+    "tags": ["recovery"],
+    "input": "x = \\\n@ = 1\n\"abc\\\n' still comment\n0x1G\n"
+  }
+]

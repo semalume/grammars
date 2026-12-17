@@ -1,0 +1,82 @@
+[
+  {
+    "name": "valid_query",
+    "tags": ["valid"],
+    "input": "sum by (job) (rate(http_requests_total{method=\"GET\",code=~\"2..\"}[5m]))\n"
+  },
+  {
+    "name": "valid_aggregations",
+    "tags": ["valid"],
+    "input": "avg_over_time(node_load1[1h]) unless on(instance) up == 0\n"
+  },
+  {
+    "name": "edge_operators_numbers",
+    "tags": ["edge"],
+    "input": "1.5 2 3s 4m 5h 6d 7w 8y -1.5 -2 + - * / % ^ == != = < > <= >= and or unless bool offset\n"
+  },
+  {
+    "name": "edge_label_lists",
+    "tags": ["edge"],
+    "input": "on(a,b) ignoring(c:d) without(e,f) by (g) group_left(x) group_right(y) count_values(\"v\", m) sum(m) min max avg stddev stdvar count bottomk topk\n"
+  },
+  {
+    "name": "edge_filters",
+    "tags": ["edge"],
+    "input": "metric{job=\"api\", instance=~\"host.*\", code!=\"500\", env!~\"dev\", other='x', raw=`y`}\n"
+  },
+  {
+    "name": "edge_strings",
+    "tags": ["edge"],
+    "input": "\"a\\nb\\t\\\"q\\\"\\\\c\" 'it\\'s' \"bad\\q\"\n"
+  },
+  {
+    "name": "edge_backtick_greedy",
+    "tags": ["edge"],
+    "input": "`a`b` + `c` and `unclosed\n"
+  },
+  {
+    "name": "edge_names_and_boundaries",
+    "tags": ["edge"],
+    "input": "foo-bar rate-limit android orx unless1 count_values counts sort_desc sort 1.5s boolé counté bool² count² fooⒶ bool🅐\n"
+  },
+  {
+    "name": "edge_metric_syntax",
+    "tags": ["edge"],
+    "input": "http_requests_total{job=\"x\"}[5m] offset 1w bool ignoring(instance)\n"
+  },
+  {
+    "name": "edge_filters_multiline",
+    "tags": ["edge"],
+    "input": "m{a=\"b\"\n}\n# trailing comment\n"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "# café 😀\nrate(http_requests_total{job=\"café\"}[5m])\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "# comment\r\nsum by (job) (\r\n  rate(http_requests_total{method=\"GET\"}[5m])\r\n)\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "recovery_unterminated_string",
+    "tags": ["recovery"],
+    "input": "metric{job=\"unterminated\n"
+  },
+  {
+    "name": "recovery_unterminated_label_list",
+    "tags": ["recovery"],
+    "input": "without(a, b\n"
+  },
+  {
+    "name": "recovery_stray_chars",
+    "tags": ["recovery"],
+    "input": "metric{job=} } @ $\n"
+  }
+]

@@ -1,0 +1,116 @@
+[
+  {
+    "name": "program",
+    "tags": [
+      "valid"
+    ],
+    "input": "component foo {\n  public function init(required string name) {\n    variables.name = name;\n    this.count = 0;\n  }\n  private function helper(n) {\n    if (n <= 0) { return false; }\n    return n + 1;\n  }\n}\n"
+  },
+  {
+    "name": "expressions",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "a = b + c - d * e / f % g;\nx = b does not contain c;\ny = greater than or equal to;\nz = less than or equal d;\np = eq q + eqv r + lte s + lt t + gt u + gte v;\nm = not a and b or c xor d eqv e imp f;\nn = A EQ B AND C OR D MOD E;\no = a == b != c <= d >= e < f > g && h || i;\nq = a++b; r = a++ b; s = a--b;\n"
+  },
+  {
+    "name": "ternary",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "a ? b : c;\na ?b : c;\na? b;\na?b;c?\nq ? r ? s : t : u;\nlabel: value;\na.b : c;\nfoo\n: bar;\n"
+  },
+  {
+    "name": "objects",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "x = { a: 1, b: 2 };\ny: 3;\nz = { a: 1 }; w = 2;\nv = {nested: {key: [1, 2]}, other: \"s\"};\np = [1, {q: 2}, (3, 4)];\na = {\n  b: 1,\n  c: 2\n};\n"
+  },
+  {
+    "name": "calls",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "foo.bar(1);\nfoo.(2);\nfoo . bar (3);\nif (x) { y = 1; }\nif(x) return y;\nIF(1) var x = 1;\nfoo\n(1);\ndefault(1); switch(2); continue(3);\n"
+  },
+  {
+    "name": "keywords_types",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "var x = 1;\ncomponent c;\nxml y;\nstring s = \"a\";\nany a; array b; boolean c; numeric d;\nif else for while do try catch throw return break switch in continue required default;\ntrue false null;\nthis application session client cookie super variables arguments cgi;\nthis.x = 1; this (x);\nthisx = falsey + nullz;\n"
+  },
+  {
+    "name": "import",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "import foo.bar.*;\nimport Foo_Bar.Baz**;\nimport  foo . bar ;\nimport (x) y;\nimport\n/*c*/ foo;\nimportx = 1;\n"
+  },
+  {
+    "name": "strings",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "x = \"a\\\"b\" + 'c\\'d';\ny = \"a\\\\\"; z = 'a\\\\';\nw = \"a\\q\" + 'b\\q';\nm = \"line1\nline2\";\nn = 'line1\nline2';\no = \"a\\\"\" + 'b\\'';\np = \"\"; q = '';\nr = \"a\\\\\\\\\\\"b\";\n"
+  },
+  {
+    "name": "numbers",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "a = 1.5f + 1.5d + 1.5e3 + 1.5E3;\nb = 1.5F + 1.5e3D + 1.5e+3;\nc = 0xFF + 0x1g + 0X1F;\nd = 42 + 0 + 007;\ne = .5 + 1. + 1e5;\nf = 1.5e3f + 1.5e3fd;\n"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "// line comment\nx = 1; // trailing\n/* block */ y = 2;\n/* multi\nline\ncomment */ z = 3;\na = 1 /* mid */ + 2;\n//no space\n/**/\n/* **/ w = 4;\n"
+  },
+  {
+    "name": "utf8",
+    "tags": [
+      "utf8"
+    ],
+    "input": "// café 😀\nvar s = \"café 😀 日本語\";\nx = café;\ny = 変数;\nz = 'combining é';\nthisé = 1;\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "var x = 1;\r\n// comment here\r\nif (x) {\r\n  y = \"a\r\nb\";\r\n}\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "recovery_unterminated",
+    "tags": [
+      "recovery"
+    ],
+    "input": "x = \"unterminated\ny = 'unterminated\nz = 1;\n/* unterminated\nw = 2;\n"
+  },
+  {
+    "name": "recovery_malformed",
+    "tags": [
+      "recovery"
+    ],
+    "input": "this: 1\na ? b :\n@ # ` ~\nx = \"abc\\\nnext\n"
+  }
+]

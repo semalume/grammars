@@ -1,0 +1,57 @@
+[
+  {
+    "name": "api_document",
+    "tags": ["valid"],
+    "input": "FORMAT: 1A\nHOST: http://example.com\n# My API\n## Users [/users]\n### Group Users\n+ Relation: users\n    + Attributes (object)\n    - Parameters\n\n+ Request (application/json)\n\n    { \"name\": \"x\" }\n\n+ Response 200 (application/json)\n\n    { \"ok\": true }\n"
+  },
+  {
+    "name": "metadata_edge",
+    "tags": ["edge"],
+    "input": "a:b:c\nKEY:\nvalue\n+foo: bar\n  KEY: val\n"
+  },
+  {
+    "name": "resource_headings",
+    "tags": ["edge"],
+    "input": "# Group Users  \n## Users [/users]\n### Group X\n# [a] [b]\n# Not [closing\n# Plain Heading\n"
+  },
+  {
+    "name": "request_relation_edge",
+    "tags": ["edge"],
+    "input": "* Relation: users\n- Relation: x\n    + Parameters\n    - Attributes (list)\n+ Request\n+ Response 2000\n+ Response (text/plain)\n"
+  },
+  {
+    "name": "markdown_body",
+    "tags": ["valid"],
+    "input": "# Title\n\nParagraph with **bold**, *em*, `code` and [link](http://x \"T\").\n\n- bullet item\n- name: value\n\n> quote\n\n```\ncode body\n```\n"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "FORMAT: 1A\n# Café 😀\n## 日本語 [/日本語]\n+ Relation: café\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "FORMAT: 1A\r\n# My API\r\n+ Response 200 (application/json)\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "recovery_unclosed_fence",
+    "tags": ["recovery"],
+    "input": "```\nline one\nline two\n"
+  },
+  {
+    "name": "recovery_unclosed_inline",
+    "tags": ["recovery"],
+    "input": "# Title\n\n`unclosed code\n\n[a](x\n"
+  },
+  {
+    "name": "recovery_malformed",
+    "tags": ["recovery"],
+    "input": "+ Response\n<a x=>\nKEY: \n"
+  }
+]

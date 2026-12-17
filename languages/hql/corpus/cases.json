@@ -1,0 +1,14 @@
+[
+  { "name": "keywords_query", "tags": ["valid"], "input": "SELECT id, \"quoted ${v}\" FROM users WHERE name = 'O''Reilly' -- note\n  AND flag = TRUE;\n" },
+  { "name": "create_table", "tags": ["valid"], "input": "CREATE TABLE t (x INTEGER, y VARCHAR(10), z MAP<STRING, INT>);\n" },
+  { "name": "hive_variables", "tags": ["edge"], "input": "SELECT ${a} FROM ${t} WHERE b = '${c}' AND d = \"x ${e} y\";\n" },
+  { "name": "strings_escapes", "tags": ["edge"], "input": "SELECT 'a\\'b', 'a\\\\b', \"x\\\"y\", \"a$b\", \"a\\nb\";\n" },
+  { "name": "double_quotes_pair", "tags": ["edge"], "input": "SELECT \"\" FROM t;\n" },
+  { "name": "comments_nested", "tags": ["edge"], "input": "/* outer /* nested */ still */ SELECT 42;\n// not a comment\n" },
+  { "name": "backticks", "tags": ["edge"], "input": "SELECT `a``b`, `c\\`d` FROM `t`;\n" },
+  { "name": "unicode", "tags": ["utf8"], "input": "-- café 😀\nSELECT 'café' AS \"naïve\" FROM t;\n" },
+  { "name": "crlf", "tags": ["crlf"], "input": "SELECT 1\r\nFROM t\r\n-- note\r\n" },
+  { "name": "empty", "tags": ["edge"], "input": "" },
+  { "name": "recovery_unclosed", "tags": ["recovery"], "input": "SELECT 'abc\n/* open ${x" },
+  { "name": "recovery_stray", "tags": ["recovery"], "input": "SELECT 'a\\\nb', \"c\\\nd\", `e\\" }
+]

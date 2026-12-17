@@ -1,0 +1,17 @@
+{
+  "kind": "semalume.intentional-differences",
+  "schema_version": "1.0.0",
+  "language": "gts",
+  "differences": [
+    {
+      "case": "embedded_script_style_rouge_crash",
+      "text": null,
+      "reason": "Rouge 5.1.0 Gts raises NoMethodError (nil.reset! / nil @javascript/@css) when template content contains <script> or <style> because the delegated Handlebars/HTML sublexer start procs are not run. The Semalume grammar models the HTML subset declaratively and highlights these elements without crashing; such inputs are therefore not part of the e2e corpus."
+    },
+    {
+      "case": "template_state_leak",
+      "text": null,
+      "reason": "Rouge's shared @handlebars instance carries its state across separate <template> blocks, so an unterminated mustache or comment in one block changes tokenization of later blocks. The Semalume grammar scopes Handlebars state to each template block; the two agree for well-formed template blocks."
+    }
+  ]
+}

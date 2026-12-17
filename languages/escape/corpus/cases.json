@@ -1,0 +1,62 @@
+[
+  {
+    "name": "plain_text",
+    "tags": ["valid"],
+    "input": "hello world\nsecond line\n"
+  },
+  {
+    "name": "plain_specials",
+    "tags": ["valid", "edge"],
+    "input": "a < b && c !> d\n"
+  },
+  {
+    "name": "plain_unicode",
+    "tags": ["utf8"],
+    "input": "café 😀 naïve\n"
+  },
+  {
+    "name": "plain_crlf",
+    "tags": ["crlf"],
+    "input": "line1\r\nline2\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "inline_escape",
+    "tags": ["edge", "recovery"],
+    "input": "hello <!world!> bye\n"
+  },
+  {
+    "name": "multiple_escapes",
+    "tags": ["edge", "recovery"],
+    "input": "a <!b!> c <!d!> e\n"
+  },
+  {
+    "name": "empty_escape",
+    "tags": ["edge", "recovery"],
+    "input": "<!!>\n"
+  },
+  {
+    "name": "nested_start_in_escape",
+    "tags": ["edge", "recovery"],
+    "input": "<!a <! b!> tail\n"
+  },
+  {
+    "name": "escape_multiline",
+    "tags": ["edge", "recovery"],
+    "input": "<!line1\nline2!> done\n"
+  },
+  {
+    "name": "recovery_unterminated",
+    "tags": ["recovery"],
+    "input": "before <!never closed"
+  },
+  {
+    "name": "recovery_unterminated_nested_start",
+    "tags": ["recovery"],
+    "input": "<!a <!b"
+  }
+]

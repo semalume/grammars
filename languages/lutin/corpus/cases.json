@@ -1,0 +1,98 @@
+[
+  {
+    "name": "node",
+    "tags": [
+      "valid"
+    ],
+    "input": "node main(x: int) returns (y: int);\nlet\n  y = x + 1; -- comment\n  z = if (x > 0) then 1 else 0;\ntel\n"
+  },
+  {
+    "name": "comments_literals",
+    "tags": [
+      "edge"
+    ],
+    "input": "/* block */ (* paren *)\nconst C = 1.5e3;\nconst S = \"hi\\n\";\nconst CH = 'a';\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "-- café 😀\nconst S = \"café\";\n"
+  },
+  {
+    "name": "lutin_node",
+    "tags": [
+      "valid"
+    ],
+    "input": "type t = int;\nexception E;\nnode main(x: int) returns (y: int)\n  weak strong\nlet\n  y = if x > 0 then x else pre x;\n  trap E in\n    assert x = 0;\n  do\n    run (x);\ntel\n"
+  },
+  {
+    "name": "lutin_keywords_operators",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "let in node extern system returns weak strong assert raise try catch trap do exist erun run type ref exception include false true\ndiv and xor mod or not nor if then else pre\nint real bool trace loop fby\n"
+  },
+  {
+    "name": "lutin_overridden_lustre_words",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "current function operator step tel var model package needs provides uses is body end merge\ncurrent_x function_x operatorStep\n"
+  },
+  {
+    "name": "lutin_literals",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "const C = 1.5e3;\nconst D = -12.3E-4;\nconst I = 42_000;\nvar S = \"hi\\n\\t\\x41\\101\\101\";\nvar CH = 'a';\nvar DOT = '.';\nvar Q = '?';\n"
+  },
+  {
+    "name": "lutin_numbers_vars",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "node n(a: int) returns (b: int);\nlet\n  b = ~a + ?a + 1_000 + 3.14e-2;\ntel\n"
+  },
+  {
+    "name": "lutin_comments_strings",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "-- line comment\n/* slash comment (* nested? *) */\n(* paren comment *)\nvar S = \"unterminated in recovery\";\n"
+  },
+  {
+    "name": "lutin_crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "node f(x: int) returns (y: int)\r\nlet\r\n  y = x + 1;\r\n-- comment\r\n  y = 2;\r\ntel\r\n"
+  },
+  {
+    "name": "lutin_recovery_unclosed",
+    "tags": [
+      "recovery"
+    ],
+    "input": "node broken(x: int\nlet\n  s = \"unterminated\n  /* unclosed comment\n  (* unclosed paren\n"
+  },
+  {
+    "name": "lutin_recovery_malformed",
+    "tags": [
+      "recovery"
+    ],
+    "input": "let ???\nvar = ;\nnode (\n  'x'\n  \"\\q\"\n"
+  }
+]

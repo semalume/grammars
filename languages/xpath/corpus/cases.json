@@ -1,0 +1,77 @@
+[
+  {
+    "name": "paths_operators",
+    "tags": ["valid"],
+    "input": "child::book/@id = 'bk1'\n/descendant::item[1] + 2.5 - .5\n"
+  },
+  {
+    "name": "numbers_floats",
+    "tags": ["valid", "edge"],
+    "input": "1 2.5 .5 3. 4e10 1E+5 .5e-3 1.5e2 1.2.3 1..2 0.5e3 1e 1e+\n"
+  },
+  {
+    "name": "strings_quotes",
+    "tags": ["valid", "edge"],
+    "input": "\"a\"\"b\" 'c''d' \"\"\"\" \"\"\" \"a\\\"b\" \"a\nb\"\n"
+  },
+  {
+    "name": "variables_functions",
+    "tags": ["valid"],
+    "input": "$var + $foo(1) or not(.) and foo#12 foo # 1 foo# 1\n"
+  },
+  {
+    "name": "type_constructs",
+    "tags": ["valid", "edge"],
+    "input": "instance of element(a, xs:string?) item()* treat as array(*) cast as xs:double? castable as node() as xs:int\n"
+  },
+  {
+    "name": "kindtests_pi",
+    "tags": ["valid"],
+    "input": "processing-instruction(\"x\") processing-instruction ( x ) comment() text() node() document-node(a) schema-element(a) schema-attribute(a)\n"
+  },
+  {
+    "name": "comments_nested",
+    "tags": ["valid", "edge"],
+    "input": "(: comment (: nested :) :) x\n"
+  },
+  {
+    "name": "axes_paths",
+    "tags": ["valid", "edge"],
+    "input": "ancestor-or-self::node() following-sibling::x following :: y a:* *:b a : * child :: x\n"
+  },
+  {
+    "name": "keywords_words",
+    "tags": ["valid"],
+    "input": "let $x := 1 for $x in (1,2) return $x satisfies some every if then else div mod idiv intersect except union to is eq ne lt le gt ge\n"
+  },
+  {
+    "name": "eqnames",
+    "tags": ["valid", "edge"],
+    "input": "Q{http://x}n:local Q{}a Q{x}a:b a:b:c a-b a.b _a textx() functionx(\n"
+  },
+  {
+    "name": "punctuation_operators",
+    "tags": ["edge"],
+    "input": "? * + [ ] { } ( ) , => := != <= >= << >> // || | - ->\n"
+  },
+  {
+    "name": "unicode_comment",
+    "tags": ["utf8"],
+    "input": "(: café 😀 :) x\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "child::a\r\n1 + 2\r\n"
+  },
+  {
+    "name": "errors_chars",
+    "tags": ["edge"],
+    "input": "~ ` # x!y 'é' 1#a @* @a @foo() element() item()\n"
+  },
+  {
+    "name": "recovery_unterminated",
+    "tags": ["recovery"],
+    "input": "(: unclosed comment\n\"unterminated\n"
+  }
+]

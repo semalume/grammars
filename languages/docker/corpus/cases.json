@@ -1,0 +1,79 @@
+[
+  {
+    "name": "dockerfile",
+    "tags": [
+      "valid"
+    ],
+    "input": "# build image\nFROM ubuntu:22.04 AS build\nCOPY . /src\nWORKDIR /src\nRUN apt-get update && apt-get install -y git \\\n    && make build\nENV PATH=/usr/local/bin:$PATH\nLABEL org.opencontainers.image.title=\"demo\"\nEXPOSE 8080\nENTRYPOINT [\"/entrypoint.sh\"]\n"
+  },
+  {
+    "name": "from_as_variants",
+    "tags": [
+      "edge"
+    ],
+    "input": "FROM ubuntu\nFROM  spaced  AS  img\nFROM a AS b AS c\nfrom lower as alias\nFROM-x\nFROMx y\nFROM\nONBUILD COPY . /src\nONBUILD RUN make\nONBUILD FROMX y\nONBUILD\n  FROM z\nENV- y\nENV_ y\nunknown text 123\n"
+  },
+  {
+    "name": "run_shell",
+    "tags": [
+      "valid"
+    ],
+    "input": "RUN echo hello\nRUN echo $HOME $? $1 $* $@\nRUN echo \"hi $HOME\"\nRUN echo 'single $HOME'\nRUN echo ${FOO:-bar} ${VAR}\nRUN echo $(date) $(echo nested)\nRUN echo `cmd`\nRUN echo $((1+2*3))\nRUN VAR=1 make all\nRUN ls -la | grep x > out # trailing\nRUN echo --flag -x -- foo\nRUN echo \"a\\\"b\" 'it''s'\nRUN ./script.sh foo-bar_baz.qux\n"
+  },
+  {
+    "name": "run_line_continuation",
+    "tags": [
+      "edge"
+    ],
+    "input": "RUN echo one \\\n    two \\\n    three\nRUN echo \"a \\\n b\"\nRUN if true; then echo yes; fi\n"
+  },
+  {
+    "name": "run_shell_constructs",
+    "tags": [
+      "edge"
+    ],
+    "input": "RUN case x in a) echo one ;; b) echo two ;; esac\nRUN for f in a b; do echo $f; done\nRUN echo 'a b' && ls -l\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "# crlf\r\nFROM a AS b\r\nRUN echo hello\r\nENV X=1\r\nRUN echo $HOME\r\n"
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "# café 😀\nFROM café:latest AS 日本語\nRUN echo \"café $HOME\"\nLABEL desc=\"日本語テキスト\"\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "recovery_unterminated",
+    "tags": [
+      "recovery"
+    ],
+    "input": "RUN echo \"unterminated\nRUN echo 'also\nONBUILD\n"
+  },
+  {
+    "name": "recovery_backslash",
+    "tags": [
+      "recovery"
+    ],
+    "input": "RUN echo \\"
+  },
+  {
+    "name": "whitespace_edges",
+    "tags": [
+      "edge"
+    ],
+    "input": "FROM \n AS x\nFROM a  \nAS b\nONBUILD\n\n RUN x\nRUN\nfoo\nRUN \n x\n  FROM indented\n"
+  }
+]

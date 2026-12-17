@@ -1,0 +1,62 @@
+[
+  {
+    "name": "program",
+    "tags": ["valid"],
+    "input": "// Datastudio job\n:start\nSELECT name, COUNT(*) FROM @dataset.table // query\ntotal = 1 + 2.5 - 3.14\nparam = %my_param%\nrow = fetch(x) lookup (y)\n/* block\n   comment */\n@entity.field\n'text %q%' \"double %x%\"\n"
+  },
+  {
+    "name": "literals_numbers",
+    "tags": ["valid", "edge"],
+    "input": "0 1 12 1. 1.5 .5 1.2.3 42abc 0x1f 007\nselect\tFROM\r\n"
+  },
+  {
+    "name": "strings_escapes",
+    "tags": ["valid", "edge"],
+    "input": "\"a\\\"b %x% c %\\% %a b%\" 'd\\'e' \"plain\" 'single' \"%a\\%b%\" '%c%'\n"
+  },
+  {
+    "name": "labels_entities",
+    "tags": ["valid", "edge"],
+    "input": ":start\n  :not_label\n:@ent\nfoo:bar :lbl2\n@ent @ent.sub @@x @1 @\n"
+  },
+  {
+    "name": "functions_keywords",
+    "tags": ["valid", "edge"],
+    "input": "select(1) foo(2) foo (3) foo\n(4) SELECT FROM_x @select(x) _select end-exec\nbegin end boolean UTF8 datetime_interval_precision\n"
+  },
+  {
+    "name": "comments",
+    "tags": ["valid", "edge"],
+    "input": "// line comment\n//\n/* block\nline */ x /*one*/ // trailing\n"
+  },
+  {
+    "name": "punctuation_set",
+    "tags": ["valid", "edge"],
+    "input": "a ~ ! ^ & * ( ) + = | [ ] { } : ; , . < > / ? -\n% %x%\n"
+  },
+  {
+    "name": "percent_vars_edges",
+    "tags": ["edge"],
+    "input": "%% %a% %a\\%b% %a\nb% %unterminated\n% %\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "// comment line\r\nSELECT a\r\n:start\r\nx = \"hi\" + 1.5 /* c */\r\n@ent %v%\r\n"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "name = \"café 😀 日本語\" // naïve\nSELECT é FROM t\n/* 😀 */ %перем%\n"
+  },
+  {
+    "name": "unterminated_string",
+    "tags": ["recovery"],
+    "input": "x = \"unterminated string\nstill string"
+  },
+  {
+    "name": "error_chars",
+    "tags": ["recovery"],
+    "input": "# $ \\ ` @\nfoo # bar\n"
+  }
+]

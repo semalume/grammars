@@ -1,0 +1,97 @@
+[
+  {
+    "name": "basic_session",
+    "tags": ["valid"],
+    "input": "irb(main):001:0> 1+1\n=> 2\n"
+  },
+  {
+    "name": "multi_prompt",
+    "tags": ["valid"],
+    "input": "irb(main):001:0> x = [1, 2]\n=> [1, 2]\nirb(main):002:0> x.sum\n=> 3\n"
+  },
+  {
+    "name": "pry_and_arrow_prompts",
+    "tags": ["valid"],
+    "input": "pry(main)> x = 1\n=> 1\n>> 1 + 2\n=> 3\n[1] pry(main)> exit\n"
+  },
+  {
+    "name": "prompt_strings",
+    "tags": ["valid"],
+    "input": "irb> puts \"hi\"\nhi\n=> nil\n"
+  },
+  {
+    "name": "output_multiple_lines",
+    "tags": ["valid"],
+    "input": "irb> puts \"a\"\na\nb\n=> nil\n"
+  },
+  {
+    "name": "error_session",
+    "tags": ["valid", "edge"],
+    "input": "irb(main):001:0> x\nNameError: undefined local variable or method `x'\n  from (irb):1\n"
+  },
+  {
+    "name": "error_with_blank_line",
+    "tags": ["edge"],
+    "input": "NameError: x\n\nbar\n"
+  },
+  {
+    "name": "object_inspect",
+    "tags": ["valid", "edge"],
+    "input": "irb> obj\n=> #<Object:0x123>\n"
+  },
+  {
+    "name": "arrow_object_same_line",
+    "tags": ["edge"],
+    "input": "=> #<Foo:0x1>\n"
+  },
+  {
+    "name": "comments_and_elisions",
+    "tags": ["edge"],
+    "input": "# a comment\nirb> x # inline\n  # indented\n...\n<...>\n  ...  \nirb> x\n"
+  },
+  {
+    "name": "blank_and_prompt_only",
+    "tags": ["edge"],
+    "input": "\nirb> \nirb>\n"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "irb> \"café 😀\"\n=> \"café 😀\"\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "irb> 1 + 1\r\n=> 2\r\n"
+  },
+  {
+    "name": "prompt_prefixes",
+    "tags": ["edge"],
+    "input": "foo irb> x\nirb>x\nirb(main):001:0* y\n"
+  },
+  {
+    "name": "regex_literals",
+    "tags": ["edge"],
+    "input": "irb> /abc/\n=> /abc/\n"
+  },
+  {
+    "name": "arrow_twice",
+    "tags": ["edge"],
+    "input": "irb> 1\n=> 1\n=> 2\n"
+  },
+  {
+    "name": "arrow_multiline_ruby",
+    "tags": ["edge"],
+    "input": "irb> [1,\n=> [1,\n2]\n"
+  },
+  {
+    "name": "plain_output_no_prompt",
+    "tags": ["edge"],
+    "input": "plain\noutput\nError: no prefix\n"
+  },
+  {
+    "name": "recovery_unterminated_string",
+    "tags": ["recovery"],
+    "input": "irb(main):001:0> \"unterminated\n"
+  }
+]

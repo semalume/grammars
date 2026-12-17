@@ -1,0 +1,212 @@
+[
+  {
+    "name": "program",
+    "tags": [
+      "valid"
+    ],
+    "input": "<?php echo \"Hello, $name!\\n\"; ?>\n"
+  },
+  {
+    "name": "function",
+    "tags": [
+      "valid"
+    ],
+    "input": "<?php function greet(int $x): string { return \"hi\"; }\n"
+  },
+  {
+    "name": "numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "<?php $a = 1; $b = 0x1F + 0o17 + 0b10 + 077 + 1_000 + 1.5e3 + .5;\n"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "<?php // line comment\n# hash comment\n/* block comment */\n/** doc comment */\n$v = 'single'; $b = `backtick`;\n"
+  },
+  {
+    "name": "class_decl",
+    "tags": [
+      "valid"
+    ],
+    "input": "<?php namespace App\\Core;\nuse Foo\\Bar;\nuse function Foo\\bar_baz;\nconst MY_CONST = 42;\nclass Widget extends Base implements Iface {\n    public readonly int $id = 1;\n    protected static ?string $name;\n    public function setName(string $n): void { $this->name = $n; }\n}\n"
+  },
+  {
+    "name": "objects_control",
+    "tags": [
+      "valid"
+    ],
+    "input": "<?php $x = new Foo(); $y = new class { public $a = 1; };\ntry { foo(); } catch (FooException | BarException $e) { throw $e; }\n"
+  },
+  {
+    "name": "heredoc",
+    "tags": [
+      "valid"
+    ],
+    "input": "<?php $x = <<<EOT\nline one\nEOT;\necho $x;\n"
+  },
+  {
+    "name": "heredoc_quoted",
+    "tags": [
+      "valid"
+    ],
+    "input": "<?php $y = <<<'RAW'\nno $interp\nRAW;\n"
+  },
+  {
+    "name": "enum_decl",
+    "tags": [
+      "valid"
+    ],
+    "input": "<?php enum Status: string { case Active; case Inactive; }\n"
+  },
+  {
+    "name": "control_expr",
+    "tags": [
+      "valid"
+    ],
+    "input": "<?php if ($a && $b || !$c) { echo $a <=> $b; } elseif ($x) { return; }\n"
+  },
+  {
+    "name": "interface_decl",
+    "tags": [
+      "valid"
+    ],
+    "input": "<?php interface I { public function m(int $x = 1, string ...$rest): ?int; }\n"
+  },
+  {
+    "name": "attribute",
+    "tags": [
+      "valid"
+    ],
+    "input": "<?php #[Attribute]\nfunction f() {}\n"
+  },
+  {
+    "name": "html_template",
+    "tags": [
+      "valid"
+    ],
+    "input": "<html><body><?php echo \"hi\"; ?></body></html>\n"
+  },
+  {
+    "name": "property_hooks",
+    "tags": [
+      "valid"
+    ],
+    "input": "<?php\nclass Demo {\n    public string $name {\n        get => $this->name;\n        set (string $value) { $this->name = $value; }\n    }\n}\n"
+  },
+  {
+    "name": "constants",
+    "tags": [
+      "valid"
+    ],
+    "input": "<?php echo TRUE; $x = Null; $y = false; $z = E_ALL; $w = PHP_EOL; $c = __DIR__;\n"
+  },
+  {
+    "name": "interpolation",
+    "tags": [
+      "valid"
+    ],
+    "input": "<?php $s = \"interp {$name} and ${foo} and {$obj->prop} and $arr[0]\";\n"
+  },
+  {
+    "name": "short_echo",
+    "tags": [
+      "valid"
+    ],
+    "input": "<?= $x ?>"
+  },
+  {
+    "name": "inline_guess",
+    "tags": [
+      "valid"
+    ],
+    "input": "echo 1;\n"
+  },
+  {
+    "name": "inline_guess_dollar",
+    "tags": [
+      "edge"
+    ],
+    "input": "hello $x <?php echo 1; ?>"
+  },
+  {
+    "name": "plain_text_guess",
+    "tags": [
+      "edge"
+    ],
+    "input": "<div>text</div>"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "whitespace_only",
+    "tags": [
+      "edge"
+    ],
+    "input": "  \n\t\n"
+  },
+  {
+    "name": "utf8",
+    "tags": [
+      "utf8"
+    ],
+    "input": "<?php // café 😀\n$s = \"héllo\"; function fóo(): void {}\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "<?php\r\necho \"hi\";\r\n?>\r\n"
+  },
+  {
+    "name": "recovery_unclosed_string",
+    "tags": [
+      "recovery"
+    ],
+    "input": "<?php $x = \"unterminated string"
+  },
+  {
+    "name": "recovery_unclosed_comment",
+    "tags": [
+      "recovery"
+    ],
+    "input": "<?php /* unterminated comment\n$y = 1;"
+  },
+  {
+    "name": "recovery_unclosed_heredoc",
+    "tags": [
+      "recovery"
+    ],
+    "input": "<?php $x = <<<EOT\nno terminator\n"
+  },
+  {
+    "name": "recovery_unclosed_body",
+    "tags": [
+      "recovery"
+    ],
+    "input": "<?php function f() { $x = 1;"
+  },
+  {
+    "name": "html_embedded",
+    "tags": [
+      "valid"
+    ],
+    "input": "<article class=\"card\">\n  <style>\n    .card { color: #333; }\n  </style>\n  <script>\n    var total = 1 + 2;\n    console.log(total);\n  </script>\n  <p>Hello</p>\n</article>\n<?php echo \"done\"; ?>\n"
+  },
+  {
+    "name": "embedded_malformed",
+    "tags": [
+      "recovery"
+    ],
+    "input": "<div class=\"broken>\n  <script>\n    var x = ;\n  </script>\n<?php echo \"after\"; ?>\n"
+  }
+]

@@ -1,0 +1,131 @@
+{
+  "kind": "semalume.benchmark-receipt",
+  "schema_version": "1.0.0",
+  "language": "json",
+  "input": {
+    "path": "grammars/benchmarks/json-large.json",
+    "bytes": 35417,
+    "sha256": "2a6c97898192382d559289d04ba95bbea60afa79c0303713fb029407a1756e4d"
+  },
+  "iterations": 25,
+  "warmup": 3,
+  "host": {
+    "platform": "arm64-darwin23",
+    "ruby": "4.0.7",
+    "rust": "rustc 1.98.0 (88d9e12ae 2026-08-18) (Homebrew)",
+    "node": "v24.14.0",
+    "python": "Python 3.10.5"
+  },
+  "results": {
+    "rust": {
+      "engine": "rust",
+      "iterations": 25,
+      "elapsed_ns": 1156435542,
+      "tokens": 10051,
+      "bytes": 35417,
+      "kind": "highlighter",
+      "per_iteration_us": 46257.42
+    },
+    "ruby-magnus": {
+      "engine": "ruby-magnus",
+      "kind": "highlighter",
+      "iterations": 25,
+      "elapsed_ns": 1621874000,
+      "tokens": 10051,
+      "bytes": 35417,
+      "per_iteration_us": 64874.96
+    },
+    "python-pyo3": {
+      "engine": "python-pyo3",
+      "kind": "highlighter",
+      "iterations": 25,
+      "elapsed_ns": 1552110249,
+      "tokens": 10051,
+      "bytes": 35417,
+      "per_iteration_us": 62084.41
+    },
+    "typescript-wasm": {
+      "engine": "typescript-wasm",
+      "kind": "highlighter",
+      "iterations": 25,
+      "elapsed_ns": 1471890208,
+      "tokens": 10051,
+      "bytes": 35417,
+      "per_iteration_us": 58875.61
+    },
+    "rouge": {
+      "engine": "rouge-5.1.0",
+      "kind": "lexer",
+      "iterations": 25,
+      "elapsed_ns": 439894000,
+      "tokens": 8443,
+      "bytes": 35417,
+      "per_iteration_us": 17595.76
+    },
+    "pygments": {
+      "engine": "pygments-2.20.0",
+      "kind": "lexer",
+      "iterations": 25,
+      "elapsed_ns": 115977916,
+      "tokens": 8395,
+      "bytes": 35417,
+      "per_iteration_us": 4639.12
+    },
+    "prism-ruby": {
+      "engine": "prism-ruby-2.3.0",
+      "kind": "parser",
+      "iterations": 25,
+      "elapsed_ns": 24983000,
+      "tokens": 0,
+      "bytes": 35417,
+      "errors": 0,
+      "per_iteration_us": 999.32
+    },
+    "prismjs": {
+      "engine": "prismjs-1.30.0",
+      "kind": "highlighter",
+      "iterations": 25,
+      "elapsed_ns": 88684208,
+      "tokens": 5581,
+      "bytes": 35417,
+      "per_iteration_us": 3547.37
+    },
+    "tree-sitter-json": {
+      "engine": "tree-sitter-json",
+      "iterations": 25,
+      "elapsed_ns": 49223959,
+      "tokens": 12741,
+      "bytes": 35417,
+      "kind": "parser",
+      "per_iteration_us": 1968.96
+    },
+    "lezer-json": {
+      "engine": "lezer-json",
+      "kind": "parser+highlight",
+      "iterations": 25,
+      "elapsed_ns": 112647083,
+      "tokens": 5581,
+      "bytes": 35417,
+      "treeLength": 35417,
+      "per_iteration_us": 4505.88
+    }
+  },
+  "skipped": {},
+  "ratios_vs_rust": {
+    "rust": 1.0,
+    "ruby-magnus": 1.4,
+    "python-pyo3": 1.34,
+    "typescript-wasm": 1.27,
+    "rouge": 0.38,
+    "pygments": 0.1,
+    "prism-ruby": 0.02,
+    "prismjs": 0.08,
+    "tree-sitter-json": 0.04,
+    "lezer-json": 0.1
+  },
+  "note": "In-process wall time per iteration on the same runner after warmup. Each engine's `kind` distinguishes highlighters, lexers, and parser-only baselines (tree-sitter, Lezer, Prism parse). Compare per_iteration_us within the same kind.",
+  "waiver_or_plan": {
+    "status": "documented",
+    "details": "Semalume's Rust engine is a generic PARG PEG artifact interpreter; on the JSON input its per-iteration time is recorded in ratios_vs_rust. Where it trails specialized native parsers (tree-sitter/Lezer) or hand-written lexers, the receipt records the measured ratio rather than claiming parity; planned work is compiled hot-path codegen (semalume-codegen) and zero-copy artifact loading, which are not yet enabled."
+  }
+}

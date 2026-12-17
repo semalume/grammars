@@ -1,0 +1,14 @@
+[
+  { "name": "basic", "tags": ["valid"], "input": "module Foo =\n  let x = \"value\"\n  test /^[a-z]+$/ = :string\n  (* comment *)\n" },
+  { "name": "reserved_and_idents", "tags": ["valid"], "input": "_ let del store value counter seq key label autoload incl excl transform test get put in after set clear insa insb print_string print_regexp print_endline print_tree lens_ctype lens_atype lens_ktype lens_vtype lens_format_atype regexp_match\nletx in' _x foo Foo FOO_1 x' x'y 123 1.5 _foo\n" },
+  { "name": "strings_escapes", "tags": ["edge"], "input": "\"abc\\n\"\n\"\\a\\b\\f\\n\\r\\t\\v\\\"\\'\\&\\\\\"\n\"\\^A\\^]\\^[\\^@\\^^\\^_\"\n\"\\^a\\o123\\o8\\x4g\\xAF\\123\\  \\q\"\n" },
+  { "name": "regexps", "tags": ["valid"], "input": "/ab\\/c/\n/a\\\\b\\x/\n/simple/\n//\n" },
+  { "name": "comments", "tags": ["edge"], "input": "(* plain *)\n(* a (* b *) c *)\n(*(*a*)*)\n" },
+  { "name": "colon_types", "tags": ["valid"], "input": ":string\n:a\n:\n::B\nA::B\n" },
+  { "name": "module_state", "tags": ["edge"], "input": "module  Foo.bar\nmodule\n  Bar\nmodule foo\nBaz\n" },
+  { "name": "operators_punct", "tags": ["edge"], "input": "a = b + c - d * e / f . g ? h | i\n[ ] ( ) { } : ;\n" },
+  { "name": "crlf", "tags": ["crlf"], "input": "let x = \"value\"\r\n(* comment *)\r\nmodule Foo\r\n" },
+  { "name": "unicode", "tags": ["utf8"], "input": "(* café 😀 *)\nlet x = \"café 😀\"\n" },
+  { "name": "recovery", "tags": ["recovery"], "input": "\"unterminated\n(* unterminated\n/abc\nmodule foo\n" },
+  { "name": "empty", "tags": ["edge"], "input": "" }
+]

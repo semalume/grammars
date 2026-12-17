@@ -1,0 +1,107 @@
+[
+  {
+    "name": "program",
+    "tags": [
+      "valid"
+    ],
+    "input": "program Demo;\n// entry point\nvar x : integer;\nvar y : real;\nbegin\n  x = (1 + 2) * 3;\n  y = 2.5 - 1.25 / 0.5;\n  while x > 0 do\n    writeln(x);\n    x = x - 1;\n  endwhile;\nend;\n"
+  },
+  {
+    "name": "comments_strings",
+    "tags": [
+      "valid"
+    ],
+    "input": "// line comment\n/* block comment\n   spanning lines */\na = \"double string\";\nb = 'single string';\nc = \"multi\nline\";\nd = 'multi\nline';\n"
+  },
+  {
+    "name": "types_and_dotted",
+    "tags": [
+      "edge"
+    ],
+    "input": "x : .foo.bar qux;\nfoo : bar.baz;\nfoo : .a .b;\na.b.c;\nfoo.bar(1);\nx : 123;\nx : .123 abc;\n"
+  },
+  {
+    "name": "keywords_case",
+    "tags": [
+      "utf8"
+    ],
+    "input": "IF x THEN\nЕСЛИ y ИНАЧЕ z\nКОНЕЦЕСЛИ endif EndIf\nключевое elseifx\n"
+  },
+  {
+    "name": "unicode_idents",
+    "tags": [
+      "utf8"
+    ],
+    "input": "if(x) é1 ж1 Ⅰ1 1é é(1)\nx : é\né : x\n\"café 😀\" 'naïve'\n// коммент\n"
+  },
+  {
+    "name": "numbers_edge",
+    "tags": [
+      "edge"
+    ],
+    "input": "1.2e3 0.5 .5 5. 1.23.45 12.34abc 12abc 1.23e 0 007 ٣1 1٣ 1́ 2\n"
+  },
+  {
+    "name": "functions_and_operators",
+    "tags": [
+      "valid"
+    ],
+    "input": "foo(x) !bar(1) _baz() if(1) IF(y)\na&b*c+d=e<f>g/h-i\n[a];(b);\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "// crlf comment\r\nvar x : integer;\r\nx = 1.5 + 2;\r\n\r\n/* block\r\ncomment */\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "whitespace",
+    "tags": [
+      "edge"
+    ],
+    "input": " \t\n\r\n\f\u000b  "
+  },
+  {
+    "name": "invalid_runs",
+    "tags": [
+      "recovery"
+    ],
+    "input": "12abc 12_3 $ # ? 1́2 x : \"unterminated\n"
+  },
+  {
+    "name": "recovery_unterminated_string",
+    "tags": [
+      "recovery"
+    ],
+    "input": "a = \"unterminated\nb = 'also\n"
+  },
+  {
+    "name": "recovery_unterminated_comment",
+    "tags": [
+      "recovery"
+    ],
+    "input": "a = 1;\n/* never closed\nb = 2;\n"
+  },
+  {
+    "name": "recovery_dotted_errors",
+    "tags": [
+      "recovery"
+    ],
+    "input": ":. _x\n:._y\nx: ..z\n.foo\n..bar\n"
+  },
+  {
+    "name": "strings_escapes_like_ruby",
+    "tags": [
+      "edge"
+    ],
+    "input": "\"a\\\"b\" 'a\\'b' \"\" '' \"a\"\"b\"\n"
+  }
+]

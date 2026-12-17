@@ -1,0 +1,62 @@
+[
+  {
+    "name": "biml_document",
+    "tags": ["valid"],
+    "input": "<#@ template debug=\"true\" hostspecific=\"true\" #>\n<Biml xmlns=\"http://schemas.varigence.com/Biml.xsd\">\n  <# var x = 1; #>\n  <#= x + 2 #>\n  <Package Name=\"P\" attr='S'>\n    <# foreach (var t in list) { #>\n      <Table Name=\"T\" />\n    <# } #>\n  </Package>\n</Biml>\n"
+  },
+  {
+    "name": "attribute_interpolation",
+    "tags": ["valid"],
+    "input": "<Biml><Package Name=\"P\" attr=\"x <#= y #> z\" sq='a <#= q #> b'/><# if (a > 0 && b != null) { #>text<# } #></Biml>"
+  },
+  {
+    "name": "csharp_expressions",
+    "tags": ["edge"],
+    "input": "<#= String.Format(\"{0}\", x) #>\n<# var s = @\"multi\nline\"; #>\n<# int n = 0x1F + 1.5e3; char c = 'x'; #>\n<# var bin = 0b1010; var v = 1_000; #>\n"
+  },
+  {
+    "name": "csharp_declarations",
+    "tags": ["edge"],
+    "input": "<# using System; #>\n<# namespace Demo.App { #>\n<# public class Foo { int a = 1; } #>\n<# if (x) { y(); } else { z(); } #>\n"
+  },
+  {
+    "name": "directive_attrs",
+    "tags": ["edge"],
+    "input": "<#@ template attr=\"v\" flag #><Table Name=\"T\"><#if (true){#>x<#}#></Table>"
+  },
+  {
+    "name": "xml_markup",
+    "tags": ["valid"],
+    "input": "<?xml version=\"1.0\"?>\n<!-- comment -->\n<Biml><Package><![CDATA[<raw>&data]]></Package></Biml>\n"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "<#@ template #>\n<Biml><Package Name=\"日本語 😀\">texte café &amp;</Package></Biml>\n<# var s = \"café 😀\"; #>\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "<#@ template debug=\"true\" #>\r\n<Biml>\r\n<# var x = 1; #>\r\n<Package Name=\"P\" />\r\n</Biml>\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "recovery_unclosed_directive",
+    "tags": ["recovery"],
+    "input": "<Biml><# var x = 1;\n<Package Name=\"P\"/></Biml>\n"
+  },
+  {
+    "name": "recovery_malformed_tags",
+    "tags": ["recovery"],
+    "input": "<Biml><Package Name=\"unterminated>\n<!-- unclosed\n<#= x\n"
+  },
+  {
+    "name": "recovery_stray",
+    "tags": ["recovery"],
+    "input": "a < b && c > d\n<a x= >\n"
+  }
+]

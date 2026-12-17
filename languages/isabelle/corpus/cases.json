@@ -1,0 +1,111 @@
+[
+  {
+    "name": "theory",
+    "tags": [
+      "valid"
+    ],
+    "input": "theory Example\n  imports Main\nbegin\n  lemma foo: \"x\" <= x\n    by auto\nend\n"
+  },
+  {
+    "name": "keywords",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "theorem thm: assumes \"x\" shows y by simp\nlemma l2: fixes n :: nat shows n = n qed\nheader \"Title\" chapter Intro section S1 subsection S2 subsubsection S3 sect subsect subsubsect\nsorry oops proof have hence interpret next proof finally from then ultimately with moreover also let assume case def fix presume guess obtain show thus using apply apply_end apply_trace back defer prefer\nprint_theorems ML_val values and where in if is open structure datatype fun definition\n"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "(* comment *) (* nested (* inner *) outer *)\n(* a ( b * c ) d *)\n"
+  },
+  {
+    "name": "comments_unclosed",
+    "tags": [
+      "recovery"
+    ],
+    "input": "(* unclosed comment with (* nested *) text\n"
+  },
+  {
+    "name": "cartouches",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "{* text *} {* nested {* inner *} outer *} ‹ text ‹ inner › outer › {* unclosed *\n"
+  },
+  {
+    "name": "cartouches_unclosed",
+    "tags": [
+      "recovery"
+    ],
+    "input": "{* unclosed cartouche ‹ nested\n"
+  },
+  {
+    "name": "operators",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "a :: b [] - : ( ) _ = , | + ! ? { } . ..\n"
+  },
+  {
+    "name": "variables_and_names",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "x'a 'abc' 'a.b' '_x '1 '_ \"str\" `fact`\n"
+  },
+  {
+    "name": "strings",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "\"a\\<x>\\\"\\n\\\\ tail\" \"unterminated rest\n"
+  },
+  {
+    "name": "facts",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "`a\\<x>\\`\\n\\` \"x\"` `unclosed\n"
+  },
+  {
+    "name": "numbers",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "0x1F 0xFF_00 0x 0o77 0o8 0b101 0b2 123 1abc\n"
+  },
+  {
+    "name": "symbols",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "\\<lambda> \\<> \\<a1> \\bad\n"
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "valid",
+      "unicode"
+    ],
+    "input": "é 😀 ́x <not> a_b a.b αβ λ ‹cart›\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "valid",
+      "crlf"
+    ],
+    "input": "x\r\n\"a\\<b>\" -- no\r\n(* c *)\r\n"
+  }
+]
