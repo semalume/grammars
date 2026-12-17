@@ -25,7 +25,7 @@
   "artifacts": {
     "grammar": {
       "path": "tcl.parg",
-      "source_hash": "sha256:60ac52de6cbf9d8149755f9bfad0eacd625ebbca259d10ae2719513d8073b57a"
+      "source_hash": "sha256:e66bec9df459bc918687ed41fabac38b3a7a9855460b9e096ec03d1981b750d2"
     },
     "semantics": {
       "path": "tcl.smls",
@@ -90,7 +90,7 @@
     "ported_by": "Ronald Tse",
     "ported_at": "2026-12-16",
     "deviations": [
-      "Rouge's @brace_count is per-lexer-instance state shared across all strings; Semalume keeps the same shared counter in a PARG state slot bounded to -32..+32.",
+      "Rouge's @brace_count is per-lexer-instance state shared across all strings; Semalume keeps the same shared counter in a PARG state slot bounded to -128..+128.",
       "Rouge raises NoMethodError (nil -= 1) on '}' in a double-quoted string when no string has contained '{' yet; Semalume starts the counter at 0 and tokenizes the character as a string body character."
     ]
   },
