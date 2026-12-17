@@ -16,5 +16,10 @@
   { "name": "crlf", "tags": ["crlf"], "input": "s/a/b/g\r\n1d\r\n" },
   { "name": "empty", "tags": ["edge"], "input": "" },
   { "name": "recovery_unterminated", "tags": ["recovery"], "input": "s/a/b\n# no newline" },
-  { "name": "recovery_partial", "tags": ["recovery"], "input": "q\ns/a\n\\,\n" }
+  { "name": "recovery_partial", "tags": ["recovery"], "input": "q\ns/a\n\\,\n" },
+  {
+    "name": "cross_chunk_brackets",
+    "tags": ["valid", "edge"],
+    "input": "s/[abc/x/\ns/def]/y/\ns/[/x/; s/^z/w/\ns/[^a/b/g\n"
+  }
 ]
