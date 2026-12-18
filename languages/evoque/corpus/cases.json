@@ -1,0 +1,142 @@
+[
+  {
+    "name": "directives",
+    "tags": [
+      "valid"
+    ],
+    "input": "$if{x}\n$for{x in items}\n$else\n$rof\n$fi\n"
+  },
+  {
+    "name": "evoque_overlay",
+    "tags": [
+      "valid"
+    ],
+    "input": "$evoque{name=x}\n$overlay{name=site_base}\n$evoque{ }\n"
+  },
+  {
+    "name": "begin_end",
+    "tags": [
+      "valid"
+    ],
+    "input": "$begin{abc}\n$end{abc}\n"
+  },
+  {
+    "name": "expressions",
+    "tags": [
+      "valid"
+    ],
+    "input": "${x}\n${x + 1}\n${x!r}\n${x != y}\n${x = {'a': 1}}\n"
+  },
+  {
+    "name": "percent_forms",
+    "tags": [
+      "valid"
+    ],
+    "input": "$if{% x = {'a': 1} %}\n${% x %}\n$evoque{% name=x %}\n"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "#[ comment ]#\n#[ a #[ nested ]# b ]#\n"
+  },
+  {
+    "name": "svn_and_text",
+    "tags": [
+      "valid"
+    ],
+    "input": "$Id: abc $\n$$ text # here\nplain <text>\n"
+  },
+  {
+    "name": "python_strings_numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "$if{x = 'a\\nb' + \"b\" + r'raw' + b'by' + f'{x}'}\n$if{y = 0x1f + 0o17 + 0b101 + 1.5 + 1e3 + 42}\n"
+  },
+  {
+    "name": "python_words",
+    "tags": [
+      "valid"
+    ],
+    "input": "$if{len(x) and not False or None}\n$if{self, cls, Ellipsis, ValueError, __init__, __dict__}\n$if{class Foo: pass}\n$if{from os.path import join}\n$if{import sys as s}\n$if{@decorator}\n"
+  },
+  {
+    "name": "python_docstrings",
+    "tags": [
+      "valid"
+    ],
+    "input": "$if{\"\"\"doc\"\"\"}\n$if{'''doc'''}\n"
+  },
+  {
+    "name": "python_multiline",
+    "tags": [
+      "valid"
+    ],
+    "input": "$if{%\nmulti\nline\n%}\n$for{x in items}more$rof"
+  },
+  {
+    "name": "python_hashbang_comment",
+    "tags": [
+      "edge"
+    ],
+    "input": "$directive{#!/usr/bin/env python}\n$directive{# comment\nx}\n"
+  },
+  {
+    "name": "bang_expr",
+    "tags": [
+      "edge"
+    ],
+    "input": "${x!r}\n${x != y}\n${x!}\n$if{!x}\n"
+  },
+  {
+    "name": "edge_empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "edge_dollar",
+    "tags": [
+      "edge"
+    ],
+    "input": "$$ $else $fi $rof $endif $fixture $fixture{x}\n"
+  },
+  {
+    "name": "recovery_unterminated",
+    "tags": [
+      "recovery"
+    ],
+    "input": "$if{x\n${x\n#[ unterminated\n"
+  },
+  {
+    "name": "recovery_error",
+    "tags": [
+      "recovery"
+    ],
+    "input": "$endif\n$elseif{x}\n$if{x!r:>10}\n"
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "caf\u00e9 $if{\u53d8\u91cf}\n#[\u30b3\u30e1\u30f3\u30c8]#\n$if{\u00e9 == 'caf\u00e9'}\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "$if{x}\r\n${y}\r\n#[ c ]#\r\n"
+  },
+  {
+    "name": "python_def",
+    "tags": [
+      "valid"
+    ],
+    "input": "$if{def foo(x): pass}\n$if{% class Bar(Baz): pass %}\n"
+  }
+]

@@ -1,0 +1,97 @@
+[
+  {
+    "name": "hspec_spec",
+    "tags": ["valid"],
+    "input": "module Main (main) where\nimport Data.List (sort)\nspec = describe \"Foo\" $ do\n  it \"works\" $ x `shouldBe` 1\n"
+  },
+  {
+    "name": "haskell_values",
+    "tags": ["valid"],
+    "input": "f :: Int -> Int\nf x = x + 1\ng = \"hi\\n\" ++ 'a' : []\n"
+  },
+  {
+    "name": "imports",
+    "tags": ["valid"],
+    "input": "import qualified Data.Map as M\nimport X hiding (a, B, C\nd)\n"
+  },
+  {
+    "name": "comments_and_numbers",
+    "tags": ["valid"],
+    "input": "{- nested {- comment -} here -}\n-- line comment\nx = 0xFF + 1.5e2 + 0b101 + 0o17\n"
+  },
+  {
+    "name": "hspec_context_do",
+    "tags": ["valid"],
+    "input": "context \"Unit\" $ do\n  it\"compact\" $ pure ()\n  describe\n  \"multiline\" $ pure ()\n"
+  },
+  {
+    "name": "strings_escapes",
+    "tags": ["edge"],
+    "input": "s = \"a\\n\\t\\x41\\123\\^A\\NUL\\ \\\\\"\nt = 'a'\nc = '\\n'\n"
+  },
+  {
+    "name": "chars_and_promoted",
+    "tags": ["valid"],
+    "input": "x = 'ab'\ny = ''Foo\nz = 'Foo\na = '[a, b]\nb = '(a)\nc = '(+)\nd = []\ne = ()\n"
+  },
+  {
+    "name": "csv_names_and_funclist",
+    "tags": ["valid"],
+    "input": "import M ((+), (.), Type, x, y')\nmodule M (a, B, C, (T))\nwhere\n"
+  },
+  {
+    "name": "operators_and_specials",
+    "tags": ["valid"],
+    "input": "f = \\x -> x\n:: <> <- => = == :+ +\n"
+  },
+  {
+    "name": "reset_in_character",
+    "tags": ["recovery"],
+    "input": "'a\nx = 1\n"
+  },
+  {
+    "name": "reset_in_string_escape",
+    "tags": ["recovery"],
+    "input": "s = \"a\\q\nx = 1\n"
+  },
+  {
+    "name": "string_escape_ws_backslash",
+    "tags": ["edge"],
+    "input": "s = \"a\\   \\b\"\n"
+  },
+  {
+    "name": "unterminated_comment",
+    "tags": ["recovery"],
+    "input": "{- open {- nested -} still\nx = 1\n"
+  },
+  {
+    "name": "unterminated_string_and_char",
+    "tags": ["recovery"],
+    "input": "x = \"abc\n"
+  },
+  {
+    "name": "case_edge",
+    "tags": ["edge"],
+    "input": "case' = 1\ncase x = 1\n1case = 2\nerror = 3\nerrorx = 4\n"
+  },
+  {
+    "name": "numbers_underscores",
+    "tags": ["edge"],
+    "input": "a = 0x1_Fp2 + 0x1.8p-3 + 1_0.5e+2 + 1e3 + 0b10_1 + 0o7_7 + 1_2\n"
+  },
+  {
+    "name": "line_comment_bad_ops",
+    "tags": ["edge"],
+    "input": "--| doc\n-- c\n--! x\n-- foo\n"
+  },
+  {
+    "name": "invalid_unicode",
+    "tags": ["utf8"],
+    "input": "你 = 1\nx = \"café\"\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "x = 1\r\n-- c\r\n"
+  }
+]

@@ -1,0 +1,67 @@
+[
+  {
+    "name": "basic_program",
+    "tags": ["valid"],
+    "input": "f := proc(x) local y; y := x^2 + 1; return y; end proc:\n"
+  },
+  {
+    "name": "keywords_builtins",
+    "tags": ["valid", "edge"],
+    "input": "if x and not y or z then print(sin(x), convert(y, string)) elif done mod 2 then return NULL fi;\n"
+  },
+  {
+    "name": "numbers",
+    "tags": ["valid", "edge"],
+    "input": "1 42 1.5 1. 1e3 2.5e-2 3..4 .. 5\n"
+  },
+  {
+    "name": "operators_punct",
+    "tags": ["valid", "edge"],
+    "input": "a := b ** c @@ d <= e >= f <> g -> h :: i &+ j; !@#$()[]{}|_\\#?\n"
+  },
+  {
+    "name": "double_strings",
+    "tags": ["valid", "edge"],
+    "input": "\"hello\" \"a\\nb\" \"esc\\\"quote\" \"multi\nline\" \"unterminated\n"
+  },
+  {
+    "name": "single_quotes",
+    "tags": ["valid", "edge"],
+    "input": "'abc' ''abc'' '''abc''' 'a''b' 'a\nb' x'abc'y\n"
+  },
+  {
+    "name": "nested_quotes",
+    "tags": ["valid", "edge"],
+    "input": "'''a ''b'' c''' ''a'b'' ''a''''b'' 'abc\n"
+  },
+  {
+    "name": "comments",
+    "tags": ["valid", "edge"],
+    "input": "# line comment\n(* block comment *)\n(*(*nested*)*)c\n(* a (* b *) c\n#no newline"
+  },
+  {
+    "name": "backtick_names",
+    "tags": ["valid", "edge"],
+    "input": "`abc` `a\\`b` `\n` `unterminated\n"
+  },
+  {
+    "name": "unterminated_comment_and_errors",
+    "tags": ["recovery"],
+    "input": "(*unterminated x := 1;\n\"unterminated\n& `\n"
+  },
+  {
+    "name": "utf8",
+    "tags": ["valid", "utf8"],
+    "input": "s := \"café — 日本語 😀\"; # 注释\n`naïve`\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["valid", "crlf"],
+    "input": "f := proc(x) return x^2 end proc;\r\n# comment\r\n(* block *)\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  }
+]

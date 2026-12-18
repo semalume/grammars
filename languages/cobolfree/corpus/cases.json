@@ -1,0 +1,93 @@
+[
+  {
+    "name": "statements",
+    "tags": [
+      "valid"
+    ],
+    "input": "IDENTIFICATION DIVISION.\nPROGRAM-ID. demo.\n01  AMOUNT PIC 9(5)V9(2) COMP-3 VALUE ZERO.\nDISPLAY \"Hello\" 'x'.\nMOVE 123 TO AMOUNT.\nIF AMOUNT >= 0 AND NOT ZERO THEN\n   ADD 1 TO AMOUNT\nEND-IF.\n"
+  },
+  {
+    "name": "all_types",
+    "tags": [
+      "valid"
+    ],
+    "input": "01 A PIC 9.\n01 B PICTURE X(10).\n01 C COMP-3.\n01 D COMP.\n01 E BINARY.\n01 F BINARY-CHAR.\n01 G BINARY-DOUBLE.\n01 H BINARY-LONG.\n01 I BINARY-SHORT.\n01 J BINARY-C-LONG.\n01 K COMPUTATIONAL-3.\n"
+  },
+  {
+    "name": "functions_builtins",
+    "tags": [
+      "valid"
+    ],
+    "input": "COMPUTE X = MAX(1) + ABS(-2) + LENGTH(A) + SUBSTRING(A, 1, 2).\nIF TRUE AND FALSE OR EQUAL THEN CONTINUE.\n01 B BIT.\n"
+  },
+  {
+    "name": "constant_forms",
+    "tags": [
+      "valid"
+    ],
+    "input": "ALL ZERO ZEROS ZEROES HIGH-VALUE LOW-VALUE QUOTE SPACE.\n"
+  },
+  {
+    "name": "comment_forms",
+    "tags": [
+      "valid"
+    ],
+    "input": "*> free comment\nAB*CD\nx*>\n*\n"
+  },
+  {
+    "name": "word_operators",
+    "tags": [
+      "valid"
+    ],
+    "input": "IF A EQUAL B AND C NOT LESS OR GREATER THAN D THEN DISPLAY 'Y'.\n"
+  },
+  {
+    "name": "edge_whitespace",
+    "tags": [
+      "edge"
+    ],
+    "input": "ZERO  x\nZERO x\nZERO  \nZERO-1\nDISPLAY  y\nALL ZERO  123  \n"
+  },
+  {
+    "name": "edge_pic",
+    "tags": [
+      "edge"
+    ],
+    "input": "PIC X\nPIC X  \nPIC \nPIC   \nPIC .\nPIC ..\nPIC X.Y\nPIC   X\nPIC X Y \nPIC\nX\n"
+  },
+  {
+    "name": "edge_variables",
+    "tags": [
+      "edge"
+    ],
+    "input": "a-b abc- aé X1 A1-B END-IFx COMPUTATIONAL-3X 0x1f\n"
+  },
+  {
+    "name": "unterminated_strings",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\"abc\n'def\n\"unterminated"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "DISPLAY \"日本語\"\nZERO x\nİDENTIFICATION ſPACE\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "DISPLAY \"x\".\r\nZERO\r\n"
+  }
+]

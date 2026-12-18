@@ -1,0 +1,100 @@
+[
+  {
+    "name": "basic_rules",
+    "tags": [
+      "valid"
+    ],
+    "input": ".cls #id div:hover { color: red; width: 10px; }\n"
+  },
+  {
+    "name": "comments_and_variables",
+    "tags": [
+      "valid"
+    ],
+    "input": "@color: #fff;\n// line comment\n/* block\ncomment */\n.a { color: @color; }\n"
+  },
+  {
+    "name": "content_preprocessor",
+    "tags": [
+      "valid"
+    ],
+    "input": ".a {\n@media x;\n  color: red !important;\n}\n"
+  },
+  {
+    "name": "values_urls_and_functions",
+    "tags": [
+      "valid"
+    ],
+    "input": ".x { background: url(a.png) url('b.png') url(\"c.png\"); color: rgb(1, 2, 3); transform: ff(1px); }\n"
+  },
+  {
+    "name": "numeric_units",
+    "tags": [
+      "valid"
+    ],
+    "input": ".n { width: +10px; height: -0.5em; margin: 0%; opacity: .5; border: 1px solid #abc; color: #123456; }\n"
+  },
+  {
+    "name": "vendor_and_custom_properties",
+    "tags": [
+      "valid"
+    ],
+    "input": ".v { -webkit-line-clamp: 2; --custom: 1; -moz-x: 2; foo: 3; }\n"
+  },
+  {
+    "name": "atrule_construct",
+    "tags": [
+      "valid"
+    ],
+    "input": "@-x { color: red; }\n@-y;\n"
+  },
+  {
+    "name": "nested_content_braces",
+    "tags": [
+      "edge"
+    ],
+    "input": "@media screen { .x { color: red; } }\n.a { b: c { d: e; } f: g; }\n"
+  },
+  {
+    "name": "function_and_url_edges",
+    "tags": [
+      "edge"
+    ],
+    "input": ".f { x: f (1); y: a(b(c)); z: url(); w: rgb(1px 2% 3.5em); }\n"
+  },
+  {
+    "name": "malformed_and_errors",
+    "tags": [
+      "recovery"
+    ],
+    "input": "/* unterminated\n.a { color: \"unterminated\n; }\n} @z\n"
+  },
+  {
+    "name": "line_comment_no_newline",
+    "tags": [
+      "recovery"
+    ],
+    "input": ".a { // no newline"
+  },
+  {
+    "name": "empty_and_braces",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode_identifiers",
+    "tags": [
+      "utf8"
+    ],
+    "input": ".café { color: réd; }\n#中文 { 属性: 1px; }\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "// c\r\n.a {\r\n  color: red;\r\n}\r\n"
+  }
+]

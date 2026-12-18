@@ -1,0 +1,57 @@
+[
+  {
+    "name": "official_tags",
+    "tags": ["valid"],
+    "input": "## Interface: 110002\n## Title: My Addon\n## Notes: hello\n## Author: Someone\n"
+  },
+  {
+    "name": "localized_tags",
+    "tags": ["valid"],
+    "input": "## Notes-ptBR: Notas\n## Title-deDE: Titel\n"
+  },
+  {
+    "name": "user_and_other_tags",
+    "tags": ["valid", "edge"],
+    "input": "## X-Custom: value\n## Foo: bar\n## x-lower: v\n"
+  },
+  {
+    "name": "dep_and_spacing",
+    "tags": ["edge"],
+    "input": "## Dep: x\n## Deps123: y\n## interface : 110002  \n##  Title :  spaced   \n"
+  },
+  {
+    "name": "comments_and_files",
+    "tags": ["valid"],
+    "input": "# comment line\nname.lua\n##\n##:\n## Note: no colon\n"
+  },
+  {
+    "name": "multiline_tag_name",
+    "tags": ["edge", "recovery"],
+    "input": "##\n##:\n## bad\nnext: v\n"
+  },
+  {
+    "name": "empty_value",
+    "tags": ["edge"],
+    "input": "## Notes:\n## Title:   \n"
+  },
+  {
+    "name": "invalid_tag_fallthrough",
+    "tags": ["recovery"],
+    "input": "## Notes-ptBR X: v\n## TitleX: v\n"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "## Title: 中文\n# café\nfileé.lua\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "## Interface: 110002\r\nname.lua\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  }
+]

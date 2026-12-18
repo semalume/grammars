@@ -1,0 +1,142 @@
+[
+  {
+    "name": "directives_and_python_basic",
+    "tags": [
+      "valid"
+    ],
+    "input": "#if x:\n#def foo(a, b=2): return a\n#for i in range(10): print(i)\n"
+  },
+  {
+    "name": "choose_when_with",
+    "tags": [
+      "valid"
+    ],
+    "input": "#choose x\n#when x == 1\n#with y\n#otherwise\n#choose something\n"
+  },
+  {
+    "name": "end_directives",
+    "tags": [
+      "valid"
+    ],
+    "input": "#endfor foo\n#endif\n#end\n#endfoo\n"
+  },
+  {
+    "name": "comments_and_text",
+    "tags": [
+      "valid"
+    ],
+    "input": "## comment\n  ## indented\nsome text\n#\n# plain errors\n"
+  },
+  {
+    "name": "variables",
+    "tags": [
+      "valid"
+    ],
+    "input": "${x + 1}\n$name\n$foo.bar\n$${ignored}\n"
+  },
+  {
+    "name": "strings_and_numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "#choose x = 'a\\nb' + \"b\" + r'raw' + b'by' + f'{x}'\n#choose y = 0x1f + 0o17 + 0b101 + 1.5 + 1e3 + 42\n"
+  },
+  {
+    "name": "python_keywords_builtins",
+    "tags": [
+      "valid"
+    ],
+    "input": "#choose len(x), print(x), [i for i in range(3) if i and not False or None]\n#choose self, cls, Ellipsis, ValueError, __init__, __dict__\n"
+  },
+  {
+    "name": "python_defs",
+    "tags": [
+      "valid"
+    ],
+    "input": "#def __init__(self, x): pass\n#choose class Foo(Bar): pass\n#choose from os.path import join\n#choose import sys as s\n#choose @decorator\n"
+  },
+  {
+    "name": "python_docstrings",
+    "tags": [
+      "valid"
+    ],
+    "input": "#choose \"\"\"doc\"\"\"\n#choose '''doc'''\n#choose r'''raw'''\n"
+  },
+  {
+    "name": "python_operators",
+    "tags": [
+      "valid"
+    ],
+    "input": "#choose x != y == z <= 1 and a in b or not c\n#choose x += 1; y := 2\n"
+  },
+  {
+    "name": "python_multiline_def",
+    "tags": [
+      "edge"
+    ],
+    "input": "#def\nfoo\ndef f(): pass\n"
+  },
+  {
+    "name": "python_hashbang_comment",
+    "tags": [
+      "edge"
+    ],
+    "input": "#choose #!/usr/bin/env python\n#choose # just a comment\n"
+  },
+  {
+    "name": "plain_text",
+    "tags": [
+      "edge"
+    ],
+    "input": "plain text without directives"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "directive_edge",
+    "tags": [
+      "edge"
+    ],
+    "input": "#choose\n#choose  \n#with\tx\n#otherwise\n#otherwisex\n#end_x\n#end123\n"
+  },
+  {
+    "name": "unterminated_var",
+    "tags": [
+      "recovery"
+    ],
+    "input": "${x\n${unterminated\n${}\n$1bad\n"
+  },
+  {
+    "name": "directive_errors",
+    "tags": [
+      "recovery"
+    ],
+    "input": "# whatever\n#define x\n#  ## comment\n"
+  },
+  {
+    "name": "unterminated_string",
+    "tags": [
+      "recovery"
+    ],
+    "input": "#choose 'unterminated\n#choose \"open\n"
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "caf\u00e9 ${\u53d8\u91cf}\n#if caf\u00e9: pass\n## \u30b3\u30e1\u30f3\u30c8\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "## comment\r\n#if x:\r\n${x + 1}\r\n"
+  }
+]

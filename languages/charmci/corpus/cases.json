@@ -1,0 +1,184 @@
+[
+  {
+    "name": "module_entry",
+    "tags": [
+      "valid"
+    ],
+    "input": "module foo {\n  entry void bar(int x) { }\n  array [1] A;\n  mainmodule M { }\n  mainchare M { }\n  chare C;\n  group G;\n  nodegroup N;\n  message M;\n  conditional C;\n}\n"
+  },
+  {
+    "name": "keyword_body",
+    "tags": [
+      "valid"
+    ],
+    "input": "entry aggregate threaded sync exclusive nokeep notrace immediate expedited inline local python accel readwrite writeonly initproc initnode initcall stacksize createhere createhome reductiontarget iget nocopy mutable migratable readonly\n"
+  },
+  {
+    "name": "namespace_class_enum",
+    "tags": [
+      "valid"
+    ],
+    "input": "namespace std { inline int x; class C {}; }\nenum class E { A };\nenum Plain { B };\nclass Foo : Bar {};\nstruct S { int x; };\nunion U { int x; };\n"
+  },
+  {
+    "name": "function_def",
+    "tags": [
+      "valid"
+    ],
+    "input": "int f(int x) { return x + 1; }\n"
+  },
+  {
+    "name": "function_decl",
+    "tags": [
+      "valid"
+    ],
+    "input": "static inline int *g(const char *s);\n"
+  },
+  {
+    "name": "keyword_reserved",
+    "tags": [
+      "valid"
+    ],
+    "input": "naked restrict thread _inline __inline __m128i __stdcall __asm __try __leave __forceinline __declspec\n"
+  },
+  {
+    "name": "raw_strings",
+    "tags": [
+      "valid"
+    ],
+    "input": "const char *a = R\"(hello)\";\nconst char *b = R\"delim(a (b) c)delim\";\nconst char *c = u8R\"x(raw)x\";\nconst char *d = LR\"(y)\";\nconst char *e = R\"()\";\n"
+  },
+  {
+    "name": "strings_chars",
+    "tags": [
+      "valid"
+    ],
+    "input": "const char *s = \"hi\\n\\x41\\u1234\"; char a = 'x', b = '\\n'; wchar_t c = L'z';\n"
+  },
+  {
+    "name": "numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "int a = 0x1F + 0b1010 + 077 + 1'000 + 1.5 + 1.5e3 + .5 + 1. + 0x1p3 + 1.5f + 1ull;\n"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "// line\n/* block */\nint x; // tail\n"
+  },
+  {
+    "name": "preproc",
+    "tags": [
+      "valid"
+    ],
+    "input": "#include <stdio.h>\n#include \"local.h\"\n#define X 1\n"
+  },
+  {
+    "name": "if0",
+    "tags": [
+      "valid"
+    ],
+    "input": "#if 0\nx\n#endif\n"
+  },
+  {
+    "name": "typesets",
+    "tags": [
+      "valid"
+    ],
+    "input": "size_t s; uint8_t a; atomic_int ai; pid_t p; FILE *fp; char16_t c16; char32_t c32; char8_t c8; bool b;\n"
+  },
+  {
+    "name": "builtins",
+    "tags": [
+      "valid"
+    ],
+    "input": "int *p = NULL; bool ok = true; auto q = nullptr;\n"
+  },
+  {
+    "name": "label",
+    "tags": [
+      "valid"
+    ],
+    "input": "void f() {\nlabel:\n  x = 1;\n}\n"
+  },
+  {
+    "name": "case_value",
+    "tags": [
+      "valid"
+    ],
+    "input": "void f(int a) { switch (a) { case FOO: break; default: return; } }\n"
+  },
+  {
+    "name": "line_continuation",
+    "tags": [
+      "valid"
+    ],
+    "input": "int x = 1 + \\\n2;\n"
+  },
+  {
+    "name": "charm_keywords",
+    "tags": [
+      "valid"
+    ],
+    "input": "threaded entry void main() { }\nsync { atomic { x = 1; } }\nentry [readonly] void ro() { }\n"
+  },
+  {
+    "name": "invalid_char",
+    "tags": [
+      "edge"
+    ],
+    "input": "int x = @ `;\n"
+  },
+  {
+    "name": "recovery_unterminated_string",
+    "tags": [
+      "recovery"
+    ],
+    "input": "char *s = \"oops\nint y;\n"
+  },
+  {
+    "name": "recovery_unterminated_comment",
+    "tags": [
+      "recovery"
+    ],
+    "input": "int x; /* open\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "/* 日本語 */\nint café = 1;\nchar *s = \"héllo\";\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "int f(int x) {\r\n  return x;\r\n}\r\n"
+  },
+  {
+    "name": "edge_operators",
+    "tags": [
+      "edge"
+    ],
+    "input": "a->b; c::d; x <<= 2; y |= 1; --z; ++w;\n"
+  },
+  {
+    "name": "edge_raw_bad",
+    "tags": [
+      "edge"
+    ],
+    "input": "const char *x = R\"abcdefghijklmnopq(too long)\";\n"
+  }
+]

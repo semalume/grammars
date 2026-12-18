@@ -1,0 +1,77 @@
+[
+  {
+    "name": "select_basic",
+    "tags": ["valid"],
+    "input": "SELECT SUM(amount) FROM [dataset] WHERE label = \"x\"\n"
+  },
+  {
+    "name": "define_metric",
+    "tags": ["valid"],
+    "input": "DEFINE METRIC {m} = SELECT COUNT(1) BY {a} WITH FILTER (label IN ([f]))\n"
+  },
+  {
+    "name": "keyword_case",
+    "tags": ["valid", "edge"],
+    "input": "select dimensions rows columns define report as from where order by asc desc\n"
+  },
+  {
+    "name": "identifier_builtin",
+    "tags": ["valid", "edge"],
+    "input": "IDENTIFIER identifier IdentIFIER IDENTIFIERx xIDENTIFIER\n"
+  },
+  {
+    "name": "numbers",
+    "tags": ["valid", "edge"],
+    "input": "1 12 1.5 1.25e3 2E-2 3e+12 1e1234 1. 4\n"
+  },
+  {
+    "name": "strings_escapes",
+    "tags": ["valid", "edge"],
+    "input": "\"hello\\nworld\\t\\\"\\\\\" and \"bad\\qescape\"\n"
+  },
+  {
+    "name": "string_multiline",
+    "tags": ["edge"],
+    "input": "\"line one\nline two\"\n"
+  },
+  {
+    "name": "operators",
+    "tags": ["valid", "edge"],
+    "input": "a <> b != c = d >= e > f <= g < h := i\n"
+  },
+  {
+    "name": "variables",
+    "tags": ["valid", "edge"],
+    "input": "{var name} [dataset.column] {} [] {a\nb}\n"
+  },
+  {
+    "name": "comments",
+    "tags": ["valid"],
+    "input": "# comment line\nSELECT 1 # trailing\n"
+  },
+  {
+    "name": "functions",
+    "tags": ["valid", "edge"],
+    "input": "sum(amount) count(1) _private foo_bar baz9\n"
+  },
+  {
+    "name": "recovery_chars",
+    "tags": ["recovery"],
+    "input": "\"unterminated \\\\(string\nSELECT @ $ ? ` ~\n"
+  },
+  {
+    "name": "utf8",
+    "tags": ["valid", "utf8"],
+    "input": "SELECT \"café — 日本語\" {变量} # 注释\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["valid", "crlf"],
+    "input": "SELECT 1\r\nDEFINE METRIC {m} = 1\r\n# c\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  }
+]

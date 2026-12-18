@@ -1,0 +1,72 @@
+[
+  {
+    "name": "class_and_clauses",
+    "tags": ["valid"],
+    "input": "class foo : bar\npredicates\n  test : () determ.\nclauses\n  test() :- X = 1, write(X).\n"
+  },
+  {
+    "name": "directives_and_comments",
+    "tags": ["valid"],
+    "input": "#include \"a.i\"\n% comment @short\n/* block /* nested */ @detail */\n"
+  },
+  {
+    "name": "strings_and_numbers",
+    "tags": ["valid"],
+    "input": "goal X = @\"a\"\"b\", Y = \"hi\\n\", Z = 'x', A = 0x1F, B = 1.5e2.\n"
+  },
+  {
+    "name": "end_scope_keyword",
+    "tags": ["valid"],
+    "input": "end class\nend implement\nend namespace\nend\n"
+  },
+  {
+    "name": "line_comment_at",
+    "tags": ["edge"],
+    "input": "% comment @ detail @shortx\n"
+  },
+  {
+    "name": "unterminated_block_comment",
+    "tags": ["recovery"],
+    "input": "/* open /* nested */ still\n"
+  },
+  {
+    "name": "string_newline_escape",
+    "tags": ["recovery"],
+    "input": "x = \"abc\ndef\"\n"
+  },
+  {
+    "name": "string_stray_backslash",
+    "tags": ["recovery"],
+    "input": "x = \"a\\q\"\n"
+  },
+  {
+    "name": "single_string_newline",
+    "tags": ["recovery"],
+    "input": "'abc\n'def'\n"
+  },
+  {
+    "name": "operators_punct",
+    "tags": ["valid"],
+    "input": "X = #1(1), Y = 2 _Unbound __Upper @1 $,.[]|(){}\\ \n"
+  },
+  {
+    "name": "edge_numbers",
+    "tags": ["edge"],
+    "input": "1. .5 5. 1e 0x 0x1_F 0o77 123_\n"
+  },
+  {
+    "name": "unicode_text",
+    "tags": ["utf8"],
+    "input": "x = \"café\" -- 你好end if\n"
+  },
+  {
+    "name": "word_context_end",
+    "tags": ["edge"],
+    "input": "1end if\nx end try\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "goal X = 1.\r\n% c\r\n"
+  }
+]

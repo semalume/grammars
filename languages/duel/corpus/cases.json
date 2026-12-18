@@ -1,0 +1,82 @@
+[
+  {
+    "name": "duel_tags",
+    "tags": ["valid"],
+    "input": "<% var x = 1; %>\n<%=\"hi\"%>\n<%@ x: 1 %>\n<%! if (x) { y(); } %>\n<%# raw %>\n"
+  },
+  {
+    "name": "script_block",
+    "tags": ["valid"],
+    "input": "<script src=\"a.js\" type=\"text/javascript\">\nvar y = 2;\n</script>\n"
+  },
+  {
+    "name": "html_content",
+    "tags": ["valid"],
+    "input": "<div class=\"a\" id='b'>hi &amp; bye</div>\n<br/>\n"
+  },
+  {
+    "name": "html_advanced",
+    "tags": ["valid"],
+    "input": "<!-- comment -->\n<![CDATA[data]]>\n<?pi x?>\n<!DOCTYPE html>\n"
+  },
+  {
+    "name": "js_literals",
+    "tags": ["valid"],
+    "input": "<% let n = 0x1F + 0b10 + 0o7 + 42n + 1.5e2; var s = \"a\\n\"; var t = 'b'; %>\n"
+  },
+  {
+    "name": "js_template_regex",
+    "tags": ["valid"],
+    "input": "<% var t = `hi ${name}!`; var r = /ab+c/gi; %>\n"
+  },
+  {
+    "name": "js_keywords_builtins",
+    "tags": ["valid"],
+    "input": "<% if (true) { return new Math.max(1, 2); } var e = new TypeError(\"x\"); constructor; public; %>\n"
+  },
+  {
+    "name": "js_private_hash",
+    "tags": ["valid"],
+    "input": "<% #foo; var o = #bar; %>\n"
+  },
+  {
+    "name": "js_comments",
+    "tags": ["valid"],
+    "input": "<% // line\n/* block */\n<!-- html comment\nvar y = 2; %>\n"
+  },
+  {
+    "name": "script_hashbang",
+    "tags": ["valid", "edge"],
+    "input": "<script>#!/usr/bin/env node\nvar x = 1;</script>\n"
+  },
+  {
+    "name": "js_badregex_recovery",
+    "tags": ["recovery"],
+    "input": "<% /abc/a %>\n<% @ ! %>\n"
+  },
+  {
+    "name": "unclosed_script_recovery",
+    "tags": ["recovery"],
+    "input": "<script>var x = 1;\n"
+  },
+  {
+    "name": "unclosed_tags_recovery",
+    "tags": ["recovery"],
+    "input": "<div class=\"a\">text<!-- unclosed\n"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "<p>café 中文</p>\n<% var 变量 = \"é\"; %>\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "<div>hi</div>\r\n<% var x = 1; %>\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  }
+]
