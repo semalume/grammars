@@ -1,0 +1,154 @@
+[
+  {
+    "name": "valid_article",
+    "tags": [
+      "valid"
+    ],
+    "input": "== Heading ==\n'''bold''' and ''italic'' and '''''both'''''.\n* item one\n* item two\n"
+  },
+  {
+    "name": "valid_template",
+    "tags": [
+      "valid"
+    ],
+    "input": "{{Infobox|name=Test|value=42}}\n"
+  },
+  {
+    "name": "valid_html_tags",
+    "tags": [
+      "valid"
+    ],
+    "input": "<div class=\"box\">text</div>\n<b>bold</b> <ref name=\"r1\">note</ref>\n"
+  },
+  {
+    "name": "valid_entities_comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "A &nbsp; B &#160; C &amp;\n<!-- comment\nline -->\n"
+  },
+  {
+    "name": "valid_external_link",
+    "tags": [
+      "valid"
+    ],
+    "input": "[https://example.com Example] and https://example.org\n"
+  },
+  {
+    "name": "valid_magic_words",
+    "tags": [
+      "valid"
+    ],
+    "input": "__TOC__\n__NOINDEX__\n{{PAGENAME}}\n"
+  },
+  {
+    "name": "valid_definition_list",
+    "tags": [
+      "valid"
+    ],
+    "input": "; term : definition\n: indent\n# numbered\n"
+  },
+  {
+    "name": "valid_nowiki",
+    "tags": [
+      "valid"
+    ],
+    "input": "<nowiki>''not italic''</nowiki>\n"
+  },
+  {
+    "name": "edge_subheading",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "=== Sub ===\n==== Subsub ====\n"
+  },
+  {
+    "name": "edge_template_params",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "{{{1}}} {{{name|default}}}\n"
+  },
+  {
+    "name": "recovery_unclosed_template",
+    "tags": [
+      "recovery"
+    ],
+    "input": "{{unclosed\n"
+  },
+  {
+    "name": "recovery_unclosed_comment",
+    "tags": [
+      "recovery"
+    ],
+    "input": "<!-- open\n"
+  },
+  {
+    "name": "recovery_unclosed_tag",
+    "tags": [
+      "recovery"
+    ],
+    "input": "<b>text\n"
+  },
+  {
+    "name": "unicode_text",
+    "tags": [
+      "utf8"
+    ],
+    "input": "'''h\u00e9llo''' \u2713 \u65e5\u672c\u8a9e\n"
+  },
+  {
+    "name": "crlf_article",
+    "tags": [
+      "crlf"
+    ],
+    "input": "== Heading ==\r\n'''bold''' text\r\n"
+  },
+  {
+    "name": "empty_input",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "heading_level1",
+    "tags": [
+      "valid"
+    ],
+    "input": "= Heading =\n"
+  },
+  {
+    "name": "template_namespace",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "{{ABC:def}}\n"
+  },
+  {
+    "name": "tvar_string",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "<tvar|name>text</tvar>\n"
+  },
+  {
+    "name": "single_quoted_attr",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "<div class='box'>x</div>\n"
+  },
+  {
+    "name": "recovery_invalid_char",
+    "tags": [
+      "recovery"
+    ],
+    "input": "{{<tvar|\n"
+  }
+]
