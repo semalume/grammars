@@ -1,0 +1,93 @@
+[
+  {
+    "name": "keywords_builtins",
+    "tags": [
+      "valid"
+    ],
+    "input": "if ( $x ) then\n  echo ok\nendif\nforeach f ($files)\n  alias x $f\nend\n"
+  },
+  {
+    "name": "variables_curly",
+    "tags": [
+      "valid"
+    ],
+    "input": "set n = $#argv\nset p = ${path}\nset q = ${#path}\necho $n $p $q\n"
+  },
+  {
+    "name": "substitutions",
+    "tags": [
+      "valid"
+    ],
+    "input": "echo $(date) `date` $(a $(b) c)\n"
+  },
+  {
+    "name": "strings",
+    "tags": [
+      "valid"
+    ],
+    "input": "echo \"hi $x\" 'single \\' quote'\n"
+  },
+  {
+    "name": "heredoc",
+    "tags": [
+      "valid"
+    ],
+    "input": "cat <<EOF\nhello $x\nEOF\n"
+  },
+  {
+    "name": "heredoc_quoted",
+    "tags": [
+      "valid"
+    ],
+    "input": "cat <<'EOF'\n$x\nEOF\n"
+  },
+  {
+    "name": "operators_assignment",
+    "tags": [
+      "valid"
+    ],
+    "input": "set a = 1\na==b\na[1]=2\n"
+  },
+  {
+    "name": "comments_escapes",
+    "tags": [
+      "valid"
+    ],
+    "input": "# comment\necho \\n # tail\n"
+  },
+  {
+    "name": "numbers_text",
+    "tags": [
+      "valid"
+    ],
+    "input": "echo 12 12x a>b a<b a&b a|b\n"
+  },
+  {
+    "name": "edge",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unterminated",
+    "tags": [
+      "recovery"
+    ],
+    "input": "echo \"unterminated\n'abc\n"
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "echo \u3053\u3093\u306b\u3061\u306f \ud83d\ude00\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "set x = 1\r\necho $x\r\n"
+  }
+]

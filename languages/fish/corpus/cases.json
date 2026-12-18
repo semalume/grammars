@@ -1,0 +1,86 @@
+[
+  {
+    "name": "keywords_builtins",
+    "tags": [
+      "valid"
+    ],
+    "input": "function greet\n  set -l name $argv[1]\n  echo hello $name\nend\n"
+  },
+  {
+    "name": "strings_interp",
+    "tags": [
+      "valid"
+    ],
+    "input": "echo \"hi $name\" 'lit' $'a\\nb' \"esc \\\" quote\"\n"
+  },
+  {
+    "name": "math",
+    "tags": [
+      "valid"
+    ],
+    "input": "echo $((1 + 2 * 3)) $((2#101)) $((x + 1))\n"
+  },
+  {
+    "name": "heredoc",
+    "tags": [
+      "valid"
+    ],
+    "input": "cat <<EOF\nhello $x\nEOF\n"
+  },
+  {
+    "name": "heredoc_quoted",
+    "tags": [
+      "valid"
+    ],
+    "input": "cat <<'EOF'\n$x\nEOF\n"
+  },
+  {
+    "name": "operators_assignment",
+    "tags": [
+      "valid"
+    ],
+    "input": "if test -f x; and echo ok; end\na[1] = 2\nfoo = bar\n"
+  },
+  {
+    "name": "comments_escapes",
+    "tags": [
+      "valid"
+    ],
+    "input": "# comment\nx # trailing\n\\#escaped\n"
+  },
+  {
+    "name": "numbers_text",
+    "tags": [
+      "valid"
+    ],
+    "input": "echo 12 12x a>b a||b & | ^ < >\n"
+  },
+  {
+    "name": "edge",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unterminated",
+    "tags": [
+      "recovery"
+    ],
+    "input": "echo \"unterminated\n'abc\n"
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "echo \u3053\u3093\u306b\u3061\u306f \ud83d\ude00\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "echo hi\r\nset x 1\r\n"
+  }
+]
