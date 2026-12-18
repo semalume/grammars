@@ -1,0 +1,97 @@
+[
+  {
+    "name": "valid_template_basic",
+    "tags": ["valid"],
+    "input": "<?ul4 greeting(name)?>Hello <?print \"world\" ?>!\n"
+  },
+  {
+    "name": "valid_control",
+    "tags": ["valid"],
+    "input": "<?for x in [1, 2]: print x and not None or 0b101?>\n<?if x is True: print \"ok\"?>\n<?else:?>x<?end?>\n"
+  },
+  {
+    "name": "valid_numbers",
+    "tags": ["valid"],
+    "input": "<?print 1.5, .5, 1e5, 1.5e+3, 0b101, 0o17, 0x1f, 42, #fff8f0aa, #fff8f0, #abc, @(2000-02-29T12:34:56.987654)?>\n"
+  },
+  {
+    "name": "valid_strings",
+    "tags": ["valid"],
+    "input": "<?print \"abc\", 'abc', '''abc''', \"\"\"abc\"\"\" ?>\n"
+  },
+  {
+    "name": "valid_escapes",
+    "tags": ["valid"],
+    "input": "<?print \"a\\nb\\x41c\\u0041d\\U00000041e\" ?>\n<?print 'a\\nb'?>\n"
+  },
+  {
+    "name": "valid_note_doc_ignore",
+    "tags": ["valid"],
+    "input": "<?note?>some note <?end note?>\n<?note hi?>single note\n<?doc?>doc < text <?end doc?>\n<?doc hi?>single doc\n<?ignore?>ignored <?end ignore?>\n"
+  },
+  {
+    "name": "valid_whitespace_tag",
+    "tags": ["valid"],
+    "input": "<?whitespace strip?>  <?whitespace keep ?>x<?whitespace smart ?>\n"
+  },
+  {
+    "name": "valid_def",
+    "tags": ["valid"],
+    "input": "<?def foo(a)?>x<?end def?>\n<?def bar?>y<?end def?>\n"
+  },
+  {
+    "name": "valid_end_words",
+    "tags": ["valid"],
+    "input": "<?end for?><?end if?><?end while?><?end renderblock?><?end renderblocks?>\n"
+  },
+  {
+    "name": "edge_keyword_boundaries",
+    "tags": ["edge"],
+    "input": "<?print None False True NoneX format iné?>\n"
+  },
+  {
+    "name": "edge_header_spacing",
+    "tags": ["edge"],
+    "input": "<? ul4 ?>x<?ul4x?>y<?ul4 z?>\n"
+  },
+  {
+    "name": "edge_lt_text",
+    "tags": ["edge"],
+    "input": "a < b\n"
+  },
+  {
+    "name": "edge_single_quotes",
+    "tags": ["edge"],
+    "input": "<?print '''it's'''?>\n<?print \"a\\qb\"?>\n<?print \"a|b\"?>\n"
+  },
+  {
+    "name": "recovery_unterminated_strings",
+    "tags": ["recovery"],
+    "input": "<?print \"abc\n<?print '''xyz\n"
+  },
+  {
+    "name": "recovery_invalid_expr",
+    "tags": ["recovery"],
+    "input": "<?print ! #12?>\n<?end x?>\n<?whitespace keepx?>\n"
+  },
+  {
+    "name": "recovery_unterminated_note",
+    "tags": ["recovery"],
+    "input": "<?note?>unterminated note\n"
+  },
+  {
+    "name": "recovery_unterminated_ignore",
+    "tags": ["recovery"],
+    "input": "<?ignore?>unterminated ignore\n"
+  },
+  {
+    "name": "utf8_text",
+    "tags": ["utf8"],
+    "input": "héllo 😀\n<?print \"é\"?>\n<?print x?>\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "<?ul4?>\r\n<?print 1?>\r\n"
+  }
+]

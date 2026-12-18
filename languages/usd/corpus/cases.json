@@ -1,0 +1,72 @@
+[
+  {
+    "name": "attribute_declarations",
+    "tags": ["valid"],
+    "input": "custom uniform float3 xformOp:translate.timeSamples = 1\ncustom float radius = 2.5\nuniform token kind = \"component\"\nfloat3[] points = [1, 2, 3]\n"
+  },
+  {
+    "name": "keywords_specials_common",
+    "tags": ["valid"],
+    "input": "#usda 1.0\n(def Xform \"X\" (kind = \"component\")\n  class over payload references inherits variants variantSet variantSets clips rel timeSamples customData dictionary subLayers\n  active apiSchemas defaultPrim elementSize endTimeCode hidden instanceable interpolation kind startTimeCode upAxis\n  extent xformOpOrder\n  add append delete prepend reorder\n)\n"
+  },
+  {
+    "name": "types_and_arrays",
+    "tags": ["valid"],
+    "input": "asset bool color3d color3f color3h color4d color4f color4h double double2 double3 double4 float float2 float3 float4 frame4d half half2 half3 half4 int int2 int3 int4 keyword matrix2d matrix3d matrix4d normal3d normal3f normal3h point3d point3f point3h quatd quatf quath string syn token uchar uchar2 uchar3 uchar4 uint uint2 uint3 uint4 usdaType vector3d vector3f vector3h\nfloat[] int2[] token[] vector3f[]\n"
+  },
+  {
+    "name": "strings_and_numbers",
+    "tags": ["valid"],
+    "input": "x = \"double\"\ny = 'single'\nz = '''triple\nsingle'''\nw = \"\"\"triple\ndouble\"\"\"\nn = -12\nf = 1.5e+10\nm = --3.0\n"
+  },
+  {
+    "name": "names_and_namespaces",
+    "tags": ["valid"],
+    "input": "primvars:st = @./texture.png@\npath = <../folder/file.usda>\nother = <a/b.1:c>\n"
+  },
+  {
+    "name": "comments_and_doc",
+    "tags": ["valid"],
+    "input": "# a comment\n( \"n\" )\n( foo \"..\" bar )\n"
+  },
+  {
+    "name": "punctuation_and_errors",
+    "tags": ["valid"],
+    "input": "{ } ( ) [ ] , ; = @ $ ? ! \\ `\n"
+  },
+  {
+    "name": "edge_empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "edge_unterminated_strings",
+    "tags": ["recovery"],
+    "input": "x = \"unterminated\ny = '''never ends\n"
+  },
+  {
+    "name": "edge_unterminated_comment_doc",
+    "tags": ["edge"],
+    "input": "# trailing comment no newline"
+  },
+  {
+    "name": "edge_number_dots",
+    "tags": ["edge"],
+    "input": ". .5 1. 12.abc -.5 1e3 1e+++4 1e-\n"
+  },
+  {
+    "name": "edge_commas_brackets",
+    "tags": ["edge"],
+    "input": ",\n,\n;;\n"
+  },
+  {
+    "name": "edge_crlf",
+    "tags": ["crlf"],
+    "input": "float x = 1\r\n# comment\r\n"
+  },
+  {
+    "name": "edge_utf8",
+    "tags": ["utf8"],
+    "input": "x = \"héllo é😀\"\n# 注释\n"
+  }
+]

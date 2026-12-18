@@ -1,0 +1,114 @@
+[
+  {
+    "name": "scheme_define",
+    "tags": [
+      "valid"
+    ],
+    "input": "(define (factorial n)\n  (if (= n 0) 1 (* n (factorial (- n 1)))))\n"
+  },
+  {
+    "name": "xtlang_bind_func",
+    "tags": [
+      "valid"
+    ],
+    "input": "(bind-func foo (x:i64) : i64 (lambda (a) (+ a x)))\n"
+  },
+  {
+    "name": "xtlang_types",
+    "tags": [
+      "valid"
+    ],
+    "input": "(bind-func bar () (<i64> |i64| /i64/ i64* #t #f #x1f #b101 #o77 x))\n"
+  },
+  {
+    "name": "keywords_and_functions",
+    "tags": [
+      "valid"
+    ],
+    "input": "(let* ((x (list 1 2))) (letrec ((y (string-append \"a\" \"b\"))) (case x)))\n"
+  },
+  {
+    "name": "symbols_and_chars",
+    "tags": [
+      "valid"
+    ],
+    "input": "'foo '(a b) #\\a #\\space #\\( #\\) #\\newline #\\§\n"
+  },
+  {
+    "name": "strings_and_numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "\"hello\" \"a\\\"b\" 1 1.5 -3 -2.5 #b101 #o77 #x1f #t #f\n"
+  },
+  {
+    "name": "operators",
+    "tags": [
+      "valid"
+    ],
+    "input": "(list 'a '(b) ' b , c ,@ d ` e . f)\n"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "; line comment\n(bind-func f (lambda (x) x))\n"
+  },
+  {
+    "name": "bind_keyword_variants",
+    "tags": [
+      "valid"
+    ],
+    "input": "(bind-val x:i64 1)\n(bind-type T <i64>)\n(bind-lib m sin)\n(bind-alias A B)\n(bind-poly p f)\n(bind-dylib d g)\n(bind-lib-func m f)\n(bind-lib-val m pi)\n"
+  },
+  {
+    "name": "bind_lookbehind_spacing",
+    "tags": [
+      "edge"
+    ],
+    "input": "(bind-func  foo)\n(bind-func\tbar)\n(bind-func\nbaz)\n(bind-func qux)\n"
+  },
+  {
+    "name": "nested_bind_in_xtlang",
+    "tags": [
+      "edge"
+    ],
+    "input": "(bind-func f (lambda (x) (bind-func g x)))\n"
+  },
+  {
+    "name": "unterminated_string",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\"unterminated\n"
+  },
+  {
+    "name": "invalid_scheme_char",
+    "tags": [
+      "recovery"
+    ],
+    "input": "(define x @)\n"
+  },
+  {
+    "name": "invalid_xtlang_char",
+    "tags": [
+      "recovery"
+    ],
+    "input": "(bind-func f ?)\n"
+  },
+  {
+    "name": "utf8_identifiers",
+    "tags": [
+      "utf8"
+    ],
+    "input": "(define café 1)\n(bind-func é (lambda () 1))\n"
+  },
+  {
+    "name": "crlf_lines",
+    "tags": [
+      "crlf"
+    ],
+    "input": "(define x 1)\r\n(bind-func f (lambda () x))\r\n"
+  }
+]

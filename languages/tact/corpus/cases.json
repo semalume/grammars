@@ -1,0 +1,105 @@
+[
+  {
+    "name": "valid_contract",
+    "tags": [
+      "valid"
+    ],
+    "input": "import \"@stdlib/deploy\";\n\n@interface(0x1234)\ncontract Counter with Deployable {\n    owner: Address;\n    value: Int as uint64 = 0;\n    const MAX: Int = 100;\n    init(owner: Address) { self.owner = owner; }\n    receive(\"hi\") { self.value += 1; }\n    bounced(msg: bounced<Int>) { self.value = 0; }\n    get fun value(): Int { return self.value; }\n    fun add(x: Int): Int {\n        let y = x + 1;\n        return y;\n    }\n}\n"
+  },
+  {
+    "name": "valid_struct_message",
+    "tags": [
+      "valid"
+    ],
+    "input": "struct Point {\n    x: Int;\n    y: Int;\n}\n\nmessage Msg {\n    amount: Int as coins;\n    sender: Address;\n}\n\nmessage ChangeOwner { newOwner: Address; }\n"
+  },
+  {
+    "name": "valid_annotations_consts",
+    "tags": [
+      "valid"
+    ],
+    "input": "@name(counterName)\n@get\nconst MIN: Int = 1;\nfun helper(a: Int, b: Int): Bool { return a > b && true; }\n"
+  },
+  {
+    "name": "edge_generics_types",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "fun g(x: map<Int, Address?>): Int? {\n    let v = x.get(1)!!;\n    return v;\n}\n"
+  },
+  {
+    "name": "edge_strings_numbers",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "fun f(): Int {\n    let s = \"hello\\n\\\"world\\\"\";\n    let h = 0x1fFF;\n    let n = 42;\n    return n + 1;\n}\n"
+  },
+  {
+    "name": "edge_operators",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "fun ops(a: Int, b: Int): Bool {\n    let x = a <=> b;\n    let y = a >> 1;\n    let z = a << 2;\n    let w = a % b;\n    let q = a / b;\n    let t = a == b || a != b;\n    return x is y ? true : false;\n}\n"
+  },
+  {
+    "name": "edge_variables_self",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "contract C {\n    fun bump(): Int {\n        let local = 1;\n        self.count = self.count + local;\n        return self.count;\n    }\n}\n"
+  },
+  {
+    "name": "recovery_unterminated_string",
+    "tags": [
+      "recovery"
+    ],
+    "input": "contract A {\n    m: String = \"unterminated\n}\n"
+  },
+  {
+    "name": "recovery_unterminated_comment",
+    "tags": [
+      "recovery"
+    ],
+    "input": "/* never closed\ncontract A {}\n"
+  },
+  {
+    "name": "recovery_invalid_chars",
+    "tags": [
+      "recovery"
+    ],
+    "input": "contract A {\n    # $ \\\n}\n"
+  },
+  {
+    "name": "unicode_identifiers",
+    "tags": [
+      "utf8"
+    ],
+    "input": "contract Caf\u00e9 {\n    // \u00fcn\u00efcode \u2713\n    fun na\u00efve(): Int { return 1; }\n}\n"
+  },
+  {
+    "name": "crlf_contract",
+    "tags": [
+      "crlf"
+    ],
+    "input": "contract A {\r\n    value: Int;\r\n    fun f(): Int { return 1; }\r\n}\r\n"
+  },
+  {
+    "name": "empty_input",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "edge_self_argument",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "fun f(self: Int): Int { return self; }\n"
+  }
+]

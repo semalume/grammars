@@ -1,0 +1,112 @@
+[
+  {
+    "name": "valid_interface",
+    "tags": ["valid"],
+    "input": "interface Foo : Bar {\n  attribute DOMString name;\n  readonly attribute unsigned long length;\n};\n"
+  },
+  {
+    "name": "valid_extended_attributes",
+    "tags": ["valid"],
+    "input": "[Exposed=Window, A=B, C=1, D=foo, E=(x, y)]\npartial interface Foo {\n  void bar(optional DOMString x = \"a\");\n};\n"
+  },
+  {
+    "name": "valid_enum_dictionary",
+    "tags": ["valid"],
+    "input": "enum Color { \"red\", \"green\" };\ndictionary D : Base { required long x = 1; double y = 1.5; };\n"
+  },
+  {
+    "name": "valid_typedef_union",
+    "tags": ["valid"],
+    "input": "typedef (DOMString or long or sequence<Promise<Foo?>>) Value;\ntypedef Foo? F;\n"
+  },
+  {
+    "name": "valid_callback",
+    "tags": ["valid"],
+    "input": "callback C = void (long x, optional DOMString s);\ncallback interface CI { attribute long x; };\n"
+  },
+  {
+    "name": "valid_namespace_const",
+    "tags": ["valid"],
+    "input": "namespace N {\n  const long k = 1;\n  const double f = -0x1F;\n  const double o = 077;\n  readonly attribute Foo bar;\n};\n"
+  },
+  {
+    "name": "valid_interface_members",
+    "tags": ["valid"],
+    "input": "interface I {\n  constructor(long x);\n  static void f();\n  getter DOMString item(unsigned long i);\n  setter void set(long i, DOMString v);\n  stringifier;\n  jsonifier;\n  static serializer = { attribute, getter, inherit };\n  serializer = [ getter, attribute ];\n};\n"
+  },
+  {
+    "name": "valid_iterable",
+    "tags": ["valid"],
+    "input": "interface I {\n  iterable<DOMString>;\n  maplike<DOMString, long>;\n  setlike<long>;\n};\n"
+  },
+  {
+    "name": "valid_constants",
+    "tags": ["valid"],
+    "input": "interface C {\n  const any a = true;\n  const any b = false;\n  const any c = null;\n  const any d = Infinity;\n  const any e = -Infinity;\n  const any f = NaN;\n  const long g = -42;\n  const oct o = 0123;\n};\n"
+  },
+  {
+    "name": "valid_builtin_types",
+    "tags": ["valid"],
+    "input": "interface T {\n  attribute byte a;\n  attribute octet b;\n  attribute boolean c;\n  attribute unsigned short d;\n  attribute long long e;\n  attribute unrestricted double f;\n  attribute ArrayBuffer g;\n  attribute Uint8ClampedArray h;\n  attribute any i;\n  attribute void j;\n  attribute object k;\n  attribute RegExp l;\n};\n"
+  },
+  {
+    "name": "valid_implements",
+    "tags": ["valid"],
+    "input": "Foo implements Bar;\nBar implements Baz;\n"
+  },
+  {
+    "name": "valid_comments",
+    "tags": ["valid"],
+    "input": "/* block\n comment */ // line comment\n#preproc\ninterface Foo {};\n"
+  },
+  {
+    "name": "edge_whitespace_eof",
+    "tags": ["edge"],
+    "input": "  interface   Foo   {  }  ;  "
+  },
+  {
+    "name": "edge_empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "edge_no_semicolon",
+    "tags": ["edge"],
+    "input": "interface Foo"
+  },
+  {
+    "name": "edge_number_edges",
+    "tags": ["edge"],
+    "input": "interface N { const double a = .5; const double b = 1.; const double c = 1.e-2; const long d = 0; const long e = 0x0; };\n"
+  },
+  {
+    "name": "edge_unclosed_block_comment",
+    "tags": ["recovery"],
+    "input": "/* unterminated comment\ninterface Foo {};\n"
+  },
+  {
+    "name": "edge_invalid_char",
+    "tags": ["recovery"],
+    "input": "@ interface Foo {};\n"
+  },
+  {
+    "name": "edge_unterminated_string",
+    "tags": ["recovery"],
+    "input": "enum E { \"unterminated\n};\n"
+  },
+  {
+    "name": "edge_bad_keyword_suffix",
+    "tags": ["edge"],
+    "input": "interfacex Foo {};\nlongx unsignedx;\npartialx;\n"
+  },
+  {
+    "name": "utf8_comments_strings",
+    "tags": ["utf8"],
+    "input": "// café 😀\ninterface Café { attribute DOMString x = \"héllo\"; };\n"
+  },
+  {
+    "name": "crlf_source",
+    "tags": ["crlf"],
+    "input": "interface Foo {\r\n  attribute long x;\r\n};\r\n"
+  }
+]

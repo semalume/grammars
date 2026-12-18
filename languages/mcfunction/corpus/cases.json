@@ -1,0 +1,87 @@
+[
+  {
+    "name": "commands_and_run",
+    "tags": ["valid"],
+    "input": "say hello\n  execute run foo\nrun bar\n"
+  },
+  {
+    "name": "uuid_resource_magic",
+    "tags": ["valid"],
+    "input": "say 12345678-1234-1234-1234-123456789abc\nfunction minecraft:foo/bar\nfunction #minecraft:tag\nsay %score #tag $var\n"
+  },
+  {
+    "name": "block_comments",
+    "tags": ["valid"],
+    "input": "#> header\n#! emphasized @p minecraft:foo #x\n# normal line\n\nexecute\n"
+  },
+  {
+    "name": "block_comment_ws_quirks",
+    "tags": ["edge"],
+    "input": "#> a \n b\n#> a\n\n# x\n"
+  },
+  {
+    "name": "literals_numbers",
+    "tags": ["valid"],
+    "input": "say true false abc .. 0b 1b 123 1.5 -2 1e3 1d\n"
+  },
+  {
+    "name": "strings",
+    "tags": ["valid"],
+    "input": "say \"hello \\\"world\\\"\"\nsay 'single \\'str\\''\n"
+  },
+  {
+    "name": "string_recovery",
+    "tags": ["recovery"],
+    "input": "say \"unterminated\nsay 'also unterminated\nsay ok\n"
+  },
+  {
+    "name": "string_backslash_newline",
+    "tags": ["recovery"],
+    "input": "say \"a\\\nb\n"
+  },
+  {
+    "name": "property_simple",
+    "tags": ["valid"],
+    "input": "[facing=up, powered=true, name=\"hello world\"]\n{key: 1b, other: minecraft:stone}\n"
+  },
+  {
+    "name": "property_nested",
+    "tags": ["valid"],
+    "input": "[{text: \"value\"}, \"literal\", nbt={key: 1b}, list=[a, b]]\n"
+  },
+  {
+    "name": "property_quoted_keys",
+    "tags": ["valid"],
+    "input": "[\"quoted key\"=1, 'other'=2, 0=3, -1=4]\n"
+  },
+  {
+    "name": "property_errors",
+    "tags": ["recovery"],
+    "input": "[!abc]\n[1 abc]\n{a: b ! c}\n"
+  },
+  {
+    "name": "selectors_operators",
+    "tags": ["valid"],
+    "input": "tp @a @p @s ~ ~1 ~ -5 +2 * / | & = . ? ! ^ % < >\n"
+  },
+  {
+    "name": "unmatched_errors",
+    "tags": ["recovery"],
+    "input": "@A ~ ~ ~\n`€`\n"
+  },
+  {
+    "name": "edge_empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "edge_crlf",
+    "tags": ["crlf"],
+    "input": "say hello\r\n#> comment\r\n"
+  },
+  {
+    "name": "edge_utf8",
+    "tags": ["utf8"],
+    "input": "say héllo é😀\n# é comment\n"
+  }
+]

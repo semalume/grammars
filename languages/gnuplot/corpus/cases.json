@@ -1,0 +1,177 @@
+[
+  {
+    "name": "set_terminal_plot",
+    "tags": ["valid"],
+    "input": "set terminal png\nplot 'data.txt' with lines\n"
+  },
+  {
+    "name": "set_key_grid_title",
+    "tags": ["valid"],
+    "input": "set key off\nset grid\nset xrange [0:10]\nset title \"My Plot\"\n"
+  },
+  {
+    "name": "show_unset",
+    "tags": ["valid"],
+    "input": "show version\nunset key\n"
+  },
+  {
+    "name": "if_else",
+    "tags": ["valid"],
+    "input": "if (x > 1) plot sin(x)\nelse print \"no\"\n"
+  },
+  {
+    "name": "bind_cmd",
+    "tags": ["valid"],
+    "input": "bind ! \"^R\" replot\nbind allwindows 'w'\n"
+  },
+  {
+    "name": "variables_functions",
+    "tags": ["valid"],
+    "input": "x = 1\nf(x) = x**2 + 1\ny = 1.5e3\ng(a,b)=a+b\n"
+  },
+  {
+    "name": "strings_escapes",
+    "tags": ["valid"],
+    "input": "set xlabel \"a\\nb\\\"c\"\nset ylabel 'x'\n"
+  },
+  {
+    "name": "comments",
+    "tags": ["valid"],
+    "input": "# a comment\nx = 1 # trailing\n"
+  },
+  {
+    "name": "macros",
+    "tags": ["valid"],
+    "input": "@macro\nx = @macro + 1\n"
+  },
+  {
+    "name": "numbers",
+    "tags": ["valid"],
+    "input": "x = -2\ny = .5\nz = 5.\nw = 1E+5\n"
+  },
+  {
+    "name": "pause_fit_save_quit",
+    "tags": ["valid"],
+    "input": "pause 5\nfit a via b\nsave 'out.gp'\nquit gnuplot\n"
+  },
+  {
+    "name": "lower_cmds",
+    "tags": ["valid"],
+    "input": "lower x\nreset\nprint 1\nhistory\nload 'a'\n"
+  },
+  {
+    "name": "eq_ne_ops",
+    "tags": ["valid"],
+    "input": "if (a eq b) print 1\nif (a ne b) print 2\n"
+  },
+  {
+    "name": "punctuation_ops",
+    "tags": ["valid"],
+    "input": "x = (a + b) * [1, 2]\n"
+  },
+  {
+    "name": "pwd_test_pause_key",
+    "tags": ["valid"],
+    "input": "pwd\ntest\npause mouse\npause keypress\n"
+  },
+  {
+    "name": "plot_sqrt_call",
+    "tags": ["valid"],
+    "input": "plot sqrt(x)\n"
+  },
+  {
+    "name": "replot_splot_multiplot",
+    "tags": ["valid"],
+    "input": "replot\nsplot x\ndelete\n"
+  },
+  {
+    "name": "edge_empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "edge_set_eof",
+    "tags": ["edge"],
+    "input": "set terminal"
+  },
+  {
+    "name": "edge_optarg_error",
+    "tags": ["edge"],
+    "input": "set foo bar\n"
+  },
+  {
+    "name": "edge_optarg_partial",
+    "tags": ["edge"],
+    "input": "set o\n"
+  },
+  {
+    "name": "edge_question",
+    "tags": ["edge"],
+    "input": "?x\n?\n"
+  },
+  {
+    "name": "edge_newline_in_if",
+    "tags": ["edge"],
+    "input": "if (x\n) plot x\n"
+  },
+  {
+    "name": "edge_str_cont",
+    "tags": ["edge"],
+    "input": "x = \"a\\\nb\"\n"
+  },
+  {
+    "name": "edge_sq_escaped",
+    "tags": ["edge"],
+    "input": "x = 'it''s'\n"
+  },
+  {
+    "name": "edge_float_forms",
+    "tags": ["edge"],
+    "input": "x = 1e\ny = 1.\nz = .5e-2\nq = 1.5\n"
+  },
+  {
+    "name": "edge_comment_cont",
+    "tags": ["edge"],
+    "input": "# c\\\nmore\nx = 1\n"
+  },
+  {
+    "name": "edge_semicolon",
+    "tags": ["edge"],
+    "input": "set terminal png; plot x\n"
+  },
+  {
+    "name": "recovery_unterminated_dq",
+    "tags": ["recovery"],
+    "input": "x = \"unterminated\n"
+  },
+  {
+    "name": "recovery_unterminated_sq",
+    "tags": ["recovery"],
+    "input": "x = 'unterminated\n"
+  },
+  {
+    "name": "recovery_stray_chars",
+    "tags": ["recovery"],
+    "input": "$\n`\n"
+  },
+  {
+    "name": "recovery_comment_eof",
+    "tags": ["recovery"],
+    "input": "# unterminated comment"
+  },
+  {
+    "name": "utf8_names",
+    "tags": ["utf8"],
+    "input": "é = 1\n# 注释\nset title \"café\"\n"
+  },
+  {
+    "name": "utf8_boundary",
+    "tags": ["utf8"],
+    "input": "seté\nploté\n"
+  },
+  {
+    "name": "crlf_script",
+    "tags": ["crlf"],
+    "input": "set terminal png\r\nplot 'data.txt'\r\n"
+  }
+]

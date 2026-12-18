@@ -1,0 +1,87 @@
+[
+  {
+    "name": "define_comment",
+    "tags": [
+      "valid"
+    ],
+    "input": "name = \"foo\"\ncc_library {\n    name: \"bar\",\n    srcs: [\"a.c\", \"b.c\"],\n}\n"
+  },
+  {
+    "name": "expressions",
+    "tags": [
+      "valid"
+    ],
+    "input": "x = {true, 0x1F, \"a\"}\nflag = false\nhex = 0xdeadBEEF\n"
+  },
+  {
+    "name": "lists",
+    "tags": [
+      "valid"
+    ],
+    "input": "a = [1, 2, 3]\nempty = []\n"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "// single line comment\n/* block\n   comment */\nname = \"x\" // trailing\n"
+  },
+  {
+    "name": "assign_variants",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "x += 1\ny=2\n = 3\nlong_name = 0\n"
+  },
+  {
+    "name": "nested",
+    "tags": [
+      "edge"
+    ],
+    "input": "subdirs = [\"a\", [\"b\"]]\nmap = {a: 1, b: {c: 2}}\n"
+  },
+  {
+    "name": "backslash_comment",
+    "tags": [
+      "edge"
+    ],
+    "input": "/* a \\\n* b \\\n/ ok */\nx = 1\n"
+  },
+  {
+    "name": "unterminated",
+    "tags": [
+      "recovery"
+    ],
+    "input": "/* unclosed\nx = \"broken\n\"unterminated\n"
+  },
+  {
+    "name": "recovery_errors",
+    "tags": [
+      "recovery"
+    ],
+    "input": "hello\nq: 1\n}]\n"
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "café = \"naïve\"\n/* 日本語 */\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "name = \"foo\"\r\ncc_library {\r\n    name: \"bar\",\r\n}\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  }
+]
