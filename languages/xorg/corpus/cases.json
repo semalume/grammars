@@ -1,0 +1,65 @@
+[
+  {
+    "name": "section",
+    "tags": [
+      "valid"
+    ],
+    "input": "Section \"Device\"\nDriver \"nvidia\"\nEndSection\n"
+  },
+  {
+    "name": "subsection",
+    "tags": [
+      "valid"
+    ],
+    "input": "SubSection \"InputClass\"\nIdentifier \"x\"\nEndSubSection\n"
+  },
+  {
+    "name": "comment",
+    "tags": [
+      "valid"
+    ],
+    "input": "# comment\nOption \"A\" \"B\" # tail\n"
+  },
+  {
+    "name": "errors",
+    "tags": [
+      "edge"
+    ],
+    "input": "foo\n\"unterminated\n  key  val\n"
+  },
+  {
+    "name": "trailing_spaces",
+    "tags": [
+      "edge"
+    ],
+    "input": "Key  \nKey \n#\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "Section \"\u00e9\"\nOption \u3053\u3093\u306b\u3061\u306f\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "Section \"Device\"\r\nEndSection\r\n"
+  },
+  {
+    "name": "invalid_chars",
+    "tags": [
+      "edge"
+    ],
+    "input": "\"\n*\n"
+  }
+]
