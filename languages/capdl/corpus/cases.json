@@ -1,0 +1,86 @@
+[
+  {
+    "name": "objects_spec",
+    "tags": [
+      "valid"
+    ],
+    "input": "  #define X 1\nobjects {\n  cnode cspace=0x10: 1k\n  arch arm11 bits 32\n}\n"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "/* block\ncomment */\n// line\n-- dash\n"
+  },
+  {
+    "name": "numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "0xFf 12 1.5k 3M bits cspace ipc_buffer_slot\n"
+  },
+  {
+    "name": "types_properties",
+    "tags": [
+      "valid"
+    ],
+    "input": "arch aep cnode frame notification io_device pd pt tcb ut vcpu child_of\nR RWX WX domainID guard_size master_reply fault_ep\n"
+  },
+  {
+    "name": "punctuation_identifiers",
+    "tags": [
+      "valid"
+    ],
+    "input": "foo@bar-baz.qux <>[](){},:;= .. \n"
+  },
+  {
+    "name": "word_boundaries",
+    "tags": [
+      "edge"
+    ],
+    "input": "arch_foo archx RG RWXx bitsy bits cspace2 0x 0xzz\n"
+  },
+  {
+    "name": "unterminated",
+    "tags": [
+      "recovery"
+    ],
+    "input": "/* unterminated comment\n// line without newline"
+  },
+  {
+    "name": "errors",
+    "tags": [
+      "edge"
+    ],
+    "input": "/ ! ? ~ ` @\n"
+  },
+  {
+    "name": "preproc_edge",
+    "tags": [
+      "edge"
+    ],
+    "input": "\n  # spaced preproc\n#no newline"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "é x 日本語 12٣\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "#define X\r\nobjects { /* c */ }\r\n// line\r\n"
+  }
+]

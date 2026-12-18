@@ -1,0 +1,62 @@
+[
+  {
+    "name": "comments_and_assign",
+    "tags": ["valid"],
+    "input": "# a comment\nx := 123 + y;\n"
+  },
+  {
+    "name": "keywords_control",
+    "tags": ["valid"],
+    "input": "if x then y := 1; elif z then y := 2; else y := 3; fi;\nfor i in [1..5] do od;\nwhile true do break; od;\nrepeat until false;\n"
+  },
+  {
+    "name": "strings_and_escapes",
+    "tags": ["valid"],
+    "input": "\"hello\" \"a\\\"b\" \"multi\nline\" \"\"\n"
+  },
+  {
+    "name": "builtins",
+    "tags": ["valid"],
+    "input": "DeclareFoo InstallBar BindGlobal BIND_GLOBAL BindGlobalX InstallX DeclareA Declarex\n"
+  },
+  {
+    "name": "constants_and_opwords",
+    "tags": ["valid"],
+    "input": "true false fail infinity and or not mod in truex infinityx\n"
+  },
+  {
+    "name": "operators_punct",
+    "tags": ["valid"],
+    "input": "x := (a + b) * c / d ^ e - f; { } [ ] , . > < = ;\n"
+  },
+  {
+    "name": "names_and_backticks",
+    "tags": ["valid"],
+    "input": "a::b `c d` `` a::`b`::c::`d` a:: x:y `a\nb`\n"
+  },
+  {
+    "name": "numbers_are_variables",
+    "tags": ["edge"],
+    "input": "123 1.5 .5 5. 123e4 0x1\n"
+  },
+  {
+    "name": "unterminated_string_and_backtick",
+    "tags": ["recovery"],
+    "input": "\"unterminated\n`unterminated\n\"a\\\nb\"\n"
+  },
+  {
+    "name": "unicode_names",
+    "tags": ["utf8"],
+    "input": "αβ :: γδ := 中文字 + café\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "# comment\r\nx := 1\r\nif true then fi;\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  }
+]

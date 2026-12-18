@@ -1,0 +1,101 @@
+[
+  {
+    "name": "scene",
+    "tags": [
+      "valid"
+    ],
+    "input": "#declare C = rgb <1,0,0>;\ncamera { location <0,0,-5> look_at <0,0,0> }\nlight_source { <0,2,0> color rgb <1,1,1> }\n"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "// line comment\n/* block\ncomment */\nsphere { x, 1.5 }\n"
+  },
+  {
+    "name": "strings",
+    "tags": [
+      "valid"
+    ],
+    "input": "text { \"hello\\nworld\" } empty \"\" escaped \"a\\\"b\"\n"
+  },
+  {
+    "name": "pseudo_and_keywords",
+    "tags": [
+      "valid"
+    ],
+    "input": "x y z u v texture_map filter ambient Light1 t if\n"
+  },
+  {
+    "name": "preproc_keywords",
+    "tags": [
+      "valid"
+    ],
+    "input": "#declare #include #if #ifdef #ifndef #statistics #version\n#define x\n"
+  },
+  {
+    "name": "numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "1 12 1.5 .5 3.14 1..2 12.34.56\n"
+  },
+  {
+    "name": "operators_punct",
+    "tags": [
+      "valid"
+    ],
+    "input": "<= >= != < > ; , [ ] ( ) { } - + * / = . | &\n"
+  },
+  {
+    "name": "word_boundaries",
+    "tags": [
+      "edge"
+    ],
+    "input": "strcmp str strxyz box boxy #declarex x1 123box 1x\n"
+  },
+  {
+    "name": "unterminated",
+    "tags": [
+      "recovery"
+    ],
+    "input": "/* unterminated\n\"unterminated\n// tail"
+  },
+  {
+    "name": "errors",
+    "tags": [
+      "edge"
+    ],
+    "input": "! @ $ ` ~ ? \\ '\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "é x 日本語 \"héllo\" // コメント\n"
+  },
+  {
+    "name": "unicode_word_boundary",
+    "tags": [
+      "utf8",
+      "edge"
+    ],
+    "input": "éif éx ébox éif_x\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "#declare C = rgb <1,0,0>;\r\n// line\r\n/* block */\r\n"
+  }
+]

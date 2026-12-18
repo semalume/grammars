@@ -1,0 +1,82 @@
+[
+  {
+    "name": "editor_header",
+    "tags": ["valid"],
+    "input": "Windows Registry Editor Version 5.00\n"
+  },
+  {
+    "name": "sections",
+    "tags": ["valid"],
+    "input": "[HKEY_LOCAL_MACHINE\\Software\\Test]\n[-HKEY_CURRENT_USER\\X]\n"
+  },
+  {
+    "name": "quoted_values",
+    "tags": ["valid"],
+    "input": "\"Name\"=\"Value\"\n\"Path\"=\"C:\\\\dir\"\n"
+  },
+  {
+    "name": "bare_values",
+    "tags": ["valid"],
+    "input": "Key=hello world\n@=hex(2):41,00\nDword=dword:00000001\n"
+  },
+  {
+    "name": "delete_value",
+    "tags": ["valid"],
+    "input": "Key=-\n"
+  },
+  {
+    "name": "spaced_assignment",
+    "tags": ["valid"],
+    "input": "Key = value\n\"Name\" = \"Value\"\n"
+  },
+  {
+    "name": "comments",
+    "tags": ["valid"],
+    "input": "; semicolon comment\n# hash comment\n"
+  },
+  {
+    "name": "whitespace",
+    "tags": ["edge"],
+    "input": "  \t \n"
+  },
+  {
+    "name": "quoted_escapes",
+    "tags": ["edge"],
+    "input": "\"a\\\"b\"=\"c\\\\d\"\n"
+  },
+  {
+    "name": "quoted_trailing_escape",
+    "tags": ["edge"],
+    "input": "\"a\\\"\n"
+  },
+  {
+    "name": "hkey_edge",
+    "tags": ["edge"],
+    "input": "[HKEY_X] trailing\n[HKEY_x]\n"
+  },
+  {
+    "name": "value_edge",
+    "tags": ["edge"],
+    "input": "Key=hex(12):FF\nKey=dword:12z\nKey=-dword:1\n"
+  },
+  {
+    "name": "invalid_text",
+    "tags": ["recovery"],
+    "input": "Just plain text\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "[HKEY_LOCAL_MACHINE\\Café]\n\"é\"=\"日本語\"\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "[HKEY_X]\r\n\"Name\"=\"Value\"\r\n"
+  }
+]

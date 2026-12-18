@@ -1,0 +1,57 @@
+[
+  {
+    "name": "basic",
+    "tags": ["valid"],
+    "input": "pkgbase=foo\npkgver=1.0\npkgrel=1\narch=(x86_64)\n"
+  },
+  {
+    "name": "comments_and_arch",
+    "tags": ["valid"],
+    "input": "# comment\npkgname = pkg\nsource_x = https://example/x.tar.gz\ndepends_x = glibc\nsha256sums_x = SRC\n"
+  },
+  {
+    "name": "variable_and_spaces",
+    "tags": ["valid"],
+    "input": "custom =  value with spaces  \n"
+  },
+  {
+    "name": "assignment_fallback",
+    "tags": ["edge"],
+    "input": "pkgver\t=1\npkgverX=2\n"
+  },
+  {
+    "name": "root_invalid",
+    "tags": ["edge"],
+    "input": "?q=1\n%pkgver=2\n"
+  },
+  {
+    "name": "keyword_no_equals",
+    "tags": ["edge"],
+    "input": "pkgver\noptions\n"
+  },
+  {
+    "name": "empty_value",
+    "tags": ["edge"],
+    "input": "pkgver=\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "é=1\npkgname=中文\npkgver=1.0\n"
+  },
+  {
+    "name": "unicode_ws",
+    "tags": ["utf8"],
+    "input": " pkgver=1\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "pkgver=1.0\r\n# c\r\npkgname=foo\r\n"
+  }
+]
