@@ -1,0 +1,240 @@
+[
+  {
+    "name": "valid_basic_music",
+    "tags": [
+      "valid"
+    ],
+    "input": "\\version \"2.24.0\"\n\\relative c' {\n  c4 d e f |\n  g2 a4 b |\n}\n"
+  },
+  {
+    "name": "valid_pitches_durations",
+    "tags": [
+      "valid"
+    ],
+    "input": "c'4 cis=2 des8!? c,16*2/3 d4. e -4 f4.. r8 s4\n"
+  },
+  {
+    "name": "valid_builtin_commands",
+    "tags": [
+      "valid"
+    ],
+    "input": "\\clef \"treble\"\n\\time 3/4\n\\key g \\major\n\\override Stem.color = red\n\\revert StaffSymbol.color\n\\break\n"
+  },
+  {
+    "name": "valid_staff_context",
+    "tags": [
+      "valid"
+    ],
+    "input": "\\new Staff \\with { instrumentName = \"Violin\" } { c1 }\n\\layout { \\context { \\Score } }\n"
+  },
+  {
+    "name": "valid_strings",
+    "tags": [
+      "valid"
+    ],
+    "input": "\\markup { \"hello \\\"world\\\"\" }\n\"a\\\\b\"\n\"line\nbreak\"\n"
+  },
+  {
+    "name": "valid_numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "3. 3.14 1/2 -1/2 -4 \\breve \\longa \\maxima 4.\n"
+  },
+  {
+    "name": "valid_articulations",
+    "tags": [
+      "valid"
+    ],
+    "input": "c\\staccato d\\fermata e-> f-. g-^ h-! i-_\nc( d) e[ f] g~ h\nc-3 d^1\n"
+  },
+  {
+    "name": "valid_comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "% single comment\n%{ multi\nline %}\n{a % trailing\n}\n"
+  },
+  {
+    "name": "valid_variables",
+    "tags": [
+      "valid"
+    ],
+    "input": "myVar = \\markup { hi }\nmyVar2 = 1.5\nmyAlist.my-key.my-nested-key = \\markup \\spam\n"
+  },
+  {
+    "name": "valid_scheme_values",
+    "tags": [
+      "valid"
+    ],
+    "input": "#(display \"hi\")\n$foo\n#'bar\n#@a\n#(define x 42)\n#(ly:make-pitch 0 0)\n"
+  },
+  {
+    "name": "valid_scheme_lists",
+    "tags": [
+      "valid"
+    ],
+    "input": "#(list 1 2 3)\n#(a (b) c)\n#((x) y)\n#(a '(b))\n#(a #(b))\n"
+  },
+  {
+    "name": "valid_scheme_strings_chars",
+    "tags": [
+      "valid"
+    ],
+    "input": "#(a \"str\" b)\n#(string-append \"a\" \"b\")\n#(f #\\n #\\space)\n"
+  },
+  {
+    "name": "valid_scheme_comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "#(a #| block #| nested |# c |# b)\n#(a #;datum b)\n#(a #;(form x) b)\n#(a ; line\n b)\n"
+  },
+  {
+    "name": "valid_scheme_numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "#(f 1 1/2 1.5 .5 5. 1e5 1.5e3 +inf.0 -inf.0 +nan.0 1+2i #b101 #o77 #x1F #e1.5 #i#x10)\n"
+  },
+  {
+    "name": "valid_scheme_consts",
+    "tags": [
+      "valid"
+    ],
+    "input": "#(f #t #f #:kw 'sym)\n"
+  },
+  {
+    "name": "valid_scheme_keywords",
+    "tags": [
+      "valid"
+    ],
+    "input": "#(define (f x) (if x (begin x) #f))\n"
+  },
+  {
+    "name": "valid_grob_subprops",
+    "tags": [
+      "valid"
+    ],
+    "input": "StaffSymbol.line-count = 2\nStaffSymbol.thickness\n\\override StaffSymbol .line-count = #3\n"
+  },
+  {
+    "name": "valid_pitch_language",
+    "tags": [
+      "valid"
+    ],
+    "input": "\\language \"nederlands\"\nc4 des eis fes\n"
+  },
+  {
+    "name": "valid_markup_unicode",
+    "tags": [
+      "valid"
+    ],
+    "input": "\\markup { \"héllo ç\" }\n"
+  },
+  {
+    "name": "edge_pitch_suffix_eof",
+    "tags": [
+      "edge"
+    ],
+    "input": "c'"
+  },
+  {
+    "name": "edge_backslash_refs",
+    "tags": [
+      "edge"
+    ],
+    "input": "\\foo2 bar\n\\my-variable\n\\unknownFunction.2 x\n"
+  },
+  {
+    "name": "edge_lvalue",
+    "tags": [
+      "edge"
+    ],
+    "input": "foo = 1\nfoo.bar-baz = 2\nnotlvalue x = 1\nx-y=3\n"
+  },
+  {
+    "name": "edge_text_eof",
+    "tags": [
+      "edge"
+    ],
+    "input": "word"
+  },
+  {
+    "name": "edge_embedded_lily",
+    "tags": [
+      "edge"
+    ],
+    "input": "#(begin #{ c d #})\n##{ c d #}\n"
+  },
+  {
+    "name": "edge_punct_dashes",
+    "tags": [
+      "edge"
+    ],
+    "input": "a -- b\n__ c\n\\\\ d\n"
+  },
+  {
+    "name": "edge_hashclose_root",
+    "tags": [
+      "edge"
+    ],
+    "input": "#} x\n#}\n"
+  },
+  {
+    "name": "recovery_unclosed_comment",
+    "tags": [
+      "recovery"
+    ],
+    "input": "%{ unclosed\nx\n"
+  },
+  {
+    "name": "recovery_unclosed_string",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\"abc\n"
+  },
+  {
+    "name": "recovery_string_trailing_backslash",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\"abc\\"
+  },
+  {
+    "name": "recovery_scheme_errors",
+    "tags": [
+      "recovery"
+    ],
+    "input": "#(a } b)\n#(a \\ b)\n"
+  },
+  {
+    "name": "edge_scheme_lookbehinds",
+    "tags": [
+      "edge"
+    ],
+    "input": "#(a '(foo))\n#(a (foo))\n#(a #(foo))\n#(bar)\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode_content",
+    "tags": [
+      "utf8"
+    ],
+    "input": "\\markup { \"héllo\" }\n% 日本語\ncafé = 1\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "c4 d e f\r\n\\clef \"treble\"\r\n% c\r\n"
+  }
+]

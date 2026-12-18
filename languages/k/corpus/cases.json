@@ -1,0 +1,184 @@
+[
+  {
+    "name": "valid_program",
+    "tags": [
+      "valid"
+    ],
+    "input": "f:{[x] x+1}\n/ comment line\na:1; b:2\n"
+  },
+  {
+    "name": "valid_function_header",
+    "tags": [
+      "valid"
+    ],
+    "input": "f =: {[x] x}\ng@:{[y] y}\n"
+  },
+  {
+    "name": "valid_var_names",
+    "tags": [
+      "valid"
+    ],
+    "input": "a:1\n.x=:2\nx.y.z: 3\n_ab:4\n"
+  },
+  {
+    "name": "valid_keywords",
+    "tags": [
+      "valid"
+    ],
+    "input": "if[x>0; :x; x]\nwhile[x<10; x:x+1]\nselect from t where x>1\n"
+  },
+  {
+    "name": "valid_numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "1 12 0 0101b 0N 0w 0x1f 12c 12i 12j 12h\n2024.01.02D12:30:00.5\n2024.01.02T12:30:00\n2024.01m\n12:30:00.123\n12345678-1234-1234-1234-123456789012\n12.5e3 .5e3 12.e3 1. 1.5 1f 1e\n"
+  },
+  {
+    "name": "valid_strings",
+    "tags": [
+      "valid"
+    ],
+    "input": "\"hello\"\n\"a\\nb\\tc\\\"d\"\n\"e\\\\f\"\n\"multi\nline\"\n"
+  },
+  {
+    "name": "valid_comment_block",
+    "tags": [
+      "valid"
+    ],
+    "input": "/\nfoo bar\n\\\nx\n"
+  },
+  {
+    "name": "valid_hashbang",
+    "tags": [
+      "valid"
+    ],
+    "input": "#!/usr/bin/env q\nx:1\n"
+  },
+  {
+    "name": "valid_prompt",
+    "tags": [
+      "valid"
+    ],
+    "input": "q)x\nz)1+2\n"
+  },
+  {
+    "name": "valid_preproc",
+    "tags": [
+      "valid"
+    ],
+    "input": "\\t\n\\ts x\n\\x y z\n\\t 100 200 / note\n\\x foo / bar\n"
+  },
+  {
+    "name": "valid_symbols",
+    "tags": [
+      "valid"
+    ],
+    "input": "`sym `:/dir/f.k ` '`abc `1\n"
+  },
+  {
+    "name": "valid_operators_punct",
+    "tags": [
+      "valid"
+    ],
+    "input": "a+b*c; d=e!f; g~h; i^j; k&l; m|n; o?p; q_r; s/t; u<v; w'x\n"
+  },
+  {
+    "name": "edge_function_op_forms",
+    "tags": [
+      "edge"
+    ],
+    "input": "f.: {x}\nh@:{x}\nk~:{x}\n"
+  },
+  {
+    "name": "edge_var_op_forms",
+    "tags": [
+      "edge"
+    ],
+    "input": "a::1\nb:=2\nc.:3\nd@:4\ne?:5\n"
+  },
+  {
+    "name": "edge_comment_block_variants",
+    "tags": [
+      "edge"
+    ],
+    "input": "/   \nfoo\n\\\nbar\n/ \nx\n"
+  },
+  {
+    "name": "edge_comment_block_eof",
+    "tags": [
+      "edge"
+    ],
+    "input": "/\nfoo bar\nbaz"
+  },
+  {
+    "name": "edge_comment_slash_context",
+    "tags": [
+      "edge"
+    ],
+    "input": "/x\na/b\nc /d\n\te/f\n"
+  },
+  {
+    "name": "edge_number_edges",
+    "tags": [
+      "edge"
+    ],
+    "input": "1. .5 12.e3 1e+3 1E3 0x 0n 0w 01b 2b 12k 12c 12j\n2024.01.02D\n2024.01.02\n2024.01.02D1\n2024.01.02D12:3\n20:30\n2030.01.02\n"
+  },
+  {
+    "name": "edge_string_error",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\"a\\\nb\"\n"
+  },
+  {
+    "name": "edge_unterminated_string",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\"abc\n"
+  },
+  {
+    "name": "edge_unmatched",
+    "tags": [
+      "recovery"
+    ],
+    "input": ") ] } é\n"
+  },
+  {
+    "name": "edge_hashbang_and_comment_at_start",
+    "tags": [
+      "edge"
+    ],
+    "input": "#!x\n/ c\ny\n"
+  },
+  {
+    "name": "edge_nested_brackets",
+    "tags": [
+      "edge"
+    ],
+    "input": "{[(1+2)] ; (a{b}c)}\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode_content",
+    "tags": [
+      "utf8"
+    ],
+    "input": "café:1\n\"héllo\"\n/ 日本語\nx:é\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "f:{[x] x+1}\r\n/ c\r\na:1\r\n"
+  }
+]

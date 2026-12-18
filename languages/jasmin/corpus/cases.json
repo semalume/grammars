@@ -1,0 +1,122 @@
+[
+  {
+    "name": "class_header",
+    "tags": ["valid"],
+    "input": ".class public Foo/Bar extends Baz\n.super java/lang/Object\n.end class\n"
+  },
+  {
+    "name": "method_body",
+    "tags": ["valid"],
+    "input": ".method public foo(I)V\n.limit stack 2\n.locals 3\n  ldc \"hi\\n\"\n  invokevirtual Foo.bar(ILjava/lang/String;)V\n  return\n.end method\n"
+  },
+  {
+    "name": "fields_vars",
+    "tags": ["valid"],
+    "input": ".field static x I\n.field Java/lang/String; y\n.field foo/Bar.baz\n.set myvar 5\n  is myvar I\n  method foo()V\n"
+  },
+  {
+    "name": "catch_throws",
+    "tags": ["valid"],
+    "input": ".catch all from Lfoo/Bar;\n.throws a/b.c.D\n.throws x\n"
+  },
+  {
+    "name": "annotation",
+    "tags": ["valid"],
+    "input": ".annotation visible Lfoo;\n  value = 1\n  default\n.end annotation\n"
+  },
+  {
+    "name": "annotation_default",
+    "tags": ["edge"],
+    "input": ".annotation visible Lfoo; default 5\n.end annotation\n"
+  },
+  {
+    "name": "literals",
+    "tags": ["valid"],
+    "input": "ldc 0x1F\nbipush $+42\nsipush -3\nldc \"oct \\12 \\377 A \\q\"\nldc 'a'\nldc '\\u0041'\nldc 1.5e3f\n  ldc2_w 3\n"
+  },
+  {
+    "name": "numbers_edges",
+    "tags": ["edge"],
+    "input": "a = 1.5e3f\nx .5 y 1. f\nldc 0x-1F\nbipush $+7\n"
+  },
+  {
+    "name": "strings_quotes",
+    "tags": ["edge"],
+    "input": "ldc \"line\\n\\t\\\"q\\\"\"\nldc 'x'\n"
+  },
+  {
+    "name": "tableswitch",
+    "tags": ["valid"],
+    "input": "tableswitch\n  1: L1\n  default: L2\nlookupswitch\n  default: L3\n"
+  },
+  {
+    "name": "verification",
+    "tags": ["valid"],
+    "input": ".method public foo()V\nlocals Integer\nstack Object java/lang/String\n.end method\n"
+  },
+  {
+    "name": "verification_label",
+    "tags": ["edge"],
+    "input": "locals Uninitialized L1\nlocals Double\n"
+  },
+  {
+    "name": "labels_flow",
+    "tags": ["valid"],
+    "input": "myLabel: aload_0\nfoo : bar\n: label\ngoto L1\nif_icmpeq L2\n"
+  },
+  {
+    "name": "descriptors",
+    "tags": ["valid"],
+    "input": ".method foo([Ljava/lang/String;II)Ljava/lang/String;\n.method bar()V\n"
+  },
+  {
+    "name": "exceptions_and_invocation",
+    "tags": ["valid"],
+    "input": "invokevirtual java/lang/Object.<init>()V\ninvokestatic a/b.c(I)V\ngetstatic a/b.C f Ljava/lang/String;\nputfield a/b.c I\n"
+  },
+  {
+    "name": "enclosing_method",
+    "tags": ["edge"],
+    "input": "method foo()V\nmethod a.b.c()V\n"
+  },
+  {
+    "name": "annotation_error",
+    "tags": ["recovery"],
+    "input": ".annotation foo\n\n"
+  },
+  {
+    "name": "invocation_error",
+    "tags": ["recovery"],
+    "input": "invokevirtual a.b.\n"
+  },
+  {
+    "name": "unterminated_strings",
+    "tags": ["recovery"],
+    "input": "ldc \"unterm\nldc 'unterm\n"
+  },
+  {
+    "name": "hash_comment_edges",
+    "tags": ["valid"],
+    "input": "a ; comment\nb # notcomment\n// notcomment\n"
+  },
+  {
+    "name": "class_ldotted",
+    "tags": ["edge"],
+    "input": ".class Lfoo;bar;\n.class Lfoo/bar\n.class L;x\n.class a//b\n"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": ".field café I\n; note 東京\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": ".method public foo()V\r\n  ldc \"x\"\r\n  return\r\n.end method\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  }
+]

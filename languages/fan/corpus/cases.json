@@ -1,0 +1,107 @@
+[
+  {
+    "name": "basic_valid",
+    "tags": ["valid"],
+    "input": "x := 5\ny := 1.5 + 0x1F + 1_000\n"
+  },
+  {
+    "name": "durations_float",
+    "tags": ["valid"],
+    "input": "a := 5ns + 3ms + 2sec + 1min + 4hr + 5day\nb := 1.5ns + .5sec\nc := 1.5 1.5f .5 -0.5 1.\n"
+  },
+  {
+    "name": "strings",
+    "tags": ["valid"],
+    "input": "s := \"hello $name ${expr} \\\\ \\\" \\` end\"\nu := `uri $a ${b} \\\\ end`\n"
+  },
+  {
+    "name": "chars_bool",
+    "tags": ["valid"],
+    "input": "c := 'a' '\\\\' '\\u0041' '\\n'\nb := true false null is isnot as it this super\n"
+  },
+  {
+    "name": "keywords_ops",
+    "tags": ["valid"],
+    "input": "public abstract native readonly final const once override static virtual facet enum internal private protected\nx++ --y || z && w <=> <= < >= > = ! [ ]\n"
+  },
+  {
+    "name": "comments",
+    "tags": ["valid"],
+    "input": "/* multiline */ // single\n** fandoc\n# shell\n"
+  },
+  {
+    "name": "dsl_typeslot",
+    "tags": ["valid"],
+    "input": "a := Foo#bar\nb := Foo::Bar#baz\nc := C<|dsl content|>\nd := a::B<|x|>\n"
+  },
+  {
+    "name": "type_rules",
+    "tags": ["valid"],
+    "input": "x : Int foo := 1\ny : List[Str] bar()\nz : Int foo, Str bar\nw : Int foo -> Str|\nv : Int foo|\nu : Int[] q\n"
+  },
+  {
+    "name": "type_edges",
+    "tags": ["edge"],
+    "input": "x : [Int][,]\ny : Foo[:]\nz : (Int) q\nt : a::b c\n"
+  },
+  {
+    "name": "dot_methods",
+    "tags": ["valid"],
+    "input": "x := a.b(c)\ny := .foo(1)\nz := new makeFoo()\nq := new  makeBar ()\n"
+  },
+  {
+    "name": "class_using",
+    "tags": ["valid"],
+    "input": "class Foo : Bar, Baz::Qux { x := 1 }\nusing Pod::Class as C\nusing [ffi] Pod::C\n"
+  },
+  {
+    "name": "facet",
+    "tags": ["valid"],
+    "input": "@serializable { a = 1, b = 2 }\n"
+  },
+  {
+    "name": "paren_brace",
+    "tags": ["valid"],
+    "input": "f(a, b) { c }\n"
+  },
+  {
+    "name": "literals_lists",
+    "tags": ["valid"],
+    "input": "x := [1,2]\ny := [,]\nz := [:]\nw := [Int][,]\nv := [Int][:]\n"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "x := \"töst 東京\"\n/* 東京 */\n"
+  },
+  {
+    "name": "unterminated_string",
+    "tags": ["recovery"],
+    "input": "x := \"unterm\ny := 1\n"
+  },
+  {
+    "name": "unclosed_comment_and_char",
+    "tags": ["recovery"],
+    "input": "/* unclosed\nx := '\\u004g'\n"
+  },
+  {
+    "name": "inheritance_errors",
+    "tags": ["recovery"],
+    "input": "class Foo : : , :: {\n"
+  },
+  {
+    "name": "inheritance_invalid",
+    "tags": ["recovery"],
+    "input": "class Foo : $ @ {\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "x := 5\r\nclass Foo : Bar { }\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  }
+]
