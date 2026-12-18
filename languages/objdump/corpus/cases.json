@@ -1,0 +1,87 @@
+[
+  {
+    "name": "format_section_functions",
+    "tags": ["valid"],
+    "input": "prog:     file format elf64-x86-64\n\nDisassembly of section .text:\n\n0000000000000000 <main>:\n0000000000000000 <foo+0x1>:\n"
+  },
+  {
+    "name": "code_with_raw_instructions",
+    "tags": ["valid"],
+    "input": "   0:\t55                   \tpush   %rbp\n   1:\t48 89 e5             \tmov    %rsp,%rbp\n   4:\t5d                   \tpop    %rbp\n"
+  },
+  {
+    "name": "code_without_raw_instructions",
+    "tags": ["valid"],
+    "input": "   0:\tmov    %eax,%ebx\n   3:\tret\n"
+  },
+  {
+    "name": "code_with_ascii",
+    "tags": ["edge"],
+    "input": "   0:\t48 89 e5              \t!ASCII\n"
+  },
+  {
+    "name": "skipped_and_other",
+    "tags": ["valid"],
+    "input": "\t...\nSections:\n\n"
+  },
+  {
+    "name": "relocations",
+    "tags": ["valid"],
+    "input": "\t\t\t1: R_X86_64_PC32\tbar-0x4\n\t\t\t2: R_X86_64_PLT32\tbaz\n"
+  },
+  {
+    "name": "gas_instr_operands",
+    "tags": ["valid"],
+    "input": "   0:\t55                   \tcall 45 <foo>\n   5:\t55                   \tcall 45 <foo+0x4>\n"
+  },
+  {
+    "name": "gas_directive_and_lock",
+    "tags": ["valid"],
+    "input": "   0:\t55                   \tlock .byte \"hi\" @foo ? %eax\n   5:\t55                   \tlock repz data1 mov $x\n"
+  },
+  {
+    "name": "gas_label_comment",
+    "tags": ["valid"],
+    "input": "   0:\t55                   \tfoo: mov /* c */ %eax\n"
+  },
+  {
+    "name": "gas_registers_edge",
+    "tags": ["edge"],
+    "input": "   0:\t55                   \tmov %foo., %bar$, %..x, %$y, %_z, %eax\n"
+  },
+  {
+    "name": "gas_numbers",
+    "tags": ["edge"],
+    "input": "   0:\t55                   \tmov $1, $-5, $0x10, 42, #-7, 0x1f\n"
+  },
+  {
+    "name": "continued_opcodes",
+    "tags": ["edge"],
+    "input": "   0:\t48 89 e5 \n"
+  },
+  {
+    "name": "bare_eof",
+    "tags": ["recovery"],
+    "input": "garbage"
+  },
+  {
+    "name": "unterminated_comment",
+    "tags": ["recovery"],
+    "input": "   0:\t55                   \tmov /* unterminated %eax\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "   0:\t55                   \tmov %café\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "prog:     file format elf64-x86-64\r\n\r\nDisassembly of section .text:\r\n"
+  }
+]

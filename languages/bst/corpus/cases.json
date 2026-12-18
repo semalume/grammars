@@ -1,0 +1,47 @@
+[
+  {
+    "name": "entry_function_macro",
+    "tags": ["valid"],
+    "input": "ENTRY { sort.key$ } { author title } { label }\nFUNCTION {foo} { \"x\" #1 }\nMACRO {bar} { \"y\" }\nREAD\nSORT\n"
+  },
+  {
+    "name": "execute_body",
+    "tags": ["valid"],
+    "input": "execute { 'a 'b #-12 x$ \"str\" {nested} }\n"
+  },
+  {
+    "name": "case_insensitive",
+    "tags": ["valid"],
+    "input": "Read\nExecute { a$ }\nFunCtIoN { f } { g }\nEnTrY { x } { y } { z }\n"
+  },
+  {
+    "name": "root_and_group_errors",
+    "tags": ["recovery"],
+    "input": "@ FUNCTION @ { \"unterminated }\n"
+  },
+  {
+    "name": "nested_unclosed",
+    "tags": ["recovery"],
+    "input": "entry { a { b }\n"
+  },
+  {
+    "name": "body_default_pop",
+    "tags": ["edge"],
+    "input": "execute { #x \" bad }\n"
+  },
+  {
+    "name": "utf8",
+    "tags": ["utf8"],
+    "input": "% héllo 日本\nENTRY { naïve$ \"é\" }\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "ENTRY { a }\r\nREAD\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  }
+]

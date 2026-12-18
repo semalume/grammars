@@ -1,0 +1,72 @@
+[
+  {
+    "name": "basic_program",
+    "tags": [
+      "valid"
+    ],
+    "input": "; comment\nlabel: lda #$1f\n.byte $10, %1010, 12\n"
+  },
+  {
+    "name": "uppercase_and_strings",
+    "tags": [
+      "valid"
+    ],
+    "input": "Start: LDA ($00),Y ; load\n  bne Start\nMSG: .asciiz \"hi\\n\"\nchr: .byte 'A'\n"
+  },
+  {
+    "name": "numbers_and_ops",
+    "tags": [
+      "valid"
+    ],
+    "input": "x = 1Fh + $0a - 12 * 3 / 4 ^ 2 & 1 | 2 ! 0 ~ 0 < 5 > 3\n%1010 %01\n"
+  },
+  {
+    "name": "hex_forms",
+    "tags": [
+      "edge"
+    ],
+    "input": "$1f $FF 1Fh 0abh $ deadbeefh\n"
+  },
+  {
+    "name": "unterminated_string",
+    "tags": [
+      "recovery"
+    ],
+    "input": "msg: .asciiz \"unterminated\n"
+  },
+  {
+    "name": "unterminated_char",
+    "tags": [
+      "recovery"
+    ],
+    "input": "ch: .byte 'x\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "error_char",
+    "tags": [
+      "edge"
+    ],
+    "input": "? @ 9\n"
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "café: ; naïve\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "label: lda #1\r\n; c\r\n"
+  }
+]
