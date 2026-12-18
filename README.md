@@ -17,7 +17,10 @@ compiled packages are build outputs under `../build/artifacts/`.
     compiled package checksum pins (`grammar_checksum`, `semantics_checksum`)
   - `intentional-differences.json` — documented semantic deviations vs Rouge (when any)
 - `vocabulary/semalume-vocabulary.json` — canonical semantic roles + modifiers.
-- `schema/` — manifest, semantics package, corpus, formatting schemas.
+- `schema/` — manifest, semantics package, corpus, formatting schemas, plus the data
+  distribution schemas: `bundle.schema.json` (`semalume.bundle`), `collection.schema.json`
+  (`semalume.collection`), `lockfile.schema.json` (`semalume.lock`), `registry.schema.json`
+  (`semalume.registry`) and `cache-index.schema.json` (`semalume.cache-index`).
 - `formatting/<id>.smlf` — formatting DSL sources (`semalume_formatting "<id>" { ... }`).
 - `benchmarks/` — deterministic benchmark inputs (e.g. `json-large.json`).
 - `receipts/` — stored receipts: `benchmark-json.json`, `lsp-conformance.json`,
@@ -55,3 +58,43 @@ Tools read compiled packages from `../build/artifacts/languages/` (override with
 themes from `../build/artifacts/themes/`. `replay_runtimes.rb` computes the embedded-language
 dependency closure from the compiled semantics packages and passes it to the Rust, Ruby/Magnus,
 Python/PyO3 and TypeScript/wasm runtimes.
+
+## Data distribution bundle and registry
+
+The data distribution formats (contract v1) are plain canonical-JSON manifests validated by
+`schema/*.schema.json`:
+
+- `semalume.bundle` (`semalume.bundle.json`) — self-contained bundle: copies every
+  language's `package`/`parg`/`smls` files, themes, formatting packages and `vocabulary.json`,
+  lists Refs sorted by `(kind, id)` with file hashes + content-addressed object URLs, and carries
+  a canonical manifest checksum and `runtime_compat` range.
+- `semalume.collection` — named version constraints (`*`, `^`, `~`, `>= <= > < = !=`
+  comma conjunctions, aliases, `include_embedded`).
+- `semalume.lock` — pinned resolution of a collection (exact versions, checksums,
+  `grammar_checksum`/`source_hash`/`embedded` for languages), sorted by `(kind, id)`.
+- `semalume.registry` (`index.json`) — bundles, artifact Refs with URLs + `file_sha256`,
+  vocabulary, license aggregation and provenance list.
+- `semalume.cache-index` — shared cache layout index (`<cache>/index.json`).
+
+```sh
+ruby tools/build_bundle.rb --artifacts ../build/artifacts --out dist/bundle \
+  --bundle-version 1.0.0 --runtime-min 0.1.0 --runtime-max 1.0.0 \
+  --tarball dist/1.0.0.tar.gz
+ruby tools/resolve_collection.rb --collection <collection>.json \
+  --bundle dist/bundle --out semalume.lock.json
+ruby tools/resolve_collection.rb --collection <collection>.json \
+  --bundle dist/bundle --verify semalume.lock.json
+ruby tools/build_registry.rb --bundle-dir dist/bundle --tarball dist/1.0.0.tar.gz \
+  --out dist/index.json --registry-version 1.0.0
+ruby tools/validate_manifests.rb dist/bundle/semalume.bundle.json dist/index.json
+ruby tools/test_data_distribution.rb
+```
+
+`build_bundle.rb` defaults to `/Users/mulgogi/src/semalume/build/artifacts` for artifacts and
+`https://www.semalume.org/data` as the object URL base; all paths/URLs are overridable with
+flags. The tarball is deterministic (sorted files, mtime=0, uid/gid=0). The
+`.github/workflows/registry.yml` workflow rebuilds artifacts on push to `main` (and via
+`workflow_dispatch`), builds `dist/data/bundles/<version>/semalume.bundle.json`,
+`dist/data/bundles/<version>.tar.gz` and `dist/data/index.json`, validates them, and uploads
+`dist/data` as the `semalume-data` workflow artifact. Local build outputs go to `dist/`
+(gitignored).

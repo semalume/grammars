@@ -1,0 +1,107 @@
+name: registry
+# Builds the Semalume data bundle (semalume.bundle) and registry index
+# (semalume.registry) from freshly compiled artifacts and uploads the data
+# tree (dist/data) as a workflow artifact.
+#
+# Assumptions:
+# - The checked-out grammars repo at the workflow SHA provides the language
+#   sources, formatting sources and vocabulary at vocabulary/semalume-vocabulary.json.
+# - semalume/themes provides the theme DSL sources under themes/.
+# - semalume-ruby provides the `semalume build` compiler CLI (run from the
+#   clone with -Ilib, same recipe as semalume-ruby's release workflow).
+# - semalume-rs is cloned alongside semalume-ruby so both runtime
+#   implementations are pinned at the same revision for this data lane.
+# - Published URLs use https://www.semalume.org/data as the registry base;
+#   the bundle manifest/tarball live under <base>/bundles/<bundle_version>.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      bundle_version:
+        description: Bundle version (x.y.z)
+        required: false
+        type: string
+        default: "1.0.0"
+      registry_version:
+        description: Registry version (x.y.z)
+        required: false
+        type: string
+        default: "1.0.0"
+      runtime_min:
+        description: Minimum compatible runtime version (inclusive)
+        required: false
+        type: string
+        default: "0.1.0"
+      runtime_max:
+        description: Maximum compatible runtime version (exclusive)
+        required: false
+        type: string
+        default: "1.0.0"
+permissions:
+  contents: read
+jobs:
+  build-data:
+    runs-on: ubuntu-latest
+    env:
+      BUNDLE_VERSION: ${{ github.event.inputs.bundle_version || '1.0.0' }}
+      REGISTRY_VERSION: ${{ github.event.inputs.registry_version || '1.0.0' }}
+      RUNTIME_MIN: ${{ github.event.inputs.runtime_min || '0.1.0' }}
+      RUNTIME_MAX: ${{ github.event.inputs.runtime_max || '1.0.0' }}
+      DATA_BASE_URL: https://www.semalume.org/data
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Self-test data distribution tools
+        run: ruby tools/test_data_distribution.rb
+      - name: Clone compiler, engine, and theme repositories
+        run: |
+          SRC="$RUNNER_TEMP/semalume-src"
+          mkdir -p "$SRC"
+          # The build reads <roots>/grammars/languages, <roots>/grammars/formatting
+          # and <roots>/themes/themes; expose this checkout as <roots>/grammars.
+          ln -s "$GITHUB_WORKSPACE" "$SRC/grammars"
+          git clone --depth 1 https://github.com/semalume/themes.git "$SRC/themes"
+          git clone --depth 1 https://github.com/semalume/semalume-ruby.git "$RUNNER_TEMP/semalume-ruby"
+          git clone --depth 1 https://github.com/semalume/semalume-rs.git "$RUNNER_TEMP/semalume-rs"
+      - name: Install parsanol
+        run: gem install parsanol --no-document
+      - name: Build compiled artifacts
+        run: |
+          SRC="$RUNNER_TEMP/semalume-src"
+          ruby -I"$RUNNER_TEMP/semalume-ruby/lib" "$RUNNER_TEMP/semalume-ruby/exe/semalume" build \
+            --roots "$SRC" \
+            --vocabulary "$GITHUB_WORKSPACE/vocabulary/semalume-vocabulary.json"
+        # Outputs: $SRC/build/artifacts/{languages,themes,formatting,vocabulary.json}
+      - name: Build bundle and registry index
+        run: |
+          SRC="$RUNNER_TEMP/semalume-src"
+          BUNDLE_DIR="dist/data/bundles/${BUNDLE_VERSION}"
+          TARBALL="dist/data/bundles/${BUNDLE_VERSION}.tar.gz"
+          ruby tools/build_bundle.rb \
+            --artifacts "$SRC/build/artifacts" \
+            --grammars-dir "$GITHUB_WORKSPACE" \
+            --themes-dir "$SRC/themes" \
+            --out "$BUNDLE_DIR" \
+            --bundle-version "$BUNDLE_VERSION" \
+            --runtime-min "$RUNTIME_MIN" \
+            --runtime-max "$RUNTIME_MAX" \
+            --base-url "$DATA_BASE_URL" \
+            --tarball "$TARBALL"
+          ruby tools/build_registry.rb \
+            --bundle-dir "$BUNDLE_DIR" \
+            --tarball "$TARBALL" \
+            --out dist/data/index.json \
+            --registry-version "$REGISTRY_VERSION" \
+            --base-url "$DATA_BASE_URL"
+          ruby tools/validate_manifests.rb \
+            "$BUNDLE_DIR/semalume.bundle.json" \
+            dist/data/index.json
+      - name: Upload data bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: semalume-data
+          path: dist/data
