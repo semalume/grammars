@@ -1,0 +1,72 @@
+[
+  {
+    "name": "class_program",
+    "tags": ["valid"],
+    "input": "<?php\nnamespace Foo;\nclass Bar {\n  public function baz(var x) -> int {\n    var y = x + 1;\n    return y;\n  }\n}\n"
+  },
+  {
+    "name": "comments",
+    "tags": ["valid"],
+    "input": "// line comment\n/* block\ncomment */\nx = 1;\n"
+  },
+  {
+    "name": "regex_and_slash",
+    "tags": ["valid"],
+    "input": "x = /ab+c/i;\ny = a / b;\n"
+  },
+  {
+    "name": "regex_flags",
+    "tags": ["edge"],
+    "input": "/a/gim /b/gimx /c/ /d\\/e/ /f[0-9]+/g\n"
+  },
+  {
+    "name": "strings_numbers",
+    "tags": ["valid"],
+    "input": "s = \"hi\\n\"; t = 'yo'; f = 3.14; h = 0x1F; i = 42; e = 1.5e10;\n"
+  },
+  {
+    "name": "types_builtins",
+    "tags": ["valid"],
+    "input": "var a = Array;\nlet b = count;\nlet c = true;\nlet d = false;\nlet e = null;\nlet f = undefined;\nlet g = this;\npublic static int self;\nabstract extends readonly\n"
+  },
+  {
+    "name": "operators_punct",
+    "tags": ["valid"],
+    "input": "a++; --b; a && b || c; a <<= 2; a->b(); arr[0]; x = {a: 1};\n"
+  },
+  {
+    "name": "slash_state",
+    "tags": ["edge"],
+    "input": "a = // comment\nb = /* block */ c\n"
+  },
+  {
+    "name": "line_start_slash",
+    "tags": ["edge"],
+    "input": "  /abc/g\n/abc/\nx = 1\n"
+  },
+  {
+    "name": "invalid",
+    "tags": ["recovery"],
+    "input": "`weird` @ # \\ ~\n"
+  },
+  {
+    "name": "unterminated",
+    "tags": ["recovery"],
+    "input": "\"unterminated\n/* unterminated\n// no newline"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "var café = \"こんにちは\";\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "var x = 1;\r\n// c\r\n"
+  }
+]

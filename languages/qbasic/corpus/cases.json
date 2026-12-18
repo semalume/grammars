@@ -1,0 +1,135 @@
+[
+  {
+    "name": "qbasic_basic_program",
+    "tags": [
+      "valid"
+    ],
+    "input": "10 PRINT \"HI\"\n20 GOTO 10\n"
+  },
+  {
+    "name": "qbasic_dim_declare",
+    "tags": [
+      "valid"
+    ],
+    "input": "DIM SHARED total AS INTEGER\nDECLARE SUB foo\nLET x = 1\n"
+  },
+  {
+    "name": "qbasic_control_flow",
+    "tags": [
+      "valid"
+    ],
+    "input": "IF x = 1 THEN\n  PRINT \"ok\"\nEND IF\n"
+  },
+  {
+    "name": "qbasic_numbers_operators",
+    "tags": [
+      "valid"
+    ],
+    "input": "x = -1.5 + .25 * 3# - 2\n"
+  },
+  {
+    "name": "qbasic_operators_word",
+    "tags": [
+      "valid"
+    ],
+    "input": "x = a AND b OR NOT c\n"
+  },
+  {
+    "name": "qbasic_metacommands",
+    "tags": [
+      "valid"
+    ],
+    "input": "1$DYNAMIC 1$INCLUDE 1$STATIC\n"
+  },
+  {
+    "name": "qbasic_keywords",
+    "tags": [
+      "valid"
+    ],
+    "input": "x = idlist: AS INTEGER\nELSEIF x THEN\nENDIF\n"
+  },
+  {
+    "name": "qbasic_labels",
+    "tags": [
+      "valid"
+    ],
+    "input": "GOTO 100\n100 x = 1\nSUB foo\n"
+  },
+  {
+    "name": "qbasic_strings_comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "x = \"abc\"\n' comment line\nREM old style\n"
+  },
+  {
+    "name": "qbasic_suffixed_vars",
+    "tags": [
+      "valid"
+    ],
+    "input": "a$ = 1: b% = 2\nfoo@ = 3\n"
+  },
+  {
+    "name": "qbasic_punctuation",
+    "tags": [
+      "valid"
+    ],
+    "input": "PRINT (a), b; c\n"
+  },
+  {
+    "name": "qbasic_end_forms",
+    "tags": [
+      "valid"
+    ],
+    "input": "END FUNCTION\nEND SELECT\n"
+  },
+  {
+    "name": "qbasic_line_start",
+    "tags": [
+      "edge"
+    ],
+    "input": "  10 REM hello\n  x = 2\n"
+  },
+  {
+    "name": "qbasic_unterminated_string",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\"unterminated\n"
+  },
+  {
+    "name": "qbasic_invalid_chars",
+    "tags": [
+      "recovery"
+    ],
+    "input": "#@\n"
+  },
+  {
+    "name": "qbasic_unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "\"é\" ' é\n"
+  },
+  {
+    "name": "qbasic_crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "x = 1\r\n10 PRINT \"hi\"\r\n"
+  },
+  {
+    "name": "qbasic_empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "qbasic_float_forms",
+    "tags": [
+      "edge"
+    ],
+    "input": "1. .5 2.5 -3# 12\n"
+  }
+]

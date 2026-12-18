@@ -1,0 +1,79 @@
+[
+  {
+    "name": "info_line",
+    "tags": [
+      "valid"
+    ],
+    "input": "kernel:info  : [  1.234] hello: world\n"
+  },
+  {
+    "name": "debug_line",
+    "tags": [
+      "valid"
+    ],
+    "input": "kern:debug : [ 0.0] boot: ok\n"
+  },
+  {
+    "name": "warn_notice",
+    "tags": [
+      "valid"
+    ],
+    "input": "k:warn  : [ 0.5] warning: x\nk:notice: [ 0.6] note here\n"
+  },
+  {
+    "name": "err_crit",
+    "tags": [
+      "valid"
+    ],
+    "input": "k:err   : [ 0.7] fail: x\nk:crit  : [ 0.8] crit: y\n"
+  },
+  {
+    "name": "unknown_multiline",
+    "tags": [
+      "valid"
+    ],
+    "input": "[ 0.0] boot\n[ 0.1] warning: w\n[ 0.2] error: e\n[ 0.3] plain text\n"
+  },
+  {
+    "name": "root_newline",
+    "tags": [
+      "edge"
+    ],
+    "input": "\n\nk:info  : [0] a: b\n"
+  },
+  {
+    "name": "eof_tail",
+    "tags": [
+      "edge"
+    ],
+    "input": "[ 0.0] tail no newline"
+  },
+  {
+    "name": "root_error",
+    "tags": [
+      "recovery"
+    ],
+    "input": "not a dmesg line\n"
+  },
+  {
+    "name": "utf8",
+    "tags": [
+      "utf8"
+    ],
+    "input": "é:info  : [ 1.0] héllo: wörld\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "k:info  : [ 1.0] a: b\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  }
+]

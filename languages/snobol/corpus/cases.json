@@ -1,0 +1,128 @@
+[
+  {
+    "name": "basic",
+    "tags": [
+      "valid"
+    ],
+    "input": "* comment\nLABEL X = 'abc' :S(ok) F(end)\nok\n"
+  },
+  {
+    "name": "comment_dash_plus",
+    "tags": [
+      "valid"
+    ],
+    "input": "- comment\n+ X = 1 + 2\n"
+  },
+  {
+    "name": "end_heredoc",
+    "tags": [
+      "valid"
+    ],
+    "input": "END\nanything goes here\n"
+  },
+  {
+    "name": "builtins_float",
+    "tags": [
+      "valid"
+    ],
+    "input": "  SIZE(INPUT) 42.5\n"
+  },
+  {
+    "name": "label_dollar",
+    "tags": [
+      "edge"
+    ],
+    "input": "$LABEL x = 1\nA$ y = 2\n$\n"
+  },
+  {
+    "name": "root_ws",
+    "tags": [
+      "valid"
+    ],
+    "input": " WS x = 1\n"
+  },
+  {
+    "name": "numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "A 123\nB 12.5\nC 1\n"
+  },
+  {
+    "name": "numbers_eof",
+    "tags": [
+      "edge"
+    ],
+    "input": "A 123"
+  },
+  {
+    "name": "strings",
+    "tags": [
+      "valid"
+    ],
+    "input": "A \"double\" 'single'\n"
+  },
+  {
+    "name": "dot_operator",
+    "tags": [
+      "valid"
+    ],
+    "input": "A . B\n"
+  },
+  {
+    "name": "punct",
+    "tags": [
+      "valid"
+    ],
+    "input": "A (1), 2; 3<4>5\n"
+  },
+  {
+    "name": "goto_error",
+    "tags": [
+      "recovery"
+    ],
+    "input": "A :FOO\nB :S(ok) . x\n"
+  },
+  {
+    "name": "root_error",
+    "tags": [
+      "recovery"
+    ],
+    "input": "123\n"
+  },
+  {
+    "name": "stmt_error",
+    "tags": [
+      "recovery"
+    ],
+    "input": "A {}\n"
+  },
+  {
+    "name": "unterminated_heredoc",
+    "tags": [
+      "recovery"
+    ],
+    "input": "END\nno newline at end"
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "A \u00e9 LT\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "A 1\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  }
+]

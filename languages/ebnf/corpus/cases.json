@@ -1,0 +1,93 @@
+[
+  {
+    "name": "productions",
+    "tags": [
+      "valid"
+    ],
+    "input": "expr = term { \"+\" term } ;\n"
+  },
+  {
+    "name": "strings_and_entity",
+    "tags": [
+      "valid"
+    ],
+    "input": "lit = \"double\" 'single' ?entity? ;\n"
+  },
+  {
+    "name": "punctuation_and_dash",
+    "tags": [
+      "valid"
+    ],
+    "input": "alt = [ a ] { b } ( c ) | d , e - f .\n"
+  },
+  {
+    "name": "nested_comment",
+    "tags": [
+      "valid"
+    ],
+    "input": "(* outer (* inner *) tail *)\n"
+  },
+  {
+    "name": "comment_in_production",
+    "tags": [
+      "valid"
+    ],
+    "input": "a = (* c *) b ;\n"
+  },
+  {
+    "name": "dot_terminated",
+    "tags": [
+      "valid"
+    ],
+    "input": "a = b ."
+  },
+  {
+    "name": "error_chars",
+    "tags": [
+      "edge"
+    ],
+    "input": "@ # = 1 ;\n"
+  },
+  {
+    "name": "eof_in_production",
+    "tags": [
+      "edge"
+    ],
+    "input": "a = b"
+  },
+  {
+    "name": "unterminated_comment",
+    "tags": [
+      "recovery"
+    ],
+    "input": "(* no end\nstill comment\n"
+  },
+  {
+    "name": "unterminated_string",
+    "tags": [
+      "recovery"
+    ],
+    "input": "a = \"oops\nb = 'x ;\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "café = \"é\" ?é? ;\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "a = b ;\r\n"
+  }
+]

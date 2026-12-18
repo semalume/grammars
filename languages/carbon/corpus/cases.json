@@ -1,0 +1,108 @@
+[
+  {
+    "name": "program",
+    "tags": [
+      "valid"
+    ],
+    "input": "package Foo api;\nimport Bar;\nfn Main() -> i32 {\n  var x: i32 = 1 + 2;\n  return x;\n}\n"
+  },
+  {
+    "name": "keywords",
+    "tags": [
+      "valid"
+    ],
+    "input": "package import api namespace library\nabstract alias fn class interface let var virtual external base addr extends choice constraint impl\nas or not and break continue case default if else destructor for forall while where then in is return returned friend partial private protected observe Self override final match type like\nself true false\nauto bool string i8 i16 i32 i64 u8 u16 u32 u64 f8 f16 f32 f64\nforall for returned return in is\n"
+  },
+  {
+    "name": "literals",
+    "tags": [
+      "valid"
+    ],
+    "input": "0b1010 0o17 0x1f 1.5 .5 42 1. 12..5\n\"hello\" \"a\\\"b\" \"line1\nline2\"\n'a' '\\n' '\\'' 'ab' ''\n"
+  },
+  {
+    "name": "operators",
+    "tags": [
+      "valid"
+    ],
+    "input": "<<= >>= << >> <= >= += -= *= /= %= |= &= ^= && || & | ++ -- % ^ ~ == != :: ... -> => + - * / &\n< = ! ? ( ) [ ] { } . , ; : |\n"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "// comment\n/* block\ncomment */ let y: auto = 0x1F;\n"
+  },
+  {
+    "name": "line_continuation",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "let x = 1 + \\\n  2;\n"
+  },
+  {
+    "name": "block_comment_forms",
+    "tags": [
+      "edge"
+    ],
+    "input": "/* a * b */\n/**/\n/*\\\n*/\n/*\n*/ /* no close *\n"
+  },
+  {
+    "name": "number_edges",
+    "tags": [
+      "edge"
+    ],
+    "input": "1. .5 0x 0b 0o 12..5 1.2.3 0b102 0o78 0xfg self Self\n"
+  },
+  {
+    "name": "invalid_chars",
+    "tags": [
+      "recovery"
+    ],
+    "input": "a @ b # c $ d ` e \\ f\n"
+  },
+  {
+    "name": "unterminated_string",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\"unterminated string\n"
+  },
+  {
+    "name": "unterminated_comment",
+    "tags": [
+      "recovery"
+    ],
+    "input": "/* unterminated\n"
+  },
+  {
+    "name": "unterminated_char",
+    "tags": [
+      "recovery"
+    ],
+    "input": "'a\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "let caf\u00e9 = 1;\n\u03c0 = 2;\nlet s = \"h\u00e9llo\";\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "fn f() {}\r\n"
+  }
+]

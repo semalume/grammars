@@ -1,0 +1,93 @@
+[
+  {
+    "name": "entity_struct",
+    "tags": [
+      "valid"
+    ],
+    "input": "entity Foo { key id: integer; mutable val name: text; }\n"
+  },
+  {
+    "name": "function_query",
+    "tags": [
+      "valid"
+    ],
+    "input": "function add(a: integer): integer { return a + b; }\nquery get_user(user_id: byte_array): json { return .users[user_id]; }\noperation run() {}\n"
+  },
+  {
+    "name": "function_ws",
+    "tags": [
+      "valid"
+    ],
+    "input": "function   spaced\nquery\n  newline_name\n"
+  },
+  {
+    "name": "literals",
+    "tags": [
+      "valid"
+    ],
+    "input": "x = true; y = false; z = null;\na = -1.5e+3; b = 1L; c = 1e+5; d = .25;\ne = x'0aFF'; f = x\"\"; g = \"hi\"; h = 'yo';\n@decorator struct S { virtual val v: list<map<text, json>>; }\n"
+  },
+  {
+    "name": "attr_dots",
+    "tags": [
+      "valid"
+    ],
+    "input": "a . b\nx.foo\na..b\n..\n"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "// line comment\n/* block */\n"
+  },
+  {
+    "name": "operators",
+    "tags": [
+      "valid"
+    ],
+    "input": "x = ~^*!%&[]<>|+=/?-@$;\n"
+  },
+  {
+    "name": "string_edges",
+    "tags": [
+      "edge"
+    ],
+    "input": "\"escaped \\\" quote\" 'a\\'b' \"\\\\\" ''\n"
+  },
+  {
+    "name": "unterminated_comment",
+    "tags": [
+      "recovery"
+    ],
+    "input": "/* unterminated\n"
+  },
+  {
+    "name": "error_chars",
+    "tags": [
+      "recovery"
+    ],
+    "input": "# '\n"
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "\u00e9integer \u00e9\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "x = 1\r\ny = 2\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  }
+]

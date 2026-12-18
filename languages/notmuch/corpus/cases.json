@@ -1,0 +1,128 @@
+[
+  {
+    "name": "full_message",
+    "tags": [
+      "valid"
+    ],
+    "input": "\fmessage{ id: 1 depth: 0 match: 1 excluded: 0 filename: /tmp/msg\n\fheader{\nSubject: hello\nFrom: a <b@c>\n\fheader}\n\fbody{\n\fpart{ ID: 1, Filename: x.txt, Content-type: text/plain\nhello body\n\fpart}\n\fbody}\n\fmessage}\n"
+  },
+  {
+    "name": "attrs_only",
+    "tags": [
+      "valid"
+    ],
+    "input": "\fmessage{ id: 7\n\fmessage}\n"
+  },
+  {
+    "name": "filename_only",
+    "tags": [
+      "valid"
+    ],
+    "input": "\fmessage{ filename: /tmp/x\n\fmessage}\n"
+  },
+  {
+    "name": "header_fallback",
+    "tags": [
+      "valid"
+    ],
+    "input": "\fmessage{ filename: /tmp/x\n\fheader{\nSome line (comment) (tag)\n\fheader}\n\fmessage}\n"
+  },
+  {
+    "name": "header_multiline_parens",
+    "tags": [
+      "edge"
+    ],
+    "input": "\fmessage{ filename: /tmp/x\n\fheader{\nabc\n(c) (d)\n\fheader}\n\fmessage}\n"
+  },
+  {
+    "name": "header_continued_subject",
+    "tags": [
+      "valid"
+    ],
+    "input": "\fmessage{ filename: /tmp/x\n\fheader{\nSubject:\n  continued line\n\fheader}\n\fmessage}\n"
+  },
+  {
+    "name": "header_error",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\fmessage{ filename: /tmp/x\n\fheader{\nfoo bar baz\n\fheader}\n\fmessage}\n"
+  },
+  {
+    "name": "body_part_b0",
+    "tags": [
+      "valid"
+    ],
+    "input": "\fmessage{ filename: /tmp/x\n\fbody{\n\fpart{\nhello body\n\fpart}\n\fbody}\n\fmessage}\n"
+  },
+  {
+    "name": "body_attachment_b1",
+    "tags": [
+      "valid"
+    ],
+    "input": "\fmessage{ filename: /tmp/x\n\fbody{\n\fattachment{\nID: 3, Filename: foo.txt, Content-type: text/plain\nsome body\n\fattachment}\n\fbody}\n\fmessage}\n"
+  },
+  {
+    "name": "nested_part",
+    "tags": [
+      "valid"
+    ],
+    "input": "\fmessage{ filename: /tmp/x\n\fbody{\n\fpart{\n\fpart{\ninner\n\fpart}\nouter after\n\fpart}\n\fbody}\n\fmessage}\n"
+  },
+  {
+    "name": "nontext_part",
+    "tags": [
+      "valid"
+    ],
+    "input": "\fmessage{ filename: /tmp/x\n\fbody{\n\fpart{\nNon-text part: application/octet-stream\nmore\n\fpart}\n\fbody}\n\fmessage}\n"
+  },
+  {
+    "name": "part_error",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\fmessage{ filename: /tmp/x\n\fbody{\n\fpart{\nzzz"
+  },
+  {
+    "name": "body_error",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\fmessage{ filename: /tmp/x\n\fbody{\nzz\n\fbody}\n\fmessage}\n"
+  },
+  {
+    "name": "message_error",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\fmessage{ id: 1 zz\n\fmessage}\n"
+  },
+  {
+    "name": "root_error_nl",
+    "tags": [
+      "edge"
+    ],
+    "input": "zzz\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "utf8",
+    "tags": [
+      "utf8"
+    ],
+    "input": "\fmessage{ filename: /tmp/x\n\fheader{\nSubject: caf\u00e9\n\fheader}\n\fmessage}\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "\fmessage{ filename: /tmp/x\r\n\fmessage}\r\n"
+  }
+]

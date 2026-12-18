@@ -1,0 +1,77 @@
+[
+  {
+    "name": "basic_config",
+    "tags": ["valid"],
+    "input": "load init\nserver log \"hi\" # note\n"
+  },
+  {
+    "name": "numbers",
+    "tags": ["valid"],
+    "input": "value = 1.5e3 + 1e5 + 0x1F + 0b101 + 07 + 42L + 3j + 1.5j\n"
+  },
+  {
+    "name": "operator_words_and_keywords",
+    "tags": ["valid"],
+    "input": "to by with from into frame framer house\n"
+  },
+  {
+    "name": "builtins",
+    "tags": ["valid"],
+    "input": "load init server logger log loggee first over under next done timeout repeat native benter enter recur exit precur renter rexit print put inc copy set aux rear raze go let do bid ready start stop run abort use flo give take\n"
+  },
+  {
+    "name": "decorators_and_names",
+    "tags": ["valid"],
+    "input": "@foo.bar baz_1 [5] (x, y) {z}: a;b\n"
+  },
+  {
+    "name": "strings",
+    "tags": ["valid"],
+    "input": "\"hello world\" \"two\nlines\" \"\"\n"
+  },
+  {
+    "name": "string_unterminated",
+    "tags": ["edge"],
+    "input": "\"unterminated string\n"
+  },
+  {
+    "name": "escaped_newline",
+    "tags": ["edge"],
+    "input": "a \\\nb \\x\n"
+  },
+  {
+    "name": "operators",
+    "tags": ["valid"],
+    "input": "a != b == c << d >> e - ~ + / * % = < > & ^ | .\n"
+  },
+  {
+    "name": "punctuation",
+    "tags": ["valid"],
+    "input": "[]{}:(),;\n"
+  },
+  {
+    "name": "comment_edge",
+    "tags": ["edge"],
+    "input": "#\n# c\n"
+  },
+  {
+    "name": "invalid_chars",
+    "tags": ["recovery"],
+    "input": "! $ ? ` ' \\\"\n"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "naïve = 1\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "value = 1\r\n# c\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  }
+]
