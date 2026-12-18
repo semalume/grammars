@@ -1,0 +1,107 @@
+[
+  {
+    "name": "program_body",
+    "tags": [
+      "valid"
+    ],
+    "input": "begin\n  x = 1.5 + 2\n  s = \"hello\"\n  if(x .gt. 0) then\n    print(x)\n  end if\nend\n"
+  },
+  {
+    "name": "types_local",
+    "tags": [
+      "valid"
+    ],
+    "input": "local x : integer\nlocal y : uint64\nlocal z : double\n"
+  },
+  {
+    "name": "comments_strings",
+    "tags": [
+      "valid"
+    ],
+    "input": "; comment line\ns = \"a\\\"b\\\\c\\101d\"\nt = \"multi\nline\"\n"
+  },
+  {
+    "name": "numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "0 123 1.5 123.45e-3 2.5e+10 1_ab 2.5_cd 123.\n"
+  },
+  {
+    "name": "operators_punctuation",
+    "tags": [
+      "valid"
+    ],
+    "input": "a % b ^ c * d + e - f / g < h > i\n[ ] ( ) : @ $ ! & | . , \\ { } =\n"
+  },
+  {
+    "name": "intrinsics_resources",
+    "tags": [
+      "valid"
+    ],
+    "input": "abs(x) addfiles(v) dim_avg_n(w) gsn_csm_contour(u)\ncnFillOn cnLineColor gsnMaximize mpFillColors-default HLU-Fonts\n"
+  },
+  {
+    "name": "prefix_boundaries",
+    "tags": [
+      "edge"
+    ],
+    "input": "1abs abs1x xabs _abs begin1 begin_x\nif(x) begin x\n"
+  },
+  {
+    "name": "float_edges",
+    "tags": [
+      "edge"
+    ],
+    "input": ".25 123e5 123. .5e3 +\n"
+  },
+  {
+    "name": "float_forms",
+    "tags": [
+      "edge"
+    ],
+    "input": "123.e5 123._ab 123._a 123.e\n"
+  },
+  {
+    "name": "recovery_unterminated_string",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\"unterminated\nstill text\n"
+  },
+  {
+    "name": "edge_unterminated_comment",
+    "tags": [
+      "edge"
+    ],
+    "input": "; no newline"
+  },
+  {
+    "name": "invalid_chars",
+    "tags": [
+      "edge"
+    ],
+    "input": "# ~ ` ? ' 😀\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "ébegin é 日本 xé\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "begin\r\n  x = 1\r\n; comment\r\n"
+  }
+]

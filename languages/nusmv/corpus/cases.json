@@ -1,0 +1,86 @@
+[
+  {
+    "name": "module_assign",
+    "tags": [
+      "valid"
+    ],
+    "input": "MODULE main\nVAR x : boolean;\nASSIGN x := TRUE;\nTRANS x & y | !z\n"
+  },
+  {
+    "name": "keywords_builtins",
+    "tags": [
+      "valid"
+    ],
+    "input": "process foo\ncase x of esac\nword1 signed extend self count abs max min\nEX AX EF next union in xor xnor\n"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "/-- block\ncomment --/ x\n-- line comment\n"
+  },
+  {
+    "name": "numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "0 123 -5 0ub_101 0so_17_ 0sd_123_4 0uh_dead_beef\n"
+  },
+  {
+    "name": "operators_punctuation",
+    "tags": [
+      "valid"
+    ],
+    "input": "a := b + c - d * e / f < g > h = i ! j & k | l\n( ) [ ] { } ; ? : . ,\n"
+  },
+  {
+    "name": "prefix_boundaries",
+    "tags": [
+      "edge"
+    ],
+    "input": "MODULEfoo MODULE$x INVAR INVARx process processx word1$x EXx TRUE$ abc$#-\n"
+  },
+  {
+    "name": "number_edges",
+    "tags": [
+      "edge"
+    ],
+    "input": "123abc 0ub1_1 0ud1_1_2 0uh_dead_beef 0ux_ff 12a\n"
+  },
+  {
+    "name": "recovery_unterminated",
+    "tags": [
+      "recovery"
+    ],
+    "input": "/-- unterminated\nfoo\n-- no newline"
+  },
+  {
+    "name": "invalid_tokens",
+    "tags": [
+      "edge"
+    ],
+    "input": "123abc #? @\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "é xé\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "MODULE main\r\nVAR x : boolean;\r\n-- comment\r\n"
+  }
+]

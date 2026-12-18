@@ -1,0 +1,114 @@
+[
+  {
+    "name": "declarations",
+    "tags": [
+      "valid"
+    ],
+    "input": "param x := 1;\nset P: x;\nvar y integer;\n"
+  },
+  {
+    "name": "let_fix_unfix",
+    "tags": [
+      "valid"
+    ],
+    "input": "let {a + 1} x;\nfix {b}{c} y;\nunfix z;\n"
+  },
+  {
+    "name": "keywords_builtins",
+    "tags": [
+      "valid"
+    ],
+    "input": "if x <= 10 then {\n  display abs(x) + min(y, 1e3);\n}\n"
+  },
+  {
+    "name": "var_fields",
+    "tags": [
+      "valid"
+    ],
+    "input": "display x.lb, y.val;\nshow z.status;\n"
+  },
+  {
+    "name": "strings",
+    "tags": [
+      "valid"
+    ],
+    "input": "printf \"hello\\n\";\nprint 'single';\n"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "/* block\ncomment */\n# line comment\nsolve;\n"
+  },
+  {
+    "name": "numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "a = 1.5 + 1.e3 + 2e3 + Infinity;\n"
+  },
+  {
+    "name": "operators",
+    "tags": [
+      "valid"
+    ],
+    "input": "x = a <= b >= c .. d & e | f ^ g ! h\n"
+  },
+  {
+    "name": "recovery_invalid",
+    "tags": [
+      "recovery"
+    ],
+    "input": "x = $ @ `\n"
+  },
+  {
+    "name": "unterminated_block_comment",
+    "tags": [
+      "recovery"
+    ],
+    "input": "/* unterminated\n"
+  },
+  {
+    "name": "unterminated_string",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\"abc\n"
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "x = \"é\"; /* αβ */\n١and ab\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "param x := 1;\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "let_edge",
+    "tags": [
+      "edge"
+    ],
+    "input": "let {a} + b\nlet{x} y\nlet {a\n} z\n"
+  },
+  {
+    "name": "comment_at_eof",
+    "tags": [
+      "edge"
+    ],
+    "input": "# comment at eof"
+  }
+]

@@ -1,0 +1,86 @@
+[
+  {
+    "name": "basic_instruction",
+    "tags": [
+      "valid"
+    ],
+    "input": "v_add_f32 v0, s[0:1], v1\n"
+  },
+  {
+    "name": "attrs_words",
+    "tags": [
+      "valid"
+    ],
+    "input": "foo: _lo s_ds_x format attr0.x vmcnt label_1\n"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "# comment\n; other\n// third\n"
+  },
+  {
+    "name": "numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "12 0x1f 1.abc 1.5\n"
+  },
+  {
+    "name": "keywords",
+    "tags": [
+      "valid"
+    ],
+    "input": "scratch_a buffer_b s_foo_x vcc exec _L00\n"
+  },
+  {
+    "name": "invalid_chars",
+    "tags": [
+      "recovery"
+    ],
+    "input": "abc xyz !\n"
+  },
+  {
+    "name": "utf8",
+    "tags": [
+      "utf8"
+    ],
+    "input": "café: é_lo\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "v1.2 s0\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "off_words",
+    "tags": [
+      "edge"
+    ],
+    "input": "off offset offen offx format soffset\n"
+  },
+  {
+    "name": "case_insensitive",
+    "tags": [
+      "edge"
+    ],
+    "input": "VMCNT _LO LABEL_9 0X1F\n"
+  },
+  {
+    "name": "attr_dot",
+    "tags": [
+      "edge"
+    ],
+    "input": "attr1.x attr0 y\n"
+  }
+]

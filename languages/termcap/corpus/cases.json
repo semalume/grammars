@@ -1,0 +1,65 @@
+[
+  {
+    "name": "entry",
+    "tags": [
+      "valid"
+    ],
+    "input": "vt100|vt100-am|dec vt100:am:bs:co#80:cl=\\E[H\\E[J:\n"
+  },
+  {
+    "name": "continuation",
+    "tags": [
+      "valid"
+    ],
+    "input": "xterm|xterm terminal:co#80:\\\n\tcl=\\E[H:\n"
+  },
+  {
+    "name": "comment",
+    "tags": [
+      "valid"
+    ],
+    "input": "# termcap comment line\nx:co#1:\n"
+  },
+  {
+    "name": "escape_072",
+    "tags": [
+      "edge"
+    ],
+    "input": "x:a=\\072b:z\n"
+  },
+  {
+    "name": "invalid_chars",
+    "tags": [
+      "recovery"
+    ],
+    "input": "|bad line\nx:#z:y\n"
+  },
+  {
+    "name": "no_trailing_newline",
+    "tags": [
+      "edge"
+    ],
+    "input": "x:co#1"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "café|xé:co#80:cl=\\E[H\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "vt100|vt100-am:co#80:cl=\\E[H:\r\n"
+  }
+]
