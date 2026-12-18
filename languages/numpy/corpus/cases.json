@@ -1,0 +1,127 @@
+[
+  {
+    "name": "valid_hashbang_import",
+    "tags": ["valid"],
+    "input": "#!/usr/bin/env python3\nimport numpy as np\nfrom numpy import arange as ar\n"
+  },
+  {
+    "name": "valid_functions_classes",
+    "tags": ["valid"],
+    "input": "@decorator\ndef foo(a, b=1):\n    return bar(a) + abs(b)\n\nclass Foo(Bar):\n    def __init__(self):\n        self.x = 1\n"
+  },
+  {
+    "name": "valid_numpy_names",
+    "tags": ["valid"],
+    "input": "a = array([1, 2])\nb = zeros((2, 3))\nc = arange(10)\nprint(sum(a), len(b), np.reshape(c, (5, 2)))\n"
+  },
+  {
+    "name": "valid_numbers",
+    "tags": ["valid"],
+    "input": "a = 1 + 2.5e-3 - .5j + 0x1F + 0o77 + 0b101 + 1_000\nb = 09\n"
+  },
+  {
+    "name": "valid_strings",
+    "tags": ["valid"],
+    "input": "s1 = \"double\"\ns2 = 'single'\ns3 = \"esc \\n \\t \\\\ \\x41 \\101 \\u1234 \\N{SNOWMAN}\"\ns4 = r\"raw\\n\"\ns5 = b\"bytes\\x41\"\ns6 = u\"unicode\"\ns7 = \"{} %s\".format(1) % 2\n"
+  },
+  {
+    "name": "valid_fstrings",
+    "tags": ["valid"],
+    "input": "x = 1\na = f\"hi {x} {x!r:>10} {x=}\"\nb = f'{{esc}}'\nc = f\"\"\"{x}\nline\"\"\"\nd = rf\"raw {x}\"\ne = f'{x:{x}}'\n"
+  },
+  {
+    "name": "valid_docstrings",
+    "tags": ["valid"],
+    "input": "\"\"\"module doc\"\"\"\nx = 1\n'''second doc'''\n"
+  },
+  {
+    "name": "valid_comments_whitespace",
+    "tags": ["valid"],
+    "input": "# comment\nx = 1\n\n\t y = 2\n"
+  },
+  {
+    "name": "valid_magic_exceptions",
+    "tags": ["valid"],
+    "input": "x = __name__ + __class__\ndef __init__(self):\n    raise ValueError(str(self), NotImplemented, Ellipsis)\n__add__(1)\n"
+  },
+  {
+    "name": "valid_keywords_operators",
+    "tags": ["valid"],
+    "input": "if x and not y or z in q is r:\n    yield from gen()\nelse:\n    del x\nasync def f():\n    await g()\nlambda x: x\n"
+  },
+  {
+    "name": "valid_soft_keywords",
+    "tags": ["valid"],
+    "input": "match value:\n    case [a, _]:\n        pass\n    case other if other:\n        pass\nmatch x _\n"
+  },
+  {
+    "name": "edge_empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "edge_whitespace_only",
+    "tags": ["edge"],
+    "input": "   \t  "
+  },
+  {
+    "name": "edge_unterminated_strings",
+    "tags": ["recovery"],
+    "input": "x = \"unterminated\ny = 'also\ny = 1\n"
+  },
+  {
+    "name": "edge_backslash_continuation",
+    "tags": ["edge"],
+    "input": "def \\\n  foo(): pass\nx = 1 + \\\n 2\n"
+  },
+  {
+    "name": "recovery_invalid_chars",
+    "tags": ["recovery"],
+    "input": "x = `y$\n"
+  },
+  {
+    "name": "recovery_unclosed_triple",
+    "tags": ["recovery"],
+    "input": "x = \"\"\"unclosed\ny = 1\n"
+  },
+  {
+    "name": "edge_soft_keywords_invalid",
+    "tags": ["edge"],
+    "input": "match = 1\ncase = 2\ncase\nnot_=,1_000.5indef \n"
+  },
+  {
+    "name": "edge_comprehensions",
+    "tags": ["edge"],
+    "input": "d = {'a': [1, 2]}\nfor k, v in d.items():\n    pass\nx = [i for i in range(3) if i]\n"
+  },
+  {
+    "name": "edge_prefixes",
+    "tags": ["edge"],
+    "input": "a = r\"x\"; b = b'y'; c = u\"z\"; d = f\"{1}\"; e = rb'q'; f = br\"q\"; g = rf\"{1}\"; h = fr\"q\"; i = R\"x\"; j = B\"y\"; k = F\"{1}\"; l = U\"z\"\n"
+  },
+  {
+    "name": "utf8_source",
+    "tags": ["utf8"],
+    "input": "# café 😀\né = \"héllo\"\nprint(é)\n"
+  },
+  {
+    "name": "crlf_source",
+    "tags": ["crlf"],
+    "input": "import numpy as np\r\nx = np.array([1, 2])\r\n"
+  },
+  {
+    "name": "edge_imports",
+    "tags": ["edge"],
+    "input": "from . import foo\nfrom ..pkg import (a, b as c,)\nimport os, sys as s\nfrom x import None\n"
+  },
+  {
+    "name": "edge_decorators_matrix",
+    "tags": ["edge"],
+    "input": "@deco.cls(1)\n@\nx = a @ b\n"
+  },
+  {
+    "name": "edge_fstring_nested",
+    "tags": ["edge"],
+    "input": "x = f\"{f'{y}'}\"\ny = f'{a[\"k\"]}'\nz = f'{ }'\n"
+  }
+]
