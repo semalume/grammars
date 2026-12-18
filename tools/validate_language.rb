@@ -9,6 +9,7 @@
 require "digest"
 require "json"
 require "optparse"
+require_relative "lib/canonical_json"
 
 module ValidateLanguage
   module_function
@@ -21,6 +22,59 @@ module ValidateLanguage
 
   def sha256_file(path)
     "sha256:#{Digest::SHA256.hexdigest(File.read(path))}"
+  end
+
+  LINT_KINDS = %w[
+    duplicate-declaration unresolved-reference cycle label-pattern
+    duplicate-label extended-type relation-reference
+  ].freeze
+  LINT_SEVERITIES = %w[error warning info].freeze
+  SELECTOR_KEYS = %w[capture path role kind exclude_paths].freeze
+  SELECTOR_COLLECTIONS = %w[declarations references nodes edges labels selectors scope].freeze
+
+  def validate_lint_rules(lint, errors)
+    rules = lint["rules"]
+    unless rules.is_a?(Array) && !rules.empty?
+      errors << "compiled semantic-lint has no rules"
+      return
+    end
+    codes = {}
+    rules.each do |rule|
+      code = rule["code"].to_s
+      errors << "compiled semantic-lint rule missing code" if code.empty?
+      errors << "compiled semantic-lint duplicate rule code #{code.inspect}" if codes.key?(code)
+      codes[code] = true
+      errors << "rule #{code}: unknown severity #{rule["severity"].inspect}" unless LINT_SEVERITIES.include?(rule["severity"])
+      errors << "rule #{code}: unknown kind #{rule["kind"].inspect}" unless LINT_KINDS.include?(rule["kind"])
+      if rule["normalize"] && !%w[exact lowercase uppercase].include?(rule["normalize"])
+        errors << "rule #{code}: unknown normalize #{rule["normalize"].inspect}"
+      end
+      SELECTOR_COLLECTIONS.each do |collection|
+        next unless rule.key?(collection)
+
+        selectors = rule[collection]
+        unless selectors.is_a?(Array) && !selectors.empty?
+          errors << "rule #{code}: #{collection} must be a non-empty array"
+          next
+        end
+        selectors.each_with_index do |selector, index|
+          unless selector.is_a?(Hash)
+            errors << "rule #{code}: #{collection}[#{index}] is not an object"
+            next
+          end
+          unknown = selector.keys - SELECTOR_KEYS
+          errors << "rule #{code}: #{collection}[#{index}] unknown keys #{unknown.join(', ')}" unless unknown.empty?
+          unless %w[capture path role kind].any? { |key| selector.key?(key) }
+            errors << "rule #{code}: #{collection}[#{index}] needs capture/path/role/kind"
+          end
+        end
+      end
+    end
+    (lint["catalogue"] || []).each do |entry|
+      unless %w[implemented planned].include?(entry["status"])
+        errors << "catalogue #{entry["code"].inspect}: unknown status #{entry["status"].inspect}"
+      end
+    end
   end
 
   def validate(language_dir, schema_dir, vocabulary_path, build_dir: nil)
@@ -60,7 +114,7 @@ module ValidateLanguage
     errors << "pygments_notice not recorded" unless provenance.key?("pygments_notice")
 
     # Source trees hold DSL sources only; compiled packages live in the build tree.
-    Dir.glob(File.join(language_dir, "*.{parg.json,smlc,smlt,smla,smlf,semalume,semalume.json}")).sort.each do |stray|
+    Dir.glob(File.join(language_dir, "*.{parg.json,smll.json,smlc,smlt,smla,smlf,semalume,semalume.json}")).sort.each do |stray|
       errors << "retired/compiled file in source tree: #{File.basename(stray)}"
     end
 
@@ -69,10 +123,15 @@ module ValidateLanguage
       errors << "manifest artifacts.classification is retired; use artifacts.semantics (.smls)"
     end
     source_hashes = {}
-    { "grammar" => [".parg", "grammar"], "semantics" => [".smls", "semantics"] }.each do |kind, (ext, _)|
+    source_specs = {
+      "grammar" => [".parg", true],
+      "semantics" => [".smls", true],
+      "semantic_lint" => [".smll", false],
+    }
+    source_specs.each do |kind, (ext, required)|
       ref = artifacts[kind]
       if ref.nil?
-        errors << "manifest artifacts.#{kind} missing"
+        errors << "manifest artifacts.#{kind} missing" if required
         next
       end
       relpath = ref["path"].to_s
@@ -122,6 +181,31 @@ module ValidateLanguage
       semantics_artifact = smls
     else
       warnings << "compiled language package missing at #{pkg_dir} (run semalume build --only languages)"
+    end
+
+    # Optional declarative semantic-lint profile (.smll -> .smll.json), a
+    # compiled build output paired with the language source hash.
+    lint_out = File.join(pkg_dir, "#{language}.smll.json")
+    if artifacts.key?("semantic_lint")
+      if File.file?(lint_out)
+        lint = load_json(lint_out)
+        errors << "compiled semantic-lint kind #{lint["kind"].inspect} != \"semalume.semantic-lint\"" unless lint["kind"] == "semalume.semantic-lint"
+        errors << "compiled semantic-lint schema_version #{lint["schema_version"].inspect} != \"1.0.0\"" unless lint["schema_version"] == "1.0.0"
+        errors << "compiled semantic-lint language #{lint["language"].inspect} != #{language.inspect}" unless lint["language"] == language
+        stored = lint["checksum"].to_s
+        computed = Semalume::CanonicalJSON.checksum(lint)
+        errors << "compiled semantic-lint checksum mismatch: #{stored} != #{computed}" unless stored == computed
+        source_ref = lint["source"] || {}
+        if source_hashes["semantic_lint"]
+          errors << "compiled semantic-lint source file #{source_ref["file"].inspect} != #{File.basename(artifacts.dig("semantic_lint", "path").to_s)}" unless source_ref["file"] == File.basename(artifacts.dig("semantic_lint", "path").to_s)
+          errors << "compiled semantic-lint source hash is stale" unless source_ref["hash"] == source_hashes["semantic_lint"]
+        end
+        validate_lint_rules(lint, errors)
+      else
+        warnings << "compiled semantic-lint package missing at #{lint_out}"
+      end
+    elsif File.file?(lint_out)
+      warnings << "compiled semantic-lint package present without manifest artifacts.semantic_lint: #{lint_out}"
     end
 
     (semantics_artifact["bindings"] || []).each do |binding|

@@ -1,0 +1,408 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://semalume.org/schema/semantic-lint-1.0.0.json",
+  "title": "Semalume semantic-lint package (.smll.json)",
+  "description": "Compiled semantic-lint profile built from a .smll DSL source (build output; never authored) and paired with a language's compiled PARG grammar and semantics packages. Rules are language-scoped and data-driven: each rule selects leaf nodes of the lossless CST with capture-path selectors and evaluates one declarative analysis kind.",
+  "type": "object",
+  "required": [
+    "kind",
+    "schema_version",
+    "language",
+    "rules",
+    "checksum"
+  ],
+  "properties": {
+    "kind": {
+      "const": "semalume.semantic-lint"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "language": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "language_version": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "compiler": {
+      "type": "object",
+      "required": [
+        "name",
+        "version"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "file",
+        "hash"
+      ],
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "hash": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/rule"
+      }
+    },
+    "catalogue": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/catalogueEntry"
+      }
+    },
+    "checksum": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "stringOrStrings": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      ]
+    },
+    "selector": {
+      "type": "object",
+      "properties": {
+        "capture": {
+          "$ref": "#/$defs/stringOrStrings"
+        },
+        "path": {
+          "$ref": "#/$defs/stringOrStrings"
+        },
+        "role": {
+          "$ref": "#/$defs/stringOrStrings"
+        },
+        "kind": {
+          "$ref": "#/$defs/stringOrStrings"
+        },
+        "exclude_paths": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "capture"
+          ]
+        },
+        {
+          "required": [
+            "path"
+          ]
+        },
+        {
+          "required": [
+            "role"
+          ]
+        },
+        {
+          "required": [
+            "kind"
+          ]
+        }
+      ]
+    },
+    "rule": {
+      "type": "object",
+      "required": [
+        "code",
+        "severity",
+        "kind"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"
+        },
+        "severity": {
+          "enum": [
+            "error",
+            "warning",
+            "info"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "duplicate-declaration",
+            "unresolved-reference",
+            "cycle",
+            "label-pattern",
+            "duplicate-label",
+            "extended-type",
+            "relation-reference"
+          ]
+        },
+        "declarations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/selector"
+          }
+        },
+        "references": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/selector"
+          }
+        },
+        "nodes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/selector"
+          }
+        },
+        "edges": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/selector"
+          }
+        },
+        "labels": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/selector"
+          }
+        },
+        "selectors": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/selector"
+          }
+        },
+        "scope": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/selector"
+          }
+        },
+        "normalize": {
+          "enum": [
+            "exact",
+            "lowercase",
+            "uppercase"
+          ]
+        },
+        "allow": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "pattern": {
+          "type": "string",
+          "minLength": 1
+        },
+        "relation": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "duplicate-declaration"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "declarations"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "unresolved-reference"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "declarations",
+              "references"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "cycle"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "nodes",
+              "edges"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "label-pattern"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "selectors",
+              "pattern"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "duplicate-label"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "labels"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "extended-type"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "declarations",
+              "selectors"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "relation-reference"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "declarations",
+              "selectors"
+            ]
+          }
+        }
+      ]
+    },
+    "catalogueEntry": {
+      "type": "object",
+      "required": [
+        "code",
+        "status"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "implemented",
+            "planned"
+          ]
+        },
+        "severity": {
+          "enum": [
+            "error",
+            "warning",
+            "info"
+          ]
+        },
+        "expressir_id": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,538 @@
+# EXPRESS (ISO 10303-11) semantic-lint profile.
+#
+# Rule codes follow the Expressir Checker note-id catalogue
+# (lib/expressir/express/checker.rb) where a corresponding check exists;
+# Semalume-specific codes are marked in the catalogue as well.
+# Selectors address leaves of the lossless CST: `capture` matches the leaf
+# capture name, `path` is a dot-separated pattern over CST paths (`*` matches
+# one segment, `**` matches any number of segments), and `exclude_paths`
+# suppresses matches. `scope` selectors name the enclosing declaration for
+# grouping and message interpolation.
+
+semalume_semantic_lint "1.0" language express {
+  title "EXPRESS semantic-lint profile"
+  description "Declarative semantic checks for EXPRESS (ISO 10303-11) modeled on Expressir's Checker catalogue; selectors address the compiled express.parg CST."
+
+  rule check_duplicate_declaration {
+    severity error
+    title "Duplicate declaration"
+    message "duplicate declaration '{name}' in schema '{scope}'"
+    description "Two schema-level declarations (entity, type, function, procedure, rule, constant, subtype constraint) share a case-insensitive name in the same schema."
+    kind duplicate-declaration
+    normalize lowercase
+    declarations {
+      selector capture entityId_str path "**.entityDecl.entityHead.entityId.**"
+      selector capture typeId_str path "**.typeDecl.typeId.**"
+      selector capture functionId_str path "**.functionDecl.functionHead.functionId.**"
+      selector capture procedureId_str path "**.procedureDecl.procedureHead.procedureId.**"
+      selector capture ruleId_str path "**.ruleDecl.ruleHead.ruleId.**"
+      selector capture constantId_str path "**.constantDecl.constantBody.constantBody.constantId.**"
+      selector capture subtypeConstraintId_str path "**.subtypeConstraintDecl.subtypeConstraintHead.subtypeConstraintId.**"
+    }
+    scope {
+      selector capture schemaId_str path "**.schemaDecl.schemaId.**"
+    }
+  }
+
+  rule check_duplicate_attribute {
+    severity error
+    title "Duplicate attribute declaration"
+    message "ENTITY '{scope}': duplicate attribute '{name}'"
+    description "An entity declares the same explicit, derived, or inverse attribute name more than once (case-insensitive)."
+    kind duplicate-declaration
+    normalize lowercase
+    declarations {
+      selector capture attributeId_str path "**.attributeDecl.attributeId.**"
+    }
+    scope {
+      selector capture entityId_str path "**.entityDecl.entityHead.entityId.**"
+    }
+  }
+
+  rule check_unresolved_ref {
+    severity error
+    title "Unresolved reference"
+    message "unresolved reference '{name}'"
+    description "A type, entity, attribute, function, parameter, or local reference does not name a declaration visible in the document."
+    kind unresolved-reference
+    normalize lowercase
+    declarations {
+      selector capture entityId_str path "**.entityDecl.entityHead.entityId.**"
+      selector capture typeId_str path "**.typeDecl.typeId.**"
+      selector capture functionId_str path "**.functionDecl.functionHead.functionId.**"
+      selector capture procedureId_str path "**.procedureDecl.procedureHead.procedureId.**"
+      selector capture ruleId_str path "**.ruleDecl.ruleHead.ruleId.**"
+      selector capture constantId_str path "**.constantDecl.**.constantId.**"
+      selector capture subtypeConstraintId_str path "**.subtypeConstraintDecl.subtypeConstraintHead.subtypeConstraintId.**"
+      selector capture enumerationId_str path "**.enumerationItem.enumerationId.**"
+      selector capture entityId_str path "**.interfaceSpecification.**"
+      selector capture typeId_str path "**.interfaceSpecification.**"
+      selector capture functionId_str path "**.interfaceSpecification.**"
+      selector capture procedureId_str path "**.interfaceSpecification.**"
+      selector capture constantId_str path "**.interfaceSpecification.**"
+      selector capture attributeId_str path "**.attributeDecl.attributeId.**"
+      selector capture parameterId_str path "**.formalParameter.listOf_parameterId.parameterId.**"
+      selector capture variableId_str path "**.localVariable.listOf_variableId.variableId.**"
+      selector capture variableId_str path "**.queryExpression.variableId.**"
+    }
+    references {
+      selector capture entityId_str path "**.entityRef.entityId.**" exclude_path "**.interfaceSpecification.**" exclude_path "**.subtypeDeclaration.**" exclude_path "**.inverseAttrType.**" exclude_path "**.groupQualifier.**"
+      selector capture typeId_str path "**.typeRef.typeId.**" exclude_path "**.interfaceSpecification.**" exclude_path "**.selectExtension.**" exclude_path "**.enumerationExtension.**"
+      selector capture attributeId_str path "**.attributeRef.attributeId.**" exclude_path "**.inverseAttr.**" exclude_path "**.attributeQualifier.**"
+      selector capture functionId_str path "**.functionRef.functionId.**"
+      selector capture parameterId_str path "**.parameterRef.parameterId.**"
+    }
+  }
+
+  rule check_subtype_ref {
+    severity error
+    title "Invalid subtype reference"
+    message "ENTITY '{scope}': subtype '{name}' not found"
+    description "A SUBTYPE OF reference does not resolve to a declared entity."
+    kind unresolved-reference
+    normalize lowercase
+    declarations {
+      selector capture entityId_str path "**.entityDecl.entityHead.entityId.**"
+      selector capture entityId_str path "**.interfaceSpecification.**"
+      selector capture typeId_str path "**.interfaceSpecification.**"
+      selector capture functionId_str path "**.interfaceSpecification.**"
+      selector capture procedureId_str path "**.interfaceSpecification.**"
+      selector capture constantId_str path "**.interfaceSpecification.**"
+    }
+    references {
+      selector capture entityId_str path "**.subtypeDeclaration.listOf_entityRef.entityRef.entityId.**"
+    }
+    scope {
+      selector capture entityId_str path "**.entityDecl.entityHead.entityId.**"
+    }
+  }
+
+  rule check_subtype_cycle {
+    severity error
+    title "Subtype inheritance cycle"
+    message "ENTITY '{scope}': subtype inheritance cycle through '{name}' ({cycle})"
+    description "The SUBTYPE OF graph for this entity reaches itself through one or more subtype edges."
+    kind cycle
+    normalize lowercase
+    nodes {
+      selector capture entityId_str path "**.entityDecl.entityHead.entityId.**"
+    }
+    edges {
+      selector capture entityId_str path "**.subtypeDeclaration.listOf_entityRef.entityRef.entityId.**"
+    }
+    scope {
+      selector capture entityId_str path "**.entityDecl.entityHead.entityId.**"
+    }
+  }
+
+  rule check_where_name_pattern {
+    severity warning
+    title "WHERE label pattern"
+    message "{scope}: WHERE label '{name}' is not WR<n>"
+    description "Entity, type, and rule WHERE labels must match WR<number> (case-insensitive)."
+    kind label-pattern
+    pattern "(?i)^WR[0-9]+$"
+    selectors {
+      selector capture ruleLabelId_str path "**.whereClause.listOf_domainRule.domainRule.ruleLabelId.**"
+    }
+    scope {
+      selector capture entityId_str path "**.entityDecl.entityHead.entityId.**"
+      selector capture typeId_str path "**.typeDecl.typeId.**"
+      selector capture ruleId_str path "**.ruleDecl.ruleHead.ruleId.**"
+    }
+  }
+
+  rule check_unique_name_pattern {
+    severity warning
+    title "UNIQUE label pattern"
+    message "ENTITY '{scope}': UNIQUE label '{name}' is not UR<n>"
+    description "Entity UNIQUE labels must match UR<number> (case-insensitive)."
+    kind label-pattern
+    pattern "(?i)^UR[0-9]+$"
+    selectors {
+      selector capture ruleLabelId_str path "**.uniqueClause.listOf_uniqueRule.uniqueRule.ruleLabelId.**"
+    }
+    scope {
+      selector capture entityId_str path "**.entityDecl.entityHead.entityId.**"
+    }
+  }
+
+  rule check_duplicate_label {
+    severity error
+    title "Duplicate label"
+    message "duplicate label '{name}' in '{scope}'"
+    description "WHERE and UNIQUE labels must be unique (case-insensitive) within their declaring entity, type, or rule."
+    kind duplicate-label
+    normalize lowercase
+    labels {
+      selector capture ruleLabelId_str path "**.whereClause.listOf_domainRule.domainRule.ruleLabelId.**"
+      selector capture ruleLabelId_str path "**.uniqueClause.listOf_uniqueRule.uniqueRule.ruleLabelId.**"
+    }
+    scope {
+      selector capture entityId_str path "**.entityDecl.entityHead.entityId.**"
+      selector capture typeId_str path "**.typeDecl.typeId.**"
+      selector capture ruleId_str path "**.ruleDecl.ruleHead.ruleId.**"
+    }
+  }
+
+  rule check_select_extended_type {
+    severity error
+    title "Invalid SELECT extension"
+    message "TYPE '{scope}': BASED_ON '{name}' not found"
+    description "A SELECT type's BASED_ON clause must name an existing TYPE."
+    kind extended-type
+    normalize lowercase
+    declarations {
+      selector capture typeId_str path "**.typeDecl.typeId.**"
+      selector capture entityId_str path "**.interfaceSpecification.**"
+      selector capture typeId_str path "**.interfaceSpecification.**"
+      selector capture functionId_str path "**.interfaceSpecification.**"
+      selector capture procedureId_str path "**.interfaceSpecification.**"
+      selector capture constantId_str path "**.interfaceSpecification.**"
+    }
+    selectors {
+      selector capture typeId_str path "**.selectType.selectExtension.typeRef.typeId.**"
+    }
+    scope {
+      selector capture typeId_str path "**.typeDecl.typeId.**"
+    }
+  }
+
+  rule check_enumeration_extended_type {
+    severity error
+    title "Invalid ENUMERATION extension"
+    message "TYPE '{scope}': BASED_ON '{name}' not found"
+    description "An ENUMERATION type's BASED_ON clause must name an existing TYPE."
+    kind extended-type
+    normalize lowercase
+    declarations {
+      selector capture typeId_str path "**.typeDecl.typeId.**"
+      selector capture entityId_str path "**.interfaceSpecification.**"
+      selector capture typeId_str path "**.interfaceSpecification.**"
+      selector capture functionId_str path "**.interfaceSpecification.**"
+      selector capture procedureId_str path "**.interfaceSpecification.**"
+      selector capture constantId_str path "**.interfaceSpecification.**"
+    }
+    selectors {
+      selector capture typeId_str path "**.enumerationType.enumerationExtension.typeRef.typeId.**"
+    }
+    scope {
+      selector capture typeId_str path "**.typeDecl.typeId.**"
+    }
+  }
+
+  rule check_inverse_entity {
+    severity error
+    title "Invalid INVERSE target entity"
+    message "INVERSE '{scope}': target '{name}' is not an entity"
+    description "The entity named by an INVERSE attribute's type must resolve to a declared entity."
+    kind unresolved-reference
+    normalize lowercase
+    declarations {
+      selector capture entityId_str path "**.entityDecl.entityHead.entityId.**"
+      selector capture entityId_str path "**.interfaceSpecification.**"
+      selector capture typeId_str path "**.interfaceSpecification.**"
+      selector capture functionId_str path "**.interfaceSpecification.**"
+      selector capture procedureId_str path "**.interfaceSpecification.**"
+      selector capture constantId_str path "**.interfaceSpecification.**"
+    }
+    references {
+      selector capture entityId_str path "**.inverseAttrType.entityRef.entityId.**"
+    }
+    scope {
+      selector capture attributeId_str path "**.inverseAttr.attributeDecl.attributeId.**"
+    }
+  }
+
+  rule check_inverse_attrib_ref {
+    severity error
+    title "Invalid INVERSE attribute reference"
+    message "INVERSE '{scope}': no {relation} '{name}' found"
+    description "The attribute named after FOR in an INVERSE attribute must resolve to a declared attribute."
+    kind relation-reference
+    relation "attribute"
+    normalize lowercase
+    declarations {
+      selector capture attributeId_str path "**.attributeDecl.attributeId.**"
+    }
+    selectors {
+      selector capture attributeId_str path "**.inverseAttr.attributeRef.attributeId.**"
+    }
+    scope {
+      selector capture attributeId_str path "**.inverseAttr.attributeDecl.attributeId.**"
+    }
+  }
+
+  rule qualified_attrib_group_not_found {
+    severity error
+    title "Qualified attribute group not found"
+    message "qualified attribute group '{name}' does not resolve to an entity"
+    description "The SELF\\group qualifier of a qualified attribute must resolve to a declared entity."
+    kind relation-reference
+    relation "entity"
+    normalize lowercase
+    declarations {
+      selector capture entityId_str path "**.entityDecl.entityHead.entityId.**"
+      selector capture entityId_str path "**.interfaceSpecification.**"
+      selector capture typeId_str path "**.interfaceSpecification.**"
+      selector capture functionId_str path "**.interfaceSpecification.**"
+      selector capture procedureId_str path "**.interfaceSpecification.**"
+      selector capture constantId_str path "**.interfaceSpecification.**"
+    }
+    selectors {
+      selector capture entityId_str path "**.groupQualifier.entityRef.entityId.**"
+    }
+  }
+
+  rule qualified_attrib_attr_not_found {
+    severity error
+    title "Qualified attribute not found"
+    message "qualified attribute '{scope}.{name}' not found"
+    description "The attribute named by a qualified attribute reference must resolve to a declared attribute."
+    kind relation-reference
+    relation "attribute"
+    normalize lowercase
+    declarations {
+      selector capture attributeId_str path "**.attributeDecl.attributeId.**"
+    }
+    selectors {
+      selector capture attributeId_str path "**.attributeQualifier.attributeRef.attributeId.**"
+    }
+    scope {
+      selector capture entityId_str path "**.groupQualifier.entityRef.entityId.**"
+    }
+  }
+
+  catalogue {
+    entry check_duplicate_declaration {
+      status implemented
+      severity error
+      expressir_id "check_duplicate_declaration"
+      title "Duplicate schema-level declaration"
+      notes "Module-level declaration names must be unique per schema (case-insensitive)."
+    }
+    entry check_duplicate_attribute {
+      status implemented
+      severity error
+      title "Duplicate attribute declaration"
+      notes "Semalume extension: member attribute names must be unique per entity (case-insensitive)."
+    }
+    entry check_unresolved_ref {
+      status implemented
+      severity error
+      expressir_id "check_unresolved_ref"
+      title "Unresolved reference"
+      notes "Document-scoped resolution over schema declarations, interface names, attributes, parameters, and local variables."
+    }
+    entry check_subtype_ref {
+      status implemented
+      severity error
+      expressir_id "check_subtype_ref"
+      title "Invalid subtype reference"
+    }
+    entry check_subtype_cycle {
+      status implemented
+      severity error
+      expressir_id "check_subtype_cycle"
+      title "Subtype inheritance cycle"
+    }
+    entry check_where_name_pattern {
+      status implemented
+      severity warning
+      expressir_id "check_where_name_pattern"
+      title "WHERE label pattern (WRnn)"
+    }
+    entry check_unique_name_pattern {
+      status implemented
+      severity warning
+      expressir_id "check_unique_name_pattern"
+      title "UNIQUE label pattern (URnn)"
+    }
+    entry check_duplicate_label {
+      status implemented
+      severity error
+      title "Duplicate WHERE/UNIQUE label"
+      notes "Semalume extension: labels must be unique within their declaring entity/type/rule."
+    }
+    entry check_select_extended_type {
+      status implemented
+      severity error
+      expressir_id "check_select_extended_type"
+      title "SELECT BASED_ON target"
+    }
+    entry check_enumeration_extended_type {
+      status implemented
+      severity error
+      expressir_id "check_enumeration_extended_type"
+      title "ENUMERATION BASED_ON target"
+    }
+    entry check_inverse_entity {
+      status implemented
+      severity error
+      expressir_id "check_inverse_entity"
+      title "INVERSE target entity"
+    }
+    entry check_inverse_attrib_ref {
+      status implemented
+      severity error
+      expressir_id "check_inverse_attrib_ref"
+      title "INVERSE paired attribute"
+    }
+    entry qualified_attrib_group_not_found {
+      status implemented
+      severity error
+      expressir_id "qualified_attrib_group_not_found"
+      title "Qualified attribute group"
+    }
+    entry qualified_attrib_attr_not_found {
+      status implemented
+      severity error
+      expressir_id "qualified_attrib_attr_not_found"
+      title "Qualified attribute member"
+    }
+
+    entry check_agg_type {
+      status planned
+      severity error
+      expressir_id "check_agg_type"
+      title "Aggregate bounds"
+      notes "Requires type-model evaluation of bound literals; not expressible with CST selectors alone."
+    }
+    entry check_attrib_name_fun {
+      status planned
+      severity warning
+      expressir_id "check_attrib_name_fun"
+      title "Attribute shadows function"
+    }
+    entry check_attribute_redeclaration {
+      status planned
+      severity error
+      expressir_id "check_attribute_redeclaration"
+      title "Attribute redeclaration"
+      notes "Requires supertype attribute lookup across entity closures."
+    }
+    entry check_dialect_2004_only {
+      status planned
+      severity error
+      expressir_id "check_dialect_2004_only"
+      title "Edition 2004-only construct in 1994 dialect"
+    }
+    entry check_dialect_deprecated {
+      status planned
+      severity warning
+      expressir_id "check_dialect_deprecated"
+      title "Deprecated inline subtype constraint"
+    }
+    entry check_dialect_mixed {
+      status planned
+      severity warning
+      expressir_id "check_dialect_mixed"
+      title "Mixed dialect constructs"
+    }
+    entry check_expr_assignment_type {
+      status planned
+      severity error
+      expressir_id "check_expr_assignment_type"
+      title "Assignment type mismatch"
+      notes "Requires expression typing over the semantic model."
+    }
+    entry check_expr_initializer_type {
+      status planned
+      severity error
+      expressir_id "check_expr_initializer_type"
+      title "Initializer type mismatch"
+    }
+    entry check_expr_operand_domain {
+      status planned
+      severity error
+      expressir_id "check_expr_operand_domain"
+      title "Operand domain mismatch"
+    }
+    entry check_expr_return {
+      status planned
+      severity error
+      expressir_id "check_expr_return"
+      title "Return expression type mismatch"
+    }
+    entry check_expr_unique_duplicate {
+      status planned
+      severity error
+      expressir_id "check_expr_unique_duplicate"
+      title "Duplicate UNIQUE attribute set"
+    }
+    entry check_expr_where_boolean {
+      status planned
+      severity error
+      expressir_id "check_expr_where_boolean"
+      title "WHERE clause not LOGICAL/BOOLEAN"
+    }
+    entry check_interface_kind_restriction {
+      status planned
+      severity error
+      expressir_id "check_interface_kind_restriction"
+      title "Interface resource kind restriction"
+    }
+    entry check_inverse_derive {
+      status planned
+      severity error
+      expressir_id "check_inverse_derive"
+      title "INVERSE pairs with a DERIVE attribute"
+      notes "Requires attribute-kind classification on the resolved attribute."
+    }
+    entry check_inverse_inverse {
+      status planned
+      severity error
+      expressir_id "check_inverse_inverse"
+      title "INVERSE pairs with another INVERSE"
+    }
+    entry check_schema_iface_resource_duplicate {
+      status planned
+      severity warning
+      expressir_id "check_schema_iface_resource_duplicate"
+      title "Duplicate schema interface resource"
+    }
+    entry check_schema_interface_redundant {
+      status planned
+      severity warning
+      expressir_id "check_schema_interface_redundant"
+      title "Redundant schema interface"
+    }
+    entry check_select_named_type {
+      status planned
+      severity error
+      expressir_id "check_select_named_type"
+      title "SELECT item not a TYPE or ENTITY"
+    }
+    entry check_self_schema_reference {
+      status planned
+      severity warning
+      expressir_id "check_self_schema_reference"
+      title "Self-qualified schema reference"
+    }
+    entry check_string_no_entity {
+      status planned
+      severity warning
+      expressir_id "check_string_no_entity"
+      title "String schema.item refers to missing entity"
+    }
+    entry check_subtypeof_invalid {
+      status planned
+      severity error
+      expressir_id "check_subtypeof_invalid"
+      title "Subtype names a TYPE, not an ENTITY"
+    }
+    entry check_supertype_ref {
+      status planned
+      severity error
+      expressir_id "check_supertype_ref"
+      title "Invalid supertype reference"
+    }
+    entry qualified_attrib_group_not_ancestor {
+      status planned
+      severity error
+      expressir_id "qualified_attrib_group_not_ancestor"
+      title "Qualified attribute group is not an ancestor"
+      notes "Requires supertype closure computation."
+    }
+  }
+}

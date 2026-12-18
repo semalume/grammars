@@ -10,24 +10,32 @@ compiled packages are build outputs under `../build/artifacts/`.
   - `<id>.smls` — semantics DSL source
     (`semalume_semantics "1.0" language <id> { grammar "<id>.parg" entry "main" ... }`; embeds use
     `embed <capture> with grammar "../<nested>/<nested>.parg" entry "main"`)
+  - `<id>.smll` — declarative semantic-lint DSL source
+    (`semalume_semantic_lint "1.0" language <id> { ... }`, optional). Rules select CST leaves by
+    capture/path selectors and evaluate generic analysis kinds (`duplicate-declaration`,
+    `unresolved-reference`, `cycle`, `label-pattern`, `duplicate-label`, `extended-type`,
+    `relation-reference`); a `catalogue` block documents implemented and planned rule codes.
   - `manifest.json` — identity, aliases, filenames, MIME types, service model, provenance
     (Rouge MIT + Pygments BSD-2-Clause notice), DSL source references + source hashes, corpus
     reference
   - `corpus/cases.json` + `corpus/corpus.json` — byte-covering golden token streams with the
     compiled package checksum pins (`grammar_checksum`, `semantics_checksum`)
+  - `corpus/semantic-cases.json` — semantic-lint fixture documents with expected rule codes
+    (when a `.smll` profile exists)
   - `intentional-differences.json` — documented semantic deviations vs Rouge (when any)
 - `vocabulary/semalume-vocabulary.json` — canonical semantic roles + modifiers.
-- `schema/` — manifest, semantics package, corpus, formatting schemas, plus the data
-  distribution schemas: `bundle.schema.json` (`semalume.bundle`), `collection.schema.json`
-  (`semalume.collection`), `lockfile.schema.json` (`semalume.lock`), `registry.schema.json`
-  (`semalume.registry`) and `cache-index.schema.json` (`semalume.cache-index`).
+- `schema/` — manifest, semantics package, semantic-lint package, corpus, formatting
+  schemas, plus the data distribution schemas: `bundle.schema.json` (`semalume.bundle`),
+  `collection.schema.json` (`semalume.collection`), `lockfile.schema.json` (`semalume.lock`),
+  `registry.schema.json` (`semalume.registry`) and `cache-index.schema.json`
+  (`semalume.cache-index`).
 - `formatting/<id>.smlf` — formatting DSL sources (`semalume_formatting "<id>" { ... }`).
 - `benchmarks/` — deterministic benchmark inputs (e.g. `json-large.json`).
 - `receipts/` — stored receipts: `benchmark-json.json`, `lsp-conformance.json`,
-  `smp-conformance.json`.
+  `smp-conformance.json`, `semantic-lint-conformance.json`.
 - `tools/` — inventory/analyzer/golden harness, corpus builder, validators, runtime replay,
-  end-to-end Rouge HTML+CSS equivalence comparator, LSP + SMP conformance suites, benchmark
-  harness.
+  end-to-end Rouge HTML+CSS equivalence comparator, semantic-lint compiler + conformance suite,
+  LSP + SMP conformance suites, benchmark harness.
 
 ## Compiled packages (build outputs)
 
@@ -36,6 +44,9 @@ compiled packages are build outputs under `../build/artifacts/`.
 - `build/artifacts/languages/<id>/<id>.parg.json` — compiled PARG package
 - `build/artifacts/languages/<id>/<id>.smls.json` — compiled semantics package
   (`kind: "semalume.semantics"`, pairing the grammar checksum and source hashes)
+- `build/artifacts/languages/<id>/<id>.smll.json` — compiled semantic-lint package
+  (`kind: "semalume.semantic-lint"`, schema `schema/semantic-lint.schema.json`; compiled by
+  `ruby tools/compile_semantic_lint.rb --source languages/<id>/<id>.smll --output ...`)
 - `build/artifacts/languages/<id>/<id>.package.json` — language package index for the language
 - `build/artifacts/formatting/<id>.smlf.json` — compiled formatting package
   (`kind: "semalume.formatting"`)
@@ -46,6 +57,9 @@ Source directories never contain compiled JSON. `semalume build --roots .` rebui
 
 ```sh
 ruby tools/validate_language.rb --language-dir languages/<id> --vocabulary vocabulary/semalume-vocabulary.json
+ruby tools/compile_semantic_lint.rb --source languages/express/express.smll \
+  --output ../build/artifacts/languages/express/express.smll.json
+ruby tools/semantic_lint_conformance.rb --bin ../semalume-rs/target/release/semalume-rs
 ruby tools/replay_runtimes.rb --language <id> --semalume-rs ../semalume-rs/target/release/semalume-rs
 ruby tools/validate_render_e2e.rb --themes-dir ../build/artifacts --language <id> \
   --semalume-bin ../semalume-rs/target/release/semalume-rs
