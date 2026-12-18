@@ -1,0 +1,51 @@
+[
+  {
+    "name": "processes",
+    "tags": [
+      "valid"
+    ],
+    "input": "web: bundle exec rails s\nworker: celery worker -l info\n"
+  },
+  {
+    "name": "tokens",
+    "tags": [
+      "valid"
+    ],
+    "input": "foo=bar $PORT \"quoted\" 'single' 123\n"
+  },
+  {
+    "name": "indented",
+    "tags": [
+      "edge"
+    ],
+    "input": "  indented\n"
+  },
+  {
+    "name": "unmatched",
+    "tags": [
+      "edge"
+    ],
+    "input": "$ foo=bar\nx@y\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "web: \u3053\u3093\u306b\u3061\u306f\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "web: run\r\n"
+  }
+]
