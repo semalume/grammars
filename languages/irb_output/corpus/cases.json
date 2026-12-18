@@ -16,5 +16,10 @@
   { "name": "unicode", "tags": ["utf8"], "input": "=> \"café\" # 😀\n" },
   { "name": "crlf", "tags": ["crlf"], "input": "1 + 1\r\n=> 2\r\n" },
   { "name": "empty", "tags": ["edge"], "input": "" },
-  { "name": "recovery_error_eof", "tags": ["recovery"], "input": "NoMethodError: x" }
+  { "name": "recovery_error_eof", "tags": ["recovery"], "input": "NoMethodError: x" },
+  {
+    "name": "coverage_roles",
+    "tags": ["edge"],
+    "input": "=> x = 0b101 + 017 + 1.5\n=> def foo\n=> class Foo; end\n=> module Bar; end\n=> s = 'sing' + \"a\\nb #{@x} #{@@y} $z\" + `cmd`\n=> :sym and not (or)\n=> @inst; @@cls; $glob; $!\n=> x = %q(text)\n=> c = ?a\n=> r = /abc/i\n=> s = <<EOT\nhello\nEOT\n=> =begin\ndoc\n=end\n=> __END__\nrest\n"
+  }
 ]

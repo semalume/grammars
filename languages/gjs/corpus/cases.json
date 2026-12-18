@@ -15,5 +15,10 @@
   { "name": "empty", "tags": ["edge"], "input": "" },
   { "name": "empty_template", "tags": ["edge"], "input": "<template></template>" },
   { "name": "recovery_unclosed_template", "tags": ["recovery"], "input": "before <template>content {{x}}" },
-  { "name": "recovery_no_close_js", "tags": ["recovery"], "input": "<template>abc" }
+  { "name": "recovery_no_close_js", "tags": ["recovery"], "input": "<template>abc" },
+  {
+    "name": "coverage_roles",
+    "tags": ["valid", "edge"],
+    "input": "#!/usr/bin/env gjs\n// line comment\n/* block comment */\nclass Foo { }\nfunction bar() { return Array; }\n@dec\nvar x = 1.5 + 0xFF + 0o17 + 0b101;\nvar s = \"a\\nb\" + 'c';\nvar r = /ab\\d+/gi;\nenum E {}\npublic\nx;\nfoo: bar;\n<template>{{1} }}</template>\n"
+  }
 ]

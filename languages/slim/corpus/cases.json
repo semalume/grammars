@@ -1,72 +1,107 @@
 [
   {
     "name": "basic_tags",
-    "tags": ["valid"],
+    "tags": [
+      "valid"
+    ],
     "input": "doctype html\nhtml\n  head\n    title Demo\n  body\n    h1.title#main Welcome\n    p Copy line\n"
   },
   {
     "name": "attrs_entities",
-    "tags": ["valid"],
+    "tags": [
+      "valid"
+    ],
     "input": "#main.box\n  a href=\"/home\" title=\"Home\" Home\n  input type=\"text\" disabled\n  img src='a.png' alt=hi\n  p &amp; entity\n"
   },
   {
     "name": "text_interpolation",
-    "tags": ["valid"],
+    "tags": [
+      "valid"
+    ],
     "input": "p Hello #{name}! Sum #{a + b}\n#main Hi #{user.name} #{ {a: 1} }\n"
   },
   {
     "name": "ruby_lines",
-    "tags": ["valid"],
+    "tags": [
+      "valid"
+    ],
     "input": "= link_to \"Home\", root_path, class: \"nav\"\n- if x\n  p= x\n== raw html\n- y = 1 + 2 * 3\n= user.name\n= true && false || nil\n"
   },
   {
     "name": "plain_block",
-    "tags": ["valid"],
+    "tags": [
+      "valid"
+    ],
     "input": "| plain text line\n  continued text\n' quoted\n  more #{name}\n"
   },
   {
     "name": "filters",
-    "tags": ["valid"],
+    "tags": [
+      "valid"
+    ],
     "input": "ruby:\n  x = 1 + 2\n  puts x\njavascript:\n  var x = 1;\n  var s = \"hi\";\npython:\n  x = 1\n"
   },
   {
     "name": "comments_html",
-    "tags": ["valid"],
+    "tags": [
+      "valid"
+    ],
     "input": "/ html comment\n<div class=\"x\">raw</div>\nspan hi\n"
   },
   {
     "name": "dynamic_attrs",
-    "tags": ["valid"],
+    "tags": [
+      "valid"
+    ],
     "input": "*dynamic\np class=@user.id data-x=foo title=\"x\"\n"
   },
   {
     "name": "whitespace_control",
-    "tags": ["edge"],
+    "tags": [
+      "edge"
+    ],
     "input": "p< Hi\np> Hi\n"
   },
   {
     "name": "ruby_ops",
-    "tags": ["edge"],
+    "tags": [
+      "edge"
+    ],
     "input": "- a = b.c\n- b = foo(1, 2)\n- c = [1, 2, 3]\n= hello world\n"
   },
   {
     "name": "blank_lines",
-    "tags": ["edge"],
+    "tags": [
+      "edge"
+    ],
     "input": "p A\n\n  \np B\n"
   },
   {
     "name": "unicode_content",
-    "tags": ["utf8"],
+    "tags": [
+      "utf8"
+    ],
     "input": "p こんにちは #{名前}\n| 日本語 😀\n"
   },
   {
     "name": "crlf_basic",
-    "tags": ["crlf"],
+    "tags": [
+      "crlf"
+    ],
     "input": "p Hello\r\n  span Hi\r\n| text\r\n"
   },
   {
     "name": "malformed_attr",
-    "tags": ["recovery"],
+    "tags": [
+      "recovery"
+    ],
     "input": "p href=\"unterminated\n  rest\n"
+  },
+  {
+    "name": "rich_filters",
+    "tags": [
+      "edge"
+    ],
+    "input": "ruby:\n  # comment\n  Foo = 1\n  @@cls = 2\n  $glob = 3\n  x = \"a\\nb\" + 'c' + `cmd` + /re/i\n  y = a and b or not c\n  z = 0x1F + 077 + 0b10 + 1.5\njavascript:\n  // line\n  /* block */\n  var x = true && false && null;\n  enum E {}\n  var n = 0b10 + 0o17 + 0xFF + 1.5;\n  var s = 'single' + \"a\\nb\";\n"
   }
 ]

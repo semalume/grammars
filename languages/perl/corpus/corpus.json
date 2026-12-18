@@ -3,8 +3,8 @@
   "schema_version": "1.0.0",
   "language": "perl",
   "artifacts": {
-    "grammar_checksum": "sha256:19574c382660b291a27eb7369de15787eb8cb8da2ff129fa2ea0af10bc59168d",
-    "semantics_checksum": "sha256:ab2b3ca5a3334c63ea52a700110637b461a39d19c89ba1cef51be009d9491419"
+    "grammar_checksum": "sha256:74771fc22eb27a7db10cb4b5e4fcbc042f1f1c458ff9530785880a5a1f08e032",
+    "semantics_checksum": "sha256:06eacde059639390eb2e31fa9964b39fb596377f3d85eff71a84c949c41226fb"
   },
   "cases": [
     {
@@ -10256,6 +10256,71 @@
         "edge"
       ],
       "tokens": []
+    },
+    {
+      "name": "end_marker",
+      "input": "print 1;\n__END__\ntrailing text\n",
+      "tags": [
+        "edge"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 5,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "keyword"
+        },
+        {
+          "column": 6,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 5,
+          "role": "text"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 6,
+          "role": "number.integer"
+        },
+        {
+          "column": 8,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 7,
+          "role": "punctuation"
+        },
+        {
+          "column": 9,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 8,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 7,
+          "line": 2,
+          "modifiers": [],
+          "offset": 9,
+          "role": "comment.preprocessor"
+        },
+        {
+          "column": 8,
+          "length": 15,
+          "line": 2,
+          "modifiers": [],
+          "offset": 16,
+          "role": "comment.preprocessor"
+        }
+      ]
     }
   ]
 }
