@@ -1,0 +1,117 @@
+[
+  {
+    "name": "builtins_and_args",
+    "tags": [
+      "valid"
+    ],
+    "input": "foreground { if { test -f x } }\n"
+  },
+  {
+    "name": "hashbang",
+    "tags": [
+      "valid"
+    ],
+    "input": "#!/usr/bin/execlineb -P\nforeground true\n"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "# a comment\ndefine x # inline\n"
+  },
+  {
+    "name": "strings",
+    "tags": [
+      "valid"
+    ],
+    "input": "define name \"hello world\"\n"
+  },
+  {
+    "name": "interpolation",
+    "tags": [
+      "valid"
+    ],
+    "input": "\"prefix $var and ${exec} suffix\"\n"
+  },
+  {
+    "name": "nested_interpolation",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "${outer ${inner} tail}\n"
+  },
+  {
+    "name": "dollar_forms",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "$ $@ $# $a$bc ${x} trailing$\n"
+  },
+  {
+    "name": "operators",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "{ } {} ifelse ifte ifthenelse if\n"
+  },
+  {
+    "name": "unterminated_string",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\"unterminated string\n"
+  },
+  {
+    "name": "string_trailing_backslash",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\"bad\\"
+  },
+  {
+    "name": "stray_backslash",
+    "tags": [
+      "recovery"
+    ],
+    "input": "a\\b\n"
+  },
+  {
+    "name": "unterminated_curly",
+    "tags": [
+      "recovery"
+    ],
+    "input": "${unclosed\n"
+  },
+  {
+    "name": "comment_without_newline",
+    "tags": [
+      "edge"
+    ],
+    "input": "# no newline at eof"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "\"naïve ${var} 日本語\"\néexeclineb\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "forx x  1 2 { echo $x }\r\n"
+  }
+]

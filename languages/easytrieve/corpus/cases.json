@@ -1,0 +1,128 @@
+[
+  {
+    "name": "job_file_declaration",
+    "tags": [
+      "valid"
+    ],
+    "input": "JOB MyJob\nFILE InFile\n  RECORD 100\n"
+  },
+  {
+    "name": "proc_declaration",
+    "tags": [
+      "valid"
+    ],
+    "input": "MYPROC\n  MOVE X TO Y\n"
+  },
+  {
+    "name": "keywords",
+    "tags": [
+      "valid"
+    ],
+    "input": "IF A EQ B THEN\n MOVE X TO Y\nEND-IF\n"
+  },
+  {
+    "name": "comment_line",
+    "tags": [
+      "valid"
+    ],
+    "input": "* a comment line\nX = 1\n"
+  },
+  {
+    "name": "macro_call_and_argument",
+    "tags": [
+      "valid"
+    ],
+    "input": "%MACRO1\n&PARM1. value\n"
+  },
+  {
+    "name": "macro_argument_region",
+    "tags": [
+      "valid"
+    ],
+    "input": "&ARG.'STR'\n&ARG2.+ &ARG3.\n"
+  },
+  {
+    "name": "strings",
+    "tags": [
+      "valid"
+    ],
+    "input": "'hello''world'\n"
+  },
+  {
+    "name": "numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "123 45.67 0.5 100.\n"
+  },
+  {
+    "name": "operators",
+    "tags": [
+      "valid"
+    ],
+    "input": ". + - / = [ ] ( ) { } < > ; , & % ¬\n"
+  },
+  {
+    "name": "declaration_forms",
+    "tags": [
+      "valid"
+    ],
+    "input": "FILE abc.TXT\nMACRO m1\nREPORT rep1\n"
+  },
+  {
+    "name": "proc_forms",
+    "tags": [
+      "valid"
+    ],
+    "input": "FOO.PROC\nABC . PROC\nXPROC\n"
+  },
+  {
+    "name": "proc_multiline_gap",
+    "tags": [
+      "valid"
+    ],
+    "input": "ABC\nPROC\nABC PROC  \nNEXT\n"
+  },
+  {
+    "name": "error_chars",
+    "tags": [
+      "edge"
+    ],
+    "input": "FOO: BAR\n"
+  },
+  {
+    "name": "unterminated_string",
+    "tags": [
+      "recovery"
+    ],
+    "input": "x = 'oops\nnext\n"
+  },
+  {
+    "name": "star_without_newline",
+    "tags": [
+      "recovery"
+    ],
+    "input": "* out of line"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "JOB naïve\nDonnées 42\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "JOB MyJob\r\n MOVE A TO B\r\n"
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "name": "method_signature",
+    "tags": ["valid"],
+    "input": "public static void main(String[] args) {\n  int x = 42;\n}\n"
+  },
+  {
+    "name": "class_and_import",
+    "tags": ["valid"],
+    "input": "class Foo {\n  import java.util.*\n  agent A {\n  }\n}\n"
+  },
+  {
+    "name": "package_and_keywords",
+    "tags": ["valid"],
+    "input": "package foo.bar\nif while return throw\n"
+  },
+  {
+    "name": "constants_and_types",
+    "tags": ["valid"],
+    "input": "true false null this void int boolean\n"
+  },
+  {
+    "name": "comments_and_decorator",
+    "tags": ["valid"],
+    "input": "// line comment\n/* block\ncomment */\n@Override\n"
+  },
+  {
+    "name": "strings_and_label",
+    "tags": ["valid"],
+    "input": "\"double \\\" \\\\\" 'single \\' \\\\' label: x\n"
+  },
+  {
+    "name": "numbers_operators",
+    "tags": ["valid"],
+    "input": "x=1.5f 0x1F 42L 3.0e2d a[0] ~^*!%&[]{}<>|+=:;,./?-\n"
+  },
+  {
+    "name": "method_chunks_spanning_lines",
+    "tags": ["edge"],
+    "input": "a b c()\n\n\nvoid foo()\na\nb()\nvoid foo () {}\n"
+  },
+  {
+    "name": "method_sublex_keywords",
+    "tags": ["edge"],
+    "input": "class Foo void x()\nimport java.util y()\nclass \nvoid z()\npackage q()\n"
+  },
+  {
+    "name": "class_state_error",
+    "tags": ["recovery"],
+    "input": "class 1foo x()\n"
+  },
+  {
+    "name": "import_state_error",
+    "tags": ["recovery"],
+    "input": "import * x\nimport .y\n"
+  },
+  {
+    "name": "unterminated_comment_and_string",
+    "tags": ["recovery"],
+    "input": "/* unterminated\n\"unterminated\n'also\n"
+  },
+  {
+    "name": "invalid_unicode_identifier",
+    "tags": ["utf8"],
+    "input": "é x\n"
+  },
+  {
+    "name": "slash_comment_no_newline",
+    "tags": ["recovery"],
+    "input": "// no newline"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "void foo() {}\r\n// c\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  }
+]

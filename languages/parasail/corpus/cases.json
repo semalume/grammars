@@ -1,0 +1,100 @@
+[
+  {
+    "name": "function_body",
+    "tags": [
+      "valid"
+    ],
+    "input": "func F(X : Integer) -> Integer is\n  // add one\n  return X + 1;\nend func;\n"
+  },
+  {
+    "name": "literals",
+    "tags": [
+      "valid"
+    ],
+    "input": "var s := \"hi\\n\"; var c := 'a'; var e := #red;\n"
+  },
+  {
+    "name": "opwords",
+    "tags": [
+      "valid"
+    ],
+    "input": "if X = 0 and Y then exit; end if;\nand then or else xor rem mod is null not null and= or= xor=\n"
+  },
+  {
+    "name": "numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "16#FF# 0xFF 0b1010 1.5e+3 2.5 42 1_000\n"
+  },
+  {
+    "name": "declaration",
+    "tags": [
+      "edge"
+    ],
+    "input": "_abstract class X\n_interface\n"
+  },
+  {
+    "name": "strings_escape",
+    "tags": [
+      "valid"
+    ],
+    "input": "\"a\\n\\t\\\"b\"; 'x';\n"
+  },
+  {
+    "name": "operators",
+    "tags": [
+      "valid"
+    ],
+    "input": "a <== b; c ==> d; e <=> f; g **= h; i <|= j; k <<= l; m >>= n; o := p; q += r; s -= t; u *= v; w /= x; y .. z;\n"
+  },
+  {
+    "name": "punctuation",
+    "tags": [
+      "valid"
+    ],
+    "input": "( ) [ ] { } : ; , . | < > ->\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unterminated_string",
+    "tags": [
+      "recovery"
+    ],
+    "input": "var s := \"unterminated\n"
+  },
+  {
+    "name": "comment_without_newline",
+    "tags": [
+      "recovery"
+    ],
+    "input": "// eof comment"
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "// café\nvar α := 1;\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "func F() is\r\n  return 1;\r\nend func;\r\n"
+  },
+  {
+    "name": "escapes",
+    "tags": [
+      "valid"
+    ],
+    "input": "\\n \\t \\r \\f \\0 \\\" \\'\n"
+  }
+]

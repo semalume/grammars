@@ -1,0 +1,135 @@
+[
+  {
+    "name": "blitzmax_framework",
+    "tags": [
+      "valid"
+    ],
+    "input": "Framework brl.standardio\nLocal x:Int = 1\nPrint \"hi\"\n"
+  },
+  {
+    "name": "blitzmax_function",
+    "tags": [
+      "valid"
+    ],
+    "input": "Function Foo:Int(a:Int)\n  Return a Shl 2\nEnd Function\n"
+  },
+  {
+    "name": "blitzmax_type",
+    "tags": [
+      "valid"
+    ],
+    "input": "Type T\n  Field x:Float\nEnd Type\nExtends T\n"
+  },
+  {
+    "name": "blitzmax_module_import_new",
+    "tags": [
+      "valid"
+    ],
+    "input": "Module Foo\nImport foo.bar\nLocal p:T = New T\n"
+  },
+  {
+    "name": "blitzmax_continuation",
+    "tags": [
+      "valid"
+    ],
+    "input": "x = 1 + ..\n2\n"
+  },
+  {
+    "name": "blitzmax_comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "' hello\nRem\nhello\nEnd Rem\n"
+  },
+  {
+    "name": "blitzmax_label_preproc",
+    "tags": [
+      "valid"
+    ],
+    "input": "#lbl\n?debug\n"
+  },
+  {
+    "name": "blitzmax_operators",
+    "tags": [
+      "valid"
+    ],
+    "input": "x = a shl 2 mod 3 or b and not c\nx = x + - * / & | ~ = < > ^\n:Shl\n::Shl\n:+\n"
+  },
+  {
+    "name": "blitzmax_punctuation",
+    "tags": [
+      "valid"
+    ],
+    "input": "(a, b): c[0] = d\n"
+  },
+  {
+    "name": "blitzmax_numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "x = 1.2.3 + .5 + 1. + $FF + %1010\n"
+  },
+  {
+    "name": "blitzmax_exception",
+    "tags": [
+      "valid"
+    ],
+    "input": "x = TNullObjectException\n"
+  },
+  {
+    "name": "blitzmax_constants",
+    "tags": [
+      "valid"
+    ],
+    "input": "x = Pi + True + False + Null + Self + Super\n"
+  },
+  {
+    "name": "blitzmax_var_types",
+    "tags": [
+      "valid"
+    ],
+    "input": "a:Int Ptr\nfoo:Bar Ptr\nx@\nz:Shl\nq = foo:Bar\n"
+  },
+  {
+    "name": "blitzmax_function_calls",
+    "tags": [
+      "valid"
+    ],
+    "input": "foo@(\nfoo:Shl(\nfoo:Int(\nfoo:bar(\nfoo:Bar Ptr(\nfoo(\n"
+  },
+  {
+    "name": "blitzmax_invalid_char",
+    "tags": [
+      "recovery"
+    ],
+    "input": "@\n"
+  },
+  {
+    "name": "blitzmax_unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "\"é\" ' é\n"
+  },
+  {
+    "name": "blitzmax_crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "x = 1\r\nLocal y:Int = 2\r\n"
+  },
+  {
+    "name": "blitzmax_empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "blitzmax_reserved_words",
+    "tags": [
+      "valid"
+    ],
+    "input": "Strict\nSuperStrict\nAbstract\nFinal\nMethod\nEndMethod\nEndType\nEndFunction\nEachIn\nVar\nVarPtr\nChr\nLen\nAsc\nSizeOf\nSgn\nAbs\nMin\nMax\nRelease\nDelete\nIncbin\nIncbinPtr\nIncbinLen\nExtern\nEndExtern\nPublic\nPrivate\nContinue\nTry\nCatch\nEndTry\nThrow\nAssert\nGoto\nDefData\nReadData\nRestoreData\nSelect\nEndSelect\nEndWhile\nFor\n"
+  }
+]

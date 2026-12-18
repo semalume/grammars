@@ -1,0 +1,177 @@
+[
+  {
+    "name": "vbscript_dim_list",
+    "tags": [
+      "valid"
+    ],
+    "input": "dim a, b, c\nx = 1 + 2\n"
+  },
+  {
+    "name": "vbscript_dim_more",
+    "tags": [
+      "valid"
+    ],
+    "input": "dim a, b(3), c\n"
+  },
+  {
+    "name": "vbscript_function",
+    "tags": [
+      "valid"
+    ],
+    "input": "Function Foo(ByVal x)\n  MsgBox \"hi\"\nEnd Function\n"
+  },
+  {
+    "name": "vbscript_class",
+    "tags": [
+      "valid"
+    ],
+    "input": "Class Foo\nEnd Class\n"
+  },
+  {
+    "name": "vbscript_const_property",
+    "tags": [
+      "valid"
+    ],
+    "input": "Const N = 1\nProperty Get Foo()\nEnd Property\n"
+  },
+  {
+    "name": "vbscript_on_error",
+    "tags": [
+      "valid"
+    ],
+    "input": "On Error Resume Next\nOn Error Goto 0\n"
+  },
+  {
+    "name": "vbscript_option_explicit",
+    "tags": [
+      "valid"
+    ],
+    "input": "Option Explicit\n"
+  },
+  {
+    "name": "vbscript_rem_comment",
+    "tags": [
+      "valid"
+    ],
+    "input": "rem hello\nREM world\n"
+  },
+  {
+    "name": "vbscript_apostrophe_comment",
+    "tags": [
+      "valid"
+    ],
+    "input": "' comment\n"
+  },
+  {
+    "name": "vbscript_string_escaped_quote",
+    "tags": [
+      "valid"
+    ],
+    "input": "x = \"a\"\"b\"\n"
+  },
+  {
+    "name": "vbscript_string_unterminated",
+    "tags": [
+      "recovery"
+    ],
+    "input": "x = \"unterminated\ny\n"
+  },
+  {
+    "name": "vbscript_numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "x = &hFF + 1.5e+2 + .25 + 12e3 + 42 + #1/2/2000#\n"
+  },
+  {
+    "name": "vbscript_unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "x = \"é\"\n"
+  },
+  {
+    "name": "vbscript_continuation",
+    "tags": [
+      "valid"
+    ],
+    "input": "x = 1 _\n"
+  },
+  {
+    "name": "vbscript_operators",
+    "tags": [
+      "valid"
+    ],
+    "input": "x = a <> b <= c >= d + - * / \\ ^ & $ | < > =\n"
+  },
+  {
+    "name": "vbscript_operator_words",
+    "tags": [
+      "valid"
+    ],
+    "input": "a = b mod c and d or e xor f eqv g imp h is i not j\n"
+  },
+  {
+    "name": "vbscript_builtin_constants",
+    "tags": [
+      "valid"
+    ],
+    "input": "x = True + False + vbCrLf + vbNewLine\n"
+  },
+  {
+    "name": "vbscript_builtin_functions",
+    "tags": [
+      "valid"
+    ],
+    "input": "x = Abs(1) + MsgBox(\"x\") + DateAdd(\"d\",1,Date) + CreateObject(\"x\")\n"
+  },
+  {
+    "name": "vbscript_builtin_variables",
+    "tags": [
+      "valid"
+    ],
+    "input": "x = Debug + Dictionary + Err + FileSystemObject + TextStream\n"
+  },
+  {
+    "name": "vbscript_names",
+    "tags": [
+      "valid"
+    ],
+    "input": "foo = bar\n"
+  },
+  {
+    "name": "vbscript_punctuation",
+    "tags": [
+      "valid"
+    ],
+    "input": "a = f(1, 2) : b = c.d\n"
+  },
+  {
+    "name": "vbscript_keywords",
+    "tags": [
+      "valid"
+    ],
+    "input": "call select each else exit for loop new with set let private public redim while wend do case global erase execute then elseif next getref byref byval\n"
+  },
+  {
+    "name": "vbscript_invalid_char",
+    "tags": [
+      "recovery"
+    ],
+    "input": "@\n"
+  },
+  {
+    "name": "vbscript_crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "x = 1\r\ndim y\r\n"
+  },
+  {
+    "name": "vbscript_empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  }
+]

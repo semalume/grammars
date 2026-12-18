@@ -1,0 +1,87 @@
+[
+  {
+    "name": "basic_commands",
+    "tags": ["valid"],
+    "input": "A=1.5e3\nC 1\n*GET,a\n"
+  },
+  {
+    "name": "comment_and_keyword",
+    "tags": ["valid"],
+    "input": "SOLID185,1,1\n! comment line\n"
+  },
+  {
+    "name": "property_and_builtin",
+    "tags": ["valid"],
+    "input": "1 SOLID185 \n1 ABS()x\n1 NX()y\n"
+  },
+  {
+    "name": "strings_and_symbols",
+    "tags": ["valid"],
+    "input": "1 \"a\\123b\\\"c\" 'x\\0y' %esc% $ %\n"
+  },
+  {
+    "name": "numbers",
+    "tags": ["valid"],
+    "input": "1.5 .25 +3.0e-2 1e3 1E+3 1f3 12 0 42\n"
+  },
+  {
+    "name": "integer_backtrack",
+    "tags": ["edge"],
+    "input": "1 123e 123. 1.2.3 12e+3 0x10\n"
+  },
+  {
+    "name": "ar_and_variables",
+    "tags": ["valid"],
+    "input": "1 AR12 ar34 foo_bar\n"
+  },
+  {
+    "name": "operators_and_punctuation",
+    "tags": ["valid"],
+    "input": "1 ** * + - / < > <= >= == /= = ( ) . , : & ;\n"
+  },
+  {
+    "name": "slash_eof",
+    "tags": ["edge"],
+    "input": "1 /EOF\n"
+  },
+  {
+    "name": "comment_without_newline",
+    "tags": ["recovery"],
+    "input": "1 !x"
+  },
+  {
+    "name": "unterminated_strings",
+    "tags": ["recovery"],
+    "input": "1 \"unterminated\n1 'unterminated\n"
+  },
+  {
+    "name": "unterminated_escape",
+    "tags": ["edge"],
+    "input": "1 %abc\n1 %\n"
+  },
+  {
+    "name": "invalid_char",
+    "tags": ["recovery"],
+    "input": "1 ~ ! ?\n"
+  },
+  {
+    "name": "multi_newlines",
+    "tags": ["edge"],
+    "input": "A\n\n\nB 1\n"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "1 \"café\"\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "C 1\r\n! comment\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  }
+]

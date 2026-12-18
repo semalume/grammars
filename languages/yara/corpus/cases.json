@@ -1,0 +1,72 @@
+[
+  {
+    "name": "rule_full",
+    "tags": [
+      "valid"
+    ],
+    "input": "rule test\n{\n    meta:\n        author = \"me\"\n    strings:\n        $a = \"abc\" wide ascii\n        $b = /ab.c/\n    condition:\n        $a and $b and filesize < 100 and uint16(0) == 0x90 and true\n}\n"
+  },
+  {
+    "name": "comments_import",
+    "tags": [
+      "valid"
+    ],
+    "input": "import \"pe\"\n// line comment\n# hash comment\n/* block /* nested */ end */\n"
+  },
+  {
+    "name": "hex_regex_punct",
+    "tags": [
+      "valid"
+    ],
+    "input": "/ab.c/ $x = { 0a 1b }\n: , ; ? + * | $ ( ) [ ] . 'a'\n"
+  },
+  {
+    "name": "boundary",
+    "tags": [
+      "edge"
+    ],
+    "input": "Xrule and\n1filesize global\n"
+  },
+  {
+    "name": "unterminated_comment",
+    "tags": [
+      "recovery"
+    ],
+    "input": "/* unterminated /* nested\n"
+  },
+  {
+    "name": "unterminated_string",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\"unterminated\n"
+  },
+  {
+    "name": "hex_edge",
+    "tags": [
+      "edge"
+    ],
+    "input": "{ a } { b }\n{ abc\n"
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "\u00e9rule\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "rule x\r\n{\r\n}\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  }
+]

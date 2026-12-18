@@ -1,0 +1,67 @@
+[
+  {
+    "name": "query_full",
+    "tags": ["valid"],
+    "input": "CREATE QUERY countFriends() FOR GRAPH socialNet {\n  SumAccum<INT> @@count;\n  all = {Person.*};\n  result = SELECT t FROM all:s -(Knows:e)-> Person:t WHERE s.gender == \"male\" ACCUM @@count += 1;\n  PRINT @@count;\n}\n"
+  },
+  {
+    "name": "comments",
+    "tags": ["valid"],
+    "input": "# line comment\n/* block\ncomment */\nx = 1\n"
+  },
+  {
+    "name": "relations",
+    "tags": ["valid"],
+    "input": "a = SELECT t FROM s -(Knows:e)-> t\nb = SELECT t FROM s - (a:b) - t\n"
+  },
+  {
+    "name": "relation_word_types",
+    "tags": ["edge"],
+    "input": "-(a:_) -(b:1) -(c:é) -(d:z)\n"
+  },
+  {
+    "name": "clauses_accums",
+    "tags": ["valid"],
+    "input": "accum having limit order postAccum sample where\nandaccum bitwiseoraccum MapAccum sumaccum arrayaccum avgaccum bagaccum bitwiseandaccum groupbyaccum heapaccum listaccum maxaccum minaccum oraccum setaccum\n"
+  },
+  {
+    "name": "keywords_case",
+    "tags": ["valid"],
+    "input": "select FROM Where SeLeCt Create Delete\nDEFAULT INSERT INTO t VALUES (1, 2.5)\n"
+  },
+  {
+    "name": "operators",
+    "tags": ["edge"],
+    "input": "a == b === c += d => e !<- x @>= y $z\nx+=> y\\=> z*=> w-=>\n"
+  },
+  {
+    "name": "strings_vars",
+    "tags": ["valid"],
+    "input": "\"hello \\\"world\\\"\" @a @@b\n"
+  },
+  {
+    "name": "invalid_chars",
+    "tags": ["recovery"],
+    "input": "x = `bad` ~ !? ;\n"
+  },
+  {
+    "name": "unterminated",
+    "tags": ["recovery"],
+    "input": "\"unterminated\n/* unterminated\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "SELECT 日本語 FROM café WHERE x = \"é\"\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "SELECT a FROM b\r\nWHERE x = 1\r\n"
+  }
+]

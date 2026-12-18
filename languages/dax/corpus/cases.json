@@ -1,0 +1,135 @@
+[
+  {
+    "name": "measure",
+    "tags": [
+      "valid"
+    ],
+    "input": "EVALUATE SUM(Sales[Amount]) -- total\n"
+  },
+  {
+    "name": "define_measure",
+    "tags": [
+      "valid"
+    ],
+    "input": "DEFINE MEASURE Sales[Total] = CALCULATE(SUM(Sales[Amount]))\n"
+  },
+  {
+    "name": "strings",
+    "tags": [
+      "valid"
+    ],
+    "input": "SOLVE 1.5 + 'Table'[Col] & \"text\"\n"
+  },
+  {
+    "name": "string_escape",
+    "tags": [
+      "valid"
+    ],
+    "input": "\"a\"\"b\"\n"
+  },
+  {
+    "name": "block_comment_nested",
+    "tags": [
+      "valid"
+    ],
+    "input": "/* outer /* inner */ tail */ x\n"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "-- dash\n// slash\nx\n"
+  },
+  {
+    "name": "operators",
+    "tags": [
+      "valid"
+    ],
+    "input": "x := 1 + 2 * 3 / 4 - 5 ^ 6 = 7\n"
+  },
+  {
+    "name": "operator_words",
+    "tags": [
+      "valid"
+    ],
+    "input": "1 IN 2\n(IN)\n1 NOT 2\n"
+  },
+  {
+    "name": "numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "12 12.5 .5 1e3 12.\n"
+  },
+  {
+    "name": "refs",
+    "tags": [
+      "valid"
+    ],
+    "input": "'a''b'[x] 'c'[d] x[a] [Measure] [a b]\n"
+  },
+  {
+    "name": "builtins",
+    "tags": [
+      "valid"
+    ],
+    "input": "var x = true\n"
+  },
+  {
+    "name": "text_line",
+    "tags": [
+      "valid"
+    ],
+    "input": "hello world\n"
+  },
+  {
+    "name": "column_ref_escape",
+    "tags": [
+      "edge"
+    ],
+    "input": "if.eagerx 'a'' 'b'\n"
+  },
+  {
+    "name": "unterminated_string",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\"unterminated\n"
+  },
+  {
+    "name": "unterminated_comment",
+    "tags": [
+      "recovery"
+    ],
+    "input": "/* unterminated\n"
+  },
+  {
+    "name": "invalid",
+    "tags": [
+      "edge"
+    ],
+    "input": "@"
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "\"café\" é\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "EVALUATE SUM(x)\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  }
+]

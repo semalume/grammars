@@ -1,0 +1,125 @@
+[
+  {
+    "name": "program",
+    "tags": [
+      "valid"
+    ],
+    "input": "f := proc(x) local y; y := x^2 + 1; return(y) end_proc:\n"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "// comment line\n/* block /* nested */ still */ x\n"
+  },
+  {
+    "name": "classes_constants",
+    "tags": [
+      "valid"
+    ],
+    "input": "DOM_INT DOM_LIST PI E EULER CATALAN NIL FAIL undefined infinity TRUE FALSE UNKNOWN dom procname I RDN_INF RD_NINF RD_NAN\n"
+  },
+  {
+    "name": "operators",
+    "tags": [
+      "valid"
+    ],
+    "input": "a + b - c * d / e ^ f = g < h > i : j ; k , l . m @ n $ o | p ! q ' r % s ~= t ~ u\n"
+  },
+  {
+    "name": "strings",
+    "tags": [
+      "valid"
+    ],
+    "input": "\"hello world\" \"a\\nb\" \"line1\nline2\"\n"
+  },
+  {
+    "name": "numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "1 1.5 1. .5 2e3 1.e5 1.5e10\n"
+  },
+  {
+    "name": "identifiers",
+    "tags": [
+      "valid"
+    ],
+    "input": "a::b::c(x) `weird name`(y) z `backtick` a::`b`\n"
+  },
+  {
+    "name": "keyword_if_percent",
+    "tags": [
+      "edge"
+    ],
+    "input": "%if %if x\nx%if 1if 123if\n"
+  },
+  {
+    "name": "keywords_words",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "next break end end_axiom inherits if then elif else end_if case of do otherwise end_case while end_while repeat until end_repeat for from to downto step end_for proc local option save begin end_proc delete frame\n"
+  },
+  {
+    "name": "operator_words",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "and or not xor assuming div mod union minus intersect in subset andx inx\n"
+  },
+  {
+    "name": "unterminated_comment",
+    "tags": [
+      "recovery"
+    ],
+    "input": "/* no end here\n"
+  },
+  {
+    "name": "unterminated_string",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\"unterminated\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "caf\u00e9 := \u03c0 * 2\n\u00e9if\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "x := 1 + 2\r\n"
+  },
+  {
+    "name": "comment_single_chars",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "/* a * b / c */ x\n"
+  },
+  {
+    "name": "function_whitespace",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "f (x)\nfoo   (y) := 1\nbar(x)\n"
+  }
+]

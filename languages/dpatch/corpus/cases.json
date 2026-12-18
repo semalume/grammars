@@ -1,0 +1,107 @@
+[
+  {
+    "name": "patch_header",
+    "tags": ["valid"],
+    "input": "[patch title\nAuthor <a@b>**20200101] hunk\n"
+  },
+  {
+    "name": "tagged_comment_state",
+    "tags": ["valid"],
+    "input": "[TAG patch title\nAuthor <a@b>**20200101\ncomment line\n] after\n"
+  },
+  {
+    "name": "comment_state_newline",
+    "tags": ["edge"],
+    "input": "[a\nb**12 \n] x\n"
+  },
+  {
+    "name": "comment_state_blank_line",
+    "tags": ["edge"],
+    "input": "[a\nb**12\n\nnext]\n"
+  },
+  {
+    "name": "comment_state_error",
+    "tags": ["recovery"],
+    "input": "[a\nb**12\nx"
+  },
+  {
+    "name": "headings",
+    "tags": ["valid"],
+    "input": "New patches:\nContext:\nPatch bundle hash:\n"
+  },
+  {
+    "name": "keywords",
+    "tags": ["valid"],
+    "input": "hunk foo\n  addfile bar\n adddir\n rmfile x\nrmdir y\nmove a b\nreplace z\n"
+  },
+  {
+    "name": "keywords_leading_ws",
+    "tags": ["edge"],
+    "input": "  \nhunk\nhunk"
+  },
+  {
+    "name": "insert_delete",
+    "tags": ["valid"],
+    "input": "+added line\n-line\n[_code_]x +more [_a\nb_]y\n"
+  },
+  {
+    "name": "insert_brackets",
+    "tags": ["edge"],
+    "input": "+[a\nb]c\n-[d\n"
+  },
+  {
+    "name": "operators_braces",
+    "tags": ["valid"],
+    "input": "<>{}a\n"
+  },
+  {
+    "name": "rightmost_date_p5",
+    "tags": ["edge"],
+    "input": "[a\nb**12 **34]\n"
+  },
+  {
+    "name": "rightmost_date_p6",
+    "tags": ["edge"],
+    "input": "[x\ny**12**34\n"
+  },
+  {
+    "name": "date_ws_close",
+    "tags": ["edge"],
+    "input": "[a\nb**1  ] x\n"
+  },
+  {
+    "name": "date_newline_close",
+    "tags": ["edge"],
+    "input": "[a\nb**1\n] x\n"
+  },
+  {
+    "name": "unterminated_line_errors",
+    "tags": ["recovery"],
+    "input": "abc"
+  },
+  {
+    "name": "empty_line_in_comment",
+    "tags": ["edge"],
+    "input": "[a\nb**1\n\n"
+  },
+  {
+    "name": "no_bracket",
+    "tags": ["edge"],
+    "input": "[\n\n**1]\n"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "[café\né**123]\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "[a\r\nb**1]\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  }
+]

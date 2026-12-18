@@ -1,0 +1,72 @@
+[
+  {
+    "name": "jit_log_full",
+    "tags": ["valid"],
+    "input": "[abcdef1234] {jit-log-opt-loop\n# Loop 0 : 1 ops\n0: i0 = int_add(i1, i2)\n+0: i1 = int_add(i1, i2)\n--end of the loop--\nlast_label = label(x)\n[abcdef1234] jit-log-opt-loop}\n"
+  },
+  {
+    "name": "jit_log_tokens",
+    "tags": ["valid"],
+    "input": "[4] {jit-log-opt]\np0 = ptr3\n(ConstPtr)\nr = ConstClass(descr)\nf = force_token\n<None>\n'str'\n\"\"\n"
+  },
+  {
+    "name": "jit_float_and_int",
+    "tags": ["valid"],
+    "input": "[1] {jit-log-x\n1.5 inf -inf 42 -7\nx = int_lt(i0, i1)\n[1] jit-log-x}\n"
+  },
+  {
+    "name": "jit_backend_counts",
+    "tags": ["valid"],
+    "input": "[abc] {jit-backend-counts\n0: 12\n1: 34\n[abc] jit-backend-counts}\n"
+  },
+  {
+    "name": "root_comments_and_ws",
+    "tags": ["valid"],
+    "input": "# hello world\n\n   \t\n[b] {jit-log-x\n# inner comment\n[b] jit-log-x}\n"
+  },
+  {
+    "name": "root_unmatched",
+    "tags": ["edge"],
+    "input": "plain text !@ $%\n[b] jit-log-y}\n"
+  },
+  {
+    "name": "jit_log_unclosed",
+    "tags": ["recovery"],
+    "input": "[b] {jit-log-no-end\n0: p1 = int_add(1, 2)\n"
+  },
+  {
+    "name": "jit_log_unmatched_chars",
+    "tags": ["edge"],
+    "input": "[b] {jit-log-x\n@ $ % ^ & * + - / \\ : .\n[b] jit-log-x}\n"
+  },
+  {
+    "name": "jit_log_quotes",
+    "tags": ["edge"],
+    "input": "[b] {jit-log-x\n'abc' 'a'b' 'unterminated\n[b] jit-log-x}\n"
+  },
+  {
+    "name": "jit_log_angle",
+    "tags": ["edge"],
+    "input": "[b] {jit-log-x\n<fn> <<x>> <no-close\n[b] jit-log-x}\n"
+  },
+  {
+    "name": "wrapped_empty_log",
+    "tags": ["edge"],
+    "input": "[x] {jit-log-}\n[x] jit-log-}\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "[café] {jit-log-x\n# こんにちは\nr = int_add(i0, i1)\n[café] jit-log-x}\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "[a] {jit-log-x\r\n0: r = int_add(1, 2)\r\n[a] jit-log-x}\r\n"
+  }
+]

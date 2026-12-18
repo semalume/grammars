@@ -1,0 +1,86 @@
+[
+  {
+    "name": "line_basic",
+    "tags": [
+      "valid"
+    ],
+    "input": "$ foo\n  bar baz\n"
+  },
+  {
+    "name": "parens",
+    "tags": [
+      "valid"
+    ],
+    "input": "(a b)\n(a (b c) d)\n"
+  },
+  {
+    "name": "string",
+    "tags": [
+      "valid"
+    ],
+    "input": "\"hi\\n\"\n\"a\\\"b\"\n"
+  },
+  {
+    "name": "number_dollar",
+    "tags": [
+      "valid"
+    ],
+    "input": "1$ a\n1$a\n1.5$ x\n12a\n"
+  },
+  {
+    "name": "number_edge",
+    "tags": [
+      "edge"
+    ],
+    "input": "123 4.5 -.5 +\n"
+  },
+  {
+    "name": "unterminated_string",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\"a\n\"b\"\n"
+  },
+  {
+    "name": "reset_string",
+    "tags": [
+      "recovery"
+    ],
+    "input": "foo \"bar\nbaz\" qux\n"
+  },
+  {
+    "name": "comma_quote_function",
+    "tags": [
+      "valid"
+    ],
+    "input": "(a, \"b\" c)\n"
+  },
+  {
+    "name": "invalid_ws",
+    "tags": [
+      "recovery"
+    ],
+    "input": "a\tb\f\n"
+  },
+  {
+    "name": "utf8",
+    "tags": [
+      "utf8"
+    ],
+    "input": "é $foo\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "(a b)\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  }
+]

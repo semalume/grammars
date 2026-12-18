@@ -1,0 +1,142 @@
+[
+  {
+    "name": "shebang",
+    "tags": [
+      "valid"
+    ],
+    "input": "#!/usr/bin/env miniscript\nprint 1\n"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "// a comment\nx = 1 // trailing\n"
+  },
+  {
+    "name": "numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "1.5 1.5e3 1e3 42 .5 1. 1.e3 3.14E-2\n"
+  },
+  {
+    "name": "keywords",
+    "tags": [
+      "valid"
+    ],
+    "input": "break continue else end for function if in isa then repeat return while\n"
+  },
+  {
+    "name": "builtins",
+    "tags": [
+      "valid"
+    ],
+    "input": "abs acos asin atan ceil char cos floor log round rnd pi sign sin sqrt str tan\n"
+  },
+  {
+    "name": "builtins_more",
+    "tags": [
+      "valid"
+    ],
+    "input": "hasIndex indexOf len val code remove lower upper replace split indexes values join sum sort shuffle push pop pull range\n"
+  },
+  {
+    "name": "builtins_io",
+    "tags": [
+      "valid"
+    ],
+    "input": "print input time wait locals globals outer yield\n"
+  },
+  {
+    "name": "constants",
+    "tags": [
+      "valid"
+    ],
+    "input": "true false null\n"
+  },
+  {
+    "name": "operator_words",
+    "tags": [
+      "valid"
+    ],
+    "input": "and or not new\n"
+  },
+  {
+    "name": "pseudo",
+    "tags": [
+      "valid"
+    ],
+    "input": "self super __isa\n"
+  },
+  {
+    "name": "operators",
+    "tags": [
+      "valid"
+    ],
+    "input": "== != <= >= = + - * / % ^ < > . :\n"
+  },
+  {
+    "name": "punctuation",
+    "tags": [
+      "valid"
+    ],
+    "input": "; , [ ] { } ( )\n"
+  },
+  {
+    "name": "strings",
+    "tags": [
+      "valid"
+    ],
+    "input": "x = \"a\"\"b\"\n"
+  },
+  {
+    "name": "string_newline_terminated",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\"abc\nnext\n"
+  },
+  {
+    "name": "unterminated_string",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\"abc"
+  },
+  {
+    "name": "error_chars",
+    "tags": [
+      "edge"
+    ],
+    "input": "@ # ! $ ?\n"
+  },
+  {
+    "name": "word_boundaries",
+    "tags": [
+      "edge"
+    ],
+    "input": "ifx iny truex printx val values _x\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "x = \"héllo\"\n// café\nπ = 1\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "x = 1\r\n// c\r\n"
+  }
+]
