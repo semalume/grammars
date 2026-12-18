@@ -1,0 +1,77 @@
+[
+  {
+    "name": "valid_basic",
+    "tags": ["valid"],
+    "input": "Foo(1, 2.5e3, \"hello\", x = Y);\n# comment\nBar()\n"
+  },
+  {
+    "name": "valid_case_insensitive",
+    "tags": ["valid", "edge"],
+    "input": "FOO(1, 1.5E+3, 1.5e1234, \"A\\TB\")\n"
+  },
+  {
+    "name": "valid_string_escapes",
+    "tags": ["valid"],
+    "input": "Foo(\"A\\TB\", \"a\\qb\", \"e\\Ef\", \"x\\\"y\")\n"
+  },
+  {
+    "name": "edge_nested_call",
+    "tags": ["edge", "recovery"],
+    "input": "FOO(Bar(1), 1.5E+3, 1.5e1234, \"A\\TB\")\n"
+  },
+  {
+    "name": "valid_args_details",
+    "tags": ["valid", "edge"],
+    "input": "fn(a,b, x=1, s=\"x\", 12, 1., 1.2e+3);"
+  },
+  {
+    "name": "valid_comments",
+    "tags": ["valid"],
+    "input": "# comment\nFoo(); # trailing\n"
+  },
+  {
+    "name": "valid_semicolons",
+    "tags": ["valid"],
+    "input": "; ;Foo()\n"
+  },
+  {
+    "name": "valid_empty_args",
+    "tags": ["valid"],
+    "input": "Foo()\nBar(  )\n"
+  },
+  {
+    "name": "edge_root_errors",
+    "tags": ["edge"],
+    "input": "1 2.5 .;?)z Z(y)"
+  },
+  {
+    "name": "edge_string_errors",
+    "tags": ["recovery", "edge"],
+    "input": "Foo(\"a\\qb\", \"unterminated\nnext, \"x\\\\\")"
+  },
+  {
+    "name": "edge_args_errors",
+    "tags": ["recovery", "edge"],
+    "input": "Foo(., #, (, )) Bar()"
+  },
+  {
+    "name": "edge_special_letters",
+    "tags": ["edge", "utf8"],
+    "input": "İstanbul ıx ſet Kx\n"
+  },
+  {
+    "name": "utf8",
+    "tags": ["utf8"],
+    "input": "Fóó(1, \"héllo\", переменная = значение)\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "Foo(1, 2)\r\n# comment\r\nBar()\r\n"
+  },
+  {
+    "name": "recovery_unclosed_string",
+    "tags": ["recovery"],
+    "input": "Foo(\"abc"
+  }
+]

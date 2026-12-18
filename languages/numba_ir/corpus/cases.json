@@ -1,0 +1,57 @@
+[
+  {
+    "name": "valid_ir",
+    "tags": ["valid"],
+    "input": "label 0:\n$0.1 = x\n$0.2 = foo($0.1, 42)\ndel $0.1\nbranch 3\nlabel 3:\ncall bar(a=1)\njump 3\n"
+  },
+  {
+    "name": "attributes_constants",
+    "tags": ["valid"],
+    "input": "foo = 1\nbar=2\nbaz(3)\nqux=4 x=5\n"
+  },
+  {
+    "name": "strings",
+    "tags": ["valid"],
+    "input": "<built-in function add>\n<hello world>\n"
+  },
+  {
+    "name": "label_recovery",
+    "tags": ["recovery"],
+    "input": "label 1:x\nlabel 2:\n"
+  },
+  {
+    "name": "invalid_chars",
+    "tags": ["recovery"],
+    "input": "é ? @ ;\n"
+  },
+  {
+    "name": "numbers_strings_edge",
+    "tags": ["edge"],
+    "input": "999a $x.1 x_1 _ a1_b(\n"
+  },
+  {
+    "name": "label_eof",
+    "tags": ["edge"],
+    "input": "label 7:"
+  },
+  {
+    "name": "string_unclosed",
+    "tags": ["edge"],
+    "input": "<a\nb>\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "$x = é\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "label 0:\r\n$0.1 = 1\r\ndel $0.1\r\n"
+  }
+]

@@ -1,0 +1,135 @@
+[
+  {
+    "name": "definitions",
+    "tags": [
+      "valid"
+    ],
+    "input": ": square dup * ;\n"
+  },
+  {
+    "name": "variables_constants",
+    "tags": [
+      "valid"
+    ],
+    "input": "variable counter 10 constant limit\n"
+  },
+  {
+    "name": "comments_and_numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "\\ line comment\n( paren comment ) .5 $1F\n"
+  },
+  {
+    "name": "amforth_proposal",
+    "tags": [
+      "valid"
+    ],
+    "input": "do-recognizer @i pause r:fail\n"
+  },
+  {
+    "name": "evalue_text",
+    "tags": [
+      "valid"
+    ],
+    "input": "Evalue   x 42\n"
+  },
+  {
+    "name": "string_definition",
+    "tags": [
+      "valid"
+    ],
+    "input": "s\" hello\" c\" raw\"\n"
+  },
+  {
+    "name": "string_state_error",
+    "tags": [
+      "edge"
+    ],
+    "input": "s\" \"hi\"\n"
+  },
+  {
+    "name": "keyword_prefixes",
+    "tags": [
+      "edge"
+    ],
+    "input": "dupx dup! DUP; block( block blk 2dup\n"
+  },
+  {
+    "name": "keyword_guard_punct",
+    "tags": [
+      "edge"
+    ],
+    "input": "abort abort\" abort\"x + - . #\n"
+  },
+  {
+    "name": "numbers_edge",
+    "tags": [
+      "edge"
+    ],
+    "input": "1.5 1.5.2 .5 1. +10 -10 #10 %10 &10 $ff\n"
+  },
+  {
+    "name": "paren_comment_edge",
+    "tags": [
+      "edge"
+    ],
+    "input": "( c\n)\n( x )y\n(c)\n"
+  },
+  {
+    "name": "unterminated_string_recovery",
+    "tags": [
+      "recovery"
+    ],
+    "input": "s\" abc\\( c\n"
+  },
+  {
+    "name": "dot_any_s_keyword",
+    "tags": [
+      "edge"
+    ],
+    "input": "ts 5s is vs\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode_whitespace",
+    "tags": [
+      "utf8"
+    ],
+    "input": "é dup\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "x = 1\r\n"
+  },
+  {
+    "name": "worddef_eof",
+    "tags": [
+      "edge"
+    ],
+    "input": ": "
+  },
+  {
+    "name": "dot_string_forms",
+    "tags": [
+      "edge"
+    ],
+    "input": ". .\" x\" . \" hello\"\n"
+  },
+  {
+    "name": "backslash_comment_eol",
+    "tags": [
+      "valid"
+    ],
+    "input": "\\\nfoo\n"
+  }
+]

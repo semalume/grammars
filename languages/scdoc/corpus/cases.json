@@ -1,0 +1,87 @@
+[
+  {
+    "name": "comment",
+    "tags": ["valid"],
+    "input": "; a comment\n"
+  },
+  {
+    "name": "headings",
+    "tags": ["valid"],
+    "input": "# Heading\n## Subheading\n### Third\n"
+  },
+  {
+    "name": "bullets",
+    "tags": ["valid"],
+    "input": "* item _em_ `code`\n- second *strong*\n"
+  },
+  {
+    "name": "numbered",
+    "tags": ["valid"],
+    "input": ".. item *bold*\n  ... nested _em_\n"
+  },
+  {
+    "name": "quote",
+    "tags": ["valid"],
+    "input": "> quoted text\n"
+  },
+  {
+    "name": "textblock",
+    "tags": ["valid"],
+    "input": "```\nsome text _not em_\nsecond line\n```\n"
+  },
+  {
+    "name": "inline_marks",
+    "tags": ["valid"],
+    "input": "plain _emph_ *strong* `code` x\\*y\n"
+  },
+  {
+    "name": "inline_multiline",
+    "tags": ["edge"],
+    "input": "x _a\nb_ y\n`a\nb`\n"
+  },
+  {
+    "name": "heading_spanning",
+    "tags": ["edge"],
+    "input": "#\nfoo\n#a\n#ab\n"
+  },
+  {
+    "name": "whitespace_spanning",
+    "tags": ["edge"],
+    "input": "a\n* x\n > q\n"
+  },
+  {
+    "name": "empty_captures",
+    "tags": ["edge"],
+    "input": "*\n*\n"
+  },
+  {
+    "name": "numbered_edge",
+    "tags": ["edge"],
+    "input": ".. \n..  \n.. x\n"
+  },
+  {
+    "name": "unclosed_textblock",
+    "tags": ["recovery"],
+    "input": "```\nunclosed\nline\n"
+  },
+  {
+    "name": "unclosed_code_span",
+    "tags": ["recovery"],
+    "input": "* `unclosed\nnext`\n"
+  },
+  {
+    "name": "unicode_text",
+    "tags": ["utf8"],
+    "input": "café _naïve_ *übung*\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "; c\r\n# H\r\n* x\r\n> q\r\n"
+  }
+]

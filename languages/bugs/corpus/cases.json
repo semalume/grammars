@@ -1,0 +1,57 @@
+[
+  {
+    "name": "model_blocks",
+    "tags": ["valid"],
+    "input": "model {\n  for (i in 1:N) {\n    y[i] ~ dnorm(mu, tau)\n  }\n}\n"
+  },
+  {
+    "name": "functions_operators",
+    "tags": ["valid"],
+    "input": "x <- abs(y) + log(1.5e-2) / max(a, b)\n"
+  },
+  {
+    "name": "comments",
+    "tags": ["valid"],
+    "input": "# leading comment\nx ~ dnorm(0, 1) # trailing\n# final"
+  },
+  {
+    "name": "builtin_prefixes",
+    "tags": ["edge"],
+    "input": "log( logfact( log10( dbern( D (x) ) ) ) )\n"
+  },
+  {
+    "name": "numbers_edge",
+    "tags": ["edge"],
+    "input": "1. .5 -.5 +1.2e+3 1e 1..2\n"
+  },
+  {
+    "name": "names_dots",
+    "tags": ["edge"],
+    "input": "for.x forx a.b.c _x model x {\n"
+  },
+  {
+    "name": "hash_at_eof",
+    "tags": ["recovery"],
+    "input": "#"
+  },
+  {
+    "name": "invalid_chars",
+    "tags": ["recovery"],
+    "input": "@ . $ ?\n"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "model { x ~ dnorm(é, 1) }\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "model {\r\n  x ~ dnorm(0, 1)\r\n}\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  }
+]

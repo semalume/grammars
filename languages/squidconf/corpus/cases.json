@@ -1,0 +1,87 @@
+[
+  {
+    "name": "basic_directives",
+    "tags": ["valid"],
+    "input": "http_port 3128\ncache_peer host parent 3128 0 no-query\n"
+  },
+  {
+    "name": "acl_and_ip",
+    "tags": ["valid"],
+    "input": "ACL mynet src 192.168.0.0/16\nacl local src 10.0.0.1\n"
+  },
+  {
+    "name": "comments",
+    "tags": ["valid"],
+    "input": "# comment\n# TAG: foo\n#\n"
+  },
+  {
+    "name": "case_insensitive",
+    "tags": ["valid"],
+    "input": "HTTP_PORT 3128\nLOG/STATUS=on stats/objects 5\n"
+  },
+  {
+    "name": "stats_log_actions",
+    "tags": ["valid"],
+    "input": "stats/vm_objects 3 stats/dns 1 log/clear= log/enable=\n"
+  },
+  {
+    "name": "actions_and_opts",
+    "tags": ["valid"],
+    "input": "shutdown info client_list server_list squid.conf parameter\n"
+  },
+  {
+    "name": "ipv4_subnet",
+    "tags": ["valid"],
+    "input": "1.2.3.4/255.255.0.0 1.2.3.4/24 0x1.2.3.4 1.2.3.0x4\n"
+  },
+  {
+    "name": "ipv6",
+    "tags": ["valid"],
+    "input": "::1 2001:db8::1 1:2:3:4:5:6:7:8:9 abc:def\n"
+  },
+  {
+    "name": "numbers",
+    "tags": ["valid"],
+    "input": "123 123-456 123% 12%3 12-34x 123-456%\n"
+  },
+  {
+    "name": "acls",
+    "tags": ["valid"],
+    "input": "url_regex urlpath_regex referer_regex port proto req_mime_type rep_mime_type method browser user src dst time dstdomain ident snmp_community\n"
+  },
+  {
+    "name": "command_forms",
+    "tags": ["valid"],
+    "input": "log/status= stats/filedescriptors\n"
+  },
+  {
+    "name": "comment_tag_multiline_prefix",
+    "tags": ["edge"],
+    "input": "#\n TAG: x\n#\n  y\n"
+  },
+  {
+    "name": "ip_edge_cases",
+    "tags": ["edge"],
+    "input": ": :: 0X1F 1.2.3.a 1.2.3.4x 1.2.3.4/\n"
+  },
+  {
+    "name": "unterminated_number_like",
+    "tags": ["recovery"],
+    "input": "abc $ % http_acce cache_hostx\n"
+  },
+  {
+    "name": "unicode_text",
+    "tags": ["utf8"],
+    "input": "# café\néclair\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "http_port 3128\r\nacl x src 1.2.3.4\r\n"
+  }
+]
