@@ -1,0 +1,67 @@
+[
+  {
+    "name": "sbatch_script",
+    "tags": ["valid"],
+    "input": "#!/bin/bash\n#SBATCH --job-name=test\n#SBATCH --ntasks=4\n# a normal comment\nsrun ./app\nsrun2 ./other\n"
+  },
+  {
+    "name": "shell_keywords_builtins",
+    "tags": ["valid", "edge"],
+    "input": "if [ $x -eq 1 ]; then\n  echo \"hi $USER\"\n  for f in a b; do\n    cat \"$f\" | grep x && echo ok || true\n  done\nfi\nfunction foo() { local y=2; return 0; }\n"
+  },
+  {
+    "name": "assignments_operators",
+    "tags": ["valid", "edge"],
+    "input": "x=1\ny+=2\n[ -n \"$x\" ] && echo '<' > out.txt\nfoo = bar\nx = 1\n"
+  },
+  {
+    "name": "strings_quotes",
+    "tags": ["valid", "edge"],
+    "input": "a=\"plain\"\nb='single'\nc=$'ansi\\n'\nd=\"$x ${y} $((1+2)) $1 $? $$ $@ $- $! $*\"\ne=\"dollar $ end\"\n"
+  },
+  {
+    "name": "interpolation_curly",
+    "tags": ["valid", "edge"],
+    "input": "echo ${FOO:-bar} ${#arr} ${x+y} $name $1 $@ $# $?\n"
+  },
+  {
+    "name": "math_subst",
+    "tags": ["valid", "edge"],
+    "input": "x=$((1+2))\ny=$((2#101 + 16#ff + 0x1F + var * 3))\nz=$((a**2 || 0))\n"
+  },
+  {
+    "name": "paren_backtick",
+    "tags": ["valid", "edge"],
+    "input": "d=$(date +%Y)\ne=`echo hi`\nf=$(echo $(pwd))\n"
+  },
+  {
+    "name": "heredoc",
+    "tags": ["valid", "edge"],
+    "input": "cat <<EOF\nhello $USER\nEOF\necho done\n"
+  },
+  {
+    "name": "escapes_specials",
+    "tags": ["valid", "edge"],
+    "input": "echo a\\ b \\n \\t foo\ncat <<< \"$x\"\n"
+  },
+  {
+    "name": "edge_empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "recovery_invalid",
+    "tags": ["recovery"],
+    "input": "'unclosed\n\"ends with slash\\"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "# comment ünïcode\necho \"héllo ✓\"\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "#!/bin/bash\r\n#SBATCH --ntasks=2\r\necho \"hi\"\r\n"
+  }
+]

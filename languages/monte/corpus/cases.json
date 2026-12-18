@@ -1,0 +1,67 @@
+[
+  {
+    "name": "monte_basic",
+    "tags": ["valid"],
+    "input": "# comment\n/** doc */\nvar x := 1 + 2.5 - 0x1F\ninterface Foo {\n  to bar(a) :Int { return a }\n  method baz() :Str { \"hi\" }\n}\ndef qux() { true }\nobject Obj { bind <- null }\nimport safeScope _makeInt\n"
+  },
+  {
+    "name": "monte_literals_and_ops",
+    "tags": ["valid"],
+    "input": "fn f(a, b) :Int {\n  if (a < b) { return a } else { return b }\n}\nlet n := 0b101\n"
+  },
+  {
+    "name": "monte_numbers",
+    "tags": ["edge"],
+    "input": "1 +1 -1 +_ -_ 1_2_3 0x_1f 0xFF 1. .5 1._5 1e3 1E-3 1.5e+2 _1 +0x1aF -0B\n"
+  },
+  {
+    "name": "monte_strings_chars",
+    "tags": ["valid"],
+    "input": "\"hello\\nworld \\u0041 \\x42 \\U00000043 \\\" \\\\\"\n'a' '\\n' '\\u0041' '\\'' '\\\\'\n'abc' 'ab\n"
+  },
+  {
+    "name": "monte_quasiliteral",
+    "tags": ["valid"],
+    "input": "`hello $name ${1 + 2} @other $$ @@ $\\n @{x}`\n`line1\nline2`\n"
+  },
+  {
+    "name": "monte_states",
+    "tags": ["edge"],
+    "input": "var\nfoo\ninterface\nBar\nmethod\nbaz\nvar  foo\ninterface   Bar\nmethod  baz\nto  qux\n"
+  },
+  {
+    "name": "monte_keywords_boundaries",
+    "tags": ["edge"],
+    "input": "truevar varx to_x method_ method to in inf if iffy as asas break broken Infinity NaN M Ref throw traceln\n"
+  },
+  {
+    "name": "monte_safe_and_guards",
+    "tags": ["edge"],
+    "input": "Any Bool Str Int Void SubrangeGuard Transparent DeepFrozen Selfless Binding Double NullOk Bytes Empty Char List Near Same Map Set\n_makeOrderedSpace _accumulateList b__quasiParser m__quasiParser makeBrandPair _suchThat _loop eval\n"
+  },
+  {
+    "name": "monte_recovery",
+    "tags": ["recovery"],
+    "input": "var = 1\n;\n\tx\n#\n"
+  },
+  {
+    "name": "monte_empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "monte_unicode",
+    "tags": ["utf8"],
+    "input": "var café := \"héllo\"\n// é\n"
+  },
+  {
+    "name": "monte_crlf",
+    "tags": ["crlf"],
+    "input": "# c\r\nvar x := 2.5\r\ninterface Foo {}\r\n"
+  },
+  {
+    "name": "monte_verb_operator",
+    "tags": ["valid"],
+    "input": "foo=bar\nx=y\n"
+  }
+]

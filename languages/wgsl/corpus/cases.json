@@ -1,0 +1,62 @@
+[
+  {
+    "name": "vertex_shader",
+    "tags": ["valid"],
+    "input": "@vertex fn main(@location(0) pos: vec4f) -> @builtin(position) vec4f {\n  var x: f32 = 1.0;\n  return pos;\n}\n"
+  },
+  {
+    "name": "comments_and_let",
+    "tags": ["valid"],
+    "input": "// line comment\n/* block /* nested */ comment */\nlet a = 0x1p3 + 2u;\n"
+  },
+  {
+    "name": "numbers",
+    "tags": ["valid"],
+    "input": "let a = 1.5e3 + 0x1F + 0.5f + 01 + 7i + 0x1.5p2f;\n"
+  },
+  {
+    "name": "keywords_control_flow",
+    "tags": ["valid"],
+    "input": "fn f() { if (true) { return; } else { loop { break; } } }\n"
+  },
+  {
+    "name": "reserved_words",
+    "tags": ["valid"],
+    "input": "asm_fragment asm NULL Self asx\n"
+  },
+  {
+    "name": "predeclared_names",
+    "tags": ["valid"],
+    "input": "var<private> x: texture_2d<f32>;\nvec4f v;\nmat2x2f m;\narray<i32> a;\n"
+  },
+  {
+    "name": "unterminated_comment",
+    "tags": ["recovery"],
+    "input": "/* unterminated\n"
+  },
+  {
+    "name": "operators_and_invalid",
+    "tags": ["recovery"],
+    "input": "// no newline\n$ # ? @1 @\n"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "// コメント\nlet 日本 = 1.0;\nlet é = 2;\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "// c\r\nfn main() {\r\n  var x: f32 = 0.0;\r\n}\r\n"
+  },
+  {
+    "name": "attribute_and_ops",
+    "tags": ["edge"],
+    "input": "@ v @fragment a->b --> c ^ ! ~ = <= >=\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  }
+]

@@ -1,0 +1,87 @@
+[
+  {
+    "name": "basic_def",
+    "tags": ["valid"],
+    "input": "var x = 1 + 2\n"
+  },
+  {
+    "name": "function_and_control",
+    "tags": ["valid"],
+    "input": "def foo(a, b) { return a + b; }\nif (x > 0) { for (i in list) { print(i); } }\n"
+  },
+  {
+    "name": "keywords_reserved",
+    "tags": ["valid"],
+    "input": "attr x; fun f() { var y = true; false; eval(x); throw(err); }\n"
+  },
+  {
+    "name": "operators_all",
+    "tags": ["valid"],
+    "input": "x++; y--; ~z; a && b; c || d; e ? f : g; h += 1; i -= 2; j *= 3; k /= 4;\nl = ..<<; m = ..>>>; n = ..==; o = ..!=; p = ..>=; q = ..-;\n"
+  },
+  {
+    "name": "numbers",
+    "tags": ["valid"],
+    "input": "var a = 1; b = 3.14; c = 0x1F; d = 1.5e10f; e = 2.0d; f = 7.\n"
+  },
+  {
+    "name": "strings_and_interp",
+    "tags": ["valid"],
+    "input": "var s = \"hi ${name} ${1+2}\"; var t = 'single \\'text\\'';\n"
+  },
+  {
+    "name": "comments",
+    "tags": ["valid"],
+    "input": "// line comment\n/* block\ncomment */\n# hash comment\nvar x = 1;\n"
+  },
+  {
+    "name": "regex_literals",
+    "tags": ["valid"],
+    "input": "var re = /ab+c/gi;\nvar re2 = /[/\\]]+x/g;\nvar re3 = /a\\/b/;\n"
+  },
+  {
+    "name": "regex_bad",
+    "tags": ["edge", "recovery"],
+    "input": "var x = /abc\nvar y = 2;\n"
+  },
+  {
+    "name": "backticks",
+    "tags": ["valid", "edge"],
+    "input": "var b = `some_builtin`; var c = `a`b;\n"
+  },
+  {
+    "name": "dq_escapes",
+    "tags": ["valid", "edge"],
+    "input": "var s = \"a\\\\b\\\"c$d${\";\n"
+  },
+  {
+    "name": "sq_multiline",
+    "tags": ["edge"],
+    "input": "var s = 'line1\nline2';\n"
+  },
+  {
+    "name": "unterminated",
+    "tags": ["edge", "recovery"],
+    "input": "/* open\n\"open ${x\n'open\n/abc\n"
+  },
+  {
+    "name": "newline_and_backslash",
+    "tags": ["edge"],
+    "input": "var a = 1 + \\\n 2\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "utf8_name",
+    "tags": ["utf8"],
+    "input": "var café = 1\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "var x = 1\r\n// comment\r\nvar y = \"a\"\r\n"
+  }
+]

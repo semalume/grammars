@@ -1,0 +1,72 @@
+[
+  {
+    "name": "program",
+    "tags": ["valid"],
+    "input": "def foo: 1 + 2\nclass Bar { def baz: [1, 2, 3] }\nself super nil false true\nObject.new\n"
+  },
+  {
+    "name": "numbers",
+    "tags": ["valid"],
+    "input": "0o17 / 0xFF? 0b1010 1_000 42 0o7/ 1F\n"
+  },
+  {
+    "name": "regex_literals",
+    "tags": ["valid"],
+    "input": "m/ab\\/c/g s{a}{b} s[xyz]g s<q> s(q) m!abc! m%x% m@y@ m$z$\n"
+  },
+  {
+    "name": "comment_and_symbols",
+    "tags": ["valid"],
+    "input": "# note\n'sym 'a[] x\n"
+  },
+  {
+    "name": "strings",
+    "tags": ["valid"],
+    "input": "\"str\" \"\"\"doc\nstring\"\"\"\n"
+  },
+  {
+    "name": "variables_and_functions",
+    "tags": ["valid"],
+    "input": "@ivar @@cvar @ foo-bar: a->b => c x-y?: 1e5\n"
+  },
+  {
+    "name": "balanced_backslash",
+    "tags": ["edge"],
+    "input": "s{a}\\abc\\ \\\\ \\a\\\\b\\x\n"
+  },
+  {
+    "name": "unterminated_regex",
+    "tags": ["recovery"],
+    "input": "s{abc\nm/abc\nx\n"
+  },
+  {
+    "name": "invalid_chars",
+    "tags": ["recovery"],
+    "input": "é #\n"
+  },
+  {
+    "name": "comment_eof",
+    "tags": ["edge"],
+    "input": "# trailing comment"
+  },
+  {
+    "name": "string_multiline",
+    "tags": ["edge"],
+    "input": "\"multi\nline\" x\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "utf8",
+    "tags": ["utf8"],
+    "input": "café中文 = 'sym' # ü\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "def foo: 1\r\n# c\r\n"
+  }
+]

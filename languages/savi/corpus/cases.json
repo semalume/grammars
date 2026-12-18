@@ -1,0 +1,77 @@
+[
+  {
+    "name": "basic_function",
+    "tags": ["valid"],
+    "input": "foo(x :Int) -> Int {\n  x + 1\n}\n"
+  },
+  {
+    "name": "declare_tag",
+    "tags": ["valid"],
+    "input": "  :decl foo bar\n  :x value\n"
+  },
+  {
+    "name": "numbers",
+    "tags": ["valid"],
+    "input": "x = 1 + 0x1f + 0b101 + 1.5\n"
+  },
+  {
+    "name": "strings",
+    "tags": ["valid"],
+    "input": "s = \"hi \\(name) \\n \\u0041\" + 'a'\n"
+  },
+  {
+    "name": "classes_calls",
+    "tags": ["valid"],
+    "input": "A.B foo\nx = A.bar(1)\n@baz y\n"
+  },
+  {
+    "name": "operators",
+    "tags": ["valid"],
+    "input": "a && b || c ?? d |> e <= f == g + h - i * j / k % l\n"
+  },
+  {
+    "name": "comments",
+    "tags": ["valid"],
+    "input": "// line\n:: doc\n"
+  },
+  {
+    "name": "error_raising",
+    "tags": ["edge"],
+    "input": "]! x! +! \n"
+  },
+  {
+    "name": "nested_openers",
+    "tags": ["edge"],
+    "input": "(a (b [c {d}])) ]! \n"
+  },
+  {
+    "name": "interpolation",
+    "tags": ["edge"],
+    "input": "\"a \\(f(1, 'x')) b\"\n"
+  },
+  {
+    "name": "bad_escape",
+    "tags": ["recovery"],
+    "input": "\"a\\q\"\n"
+  },
+  {
+    "name": "stray_char",
+    "tags": ["recovery"],
+    "input": "x = ~\n"
+  },
+  {
+    "name": "unicode_identifier",
+    "tags": ["utf8"],
+    "input": "café = \"é\"\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "x = 1\r\n// c\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  }
+]

@@ -1,0 +1,67 @@
+[
+  {
+    "name": "word_callbacks",
+    "tags": ["valid"],
+    "input": "if make yes #include system action? stdcall to-bar + foo! 'lit #iss %file :get foo: other 12abc\nfoo:bar:baz if:x make:x yes:x #inc:x system:x act:x std:x to-x andx foo!x 'a:x #a:x %a:x :a:x plain:x\n"
+  },
+  {
+    "name": "word_case_edges",
+    "tags": ["edge"],
+    "input": "a:b:c foo:bar:baz a:b( a:b{\nIF Make YES #System-Global\n::\n::: :a\n"
+  },
+  {
+    "name": "numbers_and_literals",
+    "tags": ["valid"],
+    "input": "1h 1H(a) 1h 1hX\n#\"41\" #\"{ab}\" 2#{01010101} 64#{abc+/=}\n+1:2:3 -2:3:4 2024-01-02 1/2/3/4:5:6\n1.2.3 1x2 1.5e3 -2.5E-3 12. 12,34 1'000 -7\n100usd$2.5\n"
+  },
+  {
+    "name": "strings_and_chars",
+    "tags": ["valid", "edge"],
+    "input": "\"a ^(41) ^z ( | ) b\" {'nested' {x ^(42)} y} %\"file\\xt\"\n#\"a\" #\"^\\^a\" #\"^(41)\" #\"^a\"\n"
+  },
+  {
+    "name": "comments",
+    "tags": ["valid"],
+    "input": ";# special\n;* preproc\n; plain\ncomment \"hi ^(41) (x)\" comment { a { b } \"c\" } comment [ x [ y ] \"z\" ] comment foo\n"
+  },
+  {
+    "name": "tags_and_attributes",
+    "tags": ["valid", "edge"],
+    "input": "/attr /a-b x/y\n<x>\n<a) b \"c\" >\n"
+  },
+  {
+    "name": "operators_brackets",
+    "tags": ["valid"],
+    "input": "[ ] ( ) { } | ^ a|b a=b a<>b aand a^b\n/attr x @ % %(x) %foo %\"sf\"\nhttp://example.com mailto:a@b a@b\n"
+  },
+  {
+    "name": "unterminated_states",
+    "tags": ["recovery"],
+    "input": "\"unterminated ^\nnext\n{# unclosed { nested }\ncomment [ unclosed \" str\n%\"unterminated\n2#{0101\n"
+  },
+  {
+    "name": "char_newline_reset",
+    "tags": ["recovery"],
+    "input": "#\"a\nb\"\n<a) text\n\ntag\n"
+  },
+  {
+    "name": "errors",
+    "tags": ["edge"],
+    "input": "^ ( ) %\"a(b\" <a) x\" )\"\n2#{0101X}\n"
+  },
+  {
+    "name": "semicolons",
+    "tags": ["edge"],
+    "input": ";#c\n;*p\n;c\n;#c\n"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "café \"héllo\" 12é\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "if x: 1 ; c\r\n\"str\"\r\n"
+  }
+]

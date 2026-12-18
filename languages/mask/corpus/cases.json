@@ -1,0 +1,72 @@
+[
+  {
+    "name": "root_nodes",
+    "tags": [
+      "valid"
+    ],
+    "input": "div.foo#bar style='color: red; font: x;' a=1 b='2' c=\"3\" d=(4) {}\n"
+  },
+  {
+    "name": "strings_and_interp",
+    "tags": [
+      "valid"
+    ],
+    "input": "'a\\'b' '''x'y''' \"dq\" \"\"\"td\"\"\" a='~[x]' x.y~[foo: bar]\n"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "// line\n/* block\nmulti */\n/**/ #num\n"
+  },
+  {
+    "name": "node_edges",
+    "tags": [
+      "valid"
+    ],
+    "input": "div.class~[a:b]w someAttr=value style=foo more x:y=1 a=b=(c)\n"
+  },
+  {
+    "name": "js_expression_roles",
+    "tags": [
+      "valid"
+    ],
+    "input": "x.y~[ :#! /node\nvar a = 0b10 + 07 + 0x1f + 1n + 1.5e3; const b = true; if (a) return b; let c = typeof d; a as b; new Error; Math.max(1); /*c*/ <!-- h\n x=/ab/g; x=/bad\n `t${u}v`; \"s\" 'q' #priv; //line\n;]'"
+  },
+  {
+    "name": "js_regex_and_slash",
+    "tags": [
+      "edge"
+    ],
+    "input": "a='~[ : /ab/gi + x ]'\nb='~[ :x/2 ]'\nc='~[ :]'\n"
+  },
+  {
+    "name": "mask_errors",
+    "tags": [
+      "edge"
+    ],
+    "input": "~[rootclass] # . a=b=(c) ~ [ ] }\n"
+  },
+  {
+    "name": "unterminated",
+    "tags": [
+      "recovery"
+    ],
+    "input": "'open\n\"dq\n'''trpl\n/* comment\n~[ :foo\n"
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "divé.cläss #fún 'é😀' x.y~[ : 1 + 2 ]\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "div.foo style='a: b;'\r\n// c\r\n"
+  }
+]

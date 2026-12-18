@@ -1,0 +1,77 @@
+[
+  {
+    "name": "module_decl",
+    "tags": ["valid"],
+    "input": "module Foo.Bar where\nimport Data.List (sort)\nx : Set\ny : Set₁\nf : Nat -> Nat\nf n = n\n"
+  },
+  {
+    "name": "comments_holes",
+    "tags": ["valid"],
+    "input": "{- a {- nested -} b -}\n{! hole {! inner !} !}\n-- line comment\n"
+  },
+  {
+    "name": "strings_chars",
+    "tags": ["valid"],
+    "input": "\"str \\\" esc \\n \\   \\x\" 'x' '\\n' '\\NUL' '\\123' '\\^A' '\\x41' '\\o17'\n"
+  },
+  {
+    "name": "char_errors",
+    "tags": ["recovery"],
+    "input": "'ab' '' 'a\n'b'c 'a\\\nb'\n"
+  },
+  {
+    "name": "string_unterminated",
+    "tags": ["recovery"],
+    "input": "\"no close \\q \\  more\n"
+  },
+  {
+    "name": "escape_errors",
+    "tags": ["recovery"],
+    "input": "'\\q' '\\' '\\N' '\\xZZ' \"\\?\\ \"\n"
+  },
+  {
+    "name": "numbers",
+    "tags": ["valid"],
+    "input": "123 0x1F 0x1e3 1e3 1.5 1.5e3 1E+2 0X2 12e-3\n"
+  },
+  {
+    "name": "operators",
+    "tags": ["valid"],
+    "input": "f = λ x → x\nx = ∀ y | a .. b ... c : d\n"
+  },
+  {
+    "name": "declaration_edges",
+    "tags": ["edge"],
+    "input": "a:b:c\nfoo:bar\nbar :\n  indented :\nx   :   y\n: x\n  : y\n(s) x: y\n{ a: b }\n"
+  },
+  {
+    "name": "declaration_multiline",
+    "tags": ["edge"],
+    "input": "q\n:\n  z :\n\n\nw:\n"
+  },
+  {
+    "name": "reserved_boundaries",
+    "tags": ["edge"],
+    "input": "in inductive infixl quoteTerm unquoteDecl\nSet₀ Prop₁ xSet 123in 0x1F\n=Set 0x1e3\n"
+  },
+  {
+    "name": "module_edges",
+    "tags": ["edge"],
+    "input": "import\n  {- c -} X.Y\nimport é foo\nmodule 123abc\n"
+  },
+  {
+    "name": "comment_line_edge",
+    "tags": ["edge"],
+    "input": "--\n-- okay\n--- triple\n--| not\n--> text\n"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "x : ℕ\né : Set\n'α' \"café\" Set₂\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "module M where\r\nx : Set\r\nx = 1\r\n"
+  }
+]

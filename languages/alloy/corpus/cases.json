@@ -1,0 +1,107 @@
+[
+  {
+    "name": "module_sig",
+    "tags": [
+      "valid"
+    ],
+    "input": "module foo\nsig A { x: set B }\n"
+  },
+  {
+    "name": "fact_quantifiers",
+    "tags": [
+      "valid"
+    ],
+    "input": "fact { all a: A | a in a\n  some b: B | b not in b }\n"
+  },
+  {
+    "name": "keywords_and_time_ops",
+    "tags": [
+      "valid"
+    ],
+    "input": "let x = int var this abstract extends set seq one lone\nrun f for 3 steps expect iff always after eventually until release\nhistorically before once since triggered and or implies\n"
+  },
+  {
+    "name": "constants_types_numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "iden univ none int Int 42 0 99\n"
+  },
+  {
+    "name": "fun_string_operator",
+    "tags": [
+      "valid"
+    ],
+    "input": "fun f { x = \"str\" } pred p {} assert q { y = \"a b\" }\n"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "-- line comment\n// slash comment\n/* multi\nline */\n"
+  },
+  {
+    "name": "sig_extends",
+    "tags": [
+      "valid"
+    ],
+    "input": "sig B { }\nsig C extends B { a: A, b: B }\n"
+  },
+  {
+    "name": "fact_and_fun_edges",
+    "tags": [
+      "edge"
+    ],
+    "input": "fact f \"factstr\"\nfun\n name\nsig\n sig_name\nenum\n"
+  },
+  {
+    "name": "unclosed_block_comment",
+    "tags": [
+      "recovery"
+    ],
+    "input": "/* unterminated\nx = 1\n"
+  },
+  {
+    "name": "string_without_word_start",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\" x\" \"\" \"\\\\\" \"a\\\"b\"\n"
+  },
+  {
+    "name": "invalid_char_and_state_error",
+    "tags": [
+      "recovery"
+    ],
+    "input": "sig ? x\n{\n"
+  },
+  {
+    "name": "string_escapes",
+    "tags": [
+      "edge"
+    ],
+    "input": "\"a b\" \"x\\ny\" \"q\\\\r\"\n"
+  },
+  {
+    "name": "unicode_words",
+    "tags": [
+      "utf8"
+    ],
+    "input": "sig Café { é: set Ünïcode }\n-- коммент\nstring \"héllo\"\n"
+  },
+  {
+    "name": "crlf_lines",
+    "tags": [
+      "crlf"
+    ],
+    "input": "module m\r\nsig S {\r\n  x: set S\r\n}\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  }
+]

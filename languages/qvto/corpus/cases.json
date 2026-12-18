@@ -1,0 +1,254 @@
+[
+  {
+    "name": "valid_transformation",
+    "tags": [
+      "valid"
+    ],
+    "input": "transformation T(in x : Foo) : Bar {\n  mapping Foo::bar(y : Integer) : String {\n    return \"x\";\n  }\n}\n"
+  },
+  {
+    "name": "valid_import",
+    "tags": [
+      "valid"
+    ],
+    "input": "from Foo::Bar;\nimport \"x\";\nimport a.b.c;\n"
+  },
+  {
+    "name": "valid_decl_kinds",
+    "tags": [
+      "valid"
+    ],
+    "input": "metamodel MM\nclass Foo\nexception MyErr\nprimitive Int\nenum E\ntransformation T\nlibrary L\n"
+  },
+  {
+    "name": "valid_operations",
+    "tags": [
+      "valid"
+    ],
+    "input": "mapping Foo::bar(x : Integer) : String {}\nhelper foo::bar() {}\nquery Q::q(a : Integer) : Boolean { return true; }\nmain()\n"
+  },
+  {
+    "name": "valid_assert",
+    "tags": [
+      "valid"
+    ],
+    "input": "assert warning x\nassert error y\nassert fatal z\nassert (x)\nassert\n"
+  },
+  {
+    "name": "valid_vars_consts_pseudo",
+    "tags": [
+      "valid"
+    ],
+    "input": "var x := 1\nself = this\nresult = null\nx = unlimited + false\n"
+  },
+  {
+    "name": "valid_types",
+    "tags": [
+      "valid"
+    ],
+    "input": "Set x\nBag y\nCollection z\nDict d\nOrderedSet o\nSequence s\nTuple t\nList l\n"
+  },
+  {
+    "name": "valid_numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "1 1.5 .5 5. 10.5e3 1e3 1E-2 1e+3 0.0 .25e2\n"
+  },
+  {
+    "name": "valid_strings",
+    "tags": [
+      "valid"
+    ],
+    "input": "\"abc\" 'def' \"a\\nb\\t\\\"c\\'\" 'a\\'b' \"\\u0041\" \"\\u04\" \"\\u4\"\n"
+  },
+  {
+    "name": "valid_operators",
+    "tags": [
+      "valid"
+    ],
+    "input": "a != b\nc <> d\ne == f\ng = h\ni -> j\nk >= l\nm <= n\no += 1\np ... q\nr & s | t\n"
+  },
+  {
+    "name": "valid_comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "-- line comment\n// another\n// directive: toggles\n-- directive:x y\n/* multi\nline */\n"
+  },
+  {
+    "name": "valid_keywords",
+    "tags": [
+      "valid"
+    ],
+    "input": "if x then y else z endif\nwhile a do b endwhile\nforAll q | q > 0\nmap a to b\nresolveone resolveIn xcollect xmap xselect resolveoneIn collectselectOne\n"
+  },
+  {
+    "name": "valid_names",
+    "tags": [
+      "valid"
+    ],
+    "input": "_foo bar1 Baz_x\n"
+  },
+  {
+    "name": "edge_comment_span",
+    "tags": [
+      "edge"
+    ],
+    "input": "--\nfoo\nbar\n"
+  },
+  {
+    "name": "edge_multiline_comment",
+    "tags": [
+      "edge"
+    ],
+    "input": "/*a*/*/\na /* x\ny */ b\n"
+  },
+  {
+    "name": "edge_line_continuation",
+    "tags": [
+      "edge"
+    ],
+    "input": "a = 1 + \\\n2\n"
+  },
+  {
+    "name": "edge_word_ops",
+    "tags": [
+      "edge"
+    ],
+    "input": "a and b or c xor d not e ##f #g\n#\n"
+  },
+  {
+    "name": "edge_colon_eq",
+    "tags": [
+      "edge"
+    ],
+    "input": "a :=b\nc := d\ne +=f\ng -= h\ni : = j\n"
+  },
+  {
+    "name": "edge_stereotype",
+    "tags": [
+      "edge"
+    ],
+    "input": "@x <<y >>z @ q\n"
+  },
+  {
+    "name": "edge_fromimport",
+    "tags": [
+      "edge"
+    ],
+    "input": "from   Foo.Bar \\\n  Baz\nimport _x.y1\nfrom\n"
+  },
+  {
+    "name": "edge_assert_state",
+    "tags": [
+      "edge"
+    ],
+    "input": "assert warningx y\nassert  (z)\n"
+  },
+  {
+    "name": "edge_operation_errors",
+    "tags": [
+      "edge"
+    ],
+    "input": "mapping f(): Void {}\nhelper h()\n"
+  },
+  {
+    "name": "edge_operation_chain",
+    "tags": [
+      "edge"
+    ],
+    "input": "mapping a::b::c(x)\nquery Q::q()\n"
+  },
+  {
+    "name": "edge_operation_leading_colons",
+    "tags": [
+      "edge"
+    ],
+    "input": "mapping ::bar(x)\n"
+  },
+  {
+    "name": "recovery_operation_eof",
+    "tags": [
+      "recovery"
+    ],
+    "input": "mapping a"
+  },
+  {
+    "name": "recovery_string_newline",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\"abc\ndef\" 'g\nh'\n"
+  },
+  {
+    "name": "recovery_unclosed_comment",
+    "tags": [
+      "recovery"
+    ],
+    "input": "/* unclosed x\ny\n"
+  },
+  {
+    "name": "recovery_stray_chars",
+    "tags": [
+      "recovery"
+    ],
+    "input": "x = - 1 ! @ # ` ~ $ \\ \\u0041\n"
+  },
+  {
+    "name": "recovery_string_stray_backslash",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\"a\\qb\" 'c\\qd'\n\"a\\\nb\"\n"
+  },
+  {
+    "name": "edge_number_edge",
+    "tags": [
+      "edge"
+    ],
+    "input": "1.e3 1.2e 1.2e+ .5e3 5.e 1e 1e+\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "edge_empty_strings",
+    "tags": [
+      "edge"
+    ],
+    "input": "\"\" '' \"a\" 'b' \"\\u00411\" \"\\u4a\" \"\\u04a\"\n"
+  },
+  {
+    "name": "edge_operation_parens",
+    "tags": [
+      "edge"
+    ],
+    "input": "mapping a::b(c::d(e)\nhelper h::i (x)\nquery ::q()\n"
+  },
+  {
+    "name": "edge_comment_directive_span",
+    "tags": [
+      "edge"
+    ],
+    "input": "//   \ndirective: x\n-- directive:y\n--  \n foo\n"
+  },
+  {
+    "name": "unicode_content",
+    "tags": [
+      "utf8"
+    ],
+    "input": "x = \"héllo\"\n// 日本\né١ a١ ١٢\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "transformation T() {\r\n  mapping Foo::bar(x : Integer) : String {\r\n    return \"x\";\r\n  }\r\n}\r\n"
+  }
+]

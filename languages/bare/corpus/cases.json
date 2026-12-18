@@ -1,0 +1,72 @@
+[
+  {
+    "name": "struct_basic",
+    "tags": ["valid"],
+    "input": "type Foo { x: uint y: string }\n"
+  },
+  {
+    "name": "typedefs",
+    "tags": ["valid"],
+    "input": "type Bar = map[string]uint\ntype Baz = optional<[4]data>\ntype Qux = []Foo\ntype Q2 = [32]uint\n"
+  },
+  {
+    "name": "union_basic",
+    "tags": ["valid"],
+    "input": "type Baz ( uint | string )\ntype Both ( Foo2 | u8 | Bar3 )\n"
+  },
+  {
+    "name": "enum_basic",
+    "tags": ["valid"],
+    "input": "enum Color { RED = 1 BLUE GREEN = 10 }\n"
+  },
+  {
+    "name": "comments",
+    "tags": ["valid"],
+    "input": "# top comment\ntype Foo = uint # trailing\n  # indented\n"
+  },
+  {
+    "name": "nested_structs",
+    "tags": ["valid", "edge"],
+    "input": "type A1 { inner: {\n  x: {\n    y: uint\n  }\n} }\n"
+  },
+  {
+    "name": "nested_enum_union",
+    "tags": ["valid", "edge"],
+    "input": "enum E1 { A { B } }\ntype U1 ( uint | (u8 | string) )\n"
+  },
+  {
+    "name": "single_char_names_errors",
+    "tags": ["edge", "recovery"],
+    "input": "type A { }\nenum E { }\ntype X = uint\n"
+  },
+  {
+    "name": "unmatched_chars",
+    "tags": ["edge", "recovery"],
+    "input": "type Foo = uint\n?\n}\n)\n"
+  },
+  {
+    "name": "typedef_state_whitespace",
+    "tags": ["edge"],
+    "input": "type Foo3 = uint  \nnext_line\n"
+  },
+  {
+    "name": "bracket_edge",
+    "tags": ["edge"],
+    "input": "type B1 = [u8]uint\ntype B2 = [Foo]uint\ntype B3 = [Foo2]uint\ntype B4 = [123]uint\ntype B5 = []uint\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "utf8_comment",
+    "tags": ["utf8"],
+    "input": "# café 中文\ntype Café1 = uint\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "type Foo { x: uint }\r\nenum E1 { A = 1 }\r\n"
+  }
+]

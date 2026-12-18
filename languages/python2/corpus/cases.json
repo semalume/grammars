@@ -1,0 +1,109 @@
+[
+  {
+    "name": "basic_function",
+    "tags": [
+      "valid"
+    ],
+    "input": "def f(x):\n    return \"a\\n%s\" % x\n"
+  },
+  {
+    "name": "imports",
+    "tags": [
+      "valid"
+    ],
+    "input": "from x import y as z\nimport os, sys as s\nfrom .a import (b, c)\n"
+  },
+  {
+    "name": "numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "a = 0x1F + 0b101 + 017 + 1.5 + 1e3 + 123L + 99\n"
+  },
+  {
+    "name": "builtins_names",
+    "tags": [
+      "valid"
+    ],
+    "input": "class C:\n    pass\n@deco.x\nx = int(ValueError) + None\n__name__ = __init__\n"
+  },
+  {
+    "name": "strings",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "x = \"a\\n%s\" + 'b\\x41' + r\"raw\\n\" + u'u' + \"a\" \"b\" + \"%\" + '%' + \"\\\\'\" + `r`\n"
+  },
+  {
+    "name": "docstrings",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "  \"\"\"doc\"\"\"\nR'''doc'''\n   \n\tr\"\"\"multi\nline\"\"\"\n"
+  },
+  {
+    "name": "triple_strings",
+    "tags": [
+      "edge"
+    ],
+    "input": "x = \"\"\"a\\n%s\nline\"\"\" + r\"\"\"raw\\n\"\"\" + '''a\nb''' + r'''x'''\n"
+  },
+  {
+    "name": "escapes_interp",
+    "tags": [
+      "edge"
+    ],
+    "input": "\"%(x)d %05.2f %% \\u1234 \\N{a} \\\nb\"\n"
+  },
+  {
+    "name": "recovery",
+    "tags": [
+      "recovery"
+    ],
+    "input": "class (!!!\n! ? $ \"unterminated\nx\n"
+  },
+  {
+    "name": "utf8",
+    "tags": [
+      "utf8"
+    ],
+    "input": "\u00e9 = \"h\u00e9llo\\n%x\"  # ok\n'''\u00e9 doc'''\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "x = 1\r\n# c\r\ndef f(): pass\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "hashbang",
+    "tags": [
+      "valid"
+    ],
+    "input": "#!/usr/bin/env python2\n# c\n"
+  },
+  {
+    "name": "import_continuation",
+    "tags": [
+      "valid"
+    ],
+    "input": "from \\\n x import \\\n y\n"
+  },
+  {
+    "name": "operators",
+    "tags": [
+      "valid"
+    ],
+    "input": "x = a in b and not c or d is e\n"
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "name": "function_definition",
+    "tags": ["valid"],
+    "input": "real f(real x) { return x; }\n"
+  },
+  {
+    "name": "main_body",
+    "tags": ["valid"],
+    "input": "void main() {\n  int n = 5;\n  string s = \"hi\";\n}\n"
+  },
+  {
+    "name": "builtins_and_label",
+    "tags": ["valid"],
+    "input": "Label L = Label(\"x\");\nwrite(\"hi\");\nallowstepping = 1;\nfoo: x;\n"
+  },
+  {
+    "name": "comments",
+    "tags": ["valid"],
+    "input": "// line comment\n/* block comment */\nx = 1;\n"
+  },
+  {
+    "name": "numbers",
+    "tags": ["valid"],
+    "input": "x = 1.5 + .5 + 5. + 1e3 + 0x1F + 012 + 7L;\n"
+  },
+  {
+    "name": "strings_and_escapes",
+    "tags": ["valid"],
+    "input": "string s = 'a\\nb\\x41';\nstring t = \"a\\\"b\\\\c\";\n"
+  },
+  {
+    "name": "operators_case",
+    "tags": ["valid"],
+    "input": "x = a ? b : c; y = a::b;\ncase 1: break;\n"
+  },
+  {
+    "name": "struct_and_declaration",
+    "tags": ["valid"],
+    "input": "struct S { int x; };\nint g(int a) { return a; }\nint h(int a);\n"
+  },
+  {
+    "name": "unterminated_string",
+    "tags": ["recovery"],
+    "input": "'unterminated\n\"unterminated\n"
+  },
+  {
+    "name": "unterminated_comment",
+    "tags": ["recovery"],
+    "input": "/* unterminated\n"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "// コメント\nstring s = \"日本語\";\nx = é;\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "int f(int a) {\r\n  return a;\r\n}\r\n"
+  },
+  {
+    "name": "line_continuation",
+    "tags": ["edge"],
+    "input": "int f() \\\n{\n}\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  }
+]

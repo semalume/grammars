@@ -1,0 +1,62 @@
+[
+  {
+    "name": "valid_basic",
+    "tags": ["valid"],
+    "input": "def main (xs: []i32) : i32 = reduce (+) 0 xs -- sum\n"
+  },
+  {
+    "name": "valid_keywords",
+    "tags": ["valid"],
+    "input": "let x: i32 = 1\nif x then else def loop in with type val entry for while do case match include import module open local assert _\nval bool f64 u8 i16\n"
+  },
+  {
+    "name": "valid_numbers",
+    "tags": ["valid"],
+    "input": "a = 1.5e3 + 0xffp2i8 + 0x1.fp-3f64 + 0b1010u8 + 0x1Fi32 + 0x1.2 + 1.5 + 42\n"
+  },
+  {
+    "name": "valid_strings",
+    "tags": ["valid"],
+    "input": "\"hi\\n\\t\\x41\\o12\\^A\\NUL\\65\" f = \\ x -> x + 1\n"
+  },
+  {
+    "name": "valid_preproc_names",
+    "tags": ["valid"],
+    "input": "#[no_inline]\nfoo.bar!baz #foo !bar a.b.c\n"
+  },
+  {
+    "name": "valid_ops_punct",
+    "tags": ["valid"],
+    "input": "f = \\ x -> x + 1 == 2 && y || z ** . ~ ' ? , : ; ` { } [ ] ( ) ^\n"
+  },
+  {
+    "name": "edge_ws_escape",
+    "tags": ["edge"],
+    "input": "\"a\\  \\n\" \"a\\\n b\"\n"
+  },
+  {
+    "name": "edge_empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "recovery_unterminated",
+    "tags": ["recovery"],
+    "input": "\"abc\ndef\n@ $\n"
+  },
+  {
+    "name": "recovery_stray_esc",
+    "tags": ["recovery"],
+    "input": "\"a\\ n\"\n"
+  },
+  {
+    "name": "utf8",
+    "tags": ["utf8"],
+    "input": "-- café\n\"héllo wörld\" x\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "let x = 1\r\n-- c\r\n"
+  }
+]

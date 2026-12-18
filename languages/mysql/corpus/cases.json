@@ -1,0 +1,82 @@
+[
+  {
+    "name": "select_query",
+    "tags": ["valid"],
+    "input": "SELECT `col` AS alias FROM tbl WHERE id = 1;\n"
+  },
+  {
+    "name": "comments",
+    "tags": ["valid"],
+    "input": "# hash comment\n-- dash comment\n--no\n/* block\ncomment */\n/*+ MAX_EXECUTION_TIME no_index bka foo_bar */\n"
+  },
+  {
+    "name": "numeric_literals",
+    "tags": ["valid"],
+    "input": "x'0A1f' 0xFF b'0101' 0b10 1.5e-3 .25E+2 42e2 42;\n"
+  },
+  {
+    "name": "date_time_literals",
+    "tags": ["valid"],
+    "input": "{d '2024-01-02'} {t \"12:30:45.5\"} {ts '2024-01-02 12:30:45.123'}\n"
+  },
+  {
+    "name": "strings_and_escapes",
+    "tags": ["valid"],
+    "input": "'it''s \\n \\Z \\' ok' \"a\"\"b\" \\t\n"
+  },
+  {
+    "name": "variables",
+    "tags": ["valid"],
+    "input": "@@global.max_connections @@persist_only.x @user.name$ @'a''b' @\"dq\" @`bt` ?\n"
+  },
+  {
+    "name": "functions_keywords",
+    "tags": ["valid"],
+    "input": "SELECT count(1), NOW (), character set, date(now()), true, null, int;\n"
+  },
+  {
+    "name": "operators_punct",
+    "tags": ["valid"],
+    "input": "a.b, c; (d) != ~ - * / % ^ | & : < > =\n"
+  },
+  {
+    "name": "edge_literals",
+    "tags": ["edge"],
+    "input": "x'0' 0x 1e 1e+ 1. 0b2 . .. 0x1fset set( set (\n"
+  },
+  {
+    "name": "eof_number",
+    "tags": ["edge"],
+    "input": "SELECT 1"
+  },
+  {
+    "name": "edge_backtracking",
+    "tags": ["edge"],
+    "input": "@@global. @@persist. set\t\n(1) {d '240102'} {t '123 12:30:45'} {ts '2024-01-02 12:30:45'}\n"
+  },
+  {
+    "name": "edge_states",
+    "tags": ["edge"],
+    "input": "/*+ foo_bar index */ /* a * b */ `s``q` /*/ 'unterminated\n"
+  },
+  {
+    "name": "recovery_unterminated",
+    "tags": ["recovery"],
+    "input": "/* open comment\n'abc\n\"dq\n\\ {not a date}\n"
+  },
+  {
+    "name": "recovery_bad_escape",
+    "tags": ["recovery"],
+    "input": "'\\x' \"\\y\" @@ @`\n"
+  },
+  {
+    "name": "utf8",
+    "tags": ["utf8"],
+    "input": "SELECT café, `täble`, 'é😀', 1İ, İ, \n{d '٢٠٢٤-٠١-٠٢'}\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "SELECT `x` FROM t;\r\n-- c\r\n'str'\r\n"
+  }
+]
