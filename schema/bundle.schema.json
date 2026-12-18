@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://semalume.org/schema/bundle-1.0.0.json",
+  "title": "Semalume bundle manifest",
+  "description": "semalume.bundle: self-contained data bundle manifest. Entries are sorted by (kind, id). Every language entry's embedded closure is present in the same bundle. checksum is the sha256 over the canonical JSON of the manifest with its checksum field removed.",
+  "type": "object",
+  "required": [
+    "kind",
+    "schema_version",
+    "bundle_version",
+    "vocabulary_version",
+    "runtime_compat",
+    "vocabulary",
+    "entries",
+    "checksum"
+  ],
+  "properties": {
+    "kind": { "const": "semalume.bundle" },
+    "schema_version": { "const": "1.0.0" },
+    "bundle_version": { "$ref": "#/$defs/semver" },
+    "vocabulary_version": { "$ref": "#/$defs/semver" },
+    "runtime_compat": {
+      "type": "object",
+      "description": "Semver range for the runtime engine version (Semalume model version): min inclusive, max exclusive (optional). A runtime outside the range rejects the bundle with an actionable diagnostic naming both versions.",
+      "required": ["min"],
+      "properties": {
+        "min": { "$ref": "#/$defs/semver" },
+        "max": { "$ref": "#/$defs/semver" }
+      },
+      "additionalProperties": false
+    },
+    "vocabulary": {
+      "type": "object",
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1, "description": "Vocabulary path relative to the bundle root." },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      },
+      "additionalProperties": false
+    },
+    "entries": {
+      "type": "array",
+      "description": "Artifact refs sorted by (kind, id). Every language entry's embedded closure is present in the same bundle (a bundle is self-contained).",
+      "items": { "$ref": "#/$defs/ref" }
+    },
+    "checksum": {
+      "$ref": "#/$defs/sha256",
+      "description": "sha256 over the canonical JSON of the manifest with its checksum field removed."
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "semver": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9._-]*$" },
+    "ref": {
+      "type": "object",
+      "description": "Shared artifact reference (Ref). Required fields: kind, id, version, checksum. Languages add grammar_checksum, source_hash and embedded; themes use files.theme; formatting uses files.formatting.",
+      "required": ["kind", "id", "version", "checksum"],
+      "properties": {
+        "kind": { "enum": ["language", "theme", "formatting"] },
+        "id": { "$ref": "#/$defs/id" },
+        "version": { "$ref": "#/$defs/semver" },
+        "schema_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+          "description": "The artifact's own schema_version (1.0.0 today); a runtime rejects an entry schema major it does not know."
+        },
+        "checksum": {
+          "$ref": "#/$defs/sha256",
+          "description": "Semantics package checksum for languages; theme/formatting package checksum otherwise."
+        },
+        "grammar_checksum": {
+          "$ref": "#/$defs/sha256",
+          "description": "PARG artifact canonical checksum (languages)."
+        },
+        "source_hash": {
+          "$ref": "#/$defs/sha256",
+          "description": "Grammar source hash (languages)."
+        },
+        "embedded": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[a-z][a-z0-9._-]*$" },
+          "uniqueItems": true,
+          "description": "Transitive embedded-language closure (sorted ids, excluding the language itself), computed by following embedded[].language in the compiled semantics package."
+        },
+        "files": {
+          "type": "object",
+          "description": "Paths relative to the bundle root.",
+          "properties": {
+            "package": { "type": "string", "minLength": 1 },
+            "grammar": { "type": "string", "minLength": 1 },
+            "semantics": { "type": "string", "minLength": 1 },
+            "theme": { "type": "string", "minLength": 1 },
+            "formatting": { "type": "string", "minLength": 1 }
+          },
+          "additionalProperties": false
+        },
+        "file_sha256": {
+          "type": "object",
+          "description": "sha256 of the exact file bytes, keyed like files.",
+          "properties": {
+            "package": { "$ref": "#/$defs/sha256" },
+            "grammar": { "$ref": "#/$defs/sha256" },
+            "semantics": { "$ref": "#/$defs/sha256" },
+            "theme": { "$ref": "#/$defs/sha256" },
+            "formatting": { "$ref": "#/$defs/sha256" }
+          },
+          "additionalProperties": false
+        },
+        "urls": {
+          "type": "object",
+          "description": "Immutable content-addressed URLs (https://www.semalume.org/data/objects/sha256/<file-bytes-hex>/<basename>), keyed like files.",
+          "properties": {
+            "package": { "type": "string", "minLength": 1 },
+            "grammar": { "type": "string", "minLength": 1 },
+            "semantics": { "type": "string", "minLength": 1 },
+            "theme": { "type": "string", "minLength": 1 },
+            "formatting": { "type": "string", "minLength": 1 }
+          },
+          "additionalProperties": false
+        },
+        "provenance": { "type": "object" },
+        "license": {
+          "oneOf": [
+            { "type": "string", "minLength": 1 },
+            { "type": "array", "items": { "type": "string", "minLength": 1 } }
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

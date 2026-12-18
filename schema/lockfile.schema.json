@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://semalume.org/schema/lockfile-1.0.0.json",
+  "title": "Semalume lock manifest",
+  "description": "semalume.lock: pinned resolution of a collection against available bundle versions. Entries are pinned to exact versions and sorted by (kind, id); language entries carry grammar_checksum, source_hash and embedded, themes/formatting carry checksum. Entries omit files/urls/file_sha256/provenance.",
+  "type": "object",
+  "required": ["kind", "schema_version", "collection", "entries"],
+  "properties": {
+    "kind": { "const": "semalume.lock" },
+    "schema_version": { "const": "1.0.0" },
+    "collection": {
+      "type": "object",
+      "required": ["id", "version"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "version": { "$ref": "#/$defs/semver" }
+      },
+      "additionalProperties": false
+    },
+    "bundle_version": { "$ref": "#/$defs/semver" },
+    "vocabulary_version": { "$ref": "#/$defs/semver" },
+    "entries": {
+      "type": "array",
+      "description": "Pinned artifact refs sorted by (kind, id). Exact version and checksum (semantics/theme/formatting), plus grammar_checksum, source_hash and embedded for languages.",
+      "items": { "$ref": "#/$defs/ref" }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "semver": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9._-]*$" },
+    "ref": {
+      "type": "object",
+      "description": "Pinned artifact reference (Ref). Required fields: kind, id, version, checksum. Languages add grammar_checksum, source_hash and embedded (sorted ids, excluding the language itself).",
+      "required": ["kind", "id", "version", "checksum"],
+      "properties": {
+        "kind": { "enum": ["language", "theme", "formatting"] },
+        "id": { "$ref": "#/$defs/id" },
+        "version": { "$ref": "#/$defs/semver" },
+        "schema_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+          "description": "The artifact's own schema_version (1.0.0 today)."
+        },
+        "checksum": { "$ref": "#/$defs/sha256" },
+        "grammar_checksum": { "$ref": "#/$defs/sha256" },
+        "source_hash": { "$ref": "#/$defs/sha256" },
+        "embedded": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[a-z][a-z0-9._-]*$" },
+          "uniqueItems": true,
+          "description": "Transitive embedded-language closure (sorted ids, excluding the language itself)."
+        },
+        "files": {
+          "type": "object",
+          "properties": {
+            "package": { "type": "string", "minLength": 1 },
+            "grammar": { "type": "string", "minLength": 1 },
+            "semantics": { "type": "string", "minLength": 1 },
+            "theme": { "type": "string", "minLength": 1 },
+            "formatting": { "type": "string", "minLength": 1 }
+          },
+          "additionalProperties": false
+        },
+        "urls": {
+          "type": "object",
+          "properties": {
+            "package": { "type": "string", "minLength": 1 },
+            "grammar": { "type": "string", "minLength": 1 },
+            "semantics": { "type": "string", "minLength": 1 },
+            "theme": { "type": "string", "minLength": 1 },
+            "formatting": { "type": "string", "minLength": 1 }
+          },
+          "additionalProperties": false
+        },
+        "file_sha256": {
+          "type": "object",
+          "properties": {
+            "package": { "$ref": "#/$defs/sha256" },
+            "grammar": { "$ref": "#/$defs/sha256" },
+            "semantics": { "$ref": "#/$defs/sha256" },
+            "theme": { "$ref": "#/$defs/sha256" },
+            "formatting": { "$ref": "#/$defs/sha256" }
+          },
+          "additionalProperties": false
+        },
+        "provenance": { "type": "object" },
+        "license": {
+          "oneOf": [
+            { "type": "string", "minLength": 1 },
+            { "type": "array", "items": { "type": "string", "minLength": 1 } }
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

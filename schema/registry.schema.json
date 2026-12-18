@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://semalume.org/schema/registry-1.0.0.json",
+  "title": "Semalume registry index",
+  "description": "semalume.registry: published registry index (index.json at the registry root). bundles are sorted by bundle_version; artifacts are sorted by (kind, id, version) and are Refs with urls + file_sha256. Immutable content objects live at https://www.semalume.org/data/objects/sha256/<file-bytes-hex>/<basename>.",
+  "type": "object",
+  "required": [
+    "kind",
+    "schema_version",
+    "registry_version",
+    "vocabulary_version",
+    "bundles",
+    "artifacts",
+    "vocabulary",
+    "licenses",
+    "provenance"
+  ],
+  "properties": {
+    "kind": { "const": "semalume.registry" },
+    "schema_version": { "const": "1.0.0" },
+    "registry_version": { "$ref": "#/$defs/semver" },
+    "vocabulary_version": { "$ref": "#/$defs/semver" },
+    "bundles": {
+      "type": "array",
+      "description": "Published bundles sorted by bundle_version.",
+      "items": {
+        "type": "object",
+        "required": [
+          "bundle_version",
+          "vocabulary_version",
+          "runtime_compat",
+          "checksum",
+          "manifest_url",
+          "tarball_url",
+          "tarball_sha256"
+        ],
+        "properties": {
+          "bundle_version": { "$ref": "#/$defs/semver" },
+          "vocabulary_version": { "$ref": "#/$defs/semver" },
+          "runtime_compat": {
+            "type": "object",
+            "description": "Semver range for the runtime engine version: min inclusive, max exclusive (optional).",
+            "required": ["min"],
+            "properties": {
+              "min": { "$ref": "#/$defs/semver" },
+              "max": { "$ref": "#/$defs/semver" }
+            },
+            "additionalProperties": false
+          },
+          "checksum": { "$ref": "#/$defs/sha256" },
+          "manifest_url": { "type": "string", "minLength": 1 },
+          "tarball_url": { "type": "string", "minLength": 1 },
+          "tarball_sha256": { "$ref": "#/$defs/sha256" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "description": "Artifact refs sorted by (kind, id, version), with urls and file_sha256.",
+      "items": { "$ref": "#/$defs/ref" }
+    },
+    "vocabulary": {
+      "type": "object",
+      "required": ["version", "url", "sha256"],
+      "properties": {
+        "version": { "$ref": "#/$defs/semver" },
+        "url": { "type": "string", "minLength": 1 },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      },
+      "additionalProperties": false
+    },
+    "licenses": {
+      "type": "object",
+      "description": "License identifier to artifact count aggregation.",
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "provenance": {
+      "type": "array",
+      "description": "Provenance records sorted by id.",
+      "items": {
+        "type": "object",
+        "required": ["id", "provenance"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "provenance": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "signature": {
+      "type": "object",
+      "required": ["algorithm", "key_id", "signature"],
+      "properties": {
+        "algorithm": { "type": "string", "minLength": 1 },
+        "key_id": { "type": "string", "minLength": 1 },
+        "signature": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "mirrors": {
+      "type": "array",
+      "description": "Optional mirror base URLs; clients try base/objects/... and base/index.json.",
+      "items": { "type": "string", "minLength": 1 }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "semver": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9._-]*$" },
+    "ref": {
+      "type": "object",
+      "description": "Shared artifact reference (Ref). Required fields: kind, id, version, checksum. Languages add grammar_checksum, source_hash and embedded.",
+      "required": ["kind", "id", "version", "checksum"],
+      "properties": {
+        "kind": { "enum": ["language", "theme", "formatting"] },
+        "id": { "$ref": "#/$defs/id" },
+        "version": { "$ref": "#/$defs/semver" },
+        "schema_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+          "description": "The artifact's own schema_version (1.0.0 today)."
+        },
+        "checksum": { "$ref": "#/$defs/sha256" },
+        "grammar_checksum": { "$ref": "#/$defs/sha256" },
+        "source_hash": { "$ref": "#/$defs/sha256" },
+        "embedded": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[a-z][a-z0-9._-]*$" },
+          "uniqueItems": true,
+          "description": "Transitive embedded-language closure (sorted ids, excluding the language itself)."
+        },
+        "files": {
+          "type": "object",
+          "properties": {
+            "package": { "type": "string", "minLength": 1 },
+            "grammar": { "type": "string", "minLength": 1 },
+            "semantics": { "type": "string", "minLength": 1 },
+            "theme": { "type": "string", "minLength": 1 },
+            "formatting": { "type": "string", "minLength": 1 }
+          },
+          "additionalProperties": false
+        },
+        "file_sha256": {
+          "type": "object",
+          "properties": {
+            "package": { "$ref": "#/$defs/sha256" },
+            "grammar": { "$ref": "#/$defs/sha256" },
+            "semantics": { "$ref": "#/$defs/sha256" },
+            "theme": { "$ref": "#/$defs/sha256" },
+            "formatting": { "$ref": "#/$defs/sha256" }
+          },
+          "additionalProperties": false
+        },
+        "urls": {
+          "type": "object",
+          "description": "Immutable content-addressed URLs keyed like files.",
+          "properties": {
+            "package": { "type": "string", "minLength": 1 },
+            "grammar": { "type": "string", "minLength": 1 },
+            "semantics": { "type": "string", "minLength": 1 },
+            "theme": { "type": "string", "minLength": 1 },
+            "formatting": { "type": "string", "minLength": 1 }
+          },
+          "additionalProperties": false
+        },
+        "provenance": { "type": "object" },
+        "license": {
+          "oneOf": [
+            { "type": "string", "minLength": 1 },
+            { "type": "array", "items": { "type": "string", "minLength": 1 } }
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

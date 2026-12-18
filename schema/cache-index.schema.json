@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://semalume.org/schema/cache-index-1.0.0.json",
+  "title": "Semalume shared cache index",
+  "description": "semalume.cache-index: index.json at the shared cache root (<cache>/index.json). Objects are immutable blobs at objects/sha256/<hex>/<name> where <hex> is the sha256 of the exact file bytes; materialized views live under languages/<id>/, themes/, formatting/ and vocabulary.json. Required per index entry: kind, id, version, checksum, path, origin.",
+  "type": "object",
+  "required": ["kind", "schema_version", "vocabulary", "artifacts"],
+  "properties": {
+    "kind": { "const": "semalume.cache-index" },
+    "schema_version": { "const": "1.0.0" },
+    "vocabulary": {
+      "type": "object",
+      "required": ["version", "sha256"],
+      "properties": {
+        "version": { "$ref": "#/$defs/semver" },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      },
+      "additionalProperties": false
+    },
+    "artifacts": {
+      "type": "array",
+      "description": "Installed artifacts sorted by (kind, id).",
+      "items": { "$ref": "#/$defs/cacheEntry" }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "semver": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9._-]*$" },
+    "cacheEntry": {
+      "type": "object",
+      "description": "One installed artifact in the shared cache. Required fields: kind, id, version, checksum, path, origin.",
+      "required": ["kind", "id", "version", "checksum", "path", "origin"],
+      "properties": {
+        "kind": { "enum": ["language", "theme", "formatting"] },
+        "id": { "$ref": "#/$defs/id" },
+        "version": { "$ref": "#/$defs/semver" },
+        "schema_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+          "description": "The artifact's own schema_version (1.0.0 today)."
+        },
+        "checksum": { "$ref": "#/$defs/sha256" },
+        "grammar_checksum": { "$ref": "#/$defs/sha256" },
+        "source_hash": { "$ref": "#/$defs/sha256" },
+        "embedded": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[a-z][a-z0-9._-]*$" },
+          "uniqueItems": true,
+          "description": "Transitive embedded-language closure (sorted ids, excluding the language itself)."
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Materialized view path relative to the cache root (e.g. languages/json)."
+        },
+        "origin": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Provenance of the installed artifact (e.g. registry:https://www.semalume.org/data)."
+        },
+        "files": {
+          "type": "object",
+          "description": "Installed blob files; each maps to objects/sha256/<hex>/<name> with sha256 of the exact bytes.",
+          "properties": {
+            "package": { "$ref": "#/$defs/blob" },
+            "grammar": { "$ref": "#/$defs/blob" },
+            "semantics": { "$ref": "#/$defs/blob" },
+            "theme": { "$ref": "#/$defs/blob" },
+            "formatting": { "$ref": "#/$defs/blob" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "blob": {
+      "type": "object",
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1, "description": "Path relative to the cache root (objects/sha256/<hex>/<name>)." },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      },
+      "additionalProperties": false
+    }
+  }
+}
