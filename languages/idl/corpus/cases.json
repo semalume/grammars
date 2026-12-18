@@ -1,0 +1,87 @@
+[
+  {
+    "name": "procedure_keywords",
+    "tags": ["valid"],
+    "input": "pro func, a, b\n  if a eq b then return, 1\n  return, a + b\nend\n"
+  },
+  {
+    "name": "builtins_and_strings",
+    "tags": ["valid"],
+    "input": "print, 'single'\nx = \"double\"\n"
+  },
+  {
+    "name": "numbers_float",
+    "tags": ["valid"],
+    "input": "1.5 2E3 3.5t .5 5. 1.5e+3 1.5abc\n"
+  },
+  {
+    "name": "numbers_integer",
+    "tags": ["valid"],
+    "input": "123 123UL 123US 123B 123L 123S\n"
+  },
+  {
+    "name": "operators",
+    "tags": ["valid"],
+    "input": "x += 1; x -= 1; x ^= 2; x *= 3; x /= 4; x #= 5; x ##= 6; x <= 7; x >= 8; x == 9\nx++ y-- z->w a&&b c||?d ^ ~ ## # * / < > :\n"
+  },
+  {
+    "name": "comment_line",
+    "tags": ["valid"],
+    "input": "  ; indented comment\n\t; tabbed\n; plain\nx = 1\n"
+  },
+  {
+    "name": "case_insensitive",
+    "tags": ["valid"],
+    "input": "IF x THEN ENDIF\nPRINT, 'x'\nINHERITS\nPro Func\n"
+  },
+  {
+    "name": "boundary_edges",
+    "tags": ["edge"],
+    "input": "mod= and= xor andx endx endifx modx 2mod\n"
+  },
+  {
+    "name": "float_edges",
+    "tags": ["edge"],
+    "input": "1.a 1. 1.5abc 1.5e 1.5e+ 1.5e3.5 12.5.5 1..5 a.5 5.D 5.e3 .5D 1_5.5 1.5E3x\n"
+  },
+  {
+    "name": "int_edges",
+    "tags": ["edge"],
+    "input": "123ULL 123UL 123LL 123L 123US 123U 123S 123USx 123ULx 123Bx 123B\n"
+  },
+  {
+    "name": "builtin_quirk",
+    "tags": ["edge"],
+    "input": "cdf_\\w*x cdf_\\w* cdf_foo h5a_\\w*y CDF_\\W*x h5[adfgirst]_\\w*z\n"
+  },
+  {
+    "name": "unterminated_string",
+    "tags": ["recovery"],
+    "input": "\"unterminated\n'also unterminated\n"
+  },
+  {
+    "name": "comment_eof_no_newline",
+    "tags": ["edge"],
+    "input": "; eof comment"
+  },
+  {
+    "name": "unicode_words",
+    "tags": ["utf8"],
+    "input": "é 中 ſ İ ı İf ıf İNHERITS ſMOD\n"
+  },
+  {
+    "name": "text_fallback",
+    "tags": ["edge"],
+    "input": "@ $ ? ! [ ] { } | & %\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "a = 1\r\n; c\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  }
+]

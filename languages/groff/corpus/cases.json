@@ -1,0 +1,135 @@
+[
+  {
+    "name": "manpage_header",
+    "tags": [
+      "valid"
+    ],
+    "input": ".TH FOO 1\n.SH NAME\nfoo \\- bar\n"
+  },
+  {
+    "name": "escapes_comment",
+    "tags": [
+      "valid"
+    ],
+    "input": "plain \\fBbold\\fP \\(ab \\x[abc] \\- \\nX \\\" comment here\nnext\n"
+  },
+  {
+    "name": "request_state",
+    "tags": [
+      "valid"
+    ],
+    "input": ".B \"quoted str\" 123 word\n"
+  },
+  {
+    "name": "request_ws_swallow",
+    "tags": [
+      "edge"
+    ],
+    "input": ".B  spaced  \nnext\n"
+  },
+  {
+    "name": "textline_cont_request",
+    "tags": [
+      "valid"
+    ],
+    "input": "a\\\n.B x\nnext\n"
+  },
+  {
+    "name": "textline_nested_request",
+    "tags": [
+      "edge"
+    ],
+    "input": "a\\\n.B x\\\n.B y\nz\n"
+  },
+  {
+    "name": "request_nested_cont",
+    "tags": [
+      "edge"
+    ],
+    "input": ".foo a \\\nb \\\nc\nd\ne\n"
+  },
+  {
+    "name": "bracket_greedy",
+    "tags": [
+      "edge"
+    ],
+    "input": "\\x[a]b]c \\x[unclosed\n"
+  },
+  {
+    "name": "paren_escape_and_lone",
+    "tags": [
+      "edge"
+    ],
+    "input": "\\(ab \\(a \\fX \\f\n"
+  },
+  {
+    "name": "leading_spaces_root_text",
+    "tags": [
+      "edge"
+    ],
+    "input": "  .SH X\n"
+  },
+  {
+    "name": "dot_only_request_number",
+    "tags": [
+      "edge"
+    ],
+    "input": ".5\n.foo bar\n"
+  },
+  {
+    "name": "esc_fn_edges",
+    "tags": [
+      "edge"
+    ],
+    "input": "\\fX \\f! \\nX\n"
+  },
+  {
+    "name": "dot_non_word",
+    "tags": [
+      "valid"
+    ],
+    "input": ".\n. B\n.5\n"
+  },
+  {
+    "name": "empty_quote_request",
+    "tags": [
+      "edge"
+    ],
+    "input": ".B \"\"\n"
+  },
+  {
+    "name": "trailing_backslash",
+    "tags": [
+      "recovery"
+    ],
+    "input": "foo \\"
+  },
+  {
+    "name": "lone_backslash",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\\"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode_tokens",
+    "tags": [
+      "utf8"
+    ],
+    "input": ".é 日本語 \\é ٣\ncafé \\- 日本語\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": ".TH FOO 1\r\nfoo \\- bar\r\n"
+  }
+]

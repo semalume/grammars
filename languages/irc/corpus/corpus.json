@@ -1,0 +1,780 @@
+{
+  "kind": "semalume.corpus",
+  "schema_version": "1.0.0",
+  "language": "irc",
+  "artifacts": {
+    "grammar_checksum": "sha256:926992083257fceea1a137da77a7a0185c8c57d052a75a22616b5bb4a60c1f00",
+    "semantics_checksum": "sha256:651a6c10e3d7e8ca8a573224ed4c459168c58de08c7481400126cca9b8e63d64"
+  },
+  "cases": [
+    {
+      "name": "normal_msg",
+      "input": "12:34 <alice> hello\n",
+      "tags": [
+        "valid"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "comment.preprocessor"
+        },
+        {
+          "column": 7,
+          "length": 8,
+          "line": 1,
+          "modifiers": [],
+          "offset": 6,
+          "role": "entity.name.tag"
+        },
+        {
+          "column": 15,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 14,
+          "role": "text"
+        }
+      ]
+    },
+    {
+      "name": "join_part",
+      "input": "*** alice joined #chan\n",
+      "tags": [
+        "valid"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "keyword"
+        },
+        {
+          "column": 5,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 4,
+          "role": "string"
+        },
+        {
+          "column": 11,
+          "length": 13,
+          "line": 1,
+          "modifiers": [],
+          "offset": 10,
+          "role": "comment"
+        }
+      ]
+    },
+    {
+      "name": "me_msg",
+      "input": "12:34 * alice waves\n",
+      "tags": [
+        "valid"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "comment.preprocessor"
+        },
+        {
+          "column": 7,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 6,
+          "role": "keyword"
+        },
+        {
+          "column": 9,
+          "length": 12,
+          "line": 1,
+          "modifiers": [],
+          "offset": 8,
+          "role": "markup.inserted"
+        }
+      ]
+    },
+    {
+      "name": "plain_text",
+      "input": "plain line\n",
+      "tags": [
+        "valid"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 11,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "text"
+        }
+      ]
+    },
+    {
+      "name": "timestamp_iso",
+      "input": "2020-01-01T12:34:56 <alice> hi\n",
+      "tags": [
+        "valid"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 20,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "comment.preprocessor"
+        },
+        {
+          "column": 21,
+          "length": 8,
+          "line": 1,
+          "modifiers": [],
+          "offset": 20,
+          "role": "entity.name.tag"
+        },
+        {
+          "column": 29,
+          "length": 3,
+          "line": 1,
+          "modifiers": [],
+          "offset": 28,
+          "role": "text"
+        }
+      ]
+    },
+    {
+      "name": "timestamp_weechat",
+      "input": "2019 Jan 05 12:34:56 <nick> msg\n",
+      "tags": [
+        "valid"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 21,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "comment.preprocessor"
+        },
+        {
+          "column": 22,
+          "length": 7,
+          "line": 1,
+          "modifiers": [],
+          "offset": 21,
+          "role": "entity.name.tag"
+        },
+        {
+          "column": 29,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 28,
+          "role": "text"
+        }
+      ]
+    },
+    {
+      "name": "action_prefix",
+      "input": "12:34 <alice> alice: foo: bar\n",
+      "tags": [
+        "edge"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "comment.preprocessor"
+        },
+        {
+          "column": 7,
+          "length": 8,
+          "line": 1,
+          "modifiers": [],
+          "offset": 6,
+          "role": "entity.name.tag"
+        },
+        {
+          "column": 15,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 14,
+          "role": "entity.name.attribute"
+        },
+        {
+          "column": 21,
+          "length": 10,
+          "line": 1,
+          "modifiers": [],
+          "offset": 20,
+          "role": "text"
+        }
+      ]
+    },
+    {
+      "name": "log_start",
+      "input": "**** begin log ****\n",
+      "tags": [
+        "edge"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 19,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "comment"
+        },
+        {
+          "column": 20,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 19,
+          "role": "whitespace"
+        }
+      ]
+    },
+    {
+      "name": "join_partial_ws",
+      "input": "12:34 -!- alice \n",
+      "tags": [
+        "edge"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "comment.preprocessor"
+        },
+        {
+          "column": 7,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 6,
+          "role": "keyword"
+        },
+        {
+          "column": 11,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 10,
+          "role": "string"
+        },
+        {
+          "column": 17,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 16,
+          "role": "comment"
+        }
+      ]
+    },
+    {
+      "name": "me_partial_ws",
+      "input": "12:34 * alice \n",
+      "tags": [
+        "edge"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "comment.preprocessor"
+        },
+        {
+          "column": 7,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 6,
+          "role": "keyword"
+        },
+        {
+          "column": 9,
+          "length": 7,
+          "line": 1,
+          "modifiers": [],
+          "offset": 8,
+          "role": "markup.inserted"
+        }
+      ]
+    },
+    {
+      "name": "timestamp_branch_fallback",
+      "input": "123 45 12:34:56 <a> b\n",
+      "tags": [
+        "edge"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 16,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "comment.preprocessor"
+        },
+        {
+          "column": 17,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 16,
+          "role": "entity.name.tag"
+        },
+        {
+          "column": 21,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 20,
+          "role": "text"
+        }
+      ]
+    },
+    {
+      "name": "msg_prefix_urls",
+      "input": "12:34 <a> foo:bar://baz qux\n",
+      "tags": [
+        "edge"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "comment.preprocessor"
+        },
+        {
+          "column": 7,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 6,
+          "role": "entity.name.tag"
+        },
+        {
+          "column": 11,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 10,
+          "role": "entity.name.attribute"
+        },
+        {
+          "column": 15,
+          "length": 14,
+          "line": 1,
+          "modifiers": [],
+          "offset": 14,
+          "role": "text"
+        }
+      ]
+    },
+    {
+      "name": "hack_no_message",
+      "input": "12:34 <a> \nnext\n",
+      "tags": [
+        "edge"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "comment.preprocessor"
+        },
+        {
+          "column": 7,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 6,
+          "role": "entity.name.tag"
+        },
+        {
+          "column": 11,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 10,
+          "role": "whitespace"
+        },
+        {
+          "column": 1,
+          "length": 5,
+          "line": 2,
+          "modifiers": [],
+          "offset": 11,
+          "role": "text"
+        }
+      ]
+    },
+    {
+      "name": "recovery_no_newline",
+      "input": "12:34 <alice> no newline",
+      "tags": [
+        "recovery"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "comment.preprocessor"
+        },
+        {
+          "column": 7,
+          "length": 8,
+          "line": 1,
+          "modifiers": [],
+          "offset": 6,
+          "role": "entity.name.tag"
+        },
+        {
+          "column": 15,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 14,
+          "role": "invalid"
+        },
+        {
+          "column": 16,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 15,
+          "role": "invalid"
+        },
+        {
+          "column": 17,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 16,
+          "role": "invalid"
+        },
+        {
+          "column": 18,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 17,
+          "role": "invalid"
+        },
+        {
+          "column": 19,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 18,
+          "role": "invalid"
+        },
+        {
+          "column": 20,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 19,
+          "role": "invalid"
+        },
+        {
+          "column": 21,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 20,
+          "role": "invalid"
+        },
+        {
+          "column": 22,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 21,
+          "role": "invalid"
+        },
+        {
+          "column": 23,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 22,
+          "role": "invalid"
+        },
+        {
+          "column": 24,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 23,
+          "role": "invalid"
+        }
+      ]
+    },
+    {
+      "name": "recovery_plain_error",
+      "input": "plain no newline",
+      "tags": [
+        "recovery"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "invalid"
+        },
+        {
+          "column": 2,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 1,
+          "role": "invalid"
+        },
+        {
+          "column": 3,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 2,
+          "role": "invalid"
+        },
+        {
+          "column": 4,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 3,
+          "role": "invalid"
+        },
+        {
+          "column": 5,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 4,
+          "role": "invalid"
+        },
+        {
+          "column": 6,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 5,
+          "role": "invalid"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 6,
+          "role": "invalid"
+        },
+        {
+          "column": 8,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 7,
+          "role": "invalid"
+        },
+        {
+          "column": 9,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 8,
+          "role": "invalid"
+        },
+        {
+          "column": 10,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 9,
+          "role": "invalid"
+        },
+        {
+          "column": 11,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 10,
+          "role": "invalid"
+        },
+        {
+          "column": 12,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 11,
+          "role": "invalid"
+        },
+        {
+          "column": 13,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 12,
+          "role": "invalid"
+        },
+        {
+          "column": 14,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 13,
+          "role": "invalid"
+        },
+        {
+          "column": 15,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 14,
+          "role": "invalid"
+        },
+        {
+          "column": 16,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 15,
+          "role": "invalid"
+        }
+      ]
+    },
+    {
+      "name": "unicode",
+      "input": "١٢:٣٤ <alice> café\n",
+      "tags": [
+        "utf8"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 10,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "comment.preprocessor"
+        },
+        {
+          "column": 7,
+          "length": 8,
+          "line": 1,
+          "modifiers": [],
+          "offset": 10,
+          "role": "entity.name.tag"
+        },
+        {
+          "column": 15,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 18,
+          "role": "text"
+        }
+      ]
+    },
+    {
+      "name": "crlf",
+      "input": "12:34 <alice> hi\r\n*** bob joined\r\n",
+      "tags": [
+        "crlf"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "comment.preprocessor"
+        },
+        {
+          "column": 7,
+          "length": 8,
+          "line": 1,
+          "modifiers": [],
+          "offset": 6,
+          "role": "entity.name.tag"
+        },
+        {
+          "column": 15,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 14,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 4,
+          "line": 2,
+          "modifiers": [],
+          "offset": 18,
+          "role": "keyword"
+        },
+        {
+          "column": 5,
+          "length": 4,
+          "line": 2,
+          "modifiers": [],
+          "offset": 22,
+          "role": "string"
+        },
+        {
+          "column": 9,
+          "length": 8,
+          "line": 2,
+          "modifiers": [],
+          "offset": 26,
+          "role": "comment"
+        }
+      ]
+    }
+  ]
+}
