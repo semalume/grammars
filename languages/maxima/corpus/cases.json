@@ -1,0 +1,163 @@
+[
+  {
+    "name": "assignment",
+    "tags": [
+      "valid"
+    ],
+    "input": "f(x) := x^2 + 1$\n"
+  },
+  {
+    "name": "keywords",
+    "tags": [
+      "valid"
+    ],
+    "input": "if x then y else z elseif do while repeat until for from to downto step thru\n"
+  },
+  {
+    "name": "constants",
+    "tags": [
+      "valid"
+    ],
+    "input": "%pi %e %phi %gamma %i und ind infinity inf minf true false unknown done\n"
+  },
+  {
+    "name": "operators",
+    "tags": [
+      "valid"
+    ],
+    "input": ". : = # + - * / ^ @ > < | ! '\n"
+  },
+  {
+    "name": "operator_words",
+    "tags": [
+      "valid"
+    ],
+    "input": "and or not andx orx nand\n"
+  },
+  {
+    "name": "function_calls",
+    "tags": [
+      "valid"
+    ],
+    "input": "sin (x) foo\n(x) bar(x) baz\n"
+  },
+  {
+    "name": "function_names",
+    "tags": [
+      "valid"
+    ],
+    "input": "`my func`(x) foo::bar(x) `a`::b(y) c::`d e`(z)\n"
+  },
+  {
+    "name": "variables",
+    "tags": [
+      "valid"
+    ],
+    "input": "x foo_bar %foo a::b `quoted` x%y#z #hash\n"
+  },
+  {
+    "name": "floats",
+    "tags": [
+      "valid"
+    ],
+    "input": "3.14 1.5e2 2b10 .5 1.2b-3 12e4 12. 1.2e 12b 1.2b\n"
+  },
+  {
+    "name": "integers",
+    "tags": [
+      "valid"
+    ],
+    "input": "42 0 -5 +7 ١٢٣\n"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "/* simple */ x\n"
+  },
+  {
+    "name": "nested_comments",
+    "tags": [
+      "edge"
+    ],
+    "input": "/* a /* b */ c */ y /**//* */\n"
+  },
+  {
+    "name": "unterminated_comment",
+    "tags": [
+      "recovery"
+    ],
+    "input": "/* abc"
+  },
+  {
+    "name": "strings",
+    "tags": [
+      "valid"
+    ],
+    "input": "\"hello world\" \"\" \"a\\\"b\" \"multi\nline\"\n"
+  },
+  {
+    "name": "string_backslash_newline",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\"a\\\nb\"\n"
+  },
+  {
+    "name": "text_fallback",
+    "tags": [
+      "edge"
+    ],
+    "input": "~ & \\ ? \n"
+  },
+  {
+    "name": "punctuation",
+    "tags": [
+      "valid"
+    ],
+    "input": "()[]{} , ; $\n"
+  },
+  {
+    "name": "word_table_prefix",
+    "tags": [
+      "edge"
+    ],
+    "input": "infinityX unknownZ tor ifx downs elsex throug aand\n"
+  },
+  {
+    "name": "ident_edges",
+    "tags": [
+      "edge"
+    ],
+    "input": "xαβ αβ 1abc a1_# 'q\n"
+  },
+  {
+    "name": "whitespace",
+    "tags": [
+      "edge"
+    ],
+    "input": "   \t\n\r\n "
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "α = ٣.٥; β2 := 2$\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "f(x) := x^2$\r\n/* c */\r\n"
+  }
+]
