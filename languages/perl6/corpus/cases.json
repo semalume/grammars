@@ -1,0 +1,92 @@
+[
+  {
+    "name": "basic_vars_keywords",
+    "tags": ["valid"],
+    "input": "my $x = 1; say \"hi\"; # comment\n"
+  },
+  {
+    "name": "builtins_classes_vars",
+    "tags": ["valid"],
+    "input": "my @a = <a b c>; my %h = (a => 1); my $s = Str:U; True;\n"
+  },
+  {
+    "name": "sub_and_operators",
+    "tags": ["valid"],
+    "input": "sub foo($a) { return $a + 1 }\nif $x ~~ /abc/ { say 10 max 2 }\n"
+  },
+  {
+    "name": "regex_token_rule",
+    "tags": ["valid"],
+    "input": "regex foo { \\d+ <alpha> }\ntoken bar { a+ }\nrule baz { \\w+ }\n"
+  },
+  {
+    "name": "q_strings",
+    "tags": ["valid"],
+    "input": "my $s = q{hello } world}; my $t = qq[interp $x]; my $u = 'a\\'b';\n"
+  },
+  {
+    "name": "numbers",
+    "tags": ["valid"],
+    "input": "0012 0_7 0b10 0xAB 1_2_3 1.5e3 .5 12 0xDEAD_BEEF\n"
+  },
+  {
+    "name": "variables_globals",
+    "tags": ["valid"],
+    "input": "$*foo $! ::?x $<a><b> @a[0]\n"
+  },
+  {
+    "name": "regex_forms",
+    "tags": ["valid"],
+    "input": "my $r = /a.*b/; my $r2 = m:g/foo/; my $r3 = rx/a\\/b/; s/a/b/;\n"
+  },
+  {
+    "name": "comments_pod",
+    "tags": ["valid"],
+    "input": "# normal comment\n#|(embedded (comment) body)\n=begin pod\npod text\n=end pod\n=for comment\nhello\n\nnext\n"
+  },
+  {
+    "name": "role_q_whitespace",
+    "tags": ["valid"],
+    "input": "role q { ... }\n"
+  },
+  {
+    "name": "sym_token",
+    "tags": ["valid"],
+    "input": "token foo:sym<bar> { a }\n"
+  },
+  {
+    "name": "angle_and_quotes",
+    "tags": ["valid"],
+    "input": "my $x = <a b>; my $y = \"multi\nline\"; my $z = 'multi\nline';\n"
+  },
+  {
+    "name": "unclosed_q_and_comment",
+    "tags": ["recovery"],
+    "input": "my $s = q{unterminated\n"
+  },
+  {
+    "name": "unclosed_token_regex",
+    "tags": ["recovery"],
+    "input": "token bar { a+ b\n"
+  },
+  {
+    "name": "unclosed_tok_sym_bracket",
+    "tags": ["recovery"],
+    "input": "token foo:sym<bar\n"
+  },
+  {
+    "name": "unicode_text",
+    "tags": ["utf8"],
+    "input": "my $é = \"héllo\"; # коммент\nsay $é;\n"
+  },
+  {
+    "name": "crlf_lines",
+    "tags": ["crlf"],
+    "input": "my $x = 1;\r\nsay $x;\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  }
+]

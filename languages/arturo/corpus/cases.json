@@ -1,0 +1,242 @@
+[
+  {
+    "name": "labels_numbers",
+    "tags": ["valid"],
+    "input": "x: 1\ny: 3.14\nz: 42\n"
+  },
+  {
+    "name": "double_string",
+    "tags": ["valid"],
+    "input": "print \"hello\"\n"
+  },
+  {
+    "name": "interpolation",
+    "tags": ["valid"],
+    "input": "print \"hi |name|!\"\n"
+  },
+  {
+    "name": "template_string",
+    "tags": ["valid"],
+    "input": "print \"<||x + 1||>\"\n"
+  },
+  {
+    "name": "safe_string",
+    "tags": ["valid"],
+    "input": "x: «««safe»»»\n"
+  },
+  {
+    "name": "smart_string",
+    "tags": ["valid"],
+    "input": "x: »smart line\n"
+  },
+  {
+    "name": "regex_string",
+    "tags": ["valid"],
+    "input": "x: {/re\\d+/}\n"
+  },
+  {
+    "name": "curly_verb_string",
+    "tags": ["valid"],
+    "input": "x: {:verb:}\n"
+  },
+  {
+    "name": "curly_string",
+    "tags": ["valid"],
+    "input": "x: {a b}\n"
+  },
+  {
+    "name": "eof_string",
+    "tags": ["valid"],
+    "input": "x: ---eof text\n"
+  },
+  {
+    "name": "char_literal",
+    "tags": ["valid"],
+    "input": "x: `a`\n"
+  },
+  {
+    "name": "properties",
+    "tags": ["valid"],
+    "input": "x: \\arr\\0\n"
+  },
+  {
+    "name": "colour_constant",
+    "tags": ["valid"],
+    "input": "a: #red\n"
+  },
+  {
+    "name": "types_attributes",
+    "tags": ["valid"],
+    "input": ":integer .attr\n"
+  },
+  {
+    "name": "literal_quote",
+    "tags": ["valid"],
+    "input": "s: 'hello\n"
+  },
+  {
+    "name": "constants_pseudo",
+    "tags": ["valid"],
+    "input": "true false maybe this init this?\n"
+  },
+  {
+    "name": "builtin_functions",
+    "tags": ["valid"],
+    "input": "print if? abs all? all\n"
+  },
+  {
+    "name": "operators",
+    "tags": ["valid"],
+    "input": "x: 1 + 2 * 3 - 4\n"
+  },
+  {
+    "name": "decorators",
+    "tags": ["valid"],
+    "input": "if? x > 1 -> print \"big\"\n"
+  },
+  {
+    "name": "switch_rule",
+    "tags": ["valid"],
+    "input": "(1 + 2)?\n"
+  },
+  {
+    "name": "comments",
+    "tags": ["valid"],
+    "input": "; a comment\nx: 1 ; trailing\n"
+  },
+  {
+    "name": "hashbang",
+    "tags": ["valid"],
+    "input": "#!arturo\nx: 1\n"
+  },
+  {
+    "name": "function_definition",
+    "tags": ["valid"],
+    "input": "fact: function [n][if? n = 0 -> 1 else -> n * fact n - 1]\n"
+  },
+  {
+    "name": "array_literals",
+    "tags": ["valid"],
+    "input": "arr: [1 2 3 4]\n"
+  },
+  {
+    "name": "unicode_label",
+    "tags": ["valid"],
+    "input": "αβ: 1\n"
+  },
+  {
+    "name": "edge_empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "edge_eof_string_open",
+    "tags": ["edge"],
+    "input": "x: ---"
+  },
+  {
+    "name": "edge_annotated_single_line",
+    "tags": ["edge"],
+    "input": "x: {!zzz abc}\n"
+  },
+  {
+    "name": "edge_annotated_multiline",
+    "tags": ["edge"],
+    "input": "x: {!zzz\nfoo bar\n}\n"
+  },
+  {
+    "name": "edge_switch_nested",
+    "tags": ["edge"],
+    "input": "(a (b) c)?\n"
+  },
+  {
+    "name": "edge_no_close_string",
+    "tags": ["edge"],
+    "input": "x: \"unterminated\n"
+  },
+  {
+    "name": "edge_escape_start",
+    "tags": ["edge"],
+    "input": "x: \"\\n\\t\"\n"
+  },
+  {
+    "name": "edge_ref_pipeline",
+    "tags": ["edge"],
+    "input": "f: $[x][x * 2]\n"
+  },
+  {
+    "name": "edge_interp_empty",
+    "tags": ["edge"],
+    "input": "x: \"||\"\n"
+  },
+  {
+    "name": "edge_template_stray_pipe",
+    "tags": ["edge"],
+    "input": "x: \"<||a|b||>\"\n"
+  },
+  {
+    "name": "edge_question_alone",
+    "tags": ["edge"],
+    "input": "?\n"
+  },
+  {
+    "name": "recovery_curly_err",
+    "tags": ["recovery"],
+    "input": "x: {a<b}\n"
+  },
+  {
+    "name": "recovery_cverb_err",
+    "tags": ["recovery"],
+    "input": "x: {:a<b:}\n"
+  },
+  {
+    "name": "recovery_regex_err",
+    "tags": ["recovery"],
+    "input": "x: {/a/b/}\n"
+  },
+  {
+    "name": "recovery_safe_err",
+    "tags": ["recovery"],
+    "input": "x: «««a»b»»\n"
+  },
+  {
+    "name": "recovery_eof_err",
+    "tags": ["recovery"],
+    "input": "x: ---a<b\n"
+  },
+  {
+    "name": "recovery_unterminated_smart",
+    "tags": ["recovery"],
+    "input": "x: »abc"
+  },
+  {
+    "name": "recovery_error_run",
+    "tags": ["recovery"],
+    "input": "x: §\n"
+  },
+  {
+    "name": "recovery_switch_error",
+    "tags": ["recovery"],
+    "input": "x: (a ? b)?\n"
+  },
+  {
+    "name": "utf8_ident",
+    "tags": ["utf8"],
+    "input": "café: 1\n"
+  },
+  {
+    "name": "utf8_string",
+    "tags": ["utf8"],
+    "input": "x: \"héllo 中文\"\n"
+  },
+  {
+    "name": "utf8_boundary",
+    "tags": ["utf8"],
+    "input": "é123\n"
+  },
+  {
+    "name": "crlf_script",
+    "tags": ["crlf"],
+    "input": "x: 1\r\nprint \"hi\"\r\n"
+  }
+]
