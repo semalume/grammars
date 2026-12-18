@@ -1,0 +1,87 @@
+{
+  "kind": "semalume.corpus",
+  "schema_version": "1.0.0",
+  "language": "output",
+  "artifacts": {
+    "grammar_checksum": "sha256:870c8e08c2404f28c3ea0b462a342c02bb0114dc6436868aaa29f87a1c43a1a0",
+    "semantics_checksum": "sha256:a366d32f9dc613012e0bb3a9ce377911ef837d696872d975021562b5811c7714"
+  },
+  "cases": [
+    {
+      "name": "text",
+      "input": "some output\n",
+      "tags": [
+        "valid"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 12,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.output"
+        }
+      ]
+    },
+    {
+      "name": "multiline",
+      "input": "line one\nline two\n",
+      "tags": [
+        "valid"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 18,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.output"
+        }
+      ]
+    },
+    {
+      "name": "unicode",
+      "input": "héllo 中\n",
+      "tags": [
+        "utf8"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 11,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.output"
+        }
+      ]
+    },
+    {
+      "name": "crlf",
+      "input": "a\r\nb\r\n",
+      "tags": [
+        "crlf"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.output"
+        }
+      ]
+    },
+    {
+      "name": "empty",
+      "input": "",
+      "tags": [
+        "edge"
+      ],
+      "tokens": []
+    }
+  ]
+}
