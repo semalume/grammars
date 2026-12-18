@@ -1,0 +1,79 @@
+[
+  {
+    "name": "pgp_message",
+    "tags": [
+      "valid"
+    ],
+    "input": "-----BEGIN PGP SIGNED MESSAGE-----\nHash: SHA256\n\nhello\n-----END PGP SIGNED MESSAGE-----\n"
+  },
+  {
+    "name": "certificate",
+    "tags": [
+      "valid"
+    ],
+    "input": "-----BEGIN CERTIFICATE-----\nMIIB\nABC\n-----END CERTIFICATE-----\n"
+  },
+  {
+    "name": "headers",
+    "tags": [
+      "valid"
+    ],
+    "input": "-----BEGIN PGP PRIVATE KEY BLOCK-----\nVersion: GnuPG v2\nComment: test\n\nAAAA\n-----END PGP PRIVATE KEY BLOCK-----\n"
+  },
+  {
+    "name": "two_blocks",
+    "tags": [
+      "valid"
+    ],
+    "input": "-----BEGIN A-----\nKey: v\n-----END A-----\n-----BEGIN B-----\nx\n-----END B-----\n"
+  },
+  {
+    "name": "prose",
+    "tags": [
+      "valid"
+    ],
+    "input": "junk text\nmore commentary\n"
+  },
+  {
+    "name": "empty_field",
+    "tags": [
+      "edge"
+    ],
+    "input": "-----BEGIN A-----\nKey:\nKey2: \n-----END A-----\n"
+  },
+  {
+    "name": "multiline_attr",
+    "tags": [
+      "edge"
+    ],
+    "input": "-----BEGIN A-----\nbase64\nKey: val\n-----END A-----\n"
+  },
+  {
+    "name": "edge",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unterminated",
+    "tags": [
+      "recovery"
+    ],
+    "input": "-----BEGIN A-----\nKey: val\n"
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "h\u00e9llo \u3053\u3093\u306b\u3061\u306f\n-----BEGIN A-----\nKey: \u5024\n-----END A-----\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "-----BEGIN A-----\r\nKey: val\r\n-----END A-----\r\n"
+  }
+]

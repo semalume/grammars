@@ -54,7 +54,7 @@ module ValidateLanguage
     %w[upstream upstream_version upstream_class license].each do |field|
       errors << "provenance missing #{field}" if provenance[field].nil? || provenance[field].to_s.empty?
     end
-    unless provenance["license"].to_s.include?("MIT")
+    if provenance["upstream"].to_s.downcase.include?("rouge") && !provenance["license"].to_s.include?("MIT")
       warnings << "Rouge provenance should carry the MIT license notice"
     end
     errors << "pygments_notice not recorded" unless provenance.key?("pygments_notice")
