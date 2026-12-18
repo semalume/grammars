@@ -1,0 +1,67 @@
+[
+  {
+    "name": "select_basic",
+    "tags": ["valid"],
+    "input": "SELECT id, COUNT(*) FROM users WHERE name = 'O''Reilly';\n"
+  },
+  {
+    "name": "numbers_types",
+    "tags": ["valid", "edge"],
+    "input": "SELECT 1, 1.5, .5, 5., 123e4, 12.3e+4, 1e-5, 0X1;\nCREATE TABLE t (x INTEGER, y VARCHAR(10), z double precision, w timestamptz);\n"
+  },
+  {
+    "name": "comments_nested",
+    "tags": ["valid", "edge"],
+    "input": "-- line comment\n/* outer /* inner */ still */ SELECT 1 /* tail */;\n-- trailing"
+  },
+  {
+    "name": "strings_identifiers",
+    "tags": ["valid"],
+    "input": "SELECT E'a\\nb', e'x', U&'abc', 'x''y', \"Quoted\", U&\"d\\0061t\";\n"
+  },
+  {
+    "name": "dollar_quotes",
+    "tags": ["valid", "edge"],
+    "input": "SELECT $$hello$$, $tag$a$b$tag$, $$$$, $$a\nb$$;\n"
+  },
+  {
+    "name": "psql_vars_casts",
+    "tags": ["valid"],
+    "input": "SELECT $1, $12, :foo, :'foo', :\"bar\", a::int, (x)[1];\n"
+  },
+  {
+    "name": "keywords_case",
+    "tags": ["valid"],
+    "input": "select distinct current_catalog from pg_catalog.pg_class where x is not null order by 1 desc;\n"
+  },
+  {
+    "name": "operators",
+    "tags": ["valid"],
+    "input": "a + b * c / d <> e >= f <= g != h || i && j @> k #> l ~ m ! n ^ o % p & q | r ? s - t;\n"
+  },
+  {
+    "name": "recovery_unclosed",
+    "tags": ["recovery"],
+    "input": "SELECT 'unterminated\n/* unclosed\n$tag$unterminated\n\"unterminated\n"
+  },
+  {
+    "name": "errors",
+    "tags": ["edge"],
+    "input": "SELECT $; @\n$$\n"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "SELECT 'café 😀', \"日本語\", café FROM t;\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "SELECT 1;\r\n-- c\r\n/* a /* b */ c */\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  }
+]

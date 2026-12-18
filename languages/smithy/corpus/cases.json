@@ -1,0 +1,47 @@
+[
+  {
+    "name": "namespaces_shapes",
+    "tags": ["valid"],
+    "input": "namespace foo\nuse bar\nstructure Foo {\n  a: String\n}\n"
+  },
+  {
+    "name": "version_metadata_comments",
+    "tags": ["valid"],
+    "input": "$version: 1.0\nmetadata key = 1\ntrue false null\n// c\n/// doc\n@x.y =\n"
+  },
+  {
+    "name": "strings_punctuation_brackets",
+    "tags": ["valid"],
+    "input": "\"\"\"\n\"\"\"\n\"a\\\"b\"\n's\\'x'\n:,\n[()]{}"
+  },
+  {
+    "name": "metadata_edge_forms",
+    "tags": ["edge"],
+    "input": "metadata foo=1\nmetadata \"a b\" = 2\nmetadata a b = 1\nmetadata =1\n"
+  },
+  {
+    "name": "identifier_boundaries",
+    "tags": ["edge"],
+    "input": "namespace foo.\nnamespace foo-bar\nlist foo.\nstructure x-y. \n"
+  },
+  {
+    "name": "recovery_invalid",
+    "tags": ["recovery"],
+    "input": "namespace --- \né \"unterminated\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "unicode_comment",
+    "tags": ["utf8"],
+    "input": "// café\n#▲\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "namespace foo\r\n"
+  }
+]

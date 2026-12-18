@@ -1,0 +1,72 @@
+[
+  {
+    "name": "procedure_main",
+    "tags": ["valid"],
+    "input": "procedure main(args)\n  local x, y\n  every i := 1 to 10 do write(i)\n  if x ~= y then return\nend\n"
+  },
+  {
+    "name": "class_record",
+    "tags": ["valid"],
+    "input": "class Point(x, y)\nmethod move(dx:integer, dy:real)\nrecord Rec(a, b)\nrecord Next(q)\n"
+  },
+  {
+    "name": "keywords_builtins",
+    "tags": ["valid"],
+    "input": "global gv\npackage pkg\nimport util\nlink x\n&null &fail &errno &error &e &collections &x\nby of not to\nwhile break next suspend until\nwrite list table string read get\n"
+  },
+  {
+    "name": "numbers",
+    "tags": ["valid"],
+    "input": "x := 10 + 0xFF + 2r101 + 16rFF + 3.14 + .5 + 1.2e+3 + 5K + a+5 + b-6 + a+8r10\n"
+  },
+  {
+    "name": "strings_ops",
+    "tags": ["valid"],
+    "input": "s := \"hello\\nworld\" || 'a' ++ \"x\"; o := <@ <<@ >@ >>@ -> === ~=== ** -- .> ~== ~= <= >= == = <<= << >>= >> :=: := <-> +:= | ^ !\n"
+  },
+  {
+    "name": "preprocessor",
+    "tags": ["valid"],
+    "input": "$define X 1\n$include \"a\"\n$ifdef X\n$endif\n$C $Cend $Cx\n#line\n"
+  },
+  {
+    "name": "comments",
+    "tags": ["valid"],
+    "input": "# comment\nx := 1 # trailing\n#\n"
+  },
+  {
+    "name": "type_def_errors",
+    "tags": ["recovery"],
+    "input": "record A(x) err\nrecord B(y)\n"
+  },
+  {
+    "name": "unterminated",
+    "tags": ["recovery"],
+    "input": "# no newline \"unterminated\n'x\n/* not a comment */\n"
+  },
+  {
+    "name": "formal_types",
+    "tags": ["edge"],
+    "input": "method m(a, b:integer, c:string, d:real, e:other); x\nclass C() ; y\n"
+  },
+  {
+    "name": "sign_boundaries",
+    "tags": ["edge"],
+    "input": "-5 +5 a-5 a+5 (a-5) x=-5 1.e 1.2e- 37r1 1r1 08r10 .> ...\n"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "variable x = \"héllo ☃\"\n# café\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "procedure main()\r\n  write(\"x\")\r\nend\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  }
+]

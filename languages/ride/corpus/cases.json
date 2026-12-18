@@ -1,0 +1,47 @@
+[
+  {
+    "name": "program_basic",
+    "tags": ["valid"],
+    "input": "let x = if true then \"hi\" else 'y'\nfunc f() = x + 1\n"
+  },
+  {
+    "name": "strings_and_comments",
+    "tags": ["valid", "edge"],
+    "input": "# comment {-# inline #-}\nFOLD<12> utf8'a\\'b\\n' base58'ab' base64\"x\" \"a\\u0041\\n\"\n"
+  },
+  {
+    "name": "types_and_functions",
+    "tags": ["valid", "edge"],
+    "input": "Int Unit String (++) + _12 nil fraction size\n"
+  },
+  {
+    "name": "operators_punct",
+    "tags": ["valid"],
+    "input": "{ let a = [1, 2]; a => a >= 2 && a != 3 }\n"
+  },
+  {
+    "name": "unterminated_strings",
+    "tags": ["recovery"],
+    "input": "\"unterminated\nutf8'also\nbase58'open"
+  },
+  {
+    "name": "invalid_chars",
+    "tags": ["recovery"],
+    "input": "a b @ ? ; : \"x\" ' \" ` ~\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "# café\nlet x = \"こんにちは\"\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "let x = 1\r\n# c\r\n"
+  }
+]

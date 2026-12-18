@@ -1,0 +1,77 @@
+[
+  {
+    "name": "basic_assign",
+    "tags": ["valid"],
+    "input": "x = 1; y = x + 2.5;\n"
+  },
+  {
+    "name": "functions_and_methods",
+    "tags": ["valid"],
+    "input": "things.map(items);\nab_assert(abs(-3));\n"
+  },
+  {
+    "name": "numbers_and_literals",
+    "tags": ["valid"],
+    "input": "true; false; nil; FULL; INT_MIN; 0b101; 0o17; 0x1f; -0.25; +inf ; nan)\n"
+  },
+  {
+    "name": "strings",
+    "tags": ["valid"],
+    "input": "\"dq\" 'sq' `bt` \"a\"\"b\"\n"
+  },
+  {
+    "name": "regex_literals",
+    "tags": ["valid"],
+    "input": "r = /ab\\/c/i; s = /x/; t = /a\nb/;\n"
+  },
+  {
+    "name": "comments_nested",
+    "tags": ["valid"],
+    "input": "// line comment\n/* multi /* nested */ end */\nx = 1\n"
+  },
+  {
+    "name": "attribute_assign",
+    "tags": ["valid"],
+    "input": "v.x = 1; v.x=2; a = 3;\nv.y=4\n"
+  },
+  {
+    "name": "edge_unterminated",
+    "tags": ["edge"],
+    "input": "\"unterminated\n/* closed? */"
+  },
+  {
+    "name": "edge_unclosed_block",
+    "tags": ["recovery"],
+    "input": "/* unclosed /* still */\n"
+  },
+  {
+    "name": "recovery_stray",
+    "tags": ["recovery"],
+    "input": "$ x = @ # ; \"q\n"
+  },
+  {
+    "name": "edge_line_comment_eof",
+    "tags": ["edge"],
+    "input": "// eof"
+  },
+  {
+    "name": "edge_numbers",
+    "tags": ["edge"],
+    "input": "0o8 0b102 0xZ 1.5 -.5 +\n"
+  },
+  {
+    "name": "unicode_boundary",
+    "tags": ["utf8"],
+    "input": "é trueé \"héllo\" // é\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "x = 1\r\n// c\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  }
+]

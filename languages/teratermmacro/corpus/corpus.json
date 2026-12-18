@@ -1,0 +1,1714 @@
+{
+  "kind": "semalume.corpus",
+  "schema_version": "1.0.0",
+  "language": "teratermmacro",
+  "artifacts": {
+    "grammar_checksum": "sha256:b7a9c791eb2e68bb90e1dcf28882736441fc10f68ef267239709fac47154b405",
+    "semantics_checksum": "sha256:f491a23cc75a15d1dddffe428fea2d603f73d8db751ba5e08338a8f742ba51d9"
+  },
+  "cases": [
+    {
+      "name": "basic_macro",
+      "input": "; comment\n:label\nmessagebox 'hi' 1\ncall foo\n",
+      "tags": [
+        "valid"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 9,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "comment.line"
+        },
+        {
+          "column": 10,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 9,
+          "role": "whitespace"
+        },
+        {
+          "column": 1,
+          "length": 6,
+          "line": 2,
+          "modifiers": [],
+          "offset": 10,
+          "role": "entity.name.label"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 16,
+          "role": "whitespace"
+        },
+        {
+          "column": 1,
+          "length": 10,
+          "line": 3,
+          "modifiers": [],
+          "offset": 17,
+          "role": "keyword"
+        },
+        {
+          "column": 11,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 27,
+          "role": "whitespace"
+        },
+        {
+          "column": 12,
+          "length": 4,
+          "line": 3,
+          "modifiers": [],
+          "offset": 28,
+          "role": "string.quoted.single"
+        },
+        {
+          "column": 16,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 32,
+          "role": "whitespace"
+        },
+        {
+          "column": 17,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 33,
+          "role": "number.integer"
+        },
+        {
+          "column": 18,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 34,
+          "role": "whitespace"
+        },
+        {
+          "column": 1,
+          "length": 4,
+          "line": 4,
+          "modifiers": [],
+          "offset": 35,
+          "role": "keyword"
+        },
+        {
+          "column": 5,
+          "length": 1,
+          "line": 4,
+          "modifiers": [],
+          "offset": 39,
+          "role": "whitespace"
+        },
+        {
+          "column": 6,
+          "length": 3,
+          "line": 4,
+          "modifiers": [],
+          "offset": 40,
+          "role": "entity.name.label"
+        },
+        {
+          "column": 9,
+          "length": 1,
+          "line": 4,
+          "modifiers": [],
+          "offset": 43,
+          "role": "whitespace"
+        }
+      ]
+    },
+    {
+      "name": "control_flow",
+      "input": "if x == 1 then\n  sendln 'ok'\n  setenv 'A' 'B'\nendif\n",
+      "tags": [
+        "valid"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "keyword"
+        },
+        {
+          "column": 3,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 2,
+          "role": "whitespace"
+        },
+        {
+          "column": 4,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 3,
+          "role": "entity.name.variable"
+        },
+        {
+          "column": 5,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 4,
+          "role": "whitespace"
+        },
+        {
+          "column": 6,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 5,
+          "role": "operator"
+        },
+        {
+          "column": 8,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 7,
+          "role": "whitespace"
+        },
+        {
+          "column": 9,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 8,
+          "role": "number.integer"
+        },
+        {
+          "column": 10,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 9,
+          "role": "whitespace"
+        },
+        {
+          "column": 11,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 10,
+          "role": "keyword"
+        },
+        {
+          "column": 15,
+          "length": 3,
+          "line": 1,
+          "modifiers": [],
+          "offset": 14,
+          "role": "whitespace"
+        },
+        {
+          "column": 3,
+          "length": 6,
+          "line": 2,
+          "modifiers": [],
+          "offset": 17,
+          "role": "keyword"
+        },
+        {
+          "column": 9,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 23,
+          "role": "whitespace"
+        },
+        {
+          "column": 10,
+          "length": 4,
+          "line": 2,
+          "modifiers": [],
+          "offset": 24,
+          "role": "string.quoted.single"
+        },
+        {
+          "column": 14,
+          "length": 3,
+          "line": 2,
+          "modifiers": [],
+          "offset": 28,
+          "role": "whitespace"
+        },
+        {
+          "column": 3,
+          "length": 6,
+          "line": 3,
+          "modifiers": [],
+          "offset": 31,
+          "role": "keyword"
+        },
+        {
+          "column": 9,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 37,
+          "role": "whitespace"
+        },
+        {
+          "column": 10,
+          "length": 3,
+          "line": 3,
+          "modifiers": [],
+          "offset": 38,
+          "role": "string.quoted.single"
+        },
+        {
+          "column": 13,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 41,
+          "role": "whitespace"
+        },
+        {
+          "column": 14,
+          "length": 3,
+          "line": 3,
+          "modifiers": [],
+          "offset": 42,
+          "role": "string.quoted.single"
+        },
+        {
+          "column": 17,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 45,
+          "role": "whitespace"
+        },
+        {
+          "column": 1,
+          "length": 5,
+          "line": 4,
+          "modifiers": [],
+          "offset": 46,
+          "role": "keyword"
+        },
+        {
+          "column": 6,
+          "length": 1,
+          "line": 4,
+          "modifiers": [],
+          "offset": 51,
+          "role": "whitespace"
+        }
+      ]
+    },
+    {
+      "name": "case_insensitive",
+      "input": "IF result == timeout THEN\n  CALL Foo\n  GOTO Bar\nENDIF\n",
+      "tags": [
+        "valid"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "keyword"
+        },
+        {
+          "column": 3,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 2,
+          "role": "whitespace"
+        },
+        {
+          "column": 4,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 3,
+          "role": "entity.name.builtin"
+        },
+        {
+          "column": 10,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 9,
+          "role": "whitespace"
+        },
+        {
+          "column": 11,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 10,
+          "role": "operator"
+        },
+        {
+          "column": 13,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 12,
+          "role": "whitespace"
+        },
+        {
+          "column": 14,
+          "length": 7,
+          "line": 1,
+          "modifiers": [],
+          "offset": 13,
+          "role": "entity.name.builtin"
+        },
+        {
+          "column": 21,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 20,
+          "role": "whitespace"
+        },
+        {
+          "column": 22,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 21,
+          "role": "keyword"
+        },
+        {
+          "column": 26,
+          "length": 3,
+          "line": 1,
+          "modifiers": [],
+          "offset": 25,
+          "role": "whitespace"
+        },
+        {
+          "column": 3,
+          "length": 4,
+          "line": 2,
+          "modifiers": [],
+          "offset": 28,
+          "role": "keyword"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 32,
+          "role": "whitespace"
+        },
+        {
+          "column": 8,
+          "length": 3,
+          "line": 2,
+          "modifiers": [],
+          "offset": 33,
+          "role": "entity.name.label"
+        },
+        {
+          "column": 11,
+          "length": 3,
+          "line": 2,
+          "modifiers": [],
+          "offset": 36,
+          "role": "whitespace"
+        },
+        {
+          "column": 3,
+          "length": 4,
+          "line": 3,
+          "modifiers": [],
+          "offset": 39,
+          "role": "keyword"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 43,
+          "role": "whitespace"
+        },
+        {
+          "column": 8,
+          "length": 3,
+          "line": 3,
+          "modifiers": [],
+          "offset": 44,
+          "role": "entity.name.label"
+        },
+        {
+          "column": 11,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 47,
+          "role": "whitespace"
+        },
+        {
+          "column": 1,
+          "length": 5,
+          "line": 4,
+          "modifiers": [],
+          "offset": 48,
+          "role": "keyword"
+        },
+        {
+          "column": 6,
+          "length": 1,
+          "line": 4,
+          "modifiers": [],
+          "offset": 53,
+          "role": "whitespace"
+        }
+      ]
+    },
+    {
+      "name": "typo_commands",
+      "input": "recvfile recvln recvfilerecvln setspeed setserialdelaychar\n",
+      "tags": [
+        "edge"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 8,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "entity.name.variable"
+        },
+        {
+          "column": 9,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 8,
+          "role": "whitespace"
+        },
+        {
+          "column": 10,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 9,
+          "role": "entity.name.variable"
+        },
+        {
+          "column": 16,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 15,
+          "role": "whitespace"
+        },
+        {
+          "column": 17,
+          "length": 14,
+          "line": 1,
+          "modifiers": [],
+          "offset": 16,
+          "role": "keyword"
+        },
+        {
+          "column": 31,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 30,
+          "role": "whitespace"
+        },
+        {
+          "column": 32,
+          "length": 8,
+          "line": 1,
+          "modifiers": [],
+          "offset": 31,
+          "role": "entity.name.variable"
+        },
+        {
+          "column": 40,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 39,
+          "role": "whitespace"
+        },
+        {
+          "column": 41,
+          "length": 18,
+          "line": 1,
+          "modifiers": [],
+          "offset": 40,
+          "role": "entity.name.variable"
+        },
+        {
+          "column": 59,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 58,
+          "role": "whitespace"
+        }
+      ]
+    },
+    {
+      "name": "boundaries",
+      "input": "1if xif ifx _if if_ 1result xresult result\n",
+      "tags": [
+        "edge"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "number.integer"
+        },
+        {
+          "column": 2,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 1,
+          "role": "entity.name.variable"
+        },
+        {
+          "column": 4,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 3,
+          "role": "whitespace"
+        },
+        {
+          "column": 5,
+          "length": 3,
+          "line": 1,
+          "modifiers": [],
+          "offset": 4,
+          "role": "entity.name.variable"
+        },
+        {
+          "column": 8,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 7,
+          "role": "whitespace"
+        },
+        {
+          "column": 9,
+          "length": 3,
+          "line": 1,
+          "modifiers": [],
+          "offset": 8,
+          "role": "entity.name.variable"
+        },
+        {
+          "column": 12,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 11,
+          "role": "whitespace"
+        },
+        {
+          "column": 13,
+          "length": 3,
+          "line": 1,
+          "modifiers": [],
+          "offset": 12,
+          "role": "entity.name.variable"
+        },
+        {
+          "column": 16,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 15,
+          "role": "whitespace"
+        },
+        {
+          "column": 17,
+          "length": 3,
+          "line": 1,
+          "modifiers": [],
+          "offset": 16,
+          "role": "entity.name.variable"
+        },
+        {
+          "column": 20,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 19,
+          "role": "whitespace"
+        },
+        {
+          "column": 21,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 20,
+          "role": "number.integer"
+        },
+        {
+          "column": 22,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 21,
+          "role": "entity.name.builtin"
+        },
+        {
+          "column": 28,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 27,
+          "role": "whitespace"
+        },
+        {
+          "column": 29,
+          "length": 7,
+          "line": 1,
+          "modifiers": [],
+          "offset": 28,
+          "role": "entity.name.variable"
+        },
+        {
+          "column": 36,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 35,
+          "role": "whitespace"
+        },
+        {
+          "column": 37,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 36,
+          "role": "entity.name.builtin"
+        },
+        {
+          "column": 43,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 42,
+          "role": "whitespace"
+        }
+      ]
+    },
+    {
+      "name": "call_goto_edges",
+      "input": "callfoo\n1call foo\nxcall foo\ngoto\ngoto  \n",
+      "tags": [
+        "edge"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 7,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "entity.name.variable"
+        },
+        {
+          "column": 8,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 7,
+          "role": "whitespace"
+        },
+        {
+          "column": 1,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 8,
+          "role": "number.integer"
+        },
+        {
+          "column": 2,
+          "length": 4,
+          "line": 2,
+          "modifiers": [],
+          "offset": 9,
+          "role": "keyword"
+        },
+        {
+          "column": 6,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 13,
+          "role": "whitespace"
+        },
+        {
+          "column": 7,
+          "length": 3,
+          "line": 2,
+          "modifiers": [],
+          "offset": 14,
+          "role": "entity.name.label"
+        },
+        {
+          "column": 10,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 17,
+          "role": "whitespace"
+        },
+        {
+          "column": 1,
+          "length": 5,
+          "line": 3,
+          "modifiers": [],
+          "offset": 18,
+          "role": "entity.name.variable"
+        },
+        {
+          "column": 6,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 23,
+          "role": "whitespace"
+        },
+        {
+          "column": 7,
+          "length": 3,
+          "line": 3,
+          "modifiers": [],
+          "offset": 24,
+          "role": "entity.name.variable"
+        },
+        {
+          "column": 10,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 27,
+          "role": "whitespace"
+        },
+        {
+          "column": 1,
+          "length": 4,
+          "line": 4,
+          "modifiers": [],
+          "offset": 28,
+          "role": "entity.name.variable"
+        },
+        {
+          "column": 5,
+          "length": 1,
+          "line": 4,
+          "modifiers": [],
+          "offset": 32,
+          "role": "whitespace"
+        },
+        {
+          "column": 1,
+          "length": 4,
+          "line": 5,
+          "modifiers": [],
+          "offset": 33,
+          "role": "entity.name.variable"
+        },
+        {
+          "column": 5,
+          "length": 3,
+          "line": 5,
+          "modifiers": [],
+          "offset": 37,
+          "role": "whitespace"
+        }
+      ]
+    },
+    {
+      "name": "labels_whitespace",
+      "input": "  :Label\n\n  :lbl2\n:lbl rest\n",
+      "tags": [
+        "edge"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "whitespace"
+        },
+        {
+          "column": 3,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 2,
+          "role": "entity.name.label"
+        },
+        {
+          "column": 9,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 8,
+          "role": "whitespace"
+        },
+        {
+          "column": 3,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 12,
+          "role": "text"
+        },
+        {
+          "column": 4,
+          "length": 4,
+          "line": 3,
+          "modifiers": [],
+          "offset": 13,
+          "role": "entity.name.variable"
+        },
+        {
+          "column": 8,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 17,
+          "role": "whitespace"
+        },
+        {
+          "column": 1,
+          "length": 4,
+          "line": 4,
+          "modifiers": [],
+          "offset": 18,
+          "role": "entity.name.label"
+        },
+        {
+          "column": 5,
+          "length": 1,
+          "line": 4,
+          "modifiers": [],
+          "offset": 22,
+          "role": "whitespace"
+        },
+        {
+          "column": 6,
+          "length": 4,
+          "line": 4,
+          "modifiers": [],
+          "offset": 23,
+          "role": "entity.name.variable"
+        },
+        {
+          "column": 10,
+          "length": 1,
+          "line": 4,
+          "modifiers": [],
+          "offset": 27,
+          "role": "whitespace"
+        }
+      ]
+    },
+    {
+      "name": "numbers_strings_chars",
+      "input": "-42 1-2 -- $1F #$1a #12 'abc' \"def\"\n",
+      "tags": [
+        "valid"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "operator"
+        },
+        {
+          "column": 2,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 1,
+          "role": "number.integer"
+        },
+        {
+          "column": 4,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 3,
+          "role": "whitespace"
+        },
+        {
+          "column": 5,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 4,
+          "role": "number.integer"
+        },
+        {
+          "column": 6,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 5,
+          "role": "operator"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 6,
+          "role": "number.integer"
+        },
+        {
+          "column": 8,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 7,
+          "role": "whitespace"
+        },
+        {
+          "column": 9,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 8,
+          "role": "operator"
+        },
+        {
+          "column": 11,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 10,
+          "role": "whitespace"
+        },
+        {
+          "column": 12,
+          "length": 3,
+          "line": 1,
+          "modifiers": [],
+          "offset": 11,
+          "role": "number.hex"
+        },
+        {
+          "column": 15,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 14,
+          "role": "whitespace"
+        },
+        {
+          "column": 16,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 15,
+          "role": "string.char"
+        },
+        {
+          "column": 20,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 19,
+          "role": "whitespace"
+        },
+        {
+          "column": 21,
+          "length": 3,
+          "line": 1,
+          "modifiers": [],
+          "offset": 20,
+          "role": "string.char"
+        },
+        {
+          "column": 24,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 23,
+          "role": "whitespace"
+        },
+        {
+          "column": 25,
+          "length": 5,
+          "line": 1,
+          "modifiers": [],
+          "offset": 24,
+          "role": "string.quoted.single"
+        },
+        {
+          "column": 30,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 29,
+          "role": "whitespace"
+        },
+        {
+          "column": 31,
+          "length": 5,
+          "line": 1,
+          "modifiers": [],
+          "offset": 30,
+          "role": "string.quoted.double"
+        },
+        {
+          "column": 36,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 35,
+          "role": "whitespace"
+        }
+      ]
+    },
+    {
+      "name": "operators_and_text",
+      "input": "\\ a + - * / ! % & | ^ ~ < > = ( ) ` ] }\n",
+      "tags": [
+        "valid"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "text"
+        },
+        {
+          "column": 2,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 1,
+          "role": "whitespace"
+        },
+        {
+          "column": 3,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 2,
+          "role": "entity.name.variable"
+        },
+        {
+          "column": 4,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 3,
+          "role": "whitespace"
+        },
+        {
+          "column": 5,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 4,
+          "role": "operator"
+        },
+        {
+          "column": 6,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 5,
+          "role": "whitespace"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 6,
+          "role": "operator"
+        },
+        {
+          "column": 8,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 7,
+          "role": "whitespace"
+        },
+        {
+          "column": 9,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 8,
+          "role": "operator"
+        },
+        {
+          "column": 10,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 9,
+          "role": "whitespace"
+        },
+        {
+          "column": 11,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 10,
+          "role": "operator"
+        },
+        {
+          "column": 12,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 11,
+          "role": "whitespace"
+        },
+        {
+          "column": 13,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 12,
+          "role": "operator"
+        },
+        {
+          "column": 14,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 13,
+          "role": "whitespace"
+        },
+        {
+          "column": 15,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 14,
+          "role": "operator"
+        },
+        {
+          "column": 16,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 15,
+          "role": "whitespace"
+        },
+        {
+          "column": 17,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 16,
+          "role": "operator"
+        },
+        {
+          "column": 18,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 17,
+          "role": "whitespace"
+        },
+        {
+          "column": 19,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 18,
+          "role": "operator"
+        },
+        {
+          "column": 20,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 19,
+          "role": "whitespace"
+        },
+        {
+          "column": 21,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 20,
+          "role": "operator"
+        },
+        {
+          "column": 22,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 21,
+          "role": "whitespace"
+        },
+        {
+          "column": 23,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 22,
+          "role": "operator"
+        },
+        {
+          "column": 24,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 23,
+          "role": "whitespace"
+        },
+        {
+          "column": 25,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 24,
+          "role": "operator"
+        },
+        {
+          "column": 26,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 25,
+          "role": "whitespace"
+        },
+        {
+          "column": 27,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 26,
+          "role": "operator"
+        },
+        {
+          "column": 28,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 27,
+          "role": "whitespace"
+        },
+        {
+          "column": 29,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 28,
+          "role": "operator"
+        },
+        {
+          "column": 30,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 29,
+          "role": "whitespace"
+        },
+        {
+          "column": 31,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 30,
+          "role": "string.symbol"
+        },
+        {
+          "column": 32,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 31,
+          "role": "whitespace"
+        },
+        {
+          "column": 33,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 32,
+          "role": "string.symbol"
+        },
+        {
+          "column": 34,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 33,
+          "role": "whitespace"
+        },
+        {
+          "column": 35,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 34,
+          "role": "text"
+        },
+        {
+          "column": 36,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 35,
+          "role": "whitespace"
+        },
+        {
+          "column": 37,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 36,
+          "role": "text"
+        },
+        {
+          "column": 38,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 37,
+          "role": "whitespace"
+        },
+        {
+          "column": 39,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 38,
+          "role": "text"
+        },
+        {
+          "column": 40,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 39,
+          "role": "whitespace"
+        }
+      ]
+    },
+    {
+      "name": "unterminated_quotes",
+      "input": "'abc\nxyz\n\"def\nuvw\n",
+      "tags": [
+        "recovery"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 17,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "invalid"
+        },
+        {
+          "column": 4,
+          "length": 1,
+          "line": 4,
+          "modifiers": [],
+          "offset": 17,
+          "role": "whitespace"
+        }
+      ]
+    },
+    {
+      "name": "multiline_error_greedy",
+      "input": "'abc\nxyz\n",
+      "tags": [
+        "recovery"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 8,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "invalid"
+        },
+        {
+          "column": 4,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 8,
+          "role": "whitespace"
+        }
+      ]
+    },
+    {
+      "name": "unterminated_quote_eof",
+      "input": "'unterminated",
+      "tags": [
+        "edge"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "text"
+        },
+        {
+          "column": 2,
+          "length": 12,
+          "line": 1,
+          "modifiers": [],
+          "offset": 1,
+          "role": "entity.name.variable"
+        }
+      ]
+    },
+    {
+      "name": "block_comment_recovery",
+      "input": "/* a */ b /* unterminated\nc\n",
+      "tags": [
+        "recovery"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 7,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "comment.block"
+        },
+        {
+          "column": 8,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 7,
+          "role": "whitespace"
+        },
+        {
+          "column": 9,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 8,
+          "role": "entity.name.variable"
+        },
+        {
+          "column": 10,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 9,
+          "role": "whitespace"
+        },
+        {
+          "column": 11,
+          "length": 18,
+          "line": 1,
+          "modifiers": [],
+          "offset": 10,
+          "role": "comment.block"
+        }
+      ]
+    },
+    {
+      "name": "empty",
+      "input": "",
+      "tags": [
+        "edge"
+      ],
+      "tokens": []
+    },
+    {
+      "name": "unicode",
+      "input": "; こんにちは\nmessagebox 'é😀'\n",
+      "tags": [
+        "utf8"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 17,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "comment.line"
+        },
+        {
+          "column": 8,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 17,
+          "role": "whitespace"
+        },
+        {
+          "column": 1,
+          "length": 10,
+          "line": 2,
+          "modifiers": [],
+          "offset": 18,
+          "role": "keyword"
+        },
+        {
+          "column": 11,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 28,
+          "role": "whitespace"
+        },
+        {
+          "column": 12,
+          "length": 8,
+          "line": 2,
+          "modifiers": [],
+          "offset": 29,
+          "role": "string.quoted.single"
+        },
+        {
+          "column": 16,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 37,
+          "role": "whitespace"
+        }
+      ]
+    },
+    {
+      "name": "crlf",
+      "input": ":label\r\nmessagebox 'hi' 1\r\n; comment\r\n",
+      "tags": [
+        "crlf"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "entity.name.label"
+        },
+        {
+          "column": 7,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 6,
+          "role": "whitespace"
+        },
+        {
+          "column": 1,
+          "length": 10,
+          "line": 2,
+          "modifiers": [],
+          "offset": 8,
+          "role": "keyword"
+        },
+        {
+          "column": 11,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 18,
+          "role": "whitespace"
+        },
+        {
+          "column": 12,
+          "length": 4,
+          "line": 2,
+          "modifiers": [],
+          "offset": 19,
+          "role": "string.quoted.single"
+        },
+        {
+          "column": 16,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 23,
+          "role": "whitespace"
+        },
+        {
+          "column": 17,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 24,
+          "role": "number.integer"
+        },
+        {
+          "column": 18,
+          "length": 2,
+          "line": 2,
+          "modifiers": [],
+          "offset": 25,
+          "role": "whitespace"
+        },
+        {
+          "column": 1,
+          "length": 9,
+          "line": 3,
+          "modifiers": [],
+          "offset": 27,
+          "role": "comment.line"
+        },
+        {
+          "column": 10,
+          "length": 2,
+          "line": 3,
+          "modifiers": [],
+          "offset": 36,
+          "role": "whitespace"
+        }
+      ]
+    }
+  ]
+}

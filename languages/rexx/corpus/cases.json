@@ -1,0 +1,82 @@
+[
+  {
+    "name": "valid_comment_say",
+    "tags": ["valid"],
+    "input": "/* comment */ say 'hi'\n"
+  },
+  {
+    "name": "valid_procedure",
+    "tags": ["valid"],
+    "input": "foo: procedure\n  x = 1\nreturn x\n"
+  },
+  {
+    "name": "valid_procedure_ws",
+    "tags": ["valid"],
+    "input": "main \n : \n procedure\n"
+  },
+  {
+    "name": "valid_label",
+    "tags": ["valid"],
+    "input": "loop_1: x = 1\n"
+  },
+  {
+    "name": "valid_functions",
+    "tags": ["valid"],
+    "input": "y = abs(1) + length(s)\n"
+  },
+  {
+    "name": "valid_keywords",
+    "tags": ["valid"],
+    "input": "if x then do\n  say 'ok'\nend\n"
+  },
+  {
+    "name": "valid_numbers",
+    "tags": ["valid"],
+    "input": "x = 1e+2 + 12.5 + 3\n"
+  },
+  {
+    "name": "valid_strings",
+    "tags": ["valid"],
+    "input": "say 'it''s' \"q\"\n"
+  },
+  {
+    "name": "valid_operators",
+    "tags": ["valid"],
+    "input": "a = b ** 2 // 3 << 1 \\= 4 ¬= 5\n"
+  },
+  {
+    "name": "edge_unterminated_comment",
+    "tags": ["edge"],
+    "input": "/* open\nstill"
+  },
+  {
+    "name": "edge_unterminated_string",
+    "tags": ["edge"],
+    "input": "'abc\nnext\n"
+  },
+  {
+    "name": "edge_string_doubled",
+    "tags": ["edge"],
+    "input": "\"a\"\"b\" ''x''\n"
+  },
+  {
+    "name": "edge_empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "recovery_colon_error",
+    "tags": ["recovery"],
+    "input": "foo(): procedure\n@\n"
+  },
+  {
+    "name": "utf8",
+    "tags": ["utf8"],
+    "input": "café = 'naïve'\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "/* c */ say 'x'\r\nfoo: procedure\r\n"
+  }
+]

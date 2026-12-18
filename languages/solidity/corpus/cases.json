@@ -1,0 +1,62 @@
+[
+  {
+    "name": "contract_basic",
+    "tags": ["valid"],
+    "input": "pragma solidity ^0.8.0;\ncontract A { function f(uint x) public returns (bool) { return true; } }\n"
+  },
+  {
+    "name": "storage_and_members",
+    "tags": ["valid", "edge"],
+    "input": "uint public x; msg.sender; block.number; keccak256(\"hi\"); 0x1F 123 'a' \"b\"\n"
+  },
+  {
+    "name": "comments",
+    "tags": ["valid"],
+    "input": "// line comment\n/* block comment */\n// tail\n"
+  },
+  {
+    "name": "enum_event_struct",
+    "tags": ["valid", "edge"],
+    "input": "enum E { A } event Ev(uint x); struct S { uint a; } function f(uint256 a) external public {}\n"
+  },
+  {
+    "name": "strings_escapes",
+    "tags": ["valid", "edge"],
+    "input": "'a\\'b' \"a\\\"b\" 'a\\\\' \"x\"\n"
+  },
+  {
+    "name": "pragma_errors",
+    "tags": ["recovery"],
+    "input": "pragma solidity ^0.8.0\ncontract A {}\n"
+  },
+  {
+    "name": "recovery_chars",
+    "tags": ["recovery"],
+    "input": "0x 12abc @ # $ ` ~ \"unterminated\n'also\n"
+  },
+  {
+    "name": "unclosed_comment",
+    "tags": ["edge"],
+    "input": "/* unclosed comment\nstill inside\n"
+  },
+  {
+    "name": "comment_continuation",
+    "tags": ["edge"],
+    "input": "// a\\\nb\nc\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "// café\ncontract A { string s = \"こんにちは\"; }\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "pragma solidity ^0.8.0;\r\ncontract A {}\r\n"
+  }
+]

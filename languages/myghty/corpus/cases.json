@@ -1,0 +1,74 @@
+[
+  {
+    "name": "basic",
+    "tags": [
+      "valid"
+    ],
+    "input": "plain text\n<% x = 1 %>\n<%! import os %>\n"
+  },
+  {
+    "name": "def_block",
+    "tags": [
+      "valid"
+    ],
+    "input": "<%def hello>hi there</%>\n<%def  x>body</%  >\n"
+  },
+  {
+    "name": "call_tags",
+    "tags": [
+      "valid"
+    ],
+    "input": "<&func&>\n<&func,args&>\n<&|f,g&>\n</&>\n"
+  },
+  {
+    "name": "comments_and_lines",
+    "tags": [
+      "valid"
+    ],
+    "input": "# comment\n% x = 1\nhello\n% if x:\n  world\n"
+  },
+  {
+    "name": "python3_language_features",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "<%! class Foo(Exception): pass %>\n<%! def __init__(self): pass %>\n<%! @decorator %>\n<%! from os.path import join %>\n<%! import sys %>\n<%! __name__ = 1 %>\n<%! 0b101 + 0x1f + 0o17 + 1.5 %>\n<%! a in b and c is not d %>\n<%! r\"raw\" + 'single' + \"a\\nb\" + \"%s\" % x %>\n<%! \"\"\"doc\"\"\" %>\n<%!#!/usr/bin/env python3%>\n<%! # comment\n%>\n<%! ? %>\n<%! True %>\n<%! len(x) %>\n% # python line comment\n"
+  },
+  {
+    "name": "suffix_tag",
+    "tags": [
+      "edge",
+      "recovery"
+    ],
+    "input": "<%ab>body</%b>\n<%foo>body</%>\n"
+  },
+  {
+    "name": "escape_newline",
+    "tags": [
+      "edge"
+    ],
+    "input": "a\\\nb\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "plain\r\n<% x = 1 %>\r\n# c\r\n"
+  },
+  {
+    "name": "utf8",
+    "tags": [
+      "utf8"
+    ],
+    "input": "héllo\n<% x = \"café\" %>\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  }
+]

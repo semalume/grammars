@@ -1,0 +1,212 @@
+[
+  {
+    "name": "basic_program",
+    "tags": [
+      "valid"
+    ],
+    "input": "main {\n  int x = 1\n  print x, 2\n  if x == 1 { print \"ok\" }\n}\n"
+  },
+  {
+    "name": "function_header_and_call",
+    "tags": [
+      "valid"
+    ],
+    "input": "function\n/--> int add(int a, int b) {\n  return a + b\n}\n"
+  },
+  {
+    "name": "function_header_brackets",
+    "tags": [
+      "valid"
+    ],
+    "input": "function\n/--> char[] dup(char[] s) {\n  return s\n}\n"
+  },
+  {
+    "name": "literals_and_operators",
+    "tags": [
+      "valid"
+    ],
+    "input": "x = true != false and not length or 3 % 4 * 5 / 6 - 7 < 8 > 9"
+  },
+  {
+    "name": "strings_and_chars",
+    "tags": [
+      "valid"
+    ],
+    "input": "print \"a\\nb\\t\\\"c\\u0041\\x41\\123\", 'q', '\\n', '\\''\n"
+  },
+  {
+    "name": "char_escapes",
+    "tags": [
+      "valid"
+    ],
+    "input": "print 'a', '\\a', '\\b', '\\f', '\\n', '\\r', '\\t', '\\v', '\\\\', '\\/', '\\\"', '\\101', '\\u00e9', '\\x4a'\n"
+  },
+  {
+    "name": "arrays_calls_index",
+    "tags": [
+      "valid"
+    ],
+    "input": "x = f(1, 2, g(x[0]))\ny = {1, 2, {3, 4}}\nz = x[1][2]\n"
+  },
+  {
+    "name": "input_statements",
+    "tags": [
+      "valid"
+    ],
+    "input": "input int n\ninput char[] buf\nrequire a = 1\n"
+  },
+  {
+    "name": "parenthesized_expression",
+    "tags": [
+      "valid"
+    ],
+    "input": "x = (1 + (2 * 3)) - (4)\n"
+  },
+  {
+    "name": "line_start_pipes",
+    "tags": [
+      "valid"
+    ],
+    "input": "| a\n| | b\n||\n"
+  },
+  {
+    "name": "block_punctuation",
+    "tags": [
+      "valid"
+    ],
+    "input": "/-->\n\\-->\n/--<\n\\--<\n^\n"
+  },
+  {
+    "name": "block_punctuation_eol_only",
+    "tags": [
+      "edge"
+    ],
+    "input": "a /--> b\n/--> x\n/--< x\n"
+  },
+  {
+    "name": "function_break_on_word",
+    "tags": [
+      "edge"
+    ],
+    "input": "functionx\n/--> int y\n"
+  },
+  {
+    "name": "print_expression",
+    "tags": [
+      "edge"
+    ],
+    "input": "print x + 1, f(2), \"s\"\n"
+  },
+  {
+    "name": "fparams_newline_reset",
+    "tags": [
+      "recovery"
+    ],
+    "input": "function\n/--> int f(int a\nrequire x = 1\n"
+  },
+  {
+    "name": "fparams_error_chars",
+    "tags": [
+      "recovery"
+    ],
+    "input": "function\n/--> int f( )\n"
+  },
+  {
+    "name": "unterminated_string",
+    "tags": [
+      "recovery"
+    ],
+    "input": "print \"abc\n"
+  },
+  {
+    "name": "unterminated_char",
+    "tags": [
+      "recovery"
+    ],
+    "input": "print 'a\n"
+  },
+  {
+    "name": "string_stray_backslash",
+    "tags": [
+      "recovery"
+    ],
+    "input": "print \"a\\qb\"\n"
+  },
+  {
+    "name": "char_stray_backslash",
+    "tags": [
+      "recovery"
+    ],
+    "input": "print '\\q' 'x'\n"
+  },
+  {
+    "name": "unmatched_chars",
+    "tags": [
+      "recovery"
+    ],
+    "input": "~ $ @ = (1 = 2)\n"
+  },
+  {
+    "name": "unbalanced_closers",
+    "tags": [
+      "recovery"
+    ],
+    "input": "x = (1 }\ny = {2 ) }\nz = x[1)\n"
+  },
+  {
+    "name": "closing_paren_top_level",
+    "tags": [
+      "edge"
+    ],
+    "input": "))\n"
+  },
+  {
+    "name": "array_close_by_paren",
+    "tags": [
+      "edge"
+    ],
+    "input": "x = {1, 2) 3\n"
+  },
+  {
+    "name": "index_close_by_paren",
+    "tags": [
+      "edge"
+    ],
+    "input": "x = y[1,2) 3\n"
+  },
+  {
+    "name": "decl_edge_cases",
+    "tags": [
+      "edge"
+    ],
+    "input": "int\nint[]\nintx = 1\nint [] y\nbool z\nchar[] w\n"
+  },
+  {
+    "name": "print_default_pop",
+    "tags": [
+      "edge"
+    ],
+    "input": "print 1 @ 2\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode_content",
+    "tags": [
+      "utf8"
+    ],
+    "input": "print \"héllo wörld\"\nx = 1 é\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "main {\r\n  int x = 1\r\n  print x\r\n}\r\n"
+  }
+]

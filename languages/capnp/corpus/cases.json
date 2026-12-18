@@ -1,0 +1,114 @@
+[
+  {
+    "name": "valid_schema",
+    "tags": [
+      "valid"
+    ],
+    "input": "# a schema\n@0x123abc;\nstruct Foo {\n  x @0 :Int32 = 5;\n  y :List(Text);\n  z :List(List(Data)) = (1 + 2);\n}\n"
+  },
+  {
+    "name": "valid_annotation",
+    "tags": [
+      "valid"
+    ],
+    "input": "$foo(bar = 1, baz) :UInt32\n"
+  },
+  {
+    "name": "valid_const_import",
+    "tags": [
+      "valid"
+    ],
+    "input": "using Cxx = import \"/capnp/c++.capnp\";\nconst answer :UInt32 = 42;\nannotation myAnn @0xabc (field) :Text;\ninterface I extends Base {\n  enum E { a @0; b @1; }\n  union U { x :Int8; y :Int8; }\n}\n"
+  },
+  {
+    "name": "keyword_boundaries",
+    "tags": [
+      "edge"
+    ],
+    "input": "struct in interface fixed inx structX of on as with from enum union\n"
+  },
+  {
+    "name": "names_and_dots",
+    "tags": [
+      "edge"
+    ],
+    "input": "0x123 foo.bar . .foo _a foo__bar.baz.1\n"
+  },
+  {
+    "name": "comment_at_eof",
+    "tags": [
+      "edge"
+    ],
+    "input": "# trailing comment without newline"
+  },
+  {
+    "name": "type_nested",
+    "tags": [
+      "edge"
+    ],
+    "input": ":List(Text) Foo\n:Map(Text, List(Data)) = x\n:Union(a[b](c))\n"
+  },
+  {
+    "name": "type_break",
+    "tags": [
+      "recovery"
+    ],
+    "input": ":List(Text = 5;\n:Foo]\n:T(;)\n"
+  },
+  {
+    "name": "expr_parens",
+    "tags": [
+      "edge"
+    ],
+    "input": "= (1 + 2) [a, b] = ;\n= (a [b] ; c) ;\n"
+  },
+  {
+    "name": "expr_unbalanced",
+    "tags": [
+      "recovery"
+    ],
+    "input": "= (abc\n= foo) tail\n= [x(y]\n"
+  },
+  {
+    "name": "annotation_nested",
+    "tags": [
+      "edge"
+    ],
+    "input": "$foo(a = (b(c)) d) tail\n$bar[x = 1] $baz\n"
+  },
+  {
+    "name": "annotation_break",
+    "tags": [
+      "recovery"
+    ],
+    "input": "$foo(a=1):UInt32 = 3\n"
+  },
+  {
+    "name": "decorator_forms",
+    "tags": [
+      "edge"
+    ],
+    "input": "@ @0 @abcXYZ9 @_under\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "utf8_content",
+    "tags": [
+      "utf8"
+    ],
+    "input": "struct Tété {\n  名前 @0 :Text = \"café 日本語\";\n}\n"
+  },
+  {
+    "name": "crlf_lines",
+    "tags": [
+      "crlf"
+    ],
+    "input": "# c\r\nstruct Foo {\r\n  x @0 :Int32 = 5;\r\n}\r\n"
+  }
+]

@@ -1,0 +1,117 @@
+[
+  {
+    "name": "method_signatures",
+    "tags": ["valid"],
+    "input": "public static int foo() {\n}\n  int   bar (int x) {}\ndef <T> T qux(T x) {}\n"
+  },
+  {
+    "name": "method_signature_relex_tokens",
+    "tags": ["valid"],
+    "input": "int a.b[3] foo()\nclass Foo bar()\nint package p q()\nimport java.util.* baz()\n"
+  },
+  {
+    "name": "method_signature_relex_error",
+    "tags": ["edge"],
+    "input": "int a.é foo()\n"
+  },
+  {
+    "name": "class_declaration",
+    "tags": ["valid"],
+    "input": "class Foo {\n}\ninterface Bar { }\n"
+  },
+  {
+    "name": "class_state_errors",
+    "tags": ["recovery"],
+    "input": "class 123foo\nclass $x\nclass 1\nfoo\n"
+  },
+  {
+    "name": "import_declaration",
+    "tags": ["valid"],
+    "input": "import java.util.*;\nimport a.b\n"
+  },
+  {
+    "name": "import_state_errors",
+    "tags": ["recovery"],
+    "input": "import @\nfoo\nimport *;\n"
+  },
+  {
+    "name": "package_declaration",
+    "tags": ["valid"],
+    "input": "package foo.bar\n"
+  },
+  {
+    "name": "keywords_and_declarations",
+    "tags": ["valid"],
+    "input": "if (x) { return 1; } while (true) { break; }\nIF ELSE ELSEIF ENDIF FOR ENDFOR SEPARATOR BEFORE AFTER\n"
+  },
+  {
+    "name": "declaration_and_types",
+    "tags": ["valid"],
+    "input": "def abstract const enum extends final implements native private protected public static strictfp super synchronized throws transient volatile val var\nboolean byte char double float int long short void\n"
+  },
+  {
+    "name": "constants_and_names",
+    "tags": ["valid"],
+    "input": "val a = true; val b = false; val c = null;\n"
+  },
+  {
+    "name": "strings",
+    "tags": ["valid"],
+    "input": "String s = \"a\\\"b\"; char c = 'x';\n"
+  },
+  {
+    "name": "templates",
+    "tags": ["valid"],
+    "input": "val s = '''hello'''\nval t = »hi«\n"
+  },
+  {
+    "name": "template_unterminated",
+    "tags": ["recovery"],
+    "input": "val t = »hello"
+  },
+  {
+    "name": "comments",
+    "tags": ["valid"],
+    "input": "// comment line\n/* block */\n"
+  },
+  {
+    "name": "strings_numbers_operators",
+    "tags": ["valid"],
+    "input": "1.5 0x1F 42L 1e3 1.0e-5 42 x = a + b * c / d % e;\n"
+  },
+  {
+    "name": "labels_decorators",
+    "tags": ["valid"],
+    "input": "@Override\nlabel: while (x) { break label; }\n"
+  },
+  {
+    "name": "error_chars",
+    "tags": ["recovery"],
+    "input": "x = `y`;\n"
+  },
+  {
+    "name": "no_trailing_newline_comment",
+    "tags": ["recovery"],
+    "input": "// comment without newline"
+  },
+  {
+    "name": "unterminated_string",
+    "tags": ["recovery"],
+    "input": "\"unterminated\n"
+  },
+  {
+    "name": "multiline_method_signature",
+    "tags": ["edge"],
+    "input": "line1\n  int foo(\n"
+  },
+  {
+    "name": "unicode_edge",
+    "tags": ["utf8"],
+    "input": "val é = 1;\nclass Café {\n}\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "class Foo\r\nint bar() {}\r\n"
+  }
+]

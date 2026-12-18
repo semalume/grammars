@@ -1,0 +1,87 @@
+[
+  {
+    "name": "title_version",
+    "tags": ["valid"],
+    "input": " foo:1.2.3-alpha.1+build.2:\n"
+  },
+  {
+    "name": "numbers",
+    "tags": ["valid"],
+    "input": " =0b101 0o17 0x1F 12 .5e3\n"
+  },
+  {
+    "name": "regex_literal",
+    "tags": ["valid"],
+    "input": " = /ab+c/gi\n"
+  },
+  {
+    "name": "strings",
+    "tags": ["valid"],
+    "input": "  'a\\nb' \"c\\td\"\n"
+  },
+  {
+    "name": "comments",
+    "tags": ["valid"],
+    "input": " /* block */ // line comment\n"
+  },
+  {
+    "name": "keyword_declaration",
+    "tags": ["valid"],
+    "input": "  foo \"x\"\n"
+  },
+  {
+    "name": "opt_word",
+    "tags": ["valid"],
+    "input": " : opt\n"
+  },
+  {
+    "name": "punctuation_operators",
+    "tags": ["valid"],
+    "input": " => ... { } ( ) [ ] ; , === !== >>>= ??= \\\n"
+  },
+  {
+    "name": "plain_text",
+    "tags": ["valid"],
+    "input": "abc\n"
+  },
+  {
+    "name": "title_plain",
+    "tags": ["valid"],
+    "input": " foo:\n bar:{\n"
+  },
+  {
+    "name": "version_variants",
+    "tags": ["edge"],
+    "input": " 1.2.3: opt\n foo:1.2.3-+b:{\n foo:1.2.3-.+b:\n"
+  },
+  {
+    "name": "regex_class",
+    "tags": ["edge"],
+    "input": " =/[a\\]b]/g1\n"
+  },
+  {
+    "name": "bad_regex_recovery",
+    "tags": ["recovery"],
+    "input": " =/a/1 rest\n =/unclosed\n"
+  },
+  {
+    "name": "unterminated_string",
+    "tags": ["recovery"],
+    "input": " ='abc\n =\"abc\\\nnext'\n"
+  },
+  {
+    "name": "unicode_title",
+    "tags": ["utf8"],
+    "input": " =é:١.٢.٣:{\n = x\n"
+  },
+  {
+    "name": "unicode_keyword_lookbehind",
+    "tags": ["utf8"],
+    "input": "x  foo \"y\"\n"
+  },
+  {
+    "name": "crlf_title",
+    "tags": ["crlf"],
+    "input": " foo:1:\r\n = 1\r\n"
+  }
+]

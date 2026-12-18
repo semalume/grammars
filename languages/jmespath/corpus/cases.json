@@ -1,0 +1,57 @@
+[
+  {
+    "name": "query_basic",
+    "tags": ["valid"],
+    "input": "a.b[?c==`1.5e+2`] && @\n"
+  },
+  {
+    "name": "functions_amp",
+    "tags": ["valid"],
+    "input": "foo(bar) &baz &(x) length(@)\n"
+  },
+  {
+    "name": "strings_dq",
+    "tags": ["valid", "edge"],
+    "input": "'a\\nb' \"foo\" &\"x\\\"y\" \"\"\n"
+  },
+  {
+    "name": "literals",
+    "tags": ["valid", "edge"],
+    "input": "`true` `false` `null` `1.5e+2` `-12` `12.` `\"str\" [1]` `a \\` b`\n"
+  },
+  {
+    "name": "literal_edge",
+    "tags": ["edge"],
+    "input": "`falsex` `1.2e3` `1.5.2` `-` `x\n`\n"
+  },
+  {
+    "name": "identifiers",
+    "tags": ["valid"],
+    "input": "a-b a_b &a-b &\"q\" foo_bar(1) &f(x)\n"
+  },
+  {
+    "name": "operators_punct",
+    "tags": ["valid"],
+    "input": "== != <= >= < > && || ! [ ? ] . * [ ] , : ( ) { } | @\n"
+  },
+  {
+    "name": "errors_equals_unterminated",
+    "tags": ["recovery"],
+    "input": "'unterminated\n=\n?\n`unclosed\n"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "'héllo 😀' \"café\" foo(\"日本語\")\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "a.b == `true`\r\nc && @\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  }
+]

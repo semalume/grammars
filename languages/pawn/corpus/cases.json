@@ -1,0 +1,149 @@
+[
+  {
+    "name": "basic_decl",
+    "tags": [
+      "valid"
+    ],
+    "input": "new x = 5;\n"
+  },
+  {
+    "name": "preprocessor_macros",
+    "tags": [
+      "valid"
+    ],
+    "input": "#define MAX 10\n#define ADD(a, b) ((a) + (b))\nnew a = MAX;\n"
+  },
+  {
+    "name": "macro_continuation_and_comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "#define X 1 \\\n + 2\n#define Y /* mid */ 3 // tail\nnew y = Y;\n"
+  },
+  {
+    "name": "preprocessor_leading_ws",
+    "tags": [
+      "valid"
+    ],
+    "input": "  /* a */\n  /* b */ #define Z 1\n/* c */ #include <a>\n"
+  },
+  {
+    "name": "if0_block",
+    "tags": [
+      "valid"
+    ],
+    "input": "#if 0\nnew x = 1;\n#endif\nnew y = 2;\n"
+  },
+  {
+    "name": "if0_nested",
+    "tags": [
+      "valid"
+    ],
+    "input": "#if 0\n#if 0\nx\n#endif\ny\n#endif\nz\n"
+  },
+  {
+    "name": "if0_leading_ws",
+    "tags": [
+      "valid"
+    ],
+    "input": "  #if 0\nskipped code\n  #endif\nnew z;\n"
+  },
+  {
+    "name": "string_escapes",
+    "tags": [
+      "valid"
+    ],
+    "input": "new s[] = \"hi\\n\\x41\\7\\\\\\\"\";\nnew t = \"a\\\\b\";\nL\"wide\";\n"
+  },
+  {
+    "name": "char_literals",
+    "tags": [
+      "valid"
+    ],
+    "input": "'a' '\\n' '\\x41' '\\7' '\\'' '\\\\' L'x' L'\\x41'\n"
+  },
+  {
+    "name": "numbers_all",
+    "tags": [
+      "valid"
+    ],
+    "input": "1 1.5 .5 1e3 1.5e-2 1f 1.5f 0x1F 077 123L 1e3L 077L 0xFFu 1.5e2 1.2.3\n"
+  },
+  {
+    "name": "operators_punct_keywords",
+    "tags": [
+      "valid"
+    ],
+    "input": "a == b; x = y ** z; a->b; a++b; [i] { } , .\nif (x) while (y) do z; switch (a) case 1: default: sizeof tagof state goto\nbool b = true; Float f = false;\n"
+  },
+  {
+    "name": "comment_single_and_multi",
+    "tags": [
+      "valid"
+    ],
+    "input": "// hello\nnew x;\n/* a\n b */ new y;\n// a \\\nb\n"
+  },
+  {
+    "name": "string_newline_fallback",
+    "tags": [
+      "edge"
+    ],
+    "input": "\"abc\ndef\"\n"
+  },
+  {
+    "name": "string_bad_escape",
+    "tags": [
+      "edge"
+    ],
+    "input": "\"a\\zb\"\n"
+  },
+  {
+    "name": "string_escaped_quote_backtrack",
+    "tags": [
+      "edge"
+    ],
+    "input": "\"a\\\""
+  },
+  {
+    "name": "ws1_lazy_comment_extension",
+    "tags": [
+      "edge"
+    ],
+    "input": "/* a */ x /* b */ #define X\n"
+  },
+  {
+    "name": "comment_single_eof",
+    "tags": [
+      "recovery"
+    ],
+    "input": "// hello"
+  },
+  {
+    "name": "invalid_char",
+    "tags": [
+      "recovery"
+    ],
+    "input": "x = @;\n"
+  },
+  {
+    "name": "if0_unterminated_line",
+    "tags": [
+      "recovery"
+    ],
+    "input": "#if 0\nabc"
+  },
+  {
+    "name": "utf8_ident_and_comment",
+    "tags": [
+      "utf8"
+    ],
+    "input": "new café = 1; // été\n"
+  },
+  {
+    "name": "crlf_lines",
+    "tags": [
+      "crlf"
+    ],
+    "input": "new x = 5;\r\n#define X 1\r\n"
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "name": "program",
+    "tags": ["valid"],
+    "input": "#include <sourcemod>\npublic Action OnEvent(int client)\n{\n    float x = 1.5;\n    bool ok = true;\n    return Plugin_Continue;\n}\n"
+  },
+  {
+    "name": "preprocessor_if0",
+    "tags": ["valid"],
+    "input": "#if 0\nignored line\n#if 1\nnested\n#endif\nstill ignored\n#endif\nint y = 2;\n"
+  },
+  {
+    "name": "macro_states",
+    "tags": ["valid"],
+    "input": "#define X 1\n#define Y /* c */ z\n#define W // line\n  /* c */ #define V 2\n"
+  },
+  {
+    "name": "strings_and_chars",
+    "tags": ["valid"],
+    "input": "L\"wide\\n\\t\\\"\\\\\\x41\\101\" \"plain\" L'x' 'a' '\\n' '\\x41' '\\101'\n"
+  },
+  {
+    "name": "numbers",
+    "tags": ["valid"],
+    "input": "1.5 1. 1e3 1e+3 1.5e-2L 1f .5 0x1F 017 0 08 12LL\n"
+  },
+  {
+    "name": "keywords_types_names",
+    "tags": ["valid"],
+    "input": "case const continue native default else enum for if new operator public return sizeof static decl struct switch\ncase2 ifx bool Float true false Action PrintToServer Other\n"
+  },
+  {
+    "name": "operators_punctuation",
+    "tags": ["valid"],
+    "input": "a = (b[0] + c) * d / e - f % g & h | i ^ j ~ k ! l ? m : n < o > p; q, r.\n"
+  },
+  {
+    "name": "comments_and_continuation",
+    "tags": ["valid"],
+    "input": "// line comment\n/* block comment */\nx = 1 \\\n    + 2;\n"
+  },
+  {
+    "name": "unterminated_comment",
+    "tags": ["recovery"],
+    "input": "/* unterminated\n"
+  },
+  {
+    "name": "unterminated_string",
+    "tags": ["recovery"],
+    "input": "\"abc\nnext line\n"
+  },
+  {
+    "name": "invalid_chars",
+    "tags": ["recovery"],
+    "input": "@ $ `\n"
+  },
+  {
+    "name": "if0_eof",
+    "tags": ["edge"],
+    "input": "#if 0\ntrailing without newline"
+  },
+  {
+    "name": "comment_without_newline",
+    "tags": ["edge"],
+    "input": "// no newline"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "utf8",
+    "tags": ["utf8"],
+    "input": "\"café\" Action é中\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "#define X\r\nint x = 1;\r\n"
+  }
+]

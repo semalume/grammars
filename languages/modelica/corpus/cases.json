@@ -1,0 +1,147 @@
+[
+  {
+    "name": "model_class_equation",
+    "tags": ["valid"],
+    "input": "class Foo\n  Real x;\nequation\n  x = 1;\nend Foo;\n"
+  },
+  {
+    "name": "within_package_prefix",
+    "tags": ["valid"],
+    "input": "within A.B;\nmodel M\n  parameter Real k = 1.5e-2;\nend M;\n"
+  },
+  {
+    "name": "comments_whitespace",
+    "tags": ["valid"],
+    "input": "// line comment\n/* block\ncomment */\nReal x = 2;\n"
+  },
+  {
+    "name": "numbers",
+    "tags": ["valid"],
+    "input": "1.5 1. 1.e2 1.2e 1.2e+3 12.34e-5 123\n"
+  },
+  {
+    "name": "operators_punct",
+    "tags": ["valid"],
+    "input": "( ) [ ] { } , ; + - * / ^ : = < > .5 .* <> <= >= := ==\n"
+  },
+  {
+    "name": "builtins_and_reserved",
+    "tags": ["valid"],
+    "input": "abs Integer interval Real parameter equation algorithm constant der discrete input output flow stream\n"
+  },
+  {
+    "name": "opwords_constants_within",
+    "tags": ["valid"],
+    "input": "and not or false true within\n"
+  },
+  {
+    "name": "class_keywords",
+    "tags": ["valid"],
+    "input": "block class connector end function model operator package record type\n"
+  },
+  {
+    "name": "class_state_edges",
+    "tags": ["valid"],
+    "input": "class if\nend;\nclass function Foo\nend;\nclass { }\n"
+  },
+  {
+    "name": "quoted_names",
+    "tags": ["valid"],
+    "input": "Real 'a b' = 'x\\'y';\n"
+  },
+  {
+    "name": "string_escapes",
+    "tags": ["valid"],
+    "input": "String s = \"hello\\nworld\\t\";\n"
+  },
+  {
+    "name": "string_error_backslash",
+    "tags": ["edge"],
+    "input": "String s = \"a\\<b\";\n"
+  },
+  {
+    "name": "html_basic",
+    "tags": ["valid"],
+    "input": "String s = \"<html>hi</html>\";\n"
+  },
+  {
+    "name": "html_nested_tags_attrs",
+    "tags": ["valid"],
+    "input": "\"<html>< b x = 'y' >t</ b ><br / ></html>\"\n"
+  },
+  {
+    "name": "html_whitespace_open_close",
+    "tags": ["valid"],
+    "input": "\"< html >a< / html >\"\n"
+  },
+  {
+    "name": "html_entity_comment_doctype_pi_cdata",
+    "tags": ["valid"],
+    "input": "\"<html>&amp;<!-- c --><!doctype x><?pi?><![CDATA[z]]></html>\"\n"
+  },
+  {
+    "name": "html_attr_unquoted_and_end_ws",
+    "tags": ["valid"],
+    "input": "\"<html><b y=z / ></html>\"\n"
+  },
+  {
+    "name": "html_attr_reset_error",
+    "tags": ["edge"],
+    "input": "\"<html><b x=>\n</html>\"\n"
+  },
+  {
+    "name": "html_tag_error",
+    "tags": ["edge"],
+    "input": "\"<html><b @></html>\"\n"
+  },
+  {
+    "name": "html_root_error",
+    "tags": ["edge"],
+    "input": "\"<html><&></html>\"\n"
+  },
+  {
+    "name": "html_empty_script_style",
+    "tags": ["valid"],
+    "input": "\"<html><script></script><style></style></html>\"\n"
+  },
+  {
+    "name": "html_script_ws_open",
+    "tags": ["valid"],
+    "input": "\"<html>< script ></script></html>\"\n"
+  },
+  {
+    "name": "html_empty_style_spacing",
+    "tags": ["valid"],
+    "input": "\"<html><style ></style></html>\"\n"
+  },
+  {
+    "name": "unterminated_block_comment",
+    "tags": ["recovery"],
+    "input": "/* unterminated\n"
+  },
+  {
+    "name": "unterminated_string",
+    "tags": ["recovery"],
+    "input": "String s = \"unterminated\n"
+  },
+  {
+    "name": "html_unterminated",
+    "tags": ["recovery"],
+    "input": "\"<html>no close\"\n"
+  },
+  {
+    "name": "unknown_char_error",
+    "tags": ["edge"],
+    "input": "x = $\n"
+  },
+  {
+    "name": "unicode_edge",
+    "tags": ["utf8"],
+    "input": "class Café\n  // naïve\n  Real α = 1;\nend Café;\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "class A\r\n  Real x;\r\nend A;\r\n"
+  }
+]

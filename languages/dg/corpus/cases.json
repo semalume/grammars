@@ -1,0 +1,67 @@
+[
+  {
+    "name": "basic",
+    "tags": ["valid"],
+    "input": "x = 1 + 2.5\nf(x) # comment\n"
+  },
+  {
+    "name": "numbers",
+    "tags": ["valid"],
+    "input": "0b101 0o17 0xFF 1.5e+3 2j -3e5 0B1 0O7 0XaF\n"
+  },
+  {
+    "name": "strings_escapes",
+    "tags": ["valid"],
+    "input": "s = \"a\\nb\" + 'c\\'d' + r\"raw\" + b\"by\" + rb'x' + '''multi\nline'''\n"
+  },
+  {
+    "name": "string_interp",
+    "tags": ["valid"],
+    "input": "fmt = \"%s %05.2f %(name)d %%\"\n"
+  },
+  {
+    "name": "names_types_exc",
+    "tags": ["valid"],
+    "input": "class FooError: pass\nx = ABC + Abc + foo' + dict'\n"
+  },
+  {
+    "name": "builtin_pseudo",
+    "tags": ["valid"],
+    "input": "abs(1); self; NotImplemented; dict'; bin; foldl1?; TypeError\n"
+  },
+  {
+    "name": "keywords_ops",
+    "tags": ["valid"],
+    "input": "if x: for y in z: where and or not\n"
+  },
+  {
+    "name": "attr_ops",
+    "tags": ["valid"],
+    "input": "a.b.c **= 3; 2..5 -> x\n"
+  },
+  {
+    "name": "edge_ident",
+    "tags": ["edge"],
+    "input": "_ABC __init__ ABC' ABC'dx\n"
+  },
+  {
+    "name": "recovery_backtick",
+    "tags": ["recovery"],
+    "input": "`abc` ` ` ; \"unterminated\n"
+  },
+  {
+    "name": "unicode_boundary",
+    "tags": ["utf8"],
+    "input": "é = 1; é if x; \"héllo\"\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "x = 1\r\ny = 2\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  }
+]

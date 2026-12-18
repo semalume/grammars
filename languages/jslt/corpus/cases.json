@@ -1,0 +1,142 @@
+[
+  {
+    "name": "let_and_call",
+    "tags": [
+      "valid"
+    ],
+    "input": "let x = 1 + 2\n"
+  },
+  {
+    "name": "import_as",
+    "tags": [
+      "valid"
+    ],
+    "input": "import \"lib/foo\" as foo\n"
+  },
+  {
+    "name": "def_function",
+    "tags": [
+      "valid"
+    ],
+    "input": "def add(a, b) = $a + $b\n"
+  },
+  {
+    "name": "control_and_constants",
+    "tags": [
+      "valid"
+    ],
+    "input": "if (x) { true } else { null } for y in z\n"
+  },
+  {
+    "name": "builtins_and_word_ops",
+    "tags": [
+      "valid"
+    ],
+    "input": "size(x) and not(contains(y, z)) or uppercase(s)\n"
+  },
+  {
+    "name": "call_names_and_comment",
+    "tags": [
+      "valid"
+    ],
+    "input": "foo:bar {\"data\": \"a\\\\nb\"} // trailing\n"
+  },
+  {
+    "name": "numbers_and_operators",
+    "tags": [
+      "valid"
+    ],
+    "input": "x = -0 + 42 - 12 * 3 / 4 | 5 . 6 == 7 != 8 <= 9 >= 10 < 11 > 12\n"
+  },
+  {
+    "name": "def_multiline_params",
+    "tags": [
+      "valid"
+    ],
+    "input": "def f(\n  a,\n  bc\n) = $a\n"
+  },
+  {
+    "name": "keyword_eof_not_keyword",
+    "tags": [
+      "edge"
+    ],
+    "input": "true"
+  },
+  {
+    "name": "import_errors_until_string",
+    "tags": [
+      "edge"
+    ],
+    "input": "import foo \"bar\"\n"
+  },
+  {
+    "name": "def_equals_body_error",
+    "tags": [
+      "edge"
+    ],
+    "input": "def foo = 1\n"
+  },
+  {
+    "name": "integer_dot_integer",
+    "tags": [
+      "edge"
+    ],
+    "input": "1.5e3\n"
+  },
+  {
+    "name": "zip_prefix_name",
+    "tags": [
+      "edge"
+    ],
+    "input": "zip-with-index zipx zip\n"
+  },
+  {
+    "name": "def_bare_eof",
+    "tags": [
+      "edge"
+    ],
+    "input": "def f"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unterminated_string_recovery",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\"abc\\\nnext\n"
+  },
+  {
+    "name": "unclosed_param_list_recovery",
+    "tags": [
+      "recovery"
+    ],
+    "input": "def f(a, b\n"
+  },
+  {
+    "name": "unterminated_import_string_recovery",
+    "tags": [
+      "recovery"
+    ],
+    "input": "import \"abc\n"
+  },
+  {
+    "name": "unicode_comment_string",
+    "tags": [
+      "utf8"
+    ],
+    "input": "// café 日本語\n\"héllo\"\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "let x = 1\r\n// c\r\n"
+  }
+]

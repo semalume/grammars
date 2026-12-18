@@ -1,0 +1,67 @@
+[
+  {
+    "name": "load_using",
+    "tags": ["valid"],
+    "input": "a = LOAD 'x' USING PigStorage(':');\n"
+  },
+  {
+    "name": "types_and_fields",
+    "tags": ["valid"],
+    "input": "A = load 'f' as (x:int, y:double);\n"
+  },
+  {
+    "name": "comments",
+    "tags": ["valid", "edge"],
+    "input": "AVG(SUM(x)) -- line comment\n/* block\ncomment */ -- tail\n"
+  },
+  {
+    "name": "line_escapes",
+    "tags": ["valid", "edge"],
+    "input": "x \\\n y\n\\ \\x\nx\\\n"
+  },
+  {
+    "name": "strings_escapes",
+    "tags": ["valid", "edge"],
+    "input": "'' 'a\\nb\\t' 'x\\u00ab' 'x\\UABcd' 'a\\\\b' 'a\\'b' 'x\\N'\n"
+  },
+  {
+    "name": "numbers",
+    "tags": ["valid", "edge"],
+    "input": "1.5 1.5e10 1.5F .5 5. 12l 0x1F 0XAB 12L 1e5 1.5D\n"
+  },
+  {
+    "name": "operators",
+    "tags": ["valid"],
+    "input": "eq gt lt gte lte neq <= >= < > != # = , . / % + - ?\n"
+  },
+  {
+    "name": "functions_keywords",
+    "tags": ["valid"],
+    "input": "foo( bar (baz())) MATCHES match AND OR ints int x--y\n"
+  },
+  {
+    "name": "errors_recovery",
+    "tags": ["recovery"],
+    "input": "'x\\q' 'unterminated\n\"double\"\n'x\\u12'\n"
+  },
+  {
+    "name": "unterminated_eof",
+    "tags": ["recovery"],
+    "input": "\"x'"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "é ü 日本 foo(é) 'café'\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "a = LOAD 'x';\r\nb = FILTER a BY x > 1;\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  }
+]

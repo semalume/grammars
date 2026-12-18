@@ -1,0 +1,212 @@
+[
+  {
+    "name": "header_fields",
+    "tags": [
+      "valid"
+    ],
+    "input": "Name: foo\nVersion: 1.0\nRelease: 2\nSummary: bar\nLicense: MIT\nURL: http://x\nGroup: dev\nPackager: me\nVendor: v\nIcon: i\nDistribution: d\nPrefix: /usr\nEpoch: 1\nObsoletes: a\nSuggests: b\nProvides: c\nConflicts: d\n"
+  },
+  {
+    "name": "pattern_headers",
+    "tags": [
+      "valid"
+    ],
+    "input": "Patch0: p0\nPatch: p\nSource0: s\nSource: s0\nBuildRequires: gcc\nRequires(foo): bar\nRequires: baz\nfooReq: x\nExclusiveArch: x86\nAutoReqProv: no\n"
+  },
+  {
+    "name": "description_and_section",
+    "tags": [
+      "valid"
+    ],
+    "input": "%description\nSome text %{x} \"quoted\"\n%prep\n%setup -q\n"
+  },
+  {
+    "name": "changelog",
+    "tags": [
+      "valid"
+    ],
+    "input": "%changelog\n* Mon Jan 01 2024 Me <me@x> - 1.0\n- initial * star\n"
+  },
+  {
+    "name": "directives",
+    "tags": [
+      "valid"
+    ],
+    "input": "%files\n/usr/bin/x\n%package devel\n%install\n%check\n%clean\n%build\n%post\n%pre\n%preun\n%triggerin\n"
+  },
+  {
+    "name": "macros",
+    "tags": [
+      "valid"
+    ],
+    "input": "%define foo bar\n%ifdef X\n%if 0\n%else\n%endif\n%{!?foo:%define foo 1}\n"
+  },
+  {
+    "name": "interpolations",
+    "tags": [
+      "valid"
+    ],
+    "input": "Name: %{foo} %{__install} %{_bindir} %{_libdir} %{_prefix} %{?dist} ${RPM_BUILD_ROOT} %{version} %{__x} %{_foo}\n"
+  },
+  {
+    "name": "quoted_strings",
+    "tags": [
+      "valid"
+    ],
+    "input": "Summary: 'single' \"double \\n \\x41 \\101 \\q\" %{foo}\n"
+  },
+  {
+    "name": "keyword_lists",
+    "tags": [
+      "valid"
+    ],
+    "input": "%attr(755,root,root) %defattr(-,root,root) %dir %doc %docdir %setup %config %configure %make %makeinstall %ghost %patch0 %find_lang %exclude %verify\n"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "# top comment\nName: x # trailing\n"
+  },
+  {
+    "name": "header_rest_anchor_quirk",
+    "tags": [
+      "edge"
+    ],
+    "input": "Name:%description\nnext\n"
+  },
+  {
+    "name": "header_rest_directive_sublexer",
+    "tags": [
+      "edge"
+    ],
+    "input": "Name:%prep x\nnext\n"
+  },
+  {
+    "name": "header_rest_macro_and_comment",
+    "tags": [
+      "edge"
+    ],
+    "input": "Name: x %define y\nName:#c\nName: %{!?a:%define b}\n"
+  },
+  {
+    "name": "description_prefix_decorator",
+    "tags": [
+      "edge"
+    ],
+    "input": "%descriptionx\nnext\n"
+  },
+  {
+    "name": "changelog_prefix_decorator",
+    "tags": [
+      "edge"
+    ],
+    "input": "%changelog\n* x\n"
+  },
+  {
+    "name": "indented_directive_not_recognized",
+    "tags": [
+      "edge"
+    ],
+    "input": "%description\n  %prep\n"
+  },
+  {
+    "name": "header_key_case_and_spacing",
+    "tags": [
+      "edge"
+    ],
+    "input": "Name : x\nname: y\nNAME: z\n"
+  },
+  {
+    "name": "header_key_rejected_forms",
+    "tags": [
+      "edge"
+    ],
+    "input": "Patchx: b\nBuildRequires(x): y\n"
+  },
+  {
+    "name": "double_percent_description",
+    "tags": [
+      "edge"
+    ],
+    "input": "%%description\n%description\n"
+  },
+  {
+    "name": "empty_header_value",
+    "tags": [
+      "edge"
+    ],
+    "input": "Name:\nRequires(): y\n"
+  },
+  {
+    "name": "request_arch_key_edges",
+    "tags": [
+      "edge"
+    ],
+    "input": "BuildReq: q\nxReq: r\nReq: no\nArch: no\nxArch: yes\nAutoArch: a\nBuildArch: noarch\n"
+  },
+  {
+    "name": "if_directive_edges",
+    "tags": [
+      "edge"
+    ],
+    "input": "%ifxyz z\n%endifx\n%elseif y\n%ifnarch a\n%ifarch b\n"
+  },
+  {
+    "name": "interp_pseudo_edges",
+    "tags": [
+      "edge"
+    ],
+    "input": "%{_dir} %{_xdir} %{_xdiry} %{_dirxdir} %{_prefixdir} %{_xpath} %{_prefixpath}\n"
+  },
+  {
+    "name": "macro_brace_edges",
+    "tags": [
+      "edge"
+    ],
+    "input": "%{!? a } %define b }\n%{!? x } %define y\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unterminated_string_recovery",
+    "tags": [
+      "recovery"
+    ],
+    "input": "Summary: \"abc\nnext\n"
+  },
+  {
+    "name": "string_backslash_newline_recovery",
+    "tags": [
+      "recovery"
+    ],
+    "input": "Name: \"a\\\nb\"\n"
+  },
+  {
+    "name": "unterminated_description_changelog",
+    "tags": [
+      "recovery"
+    ],
+    "input": "%description\nunclosed"
+  },
+  {
+    "name": "unicode_text",
+    "tags": [
+      "utf8"
+    ],
+    "input": "Name: café 日本語\n%description\n日本語 %{x}\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "Name: foo\r\n%description\r\ntext\r\n"
+  }
+]

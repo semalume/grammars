@@ -1,0 +1,177 @@
+[
+  {
+    "name": "basic_commands",
+    "tags": [
+      "valid"
+    ],
+    "input": "Name \"My App\"\nOutFile \"out.exe\"\nInstallDir $PROGRAMFILES\\App\n"
+  },
+  {
+    "name": "function_definition",
+    "tags": [
+      "valid"
+    ],
+    "input": "\nFunction .onInit\n  MessageBox MB_OK \"hi\"\nFunctionEnd\n"
+  },
+  {
+    "name": "namespace_and_label",
+    "tags": [
+      "valid"
+    ],
+    "input": "Section \"x\"\nns::func\nlabel:\nfoo: bar\nSectionEnd\n"
+  },
+  {
+    "name": "comparison_operators",
+    "tags": [
+      "valid"
+    ],
+    "input": "U= y\nL<= x\nS> z\n| + -\n\\\n"
+  },
+  {
+    "name": "interpolations",
+    "tags": [
+      "valid"
+    ],
+    "input": "$R0 $0 $ADMINTOOLS $PROGRAMFILES32 $CMDLINE $INSTDIR $LANGUAGE $var ${NSISDIR} ${foo|bar}\n"
+  },
+  {
+    "name": "strings_and_escapes",
+    "tags": [
+      "valid"
+    ],
+    "input": "\"$\\n$R0 X $\\t $$\" 'sq' `$var rest` `bt $var`\n"
+  },
+  {
+    "name": "macros",
+    "tags": [
+      "valid"
+    ],
+    "input": "!define FOO 1\n!ifdef FOO\n!include \"x.nsh\"\n!macro m\n!macroend\n!endif\n!echo hi\n!insertmacro m\n"
+  },
+  {
+    "name": "constants_and_keywords",
+    "tags": [
+      "valid"
+    ],
+    "input": "CUR HKLM MB_OK true false admin ifnewer XPStyle Abort\nSetOutPath $INSTDIR\nFile \"a\"\n"
+  },
+  {
+    "name": "attributes_and_text",
+    "tags": [
+      "valid"
+    ],
+    "input": "/nonfatal /ifnewer hello.world foo123\n"
+  },
+  {
+    "name": "comment_variants",
+    "tags": [
+      "valid"
+    ],
+    "input": "; comment\n# comment\nx;c\n"
+  },
+  {
+    "name": "function_name_shapes",
+    "tags": [
+      "edge"
+    ],
+    "input": "\nFunction foo.bar x\n\nFunction .x\n\nFunction foo.\n\nFunction .\n\nFunction foo_bar.\n"
+  },
+  {
+    "name": "function_not_line_start",
+    "tags": [
+      "edge"
+    ],
+    "input": "Function foo a\n"
+  },
+  {
+    "name": "error_after_word",
+    "tags": [
+      "edge"
+    ],
+    "input": "x= y\nx<=y\n"
+  },
+  {
+    "name": "interp_prefix_boundaries",
+    "tags": [
+      "edge"
+    ],
+    "input": "$R0Name $TEMPName $CMDLINENop\n"
+  },
+  {
+    "name": "operator_context_edges",
+    "tags": [
+      "edge"
+    ],
+    "input": "U\na U=x\na U= x\nNop(U=)\na :: b\n"
+  },
+  {
+    "name": "text_runs",
+    "tags": [
+      "edge"
+    ],
+    "input": "foo.Bar\n.5\na.b\nNopName\n"
+  },
+  {
+    "name": "comment_without_newline",
+    "tags": [
+      "edge"
+    ],
+    "input": "; trailing comment"
+  },
+  {
+    "name": "macro_word_edges",
+    "tags": [
+      "edge"
+    ],
+    "input": "!addincludedirdir !addincludedir !ifn !ifmacro !ifmacron !ifmacrodef !ifmacrondef !foo\n"
+  },
+  {
+    "name": "braced_and_attr_edges",
+    "tags": [
+      "edge"
+    ],
+    "input": "${_a|b} ${foo} ${} /foo /0\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unterminated_strings",
+    "tags": [
+      "recovery"
+    ],
+    "input": "Name \"abc\n"
+  },
+  {
+    "name": "unterminated_backtick",
+    "tags": [
+      "recovery"
+    ],
+    "input": "x `abc $R0\n"
+  },
+  {
+    "name": "stray_chars",
+    "tags": [
+      "recovery"
+    ],
+    "input": "x @ ? ~ * & ( ) [ ] { } , < >\n"
+  },
+  {
+    "name": "unicode_strings_comments",
+    "tags": [
+      "utf8"
+    ],
+    "input": "\"café\" ; 日本語\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "Name \"x\"\r\nOutFile \"y\"\r\n"
+  }
+]

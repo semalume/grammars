@@ -1,0 +1,47 @@
+[
+  {
+    "name": "program",
+    "tags": ["valid"],
+    "input": "import x\nf main() {\n  const int n = 1 + 2;\n  if (true) return n;\n}\n"
+  },
+  {
+    "name": "types_and_numbers",
+    "tags": ["valid"],
+    "input": "struct S { new y; printf(x); 0b101 0o77 0x1f .5 12u }\n"
+  },
+  {
+    "name": "comments",
+    "tags": ["valid"],
+    "input": "// c\n/** doc */\n/* block */\n/* multi\nline */\n"
+  },
+  {
+    "name": "strings_and_continuation",
+    "tags": ["valid"],
+    "input": "\"str\" 'c' \\\n a\n"
+  },
+  {
+    "name": "number_and_comment_edges",
+    "tags": ["edge"],
+    "input": "0d\n0d12\n0o77L\n/**/\n/***/\na...b\n"
+  },
+  {
+    "name": "recovery_invalid",
+    "tags": ["recovery"],
+    "input": "\"unterminated\n/* unterminated\n@\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "unicode_text",
+    "tags": ["utf8"],
+    "input": "// café\n٣x\né\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "f x\r\n"
+  }
+]

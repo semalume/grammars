@@ -1,0 +1,77 @@
+[
+  {
+    "name": "class_methods",
+    "tags": ["valid"],
+    "input": "package com.example\nuses java.util.*\n\nclass Foo extends Bar {\n  var x: int = 1\n  property get Name(): String { return \"hi\" }\n  public static function foo(a: int): int {\n    if (a > 0) return a\n    else return -1\n  }\n}\n"
+  },
+  {
+    "name": "keywords_constants",
+    "tags": ["valid"],
+    "input": "var a = true\nvar b = false\nvar c = null\nvar d = NaN\nvar e = Infinity\nforeach (x in list) { continue; break }\ntry { throw x } catch (e) { } finally { }\nswitch (x) { case 1: default: }\nabstract override final transient implements represents readonly delegate construct enhancement interface enum\n"
+  },
+  {
+    "name": "strings_templates",
+    "tags": ["valid"],
+    "input": "\"plain\"\n\"<% var x = 1 %>\"\n\"<%= foo %>\"\n\"<%@ extends Base %>\"\n\"<%@ params(x: int) %>\"\n\"<%!-- comment --%>\"\n\"${x + 1}\"\n\"a\\<b\\$c\"\n\"nested ${a {b} c}\"\n"
+  },
+  {
+    "name": "comments_decorator",
+    "tags": ["valid"],
+    "input": "// line comment\n/* block\ncomment */\n@Foo.bar\n@Anno\n"
+  },
+  {
+    "name": "attributes_colon",
+    "tags": ["valid"],
+    "input": "a.b ?c :d #e\nobj?.field\n:label\n"
+  },
+  {
+    "name": "numbers_operators",
+    "tags": ["valid"],
+    "input": "0.5f 1.25e10 3.0d 42 100\nx + y - z * w / q % r & s | t == u != v && w || q\n[] () {} <> = : ; , . ? ! ~ ^\n"
+  },
+  {
+    "name": "method_spacing",
+    "tags": ["edge"],
+    "input": "  foo(a)\na b(c)\na  b (\na b c(\npublic static function foo(\n"
+  },
+  {
+    "name": "method_keywords",
+    "tags": ["edge"],
+    "input": "class Foo(\nuses foo.Bar(\nproperty get(\nproperty get foo(\npackage foo(\nclass Foo bar(\nclass Foo.bar baz(\n"
+  },
+  {
+    "name": "method_brackets",
+    "tags": ["edge"],
+    "input": "foo[0] bar(\na.b[c] foo(\na.b foo(\n"
+  },
+  {
+    "name": "unterminated_string",
+    "tags": ["recovery"],
+    "input": "\"unterminated\nvar x = 1\n/* unclosed comment\n"
+  },
+  {
+    "name": "line_comments_eof",
+    "tags": ["recovery"],
+    "input": "// no newline at eof"
+  },
+  {
+    "name": "invalid_chars",
+    "tags": ["edge"],
+    "input": "' # ` @ \n"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "var café = \"héllo ☃\"\n// naïve\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "class Foo {\r\n  var x = 1\r\n}\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  }
+]

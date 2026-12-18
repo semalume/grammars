@@ -1,0 +1,156 @@
+[
+  {
+    "name": "valid_plpgsql_function",
+    "tags": [
+      "valid"
+    ],
+    "input": "<<outer>>\nDECLARE\n  x int := 0;\n  y tbl%ROWTYPE;\nBEGIN\n  x := x + 1;\n  IF x > 0 THEN RAISE NOTICE '%', x; END IF;\n  FOREACH r IN SELECT a FROM t LOOP PERFORM f(r); END LOOP;\n  EXIT outer;\nEND;\n"
+  },
+  {
+    "name": "valid_extra_keywords",
+    "tags": [
+      "valid"
+    ],
+    "input": "alias constant diagnostics elsif exception exit foreach get loop notice open perform query raise reverse sqlstate while\nALIAS CONSTANT DIAGNOSTICS ELSIF EXCEPTION EXIT FOREACH GET LOOP NOTICE OPEN PERFORM QUERY RAISE REVERSE SQLSTATE WHILE\n"
+  },
+  {
+    "name": "valid_base_keywords_datatypes",
+    "tags": [
+      "valid"
+    ],
+    "input": "SELECT CAST(x AS integer), y::varchar, z::pg_lsn FROM t WHERE a BETWEEN b AND c;\n"
+  },
+  {
+    "name": "valid_percent_assign_label",
+    "tags": [
+      "valid"
+    ],
+    "input": "%rowtype %TYPE %a %a_1 x := 1; <<lbl>> #variable_conflict use_variable\n"
+  },
+  {
+    "name": "valid_identifiers_psqlvars",
+    "tags": [
+      "valid"
+    ],
+    "input": "foo_bar :foo :'bar' :\"baz\" $1 $23\n"
+  },
+  {
+    "name": "valid_strings",
+    "tags": [
+      "valid"
+    ],
+    "input": "SELECT E'a\\nb', 'x''y', \"Quoted\", U&'d\\0061t', U&\"d\\0061t\", $$dollar$$, $tag$a$b$tag$;\n"
+  },
+  {
+    "name": "valid_numbers_operators",
+    "tags": [
+      "valid"
+    ],
+    "input": "SELECT 1, 1.5, .5, 5., 1e5, 1E-3;\na::int; b + c * d <= e >= f != g;\n"
+  },
+  {
+    "name": "valid_comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "-- line comment\n/* outer /* inner */ end */\nSELECT 1;\n"
+  },
+  {
+    "name": "valid_quoted_identifiers",
+    "tags": [
+      "valid"
+    ],
+    "input": "\"Quoted\" \"a\"\"b\" U&\"x\"\n"
+  },
+  {
+    "name": "edge_percent_boundary",
+    "tags": [
+      "edge"
+    ],
+    "input": "% %a% %1 %_x %L %a b\n"
+  },
+  {
+    "name": "edge_label_unclosed",
+    "tags": [
+      "edge"
+    ],
+    "input": "<<lbl <<lbl> <<a1_b>> a << b\n"
+  },
+  {
+    "name": "edge_hash_operator",
+    "tags": [
+      "edge"
+    ],
+    "input": "# #1 #foo_bar a # b\n"
+  },
+  {
+    "name": "edge_assign_variants",
+    "tags": [
+      "edge"
+    ],
+    "input": ":= := = : : = :=- x:=1\n"
+  },
+  {
+    "name": "edge_keyword_prefix",
+    "tags": [
+      "edge"
+    ],
+    "input": "exception except returning returnx loopx aliases constantine\n"
+  },
+  {
+    "name": "recovery_unterminated_string",
+    "tags": [
+      "recovery"
+    ],
+    "input": "'abc\n\"unterminated\n"
+  },
+  {
+    "name": "recovery_unterminated_comment",
+    "tags": [
+      "recovery"
+    ],
+    "input": "/* unclosed\nSELECT 1;\n"
+  },
+  {
+    "name": "recovery_dollar_unclosed",
+    "tags": [
+      "recovery"
+    ],
+    "input": "$tag$body without close\nSELECT 1;\n"
+  },
+  {
+    "name": "recovery_unmatched",
+    "tags": [
+      "recovery"
+    ],
+    "input": "SELECT \\ x;\n"
+  },
+  {
+    "name": "recovery_psql_var_colon",
+    "tags": [
+      "recovery"
+    ],
+    "input": ": :: :x :1 'a'\n"
+  },
+  {
+    "name": "utf8_casefold",
+    "tags": [
+      "utf8"
+    ],
+    "input": "%İ %ı %ſ %K <<İx>> #ıfoo alİas aliaſ reverſe\n"
+  },
+  {
+    "name": "utf8_identifiers",
+    "tags": [
+      "utf8"
+    ],
+    "input": "SELECT café, 'été', %é FROM t;\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "SELECT 1;\r\n-- note\r\nBEGIN\r\n  x := 1;\r\nEND;\r\n"
+  }
+]

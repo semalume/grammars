@@ -1,0 +1,82 @@
+[
+  {
+    "name": "valid_basic",
+    "tags": ["valid"],
+    "input": "if x = 1 {\n  y = \"hello\";\n}\n"
+  },
+  {
+    "name": "valid_builtin",
+    "tags": ["valid"],
+    "input": "format(\"%s\", value);\n"
+  },
+  {
+    "name": "valid_comment_escape",
+    "tags": ["valid"],
+    "input": "x \\q # comment\n"
+  },
+  {
+    "name": "valid_strings",
+    "tags": ["valid"],
+    "input": "a = 'single' + \"double\\\"q\";\n"
+  },
+  {
+    "name": "valid_heredoc",
+    "tags": ["valid"],
+    "input": "<<EOF\nline one\nEOF\n"
+  },
+  {
+    "name": "valid_heredoc_quoted",
+    "tags": ["valid"],
+    "input": "<<'END'\na\nEND\n"
+  },
+  {
+    "name": "valid_variable_ws",
+    "tags": ["valid"],
+    "input": "foo \n = 1\n"
+  },
+  {
+    "name": "valid_operators",
+    "tags": ["valid"],
+    "input": "a[0] = (1);\n"
+  },
+  {
+    "name": "valid_types_and_loops",
+    "tags": ["valid"],
+    "input": "type simple = structure {\n  foreach (k; v) {\n    bind \"x\" = \"y\";\n  }\n}\n"
+  },
+  {
+    "name": "edge_unterminated_string",
+    "tags": ["edge"],
+    "input": "\"abc\n"
+  },
+  {
+    "name": "edge_heredoc_unterminated",
+    "tags": ["edge"],
+    "input": "<<EOF\nfoo\n"
+  },
+  {
+    "name": "edge_backslash_eof",
+    "tags": ["edge"],
+    "input": "abc\\"
+  },
+  {
+    "name": "edge_empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "recovery_error_chars",
+    "tags": ["recovery"],
+    "input": "`tick $x @\n"
+  },
+  {
+    "name": "utf8",
+    "tags": ["utf8"],
+    "input": "café = \"naïve\" # ü\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "x = 1\r\n# c\r\ny = 2\r\n"
+  }
+]

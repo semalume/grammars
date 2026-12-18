@@ -1,0 +1,94 @@
+[
+  {
+    "name": "program_basic",
+    "tags": [
+      "valid"
+    ],
+    "input": "define stem as (\n    unset\n    do ( delete 'ing' )\n    set x = 1\n)\n"
+  },
+  {
+    "name": "declarations",
+    "tags": [
+      "valid"
+    ],
+    "input": "routines ( foo ) integers ( 1 2 )\nstrings booleans groupings\n"
+  },
+  {
+    "name": "builtins",
+    "tags": [
+      "valid"
+    ],
+    "input": "len lenof size limit cursor maxint minint\nlen( x ) lenof( y )\n"
+  },
+  {
+    "name": "stringdef_stringescapes",
+    "tags": [
+      "valid"
+    ],
+    "input": "stringdef foo stringescapes 01 'a0b1c'\n"
+  },
+  {
+    "name": "operators_comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "// line\n/* block */ x != y -> z <+ w $ [ ] ? * + - /\n"
+  },
+  {
+    "name": "strings_default",
+    "tags": [
+      "valid"
+    ],
+    "input": "x = 'abc' 'a\\'b' 'a\nb'\n"
+  },
+  {
+    "name": "string_custom_escapes",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "stringescapes \\' 'a\\'b'\n"
+  },
+  {
+    "name": "keywords",
+    "tags": [
+      "valid"
+    ],
+    "input": "as get hex among define decimal backwardmode setmark setlimit set\n"
+  },
+  {
+    "name": "recovery_unterminated",
+    "tags": [
+      "recovery"
+    ],
+    "input": "'abc\nlen x\n"
+  },
+  {
+    "name": "edge_errors",
+    "tags": [
+      "edge"
+    ],
+    "input": "@ # ~ ` 'q\n"
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "é 中 'こんにちは' x'yz'\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "define x as ( set y = 1 )\r\n'abc'\r\n// c\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  }
+]

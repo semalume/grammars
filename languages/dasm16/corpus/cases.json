@@ -1,0 +1,72 @@
+[
+  {
+    "name": "basic_instructions",
+    "tags": ["valid"],
+    "input": "SET A, 0x1F\nADD B, [C]\n"
+  },
+  {
+    "name": "labels_and_deref",
+    "tags": ["valid"],
+    "input": ":start SET [0x1000 + A], 'x'\nJSR start\n"
+  },
+  {
+    "name": "data_and_numbers",
+    "tags": ["valid"],
+    "input": ".dat \"hello\", 0b101, 42, -3\n"
+  },
+  {
+    "name": "registers",
+    "tags": ["valid"],
+    "input": "SET SP, POP\nADD PEEK, PUSH\nSET ex, [IAQ]\n"
+  },
+  {
+    "name": "labels_colon_prefix",
+    "tags": ["valid"],
+    "input": "label: SET X, :other\n"
+  },
+  {
+    "name": "comments",
+    "tags": ["valid"],
+    "input": "; root comment\nSET A, 1 ; inline\n"
+  },
+  {
+    "name": "string_escapes",
+    "tags": ["edge"],
+    "input": ".dat \"a\\\"b\", \"\"\n"
+  },
+  {
+    "name": "char_literals",
+    "tags": ["edge"],
+    "input": ".dat 'a', '\\b', '$'\n"
+  },
+  {
+    "name": "data_deref_invalid",
+    "tags": ["edge"],
+    "input": ".dat +5, [A], ?\n"
+  },
+  {
+    "name": "unterminated_string",
+    "tags": ["recovery"],
+    "input": ".dat \"unterminated\nSET A, 1\n"
+  },
+  {
+    "name": "unterminated_deref",
+    "tags": ["recovery"],
+    "input": "SET A, [B\n"
+  },
+  {
+    "name": "comment_without_newline",
+    "tags": ["recovery"],
+    "input": "; no newline"
+  },
+  {
+    "name": "unicode_edge",
+    "tags": ["utf8"],
+    "input": "SET A, é\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "SET A, 1\r\nADD B, 2\r\n"
+  }
+]

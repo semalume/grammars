@@ -1,0 +1,114 @@
+[
+  {
+    "name": "job_header_and_steps",
+    "tags": [
+      "valid"
+    ],
+    "input": "//PAYROLL JOB (ACCT),'PROGRAMMER'\n//STEP1 EXEC PGM=IEFBR14\n//DD1 DD DSN=MY.DATA,DISP=(NEW,CATLG)\n"
+  },
+  {
+    "name": "comment_and_other_lines",
+    "tags": [
+      "valid"
+    ],
+    "input": "//* a root comment\nplain text line\n  indented other\n"
+  },
+  {
+    "name": "jes2_statement",
+    "tags": [
+      "valid"
+    ],
+    "input": "/*JOBPARAM MESSAGE=CLASS=A\n/*$NOTIFY\n"
+  },
+  {
+    "name": "statement_command",
+    "tags": [
+      "valid"
+    ],
+    "input": "//PAYROLL DD DSN=A.B\n//STEP1 PROC\n"
+  },
+  {
+    "name": "option_string",
+    "tags": [
+      "valid"
+    ],
+    "input": "//STEP DD X='a''b', Y='c\n//d'\n"
+  },
+  {
+    "name": "option_numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "//STEP DD A=12.5,B=.25,C=42\n"
+  },
+  {
+    "name": "option_comment",
+    "tags": [
+      "valid"
+    ],
+    "input": "//STEP DD A=1  trailing comment here\n"
+  },
+  {
+    "name": "option_punctuation_operator",
+    "tags": [
+      "valid"
+    ],
+    "input": "//STEP DD A=(*,+),B=[1],C={2},D=<3>\n"
+  },
+  {
+    "name": "whitespace_to_newline",
+    "tags": [
+      "edge"
+    ],
+    "input": "//  \n  foo\n"
+  },
+  {
+    "name": "case_insensitive",
+    "tags": [
+      "edge"
+    ],
+    "input": "//foo job\n//step exec pgm=x\n//dd1 dd dsn=y\n"
+  },
+  {
+    "name": "unterminated_string",
+    "tags": [
+      "recovery"
+    ],
+    "input": "//STEP DD X='unterminated\n"
+  },
+  {
+    "name": "unknown_chars",
+    "tags": [
+      "recovery"
+    ],
+    "input": "//* bad\n//BAD@ CHAR\n/*/*\n"
+  },
+  {
+    "name": "no_trailing_newline",
+    "tags": [
+      "recovery"
+    ],
+    "input": "//STEP DD A=1"
+  },
+  {
+    "name": "unicode_edge",
+    "tags": [
+      "utf8"
+    ],
+    "input": "//* caf\u00e9\n//X DD Y='\u00e9'\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "//STEP JOB\r\n//S1 EXEC PGM=X\r\n"
+  },
+  {
+    "name": "option_string_continuation",
+    "tags": [
+      "valid"
+    ],
+    "input": "//STEP DD X='a''b',Y='c\n//d'\n"
+  }
+]

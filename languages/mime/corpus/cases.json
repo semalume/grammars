@@ -1,0 +1,146 @@
+[
+  {
+    "name": "subject_plain",
+    "tags": [
+      "valid"
+    ],
+    "input": "Subject: hi\n\nHello world\n"
+  },
+  {
+    "name": "content_type_plain",
+    "tags": [
+      "valid"
+    ],
+    "input": "Content-Type: text/plain\n\nHello world\n"
+  },
+  {
+    "name": "folded_header",
+    "tags": [
+      "edge"
+    ],
+    "input": "From: a@b\nSubject: x\n folded\n\nBody\n"
+  },
+  {
+    "name": "crlf_body",
+    "tags": [
+      "crlf"
+    ],
+    "input": "Content-Type: text/plain\r\n\r\nHello\r\n"
+  },
+  {
+    "name": "utf8_body",
+    "tags": [
+      "utf8"
+    ],
+    "input": "Content-Type: text/plain; charset=utf-8\n\nHéllo\n"
+  },
+  {
+    "name": "content_type_params",
+    "tags": [
+      "valid"
+    ],
+    "input": "Content-Type: text/plain; charset=utf-8; format=flowed\n\nHi\n"
+  },
+  {
+    "name": "folded_content_type",
+    "tags": [
+      "edge"
+    ],
+    "input": "Content-Type: text/plain;\n charset=utf-8\n\nHi\n"
+  },
+  {
+    "name": "multipart_no_boundary",
+    "tags": [
+      "edge"
+    ],
+    "input": "Content-Type: multipart/mixed\n\nContent-Type: text/plain\n\nHi\n"
+  },
+  {
+    "name": "multipart_basic",
+    "tags": [
+      "valid"
+    ],
+    "input": "Content-Type: multipart/mixed; boundary=\"BOUND\"\n\n--BOUND\nContent-Type: text/plain\n\npart1\n--BOUND--\n"
+  },
+  {
+    "name": "multipart_multiple_parts",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "Content-Type: multipart/mixed; boundary=B\n\n--B\nContent-Type: text/plain\n\npart1\n--B\nContent-Type: text/plain\n\npart2\n--B--\n"
+  },
+  {
+    "name": "multipart_preamble_suffix",
+    "tags": [
+      "edge"
+    ],
+    "input": "Content-Type: multipart/mixed; boundary=B\n\npre\n--B\n\n--B\nx\n--B--\npost\n"
+  },
+  {
+    "name": "multipart_other_subtype",
+    "tags": [
+      "edge"
+    ],
+    "input": "Content-Type: multipart/unknown; boundary=B\n\n--B\npart\n--B--\n"
+  },
+  {
+    "name": "multipart_empty_boundary",
+    "tags": [
+      "edge"
+    ],
+    "input": "Content-Type: multipart/mixed; boundary=\"\"\n\nx\n"
+  },
+  {
+    "name": "json_body",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "Content-Type: application/json\n\n{\"a\": [1, 1.5, true, null], \"s\": \"x\"}\n// line\n/* block */\n"
+  },
+  {
+    "name": "html_body",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "Content-Type: text/html\n\n<!DOCTYPE html>\n<html><body class=\"x\">&amp;<p>Hi</p></body></html>\n"
+  },
+  {
+    "name": "whitespace_body",
+    "tags": [
+      "recovery"
+    ],
+    "input": "Content-Type: text/plain\n\n  \n"
+  },
+  {
+    "name": "default_body",
+    "tags": [
+      "recovery"
+    ],
+    "input": "Just body\nmore\n"
+  },
+  {
+    "name": "cte_base64",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "Content-Type: text/plain\nContent-Transfer-Encoding: base64\n\nSGVsbG8=\n"
+  },
+  {
+    "name": "cte_reset",
+    "tags": [
+      "edge"
+    ],
+    "input": "Content-Type: text/plain\nContent-Transfer-Encoding: 7bit\n\nHi\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "name": "class_declaration",
+    "tags": ["valid"],
+    "input": ".class public Lcom/foo/Bar;\n"
+  },
+  {
+    "name": "method_and_directives",
+    "tags": ["valid"],
+    "input": "  .method public foo()V\n  .end method\n  .restart local\n  .locals 1\n"
+  },
+  {
+    "name": "field_instruction",
+    "tags": ["valid"],
+    "input": "iget v0, Lfoo;->field:I\n"
+  },
+  {
+    "name": "instruction_text",
+    "tags": ["valid"],
+    "input": "move v0, v1\ninvoke-virtual {v0}, Lfoo;->bar()V\n"
+  },
+  {
+    "name": "literals",
+    "tags": ["valid"],
+    "input": "1 1.5 0x1F 0x1Ft 1.5e3 1.5f 123L .5\n"
+  },
+  {
+    "name": "strings",
+    "tags": ["valid"],
+    "input": "\"a\" \"b\"\n\"\"\n"
+  },
+  {
+    "name": "labels_and_punctuation",
+    "tags": ["valid"],
+    "input": ":foo :bar- -> { } ( ) , = . :\n"
+  },
+  {
+    "name": "access_modifiers",
+    "tags": ["valid"],
+    "input": "public private static final synchronized declared-synchronized enum annotation\n"
+  },
+  {
+    "name": "constructor",
+    "tags": ["valid"],
+    "input": "<init> <clinit>\n"
+  },
+  {
+    "name": "comment",
+    "tags": ["valid"],
+    "input": "v0 # c\n#\n"
+  },
+  {
+    "name": "slot_boundaries",
+    "tags": ["edge"],
+    "input": "v0$foo: v0$foo( x$foo: x$foo(\n"
+  },
+  {
+    "name": "types_and_class_edges",
+    "tags": ["edge"],
+    "input": "Z B S C [ [ZB[Z Lfoo; Lfoo/bar; L; La/;\n"
+  },
+  {
+    "name": "string_greedy_quotes",
+    "tags": ["edge"],
+    "input": "\"a\" \"b\" \"c\"\n1.5E+3\n"
+  },
+  {
+    "name": "unterminated_comment",
+    "tags": ["recovery"],
+    "input": "# no newline"
+  },
+  {
+    "name": "unterminated_string",
+    "tags": ["recovery"],
+    "input": "\"unterminated\n"
+  },
+  {
+    "name": "invalid_chars",
+    "tags": ["recovery"],
+    "input": "é Q @ ~ ` \\\n"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": ":é é ١٢ v١\n"
+  },
+  {
+    "name": "crlf_class",
+    "tags": ["crlf"],
+    "input": ".class public Lfoo;\r\n"
+  }
+]

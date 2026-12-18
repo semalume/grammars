@@ -1,0 +1,92 @@
+[
+  {
+    "name": "function_assignment",
+    "tags": ["valid"],
+    "input": "function y = f(x)\n  y = x + 1;\nend\n"
+  },
+  {
+    "name": "function_no_args",
+    "tags": ["valid"],
+    "input": "function seed\n  return 1\nend\n"
+  },
+  {
+    "name": "block_and_line_comments",
+    "tags": ["valid"],
+    "input": "%{\npercent block\n%}\n#{ hash block\n#}\nx = 1; % line\n# line\n"
+  },
+  {
+    "name": "keywords_builtins_constants",
+    "tags": ["valid"],
+    "input": "if x == 1, disp('yes'); endif\nformat long\nI NA SEEK_CUR\n"
+  },
+  {
+    "name": "operators",
+    "tags": ["valid"],
+    "input": "a -= b; c != d; e /= f; g --; h == i; j ~= k; l <= m; n >= o; p && q; r || s\nt .* u; v .^ w; x ** y; z .** q; m += 1; ++i; .\\ ./ \\\n"
+  },
+  {
+    "name": "punctuation",
+    "tags": ["valid"],
+    "input": "[ ] ( ) { } : @ . , = ;\n"
+  },
+  {
+    "name": "numbers",
+    "tags": ["valid"],
+    "input": "1 1. .5 1.2e3 1e5 1.e2 1.2.3\n"
+  },
+  {
+    "name": "strings",
+    "tags": ["valid"],
+    "input": "\"hello\\nworld\" 'simple' \"multi\nline\"\n"
+  },
+  {
+    "name": "transpose",
+    "tags": ["edge"],
+    "input": "x' y'' z''' a = [1 2]'; 1' .5'\n"
+  },
+  {
+    "name": "unterminated_sq",
+    "tags": ["recovery"],
+    "input": "'unterminated\nnext\n"
+  },
+  {
+    "name": "unterminated_block",
+    "tags": ["recovery"],
+    "input": "%{ unterminated\nline\n"
+  },
+  {
+    "name": "deffunc_fallback",
+    "tags": ["recovery"],
+    "input": "function .\nfunction 12foo(x)\n"
+  },
+  {
+    "name": "deffunc_newline",
+    "tags": ["edge"],
+    "input": "function\n"
+  },
+  {
+    "name": "deffunc_space_paren",
+    "tags": ["edge"],
+    "input": "function   (x)\n"
+  },
+  {
+    "name": "unmatched_text",
+    "tags": ["edge"],
+    "input": "x = $?`\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "x = é + 1; % こんにちは\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "function y = f(x)\r\n  y = 1;\r\nend\r\n"
+  }
+]

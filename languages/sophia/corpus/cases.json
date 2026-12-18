@@ -1,0 +1,127 @@
+[
+  {
+    "name": "contract_basic",
+    "tags": ["valid"],
+    "input": "contract C =\n  record state = { owner : address, count : int }\n  entrypoint inc() : int = state.count + 1\n"
+  },
+  {
+    "name": "keywords_types_builtins",
+    "tags": ["valid"],
+    "input": "include \"AES\"\nnamespace N = { type t = list(int)\n function f(a : address, b : bool) : option(string) = state\n }\n"
+  },
+  {
+    "name": "word_operators",
+    "tags": ["valid"],
+    "input": "let x = 1 mod 2 band 3 bor 4 bxor 5\nlet y = bnot x\nusing Oracle as O for int hiding state\n"
+  },
+  {
+    "name": "numbers_labels",
+    "tags": ["valid"],
+    "input": "let a = 0x1F_0a + 42_000 + #abc + ak_label + ok_x' + oq_y + ct_z\n"
+  },
+  {
+    "name": "dotted_names",
+    "tags": ["valid"],
+    "input": "Foo.Bar.Baz Foo.a Foo . Bar Foo.1 Foo..#x\n"
+  },
+  {
+    "name": "strings_chars",
+    "tags": ["valid"],
+    "input": "let s = \"hi\\n\\t\\x41\\101\\ \"\nlet c = 'a' '\\n' '\\ ' '\\x41' '\\123'\nlet v = 'abc\n"
+  },
+  {
+    "name": "comments",
+    "tags": ["valid"],
+    "input": "// line\n/* block */\n/* a /* nested */ b */\n"
+  },
+  {
+    "name": "operators_punct",
+    "tags": ["valid"],
+    "input": "let x = (a + b) * c / 2 - 1 == 0 && x | y\n"
+  },
+  {
+    "name": "true_false",
+    "tags": ["valid"],
+    "input": "let b = true\nlet c = false\n"
+  },
+  {
+    "name": "no_boundary_after_word",
+    "tags": ["edge"],
+    "input": "1if 1true 1ak_x 1Foo xif ifx truex Foo bar\n"
+  },
+  {
+    "name": "word_operator_requires_boundary",
+    "tags": ["edge"],
+    "input": "xmod modx _band band_ aIf If\n"
+  },
+  {
+    "name": "apostrophe_identifiers",
+    "tags": ["edge"],
+    "input": "foo' bar' baz' if 'ab' 'abc\n"
+  },
+  {
+    "name": "dotted_default_pop",
+    "tags": ["edge"],
+    "input": "Foo.1 Foo.(x) Foo.#x Foo.\n"
+  },
+  {
+    "name": "dotted_whitespace_text",
+    "tags": ["edge"],
+    "input": "Foo . Bar\nFoo.\n\nDecl\n"
+  },
+  {
+    "name": "comments_unterminated",
+    "tags": ["recovery"],
+    "input": "// no newline"
+  },
+  {
+    "name": "block_comment_unterminated",
+    "tags": ["recovery"],
+    "input": "/* open /* nested */"
+  },
+  {
+    "name": "comment_lone_slash",
+    "tags": ["recovery"],
+    "input": "/* a / b */\n/*/\n"
+  },
+  {
+    "name": "string_unterminated",
+    "tags": ["recovery"],
+    "input": "\"abc\\\n def"
+  },
+  {
+    "name": "string_bad_escape",
+    "tags": ["recovery"],
+    "input": "\"a\\q\\x4\" \"\\\\\""
+  },
+  {
+    "name": "single_quote_recovery",
+    "tags": ["recovery"],
+    "input": "'abc \"unterminated\n"
+  },
+  {
+    "name": "error_fallback",
+    "tags": ["edge"],
+    "input": "` $ @ ^ ~ ? \\ !\n"
+  },
+  {
+    "name": "unicode_identifiers",
+    "tags": ["utf8"],
+    "input": "contract 契約 = { function f(é : int) : int = é }\n/* café 中文 */\n\"héllo ☕\"\n"
+  },
+  {
+    "name": "unicode_digits_and_boundaries",
+    "tags": ["utf8"],
+    "input": "let x = ١٢٣ + 0x1É ifé\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "contract C =\r\n  function f() : int = 1\r\n// c\r\n/* b */\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  }
+]

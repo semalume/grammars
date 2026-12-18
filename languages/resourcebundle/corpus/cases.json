@@ -1,0 +1,101 @@
+[
+  {
+    "name": "root_table",
+    "tags": [
+      "valid"
+    ],
+    "input": "root:table {\n  key:string { \"hello\" }\n  num:int { 42 }\n  arr:array { \"a\" \"b\" }\n}\n"
+  },
+  {
+    "name": "strings_msgname",
+    "tags": [
+      "valid"
+    ],
+    "input": "\"Hello, {name}!\" \"a {b} c {d} e\"\n"
+  },
+  {
+    "name": "plural_choice",
+    "tags": [
+      "valid"
+    ],
+    "input": "\"msg\" = \"v\" { plural, offset:1 =0 {one} other {many} }\n"
+  },
+  {
+    "name": "message_forms",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "{ one, two } { plural, =1 {x} <2 {y} >= 3 {z} other {#} }\n"
+  },
+  {
+    "name": "comments_numbers_ops",
+    "tags": [
+      "valid"
+    ],
+    "input": "// comment\nkey:int 42, { } -7\n"
+  },
+  {
+    "name": "type_words",
+    "tags": [
+      "valid"
+    ],
+    "input": ":table :array :string :bin :import :intvector :int :alias\nx :string\n"
+  },
+  {
+    "name": "case_insensitive",
+    "tags": [
+      "edge"
+    ],
+    "input": "KEY:TABLE { \"x\" } k:IntVector v:INT\n"
+  },
+  {
+    "name": "recovery_unterminated",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\"abc\n\"bad \\* esc\"\n"
+  },
+  {
+    "name": "edge_errors",
+    "tags": [
+      "edge"
+    ],
+    "input": "{{ }} ] :foo \"a{ }\n"
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "名:table { \"こんにちは\" }\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "root:table {\r\n  \"k\" = \"v\"\r\n}\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "plural_choice_offset",
+    "tags": [
+      "valid"
+    ],
+    "input": "\"msg {n, plural, offset:1 =0 {one} other {many}}\"\n"
+  },
+  {
+    "name": "choice_ident",
+    "tags": [
+      "valid"
+    ],
+    "input": "\"msg {n, select, other {x}}\"\n"
+  }
+]

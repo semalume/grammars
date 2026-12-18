@@ -1,0 +1,87 @@
+[
+  {
+    "name": "program_basic",
+    "tags": ["valid"],
+    "input": "( hello ) @main\n#01 ADD2kr .x ,y ;z\n"
+  },
+  {
+    "name": "nested_comments_and_sigils",
+    "tags": ["valid"],
+    "input": "( outer ( inner ) tail ) ~mod %mac &sub /pad\n"
+  },
+  {
+    "name": "all_sigils",
+    "tags": ["valid"],
+    "input": "%macro @label &sublabel /spacer .zero ,rel ;abs\n-raw0 _rawrel =rawabs\n!jump ?cjump ~include\n"
+  },
+  {
+    "name": "numbers_and_literals",
+    "tags": ["valid"],
+    "input": "#ff #1234 ab 0a12 |0100 $ff\n"
+  },
+  {
+    "name": "strings_and_punct",
+    "tags": ["valid"],
+    "input": "[ { ] } \"raw string here\n"
+  },
+  {
+    "name": "instructions_modes",
+    "tags": ["valid"],
+    "input": "BRK LIT2 JSR2k ADD2kr SFT2 DIV2k STHr\n"
+  },
+  {
+    "name": "plain_names",
+    "tags": ["valid"],
+    "input": "foo bar_123 baz\n"
+  },
+  {
+    "name": "adjacent_parens",
+    "tags": ["edge"],
+    "input": "(foo) (bar) a(b)c\n"
+  },
+  {
+    "name": "unterminated_comment",
+    "tags": ["recovery"],
+    "input": "( open comment never closed\nstill comment"
+  },
+  {
+    "name": "stray_close_paren",
+    "tags": ["recovery"],
+    "input": ") x\n"
+  },
+  {
+    "name": "lone_quote_and_sigil",
+    "tags": ["recovery"],
+    "input": "\" % @\n"
+  },
+  {
+    "name": "instruction_prefix",
+    "tags": ["edge"],
+    "input": "ADDX ADD2k ADD2 ADD2kx\n"
+  },
+  {
+    "name": "hex_edges",
+    "tags": ["edge"],
+    "input": "#1 #12 #123 #1234 #12345 #abcd\n"
+  },
+  {
+    "name": "pad_edges",
+    "tags": ["edge"],
+    "input": "|1 |12 |123 |1234 |12345 $abcd\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "unicode_comment",
+    "tags": ["utf8"],
+    "input": "( café   ) é\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "( c )\r\nADD2\r\n"
+  }
+]

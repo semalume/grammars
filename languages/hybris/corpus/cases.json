@@ -1,0 +1,77 @@
+[
+  {
+    "name": "method_signature",
+    "tags": ["valid"],
+    "input": "operator foo ( )\n"
+  },
+  {
+    "name": "method_signature_compact",
+    "tags": ["valid"],
+    "input": "operator foo()\nbreak function\n"
+  },
+  {
+    "name": "class_declaration",
+    "tags": ["valid"],
+    "input": "class Foo\n"
+  },
+  {
+    "name": "import_declaration",
+    "tags": ["valid"],
+    "input": "import a.b*\ninclude c.d\n"
+  },
+  {
+    "name": "attributes_labels",
+    "tags": ["valid"],
+    "input": "x = obj.attr\nfoo: bar\n"
+  },
+  {
+    "name": "builtins_types",
+    "tags": ["valid"],
+    "input": "print File\n"
+  },
+  {
+    "name": "keywords_constants",
+    "tags": ["valid"],
+    "input": "if true extends break\n"
+  },
+  {
+    "name": "numbers_strings",
+    "tags": ["valid"],
+    "input": "1.5f 0x1f 42L \"a\\\"b\" 'c'\n"
+  },
+  {
+    "name": "comments_decorator",
+    "tags": ["valid"],
+    "input": "// c\n/* b */\n@dec\n"
+  },
+  {
+    "name": "class_state_error",
+    "tags": ["recovery"],
+    "input": "class 1\n"
+  },
+  {
+    "name": "unterminated_comment_and_string",
+    "tags": ["recovery"],
+    "input": "/* open\n\"open\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "dot_numbers",
+    "tags": ["edge"],
+    "input": ".5\n.attr\nfoo:\n"
+  },
+  {
+    "name": "unicode_comment",
+    "tags": ["utf8"],
+    "input": "// café\né\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "x = 1\r\n"
+  }
+]

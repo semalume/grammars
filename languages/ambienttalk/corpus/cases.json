@@ -1,0 +1,107 @@
+[
+  {
+    "name": "program_basic",
+    "tags": ["valid"],
+    "input": "def foo: x {\n  | a, b |\n  a + b\n};\n"
+  },
+  {
+    "name": "comments",
+    "tags": ["valid"],
+    "input": "// line comment\n/* block\ncomment */\n1\n"
+  },
+  {
+    "name": "keywords_constants_builtins",
+    "tags": ["valid"],
+    "input": "deftype import alias exclude true false nil\nobject: actor: mirror: taggedAs: mirroredBy: is:\nif: then: else: when: whenever: discovered: disconnected: reconnected: takenOffline: becomes: export: as:\n"
+  },
+  {
+    "name": "namespace_chain",
+    "tags": ["valid"],
+    "input": "~foo.bar.baz:\nlobby.obj.method\njlobby.x\ny\n/.abc\n"
+  },
+  {
+    "name": "namespace_errors",
+    "tags": ["edge"],
+    "input": "lobby.a.;b:\n"
+  },
+  {
+    "name": "namespace_pop_fn",
+    "tags": ["valid"],
+    "input": "lobby.foo.bar 1\n"
+  },
+  {
+    "name": "strings_and_symbols",
+    "tags": ["valid"],
+    "input": "\"hello \\\"world\\\" \\\\\" `symbol @Class self super\n"
+  },
+  {
+    "name": "multiline_string",
+    "tags": ["edge"],
+    "input": "\"line1\nline2\"\n"
+  },
+  {
+    "name": "operators",
+    "tags": ["valid"],
+    "input": "a <: b := c *^!%&<>+=,./?- d\n"
+  },
+  {
+    "name": "arglist",
+    "tags": ["valid"],
+    "input": "f: |a, b , c| d\n"
+  },
+  {
+    "name": "arglist_error_and_newline",
+    "tags": ["recovery"],
+    "input": "|a b\nc d| e\n"
+  },
+  {
+    "name": "annotations",
+    "tags": ["valid"],
+    "input": "@[tagged]\n@Foo x\n"
+  },
+  {
+    "name": "annotation_unterminated",
+    "tags": ["recovery"],
+    "input": "@[unterminated stuff\nnext\n"
+  },
+  {
+    "name": "numbers",
+    "tags": ["valid"],
+    "input": "1 1.5 1. 1.5e+10 .5 1..2 12e3\n"
+  },
+  {
+    "name": "unterminated_line_comment",
+    "tags": ["edge"],
+    "input": "// no newline"
+  },
+  {
+    "name": "unterminated_block_comment",
+    "tags": ["recovery"],
+    "input": "/* never ends"
+  },
+  {
+    "name": "unterminated_string",
+    "tags": ["recovery"],
+    "input": "\"abc\nx\n"
+  },
+  {
+    "name": "punctuation_and_error",
+    "tags": ["edge"],
+    "input": "{}()[];` : ~ # ?\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "def café: x\né = 1\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "def x:\r\n  1\r\n"
+  }
+]

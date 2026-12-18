@@ -1,0 +1,82 @@
+[
+  {
+    "name": "module_use",
+    "tags": ["valid"],
+    "input": "use <lib.scad>\nmodule box(size) {\n  cube(size);\n}\n"
+  },
+  {
+    "name": "function_def",
+    "tags": ["valid"],
+    "input": "function f(x) = x * 2;\n"
+  },
+  {
+    "name": "comment_specials",
+    "tags": ["valid"],
+    "input": "//FIXME: fix this\n//:param: size value\n//:returns: count\n// plain\n/* block /* nested */ end */\n"
+  },
+  {
+    "name": "strings",
+    "tags": ["valid"],
+    "input": "a = \"text\\n\";\nb = \"\"\"triple\"\"\";\nc = \"a\\\"b\";\n"
+  },
+  {
+    "name": "numbers_operators",
+    "tags": ["valid"],
+    "input": "x = -5 + 1.5e-2 * $fn + 3;\n"
+  },
+  {
+    "name": "literals_constants",
+    "tags": ["valid"],
+    "input": "a = true ? undef : PI;\n"
+  },
+  {
+    "name": "keywords_builtins",
+    "tags": ["valid"],
+    "input": "for (i = [0:10]) translate([i, 0, 0]) rotate([0, 0, 90]) sphere(1);\nif (true) children();\n"
+  },
+  {
+    "name": "use_whitespace_forms",
+    "tags": ["valid"],
+    "input": "use \\\\s<weird.scad>\nuse\n<next.scad>\n"
+  },
+  {
+    "name": "triple_unclosed",
+    "tags": ["edge"],
+    "input": "a = \"\"\"open\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "unterminated_string",
+    "tags": ["recovery"],
+    "input": "a = \"abc\n"
+  },
+  {
+    "name": "unterminated_comment",
+    "tags": ["recovery"],
+    "input": "/* open\n"
+  },
+  {
+    "name": "include_state_recovery",
+    "tags": ["recovery"],
+    "input": "use <a> ; junk\n"
+  },
+  {
+    "name": "include_unclosed",
+    "tags": ["recovery"],
+    "input": "use <abc\nx\n"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "module 円柱(radius) {\n  cylinder(r = radius);\n  // こんにちは\n  x = \"世界\";\n}\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "module m() {\r\n  cube(1);\r\n}\r\n"
+  }
+]
