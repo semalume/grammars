@@ -1,0 +1,127 @@
+[
+  {
+    "name": "seq_scan_cost_actual",
+    "tags": ["valid"],
+    "input": "Seq Scan on users  (cost=0.00..1.00 rows=1 width=4) (actual time=0.010..0.020 rows=1 width=4 loops=1)\n"
+  },
+  {
+    "name": "sort_method",
+    "tags": ["valid"],
+    "input": "Sort Method: quicksort  Memory: 25kB\n"
+  },
+  {
+    "name": "sort_key_filter_objects",
+    "tags": ["valid"],
+    "input": "  Sort Key: a, b\n  Filter: (x > 1)\n  Index Cond: (id = 1 OR name = 'x')\n"
+  },
+  {
+    "name": "planning_execution",
+    "tags": ["valid"],
+    "input": "Planning Time: 0.123 ms\nExecution Time: 0.456 ms\n"
+  },
+  {
+    "name": "init_plan_conflict",
+    "tags": ["valid"],
+    "input": "InitPlan 1 (returns $0,$1)\nSubPlan 2 (returns $2)\nConflict Resolution: x\n"
+  },
+  {
+    "name": "settings_jit_trigger",
+    "tags": ["valid"],
+    "input": "Settings: foo = 'bar', baz = 'qux'\nJIT: Functions: 4\n  Options: 1\nTrigger on_insert: : 'x'\n"
+  },
+  {
+    "name": "misc_keywords",
+    "tags": ["valid"],
+    "input": "Planning time: 1.0 ms\n  Workers Planned: 2\n  Workers Launched: 2\nI/O Timings: read=0.010\nHeap Fetches: 3\nRows Removed by Filter: 2\n  Parallel  Hash Join  (cost=0.5..1.5 rows=2 width=3)\n  Backward\n  Intersect\n  Hash\n  Cache Key: foo\n  Cache Mode: write\n  CTE foo\n"
+  },
+  {
+    "name": "objects_and_strings",
+    "tags": ["valid"],
+    "input": "Index Scan on public.t USING idx (a.id = 1)\n\"*SELECT*\" \"*VALUES*_1\" \"ANY_subquery\" $1 ::int \"x\" [...]\n'it''s' true false -1.25 42\n"
+  },
+  {
+    "name": "query_plan_header",
+    "tags": ["valid"],
+    "input": "QUERY PLAN\n----------------\nSeq Scan on t  (cost=0.00..1.00 rows=1 width=4)\n"
+  },
+  {
+    "name": "keyword_scan_list",
+    "tags": ["valid"],
+    "input": "HashAggregate\n  GroupAggregate\n  Merge Join\n  Right Join\n  Bitmap Heap Scan\n  Index Only Scan\n  Custom Scan\n  CTE Scan\n  Named Tuplestore Scan\n  SetOp\n  Unique\n  WindowAgg\n  Sort\n"
+  },
+  {
+    "name": "hit_counters_shared",
+    "tags": ["valid"],
+    "input": "Buffers: shared hit=10 read=3 dirtied=1 written=2 write=0 time=0.1 calls=1\nlocal temp shared\n"
+  },
+  {
+    "name": "sort_exception_and_objects",
+    "tags": ["valid"],
+    "input": "Sort Method: external merge  Disk: 1024kB\n"
+  },
+  {
+    "name": "conflict_variants",
+    "tags": ["valid"],
+    "input": "Conflict Arbiter Indexes: idx1\nConflict Filter: (a = 1)\n"
+  },
+  {
+    "name": "jit_counters",
+    "tags": ["valid"],
+    "input": "Inlining Optimization Expressions Deforming Generation Emission Total\n"
+  },
+  {
+    "name": "predicate_line_variants",
+    "tags": ["valid"],
+    "input": "  Subplans Removed: 2\n  One-Time Filter: false\n  Table Function Call: foo\n  Remote SQL: SELECT 1\n  Order By: x\n"
+  },
+  {
+    "name": "recovery_errors_in_states",
+    "tags": ["recovery"],
+    "input": "Sort Method: !bad$\nSettings: ??? !\nInitPlan 1 (@x)\nConflict ??? !\n"
+  },
+  {
+    "name": "recovery_unterminated_states",
+    "tags": ["recovery"],
+    "input": "Seq Scan on t  (cost=1.0..2.0 rows=1\n  Filter: (a > 1\n"
+  },
+  {
+    "name": "edge_newlines_reset",
+    "tags": ["edge"],
+    "input": "Sort Key: a\nnext line\nSort Method: heapsort\n\nSettings: x = 'y'\n"
+  },
+  {
+    "name": "edge_empty_and_weird",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "edge_unmatched_error",
+    "tags": ["edge"],
+    "input": "@@@ unmatched\n"
+  },
+  {
+    "name": "edge_setting_empty_attr",
+    "tags": ["edge"],
+    "input": "Settings: = 'x'\n"
+  },
+  {
+    "name": "edge_trigger_empty_var",
+    "tags": ["edge"],
+    "input": "Trigger : \nTrigger a:b: \n"
+  },
+  {
+    "name": "edge_object_comma_newline",
+    "tags": ["edge"],
+    "input": "Seq Scan on a,\nb\n"
+  },
+  {
+    "name": "edge_crlf",
+    "tags": ["crlf"],
+    "input": "Sort Method: quicksort\r\nPlanning Time: 1.0 ms\r\n"
+  },
+  {
+    "name": "edge_utf8",
+    "tags": ["utf8"],
+    "input": "Filter: é > 1\nSeq Scan on tablé  (cost=0.0..1.0 rows=1 width=4)\n"
+  }
+]

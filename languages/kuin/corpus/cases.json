@@ -1,0 +1,152 @@
+[
+  {
+    "name": "valid_basic_func",
+    "tags": ["valid"],
+    "input": "func foo\n  var a = 1\nend func\n"
+  },
+  {
+    "name": "valid_class_enum",
+    "tags": ["valid"],
+    "input": "class Point\n  var x = 0\nend class\nenum Color\n  var c = 1\nend enum\n"
+  },
+  {
+    "name": "valid_block",
+    "tags": ["valid"],
+    "input": "block main\n  var a = 1\nend block\n"
+  },
+  {
+    "name": "valid_if",
+    "tags": ["valid"],
+    "input": "if cond\n  var a = 1\nelif other\n  var b = 2\nelse\n  var c = 3\nend if\n"
+  },
+  {
+    "name": "valid_switch",
+    "tags": ["valid"],
+    "input": "switch s\ncase 1\n  var a = 1\ndefault\n  var b = 2\nto 3\nend switch\n"
+  },
+  {
+    "name": "valid_loops",
+    "tags": ["valid"],
+    "input": "while w\n  var a = 1\nend while\nfor f\n  var b = 2\nend for\nforeach e\n  var c = 3\nend foreach\n"
+  },
+  {
+    "name": "valid_try_ifdef",
+    "tags": ["valid"],
+    "input": "try t\ncatch\n  var a = 1\nfinally\nto 2\nend try\nifdef dbg\n  rls\nend ifdef\n"
+  },
+  {
+    "name": "valid_line_stmts",
+    "tags": ["valid"],
+    "input": "do x\n+var a = 1\nconst c = 2\nret a\nthrow e\nalias z\nassert q\n| x\n"
+  },
+  {
+    "name": "valid_exprs",
+    "tags": ["valid"],
+    "input": "var x = (1 + 2) * 3 / 4 % 5\nvar y = 1.5e+3\nvar z = true\nvar w = int\n"
+  },
+  {
+    "name": "valid_numbers",
+    "tags": ["valid"],
+    "input": "var a = 42\nvar b = 2#101b8\nvar c = 8#17\nvar d = 16#AB\nvar e = 1.25\nvar f = 1.5e+3\n"
+  },
+  {
+    "name": "valid_strings",
+    "tags": ["valid"],
+    "input": "var s = \"hello\"\nvar c = 'a'\nvar t = \"a\\{1+2}b\"\n"
+  },
+  {
+    "name": "valid_names",
+    "tags": ["valid"],
+    "input": "var z = x@y\nvar q = @y\nvar r = foo.bar\n"
+  },
+  {
+    "name": "valid_breaks",
+    "tags": ["valid"],
+    "input": "block b\n  break x\n  skip y\nend block\n"
+  },
+  {
+    "name": "valid_continuation",
+    "tags": ["valid"],
+    "input": "func \n | bar\n  var a = 1\nend func\n"
+  },
+  {
+    "name": "valid_type_keywords",
+    "tags": ["valid"],
+    "input": "var a = char\nvar b = bool\nvar c = list\nvar d = queue\nvar e = stack\nvar f = dict\nvar g = float\nvar h = func\nvar i = enum\n"
+  },
+  {
+    "name": "edge_header_prefix",
+    "tags": ["edge"],
+    "input": "+  *  func foo\nend func\n"
+  },
+  {
+    "name": "edge_header_comment_line",
+    "tags": ["edge"],
+    "input": "  ;comment here\nfunc  \n | \n |f\n"
+  },
+  {
+    "name": "edge_header_no_space",
+    "tags": ["edge"],
+    "input": "funcfoo\n"
+  },
+  {
+    "name": "edge_char_quotes",
+    "tags": ["edge"],
+    "input": "var a = 'x''y'\nvar b = 'a\n"
+  },
+  {
+    "name": "edge_operators",
+    "tags": ["edge"],
+    "input": "var a = $> + $< + :: + :+ + :- + :* + :/ + :% + :^ + :~ + <= + >= + <> + =& + .\n"
+  },
+  {
+    "name": "edge_dollar_dot",
+    "tags": ["edge"],
+    "input": "var a = .5\nvar b = $x\nvar c = 1.\n"
+  },
+  {
+    "name": "edge_float_boundaries",
+    "tags": ["edge"],
+    "input": "var a = 1.5e+3x\nvar b = 1.5:e+3\nvar c = 1.5:e+3x\nvar d = 1.234.5\n"
+  },
+  {
+    "name": "edge_radix_suffix",
+    "tags": ["edge"],
+    "input": "var a = 2#101b8x\nvar b = 16#ab\nvar c = 16#1b8\nvar d = 123b2\n"
+  },
+  {
+    "name": "recovery_comment",
+    "tags": ["recovery"],
+    "input": "{ unclosed { nested\n"
+  },
+  {
+    "name": "recovery_unterminated_string",
+    "tags": ["recovery"],
+    "input": "var s = \"abc\n"
+  },
+  {
+    "name": "recovery_interp_newline",
+    "tags": ["recovery"],
+    "input": "var s = \"\\{a\nb}\"\n"
+  },
+  {
+    "name": "recovery_header_invalid_ws",
+    "tags": ["recovery"],
+    "input": "func \n\u000b|x\n"
+  },
+  {
+    "name": "recovery_bad_char",
+    "tags": ["recovery"],
+    "input": "var x = §\n§\n"
+  },
+  {
+    "name": "utf8_text",
+    "tags": ["utf8"],
+    "input": "var café = 1\n; café comment\nfunc résumé\nend func\n"
+  },
+  {
+    "name": "crlf_source",
+    "tags": ["crlf"],
+    "input": "func foo\r\n  var a = 1\r\nend func\r\n"
+  }
+]

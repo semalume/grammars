@@ -80,7 +80,7 @@ grammar Futhark version "1.0.0" edition 2 {
   fut_bracket_type = ( "[" *( %x41-5A / %x61-7A / "_" / digit ) "]" ) as fut_bracket_type
 
   # ---- non-ASCII word prefix: Python \b rejects keywords after unicode word chars ----
-  fut_uni_word = ( !( %x00-7F ) %p{L} )
+  fut_uni_word = ( !( %x00-7F ) ( %p{L} / %p{Nl} / %p{No} ) )
   fut_uni_word_run = ( 1*( fut_uni_word ) ) as fut_invalid_uni
   fut_uni_prefix_name = ( fut_uni_word_run fut_name )
 

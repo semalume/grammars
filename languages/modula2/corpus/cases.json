@@ -1,0 +1,87 @@
+[
+  {
+    "name": "valid_module",
+    "tags": ["valid"],
+    "input": "MODULE Foo;\nVAR x: INTEGER;\nBEGIN\n  x := 1 + 2;\nEND Foo.\n"
+  },
+  {
+    "name": "valid_comments",
+    "tags": ["valid"],
+    "input": "(* block comment *)\n/* slash block */\n<* iso pragma *>\n(*$ pim pragma *)\n// line comment\n"
+  },
+  {
+    "name": "valid_numbers",
+    "tags": ["valid"],
+    "input": "0b101 0b1'01 0x1F 0uAB 12B 12C 1AFH 1.5 1.5e3 1.5E-3 1'234.5'6e+7'8 42\n"
+  },
+  {
+    "name": "valid_strings",
+    "tags": ["valid"],
+    "input": "\"hello \\\"world\\\"\" 'single' \"multi\nline\" 'a\\'b'\n"
+  },
+  {
+    "name": "valid_operators",
+    "tags": ["valid"],
+    "input": "a .. b << c >> d -> e |# f ## g |* h *. i +> j <> k <= l >= m == n :: o := p ++ q -- r\n! ? ( ) [ ] { } , . : ; | + - * / \\ = # < > ^ @ & ~ `\n"
+  },
+  {
+    "name": "edge_keyword_boundaries",
+    "tags": ["edge"],
+    "input": "AND ANDY IN INHERIT INHERITX INVOICE MOD MODULE FOR FORWARD AS ASM ABS INTEGER ABSX\n"
+  },
+  {
+    "name": "edge_line_comment",
+    "tags": ["edge"],
+    "input": "x// not a comment\n// yes\n//\n// no newline"
+  },
+  {
+    "name": "edge_block_comments",
+    "tags": ["edge"],
+    "input": "(**) (* *) (*a*b*) /**/ (* ) *)\n"
+  },
+  {
+    "name": "edge_pragma_edges",
+    "tags": ["edge"],
+    "input": "(*$*) <*x*> (*$p*) <*a\nb*>\n"
+  },
+  {
+    "name": "edge_numbers_suffix",
+    "tags": ["edge"],
+    "input": "12BH 9C 0b101'01 12' 12'34 0x1f 7B7\n"
+  },
+  {
+    "name": "recovery_unterminated_comment",
+    "tags": ["recovery"],
+    "input": "(* unterminated\nx := 1\n"
+  },
+  {
+    "name": "recovery_unterminated_slash_comment",
+    "tags": ["recovery"],
+    "input": "/* unterminated\nx := 1\n"
+  },
+  {
+    "name": "recovery_unterminated_string",
+    "tags": ["recovery"],
+    "input": "x := \"abc\n"
+  },
+  {
+    "name": "recovery_invalid_chars",
+    "tags": ["recovery"],
+    "input": "x % 1 ; '\n"
+  },
+  {
+    "name": "utf8",
+    "tags": ["utf8"],
+    "input": "(* café *) xé := \"é😀\"; ANDé\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "MODULE Foo;\r\nBEGIN\r\nEND Foo.\r\n"
+  },
+  {
+    "name": "dialect_tag_only",
+    "tags": ["edge"],
+    "input": "(*!m2iso*)"
+  }
+]

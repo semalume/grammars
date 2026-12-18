@@ -1,0 +1,192 @@
+[
+  {
+    "name": "valid_basic_locals",
+    "tags": ["valid"],
+    "input": "local x = 1 + 2 * 3\nprint(x)\n"
+  },
+  {
+    "name": "valid_function",
+    "tags": ["valid"],
+    "input": "local function add(a: number, b: number): number\n  return a + b\nend\n"
+  },
+  {
+    "name": "valid_function_dotted",
+    "tags": ["valid"],
+    "input": "function foo.bar:baz<T>(a: T): T\n  return a\nend\n"
+  },
+  {
+    "name": "valid_type_decl",
+    "tags": ["valid"],
+    "input": "type T<A, B> = { x: A, y: B }\nexport type U = (a: number) -> boolean\n"
+  },
+  {
+    "name": "valid_named_types",
+    "tags": ["valid"],
+    "input": "local x: Foo.Bar<number> = y :: any\n"
+  },
+  {
+    "name": "valid_ternary",
+    "tags": ["valid"],
+    "input": "local y = if a then b elseif c then d else e\n"
+  },
+  {
+    "name": "valid_strings",
+    "tags": ["valid"],
+    "input": "local a = 'single' local b = \"double\" local c = `interp {x + 1}`\n"
+  },
+  {
+    "name": "valid_string_escapes",
+    "tags": ["valid"],
+    "input": "local a = 'a\\nb\\x41\\123\\u{}F}' local b = \"x\\q\"\n"
+  },
+  {
+    "name": "valid_long_string",
+    "tags": ["valid"],
+    "input": "local s = [=[ hello .\nworld ]=] local t = [[..]]\n"
+  },
+  {
+    "name": "valid_comments",
+    "tags": ["valid"],
+    "input": "-- line comment\n--[[ block ]] local x = 1\n--[=[ level ]=] local y = 2\n"
+  },
+  {
+    "name": "valid_numbers",
+    "tags": ["valid"],
+    "input": "local a = 0x1F local b = 0b101 local c = 1.5e-3 local d = .5 local e = 1_000\n"
+  },
+  {
+    "name": "valid_builtins",
+    "tags": ["valid"],
+    "input": "print(math.floor(1.5), string.format('x', x), table.concat(t), bit32.bor(a, b), utf8.len(s))\n"
+  },
+  {
+    "name": "valid_dotted_names",
+    "tags": ["valid"],
+    "input": "local a = foo.bar.baz local b = foo.bar.baz(1) local c = math.a.b(2) local d = a.math(3)\n"
+  },
+  {
+    "name": "valid_func_name_dots",
+    "tags": ["valid"],
+    "input": "local function a.b.c(d) end\nfunction a:b(x) end\n"
+  },
+  {
+    "name": "valid_keywords",
+    "tags": ["valid"],
+    "input": "local x = true local y = nil local z = false if x then return end\nfor i = 1, 10 do if i % 2 == 0 then continue end end\nwhile x do break end\n"
+  },
+  {
+    "name": "valid_typeof",
+    "tags": ["valid"],
+    "input": "local t = typeof(x) local u: typeof(y) = z\n"
+  },
+  {
+    "name": "valid_dot_func_quirk",
+    "tags": ["valid"],
+    "input": "local q = obj.method%(\nlocal w = obj.method%s(\nlocal e = obj.method(\n"
+  },
+  {
+    "name": "valid_shebang",
+    "tags": ["valid"],
+    "input": "#!/usr/bin/lua\nlocal x = 1\n"
+  },
+  {
+    "name": "valid_esc_newline",
+    "tags": ["valid"],
+    "input": "local s = 'a\\\nb'\n"
+  },
+  {
+    "name": "edge_nested_parens",
+    "tags": ["edge"],
+    "input": "local q = ((((1))))\n"
+  },
+  {
+    "name": "edge_operators",
+    "tags": ["edge"],
+    "input": "local a = 1//2 local b = 2..3 local c = x ~= y local d = a >= b and c <= d or not e\n"
+  },
+  {
+    "name": "edge_generic_lt",
+    "tags": ["edge"],
+    "input": "local x = a<b>(c) local y = a < b and c > d\n"
+  },
+  {
+    "name": "edge_type_arrows",
+    "tags": ["edge"],
+    "input": "local f: (a: number) -> (boolean, string) = g\n"
+  },
+  {
+    "name": "edge_comment_levels",
+    "tags": ["edge"],
+    "input": "--[==[ c ]==] --[[x]] --[=[y]=] z\n"
+  },
+  {
+    "name": "edge_empty_comment",
+    "tags": ["edge"],
+    "input": "--[[]]\n"
+  },
+  {
+    "name": "edge_strings_adjacent",
+    "tags": ["edge"],
+    "input": "local a = 'x''y' local b = \"a\"\"b\"\n"
+  },
+  {
+    "name": "edge_type_comment_lookahead",
+    "tags": ["edge"],
+    "input": "type--[[c]] foo x = 1\n"
+  },
+  {
+    "name": "edge_comment_nested_open",
+    "tags": ["edge"],
+    "input": "--[[ a --[=[ b ]=] c ]]\n"
+  },
+  {
+    "name": "edge_long_level_mismatch",
+    "tags": ["edge"],
+    "input": "local s = [=[abc]]\n"
+  },
+  {
+    "name": "edge_empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "recovery_unterminated_comment",
+    "tags": ["recovery"],
+    "input": "--[[ unterminated\nx = 1\n"
+  },
+  {
+    "name": "recovery_unterminated_string",
+    "tags": ["recovery"],
+    "input": "local s = 'abc\nlocal t = \"def\n"
+  },
+  {
+    "name": "recovery_interp_unclosed",
+    "tags": ["recovery"],
+    "input": "local s = `a{b\n"
+  },
+  {
+    "name": "recovery_invalid_char",
+    "tags": ["recovery"],
+    "input": "local x = §\n"
+  },
+  {
+    "name": "recovery_weird_esc",
+    "tags": ["recovery"],
+    "input": "local s = '\\q' local t = \"\\z  \"\n"
+  },
+  {
+    "name": "recovery_backslash_eof",
+    "tags": ["recovery"],
+    "input": "local s = 'a\\"
+  },
+  {
+    "name": "utf8_text",
+    "tags": ["utf8"],
+    "input": "-- café\nlocal café = 'héllo' local s = `über {x}`\nprint(math.floor(1.5))\n"
+  },
+  {
+    "name": "crlf_source",
+    "tags": ["crlf"],
+    "input": "local x = 1\r\n-- c\r\nprint(x)\r\n"
+  }
+]
