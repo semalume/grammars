@@ -1,0 +1,67 @@
+[
+  {
+    "name": "include",
+    "tags": ["valid"],
+    "input": "INCLUDE_TYPOSCRIPT\n"
+  },
+  {
+    "name": "ext_resources",
+    "tags": ["valid"],
+    "input": "EXT:file.txt FILE:other LLL:label\n"
+  },
+  {
+    "name": "constants_and_register",
+    "tags": ["valid"],
+    "input": "a {$some.constant} b {foo : bar} c\n"
+  },
+  {
+    "name": "marker_multi",
+    "tags": ["valid"],
+    "input": "a ###X### b ###Y### c\n"
+  },
+  {
+    "name": "tags_and_entities",
+    "tags": ["valid"],
+    "input": "<div class=\"x\">&#123; text</div>\n"
+  },
+  {
+    "name": "include_prefix_edge",
+    "tags": ["edge"],
+    "input": "INCLUDE_TYPOSCRIPTx EXT:y}\n"
+  },
+  {
+    "name": "marker_edge",
+    "tags": ["edge"],
+    "input": "####X### a###b###\n"
+  },
+  {
+    "name": "multiline_register",
+    "tags": ["edge"],
+    "input": "x {foo \n: bar}\n"
+  },
+  {
+    "name": "hex_like_runs",
+    "tags": ["edge"],
+    "input": "#abcdef #abc #zzz ##\n"
+  },
+  {
+    "name": "invalid_characters",
+    "tags": ["recovery"],
+    "input": "$\\?[]'`~^\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "EXT:café.txt 日本語 {名前:値}\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "EXT:file.txt {$foo} ###M###\r\n"
+  }
+]

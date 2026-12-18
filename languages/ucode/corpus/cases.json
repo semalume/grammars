@@ -1,0 +1,72 @@
+[
+  {
+    "name": "declarations_and_functions",
+    "tags": ["valid"],
+    "input": "# comment\ncon procedure(x)\nif x then return x end\n"
+  },
+  {
+    "name": "keywords_and_constants",
+    "tags": ["valid"],
+    "input": "end endcase endwhile ifelse every until repeat while suspend any case\n"
+  },
+  {
+    "name": "comment_words",
+    "tags": ["valid"],
+    "input": "line = 1; synt = 2; colm filen\n"
+  },
+  {
+    "name": "declaration_keywords",
+    "tags": ["valid"],
+    "input": "asgn value goto number mark0 push1 str\ngoto asgnx\n"
+  },
+  {
+    "name": "numbers",
+    "tags": ["valid"],
+    "input": "123 1.5 +2.0E-3 .5 1. -2.5E+10 42\n"
+  },
+  {
+    "name": "number_integer_whitespace",
+    "tags": ["edge"],
+    "input": "123  \n45\tfoo\n7\n"
+  },
+  {
+    "name": "floats_edges",
+    "tags": ["edge"],
+    "input": "+1.5 1.5e2 .5E 1.5E+ -1. .5\n"
+  },
+  {
+    "name": "punctuation",
+    "tags": ["valid"],
+    "input": "<> => ( ) | : ; , . ' ` { } % ^ & ?\n"
+  },
+  {
+    "name": "words_text",
+    "tags": ["valid"],
+    "input": "foo-bar abc_def x1 42abc\n"
+  },
+  {
+    "name": "whitespace_boundary",
+    "tags": ["edge"],
+    "input": "  x\n  ;\n \n y\n"
+  },
+  {
+    "name": "errors_and_fallback",
+    "tags": ["recovery"],
+    "input": "= @ \" #unterminated\n"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "café 中文 123 日本語\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "# comment\r\nend x = 1\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  }
+]

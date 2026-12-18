@@ -1,0 +1,72 @@
+[
+  {
+    "name": "marker",
+    "tags": ["valid"],
+    "input": "###MARK###\n"
+  },
+  {
+    "name": "constants_and_register",
+    "tags": ["valid"],
+    "input": "color: {$some.constant} b {foo : bar} c\n"
+  },
+  {
+    "name": "marker_multi",
+    "tags": ["valid"],
+    "input": "a ###X### b ###Y### c\n"
+  },
+  {
+    "name": "comments",
+    "tags": ["valid"],
+    "input": "/* block */ #comment // tail\n"
+  },
+  {
+    "name": "other_characters",
+    "tags": ["valid"],
+    "input": "a<b>c,d:e=f*g%h+i|j-!&;()\"\n"
+  },
+  {
+    "name": "hex_like_hash",
+    "tags": ["edge"],
+    "input": "a#abcdef b#abc c#zzz\n"
+  },
+  {
+    "name": "marker_edge",
+    "tags": ["edge"],
+    "input": "####X### a###b###\n"
+  },
+  {
+    "name": "multiline_register",
+    "tags": ["edge"],
+    "input": "x {foo \n: bar}\n"
+  },
+  {
+    "name": "empty_constant_edge",
+    "tags": ["edge"],
+    "input": "{$a.} {$a..b} { : } {a:b:c}\n"
+  },
+  {
+    "name": "invalid_characters",
+    "tags": ["recovery"],
+    "input": "$\\?[]'`~^\n"
+  },
+  {
+    "name": "unterminated_comment",
+    "tags": ["recovery"],
+    "input": "/* unterminated\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "café {naïve: valeur} ###É###\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "a {$foo.bar} ###M###\r\n"
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "name": "define_basic",
+    "tags": ["valid"],
+    "input": "#define X 1\n"
+  },
+  {
+    "name": "conditionals",
+    "tags": ["valid"],
+    "input": "#if defined(X) && __Y__ @Z@ 123 != 4\n#endif\n"
+  },
+  {
+    "name": "operators_and_punct",
+    "tags": ["valid"],
+    "input": "#elif defined(FOO) || __BAR__ == @BAZ@ ! (x);\n"
+  },
+  {
+    "name": "directive_words",
+    "tags": ["valid"],
+    "input": "#include <stdio.h>\n#includesubst x\n#unfilter\n#elifdef X\n#elifndef Y\n#else\n#error msg\n#expand\n#undef Z\n#filter\n#ifndef W\n#define W 1\n"
+  },
+  {
+    "name": "literal_verbatim",
+    "tags": ["valid"],
+    "input": "#literal verbatim # stuff\nplain text\n"
+  },
+  {
+    "name": "exprstart_errors",
+    "tags": ["recovery"],
+    "input": "#foo define X\n#\n##\n"
+  },
+  {
+    "name": "lazy_vars_classes",
+    "tags": ["edge"],
+    "input": "#if __a__b__ @a@@b@ ____ _____ @a_b@ != 1\n"
+  },
+  {
+    "name": "indented_hash",
+    "tags": ["edge"],
+    "input": "  # indented\n#literal #\n"
+  },
+  {
+    "name": "no_trailing_newline",
+    "tags": ["edge"],
+    "input": "#define X"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "#define é 中文\n#if __é__ @中@ 1\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "#define X\r\nplain\r\n#literal foo\r\n"
+  }
+]

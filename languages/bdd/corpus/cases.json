@@ -1,0 +1,79 @@
+[
+  {
+    "name": "feature_scenario",
+    "tags": [
+      "valid"
+    ],
+    "input": "Feature: Login\n  Scenario: ok\n    Given a user\n    When they log in\n    Then success\n"
+  },
+  {
+    "name": "outline_examples",
+    "tags": [
+      "valid"
+    ],
+    "input": "Scenario Outline: x\n  Add 1\n  And 2\n  But not\n  Background\n  Examples:\n"
+  },
+  {
+    "name": "miscellaneous",
+    "tags": [
+      "valid"
+    ],
+    "input": "<foo bar> \"string\" <Given> @tag_x = | , : ; ( ) { } [ ] - _ $\n"
+  },
+  {
+    "name": "numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "1 1.5 .5 12. 1e3 1.5E-2 3.e+4 0.25\n"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "# comment\n#another\n  # indented is text\n"
+  },
+  {
+    "name": "keyword_prefix",
+    "tags": [
+      "edge"
+    ],
+    "input": "Givenx Scenario Outlinex ScenarioX Buttons\n"
+  },
+  {
+    "name": "variable_edge",
+    "tags": [
+      "edge"
+    ],
+    "input": "<a\\b> <x\ny> <> a<b>c\n"
+  },
+  {
+    "name": "unterminated_string",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\"unterminated\n# still comment\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "Given これはテスト ☃\n@ラベル x\n# コメント\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "Feature: x\r\n  Scenario: y\r\n    Given a\r\n# c\r\n"
+  }
+]
