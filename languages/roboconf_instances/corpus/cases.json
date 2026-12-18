@@ -1,0 +1,65 @@
+[
+  {
+    "name": "instances",
+    "tags": [
+      "valid"
+    ],
+    "input": "instance of foo\nname: bar\ncount: 2\n"
+  },
+  {
+    "name": "case_insensitive",
+    "tags": [
+      "valid"
+    ],
+    "input": "Instance Of x\nNAMES: y\n"
+  },
+  {
+    "name": "generic_attr",
+    "tags": [
+      "valid"
+    ],
+    "input": "foo: bar\n  foo : bar\na-b.c : d\n"
+  },
+  {
+    "name": "prefix_edges",
+    "tags": [
+      "edge"
+    ],
+    "input": "instance of\nimport\nnames:\ncounts\n"
+  },
+  {
+    "name": "comment_error",
+    "tags": [
+      "edge"
+    ],
+    "input": "# c\n#noline\nx\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "name: \u3053\u3093\u306b\u3061\u306f\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "name: bar\r\n"
+  },
+  {
+    "name": "comment_no_newline",
+    "tags": [
+      "edge"
+    ],
+    "input": "#"
+  }
+]
