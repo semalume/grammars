@@ -1,0 +1,59 @@
+{
+  "kind": "semalume.formatting-corpus",
+  "schema_version": "1.0.0",
+  "language": "markdown",
+  "document_cases": [
+    {
+      "name": "blocks",
+      "input": "#   Title  \n\n\n\n-    one\n    continued\n- two\n\n| a | bb |\n| --- | :---: |\n| 1 | 222 |\n\n```rust\n  x = 1   \n```\n",
+      "formatted": "# Title\n\n- one\n  continued\n- two\n\n| a   |  bb   |\n| --- | :---: |\n| 1   |  222  |\n\n```rust\n  x = 1   \n```\n"
+    },
+    {
+      "name": "malformed_untouched",
+      "input": "#   Title  \n\n`unclosed code\n\n[a](x\n\n**unclosed bold\n",
+      "formatted": "#   Title  \n\n`unclosed code\n\n[a](x\n\n**unclosed bold\n"
+    },
+    {
+      "name": "empty",
+      "input": "",
+      "formatted": ""
+    },
+    {
+      "name": "already_formatted",
+      "input": "# Title\n\n- one\n  continued\n- two\n\n| a   |  bb   |\n| --- | :---: |\n| 1   |  222  |\n\n```rust\n  x = 1   \n```\n",
+      "formatted": "# Title\n\n- one\n  continued\n- two\n\n| a   |  bb   |\n| --- | :---: |\n| 1   |  222  |\n\n```rust\n  x = 1   \n```\n"
+    }
+  ],
+  "range_cases": [
+    {
+      "name": "first_heading",
+      "input": "#   One  \n#   Two  \n",
+      "start": 0,
+      "end": 10,
+      "formatted": "# One\n#   Two  \n"
+    },
+    {
+      "name": "second_line",
+      "input": "#   One  \n#   Two  \n",
+      "start": 10,
+      "end": 20,
+      "formatted": "#   One  \n# Two\n"
+    }
+  ],
+  "on_type_cases": [
+    {
+      "name": "newline_after_heading",
+      "input": "intro\n#   Title  \n",
+      "offset": 18,
+      "typed": "\n",
+      "formatted": "intro\n# Title\n"
+    },
+    {
+      "name": "non_trigger_untouched",
+      "input": "intro\n#   Title  \n",
+      "offset": 18,
+      "typed": "x",
+      "formatted": "intro\n#   Title  \n"
+    }
+  ]
+}

@@ -30,6 +30,10 @@ compiled packages are build outputs under `../build/artifacts/`.
   `registry.schema.json` (`semalume.registry`) and `cache-index.schema.json`
   (`semalume.cache-index`).
 - `formatting/<id>.smlf` — formatting DSL sources (`semalume_formatting "<id>" { ... }`).
+  `json.smlf` uses the token/pair constructs; `markdown.smlf` and `adoc.smlf` use the SML4
+  block constructs (`block heading`, `block fence`, `block list`, `block table`,
+  `block callout`) for block-document formatting.
+- `formatting/corpus/<id>.json` — formatting corpus fixtures (document/range/on-type cases).
 - `benchmarks/` — deterministic benchmark inputs (e.g. `json-large.json`).
 - `receipts/` — stored receipts: `benchmark-json.json`, `lsp-conformance.json`,
   `smp-conformance.json`, `semantic-lint-conformance.json`.
@@ -65,8 +69,30 @@ ruby tools/validate_render_e2e.rb --themes-dir ../build/artifacts --language <id
   --semalume-bin ../semalume-rs/target/release/semalume-rs
 ruby tools/lsp_conformance.rb
 ruby tools/smp_conformance.rb
+ruby tools/format_conformance.rb
 ruby tools/benchmark.rb --input benchmarks/json-large.json --iterations 25 --receipt receipts/benchmark-json.json
-```
+
+
+### SML4 block formatting models
+
+`semalume_formatting` accepts block-document constructs alongside the token constructs:
+
+- `block heading { marker "#" max_level 6 space_after true trim_indent true }` — heading
+  normalization (marker level ≤ max_level, single space after markers, trailing whitespace).
+- `block fence { marker "```" min_length 3 allow_info true }` — fenced verbatim regions
+  (content untouched, fence delimiter tracked by matching run length).
+- `block list { bullets "-" "*" ordered "." repeat false indent "content" }` — list item
+  marker normalization and continuation indentation to the content column (`repeat` allows
+  AsciiDoc `*`/`**`/`.`/`..` markers).
+- `block table { delimiter "|" align_columns true }` — pipe-table column alignment;
+  separator cells are preserved verbatim.
+- `block callout { open "<" close ">" align_columns true }` — aligns trailing callout
+  markers (`<1>`, `<2>`) at a common column inside listing blocks.
+
+Block formatting is line-oriented, deterministic, minimal (one edit), idempotent and
+token/trivia-preserving (only whitespace changes); malformed input (`invalid` tokens or
+partial fence ranges) is left untouched. `tools/format_conformance.rb` exercises
+`formatting/corpus/*.json` over full/range/on-type formatting.
 
 Tools read compiled packages from `../build/artifacts/languages/` (override with `--build-dir`) and
 themes from `../build/artifacts/themes/`. `replay_runtimes.rb` computes the embedded-language

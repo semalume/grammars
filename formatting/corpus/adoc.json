@@ -1,0 +1,40 @@
+{
+  "kind": "semalume.formatting-corpus",
+  "schema_version": "1.0.0",
+  "language": "adoc",
+  "document_cases": [
+    {
+      "name": "blocks_and_callouts",
+      "input": "=   Title  \n\n* item one\n    continuation\n* item two\n\n----\nx = 1 <1>\nlonger = 22 <2>\n----\n",
+      "formatted": "= Title\n\n* item one\n  continuation\n* item two\n\n----\nx = 1       <1>\nlonger = 22 <2>\n----\n"
+    },
+    {
+      "name": "empty",
+      "input": "",
+      "formatted": ""
+    },
+    {
+      "name": "already_formatted",
+      "input": "= Title\n\n* item one\n  continuation\n* item two\n\n----\nx = 1       <1>\nlonger = 22 <2>\n----\n",
+      "formatted": "= Title\n\n* item one\n  continuation\n* item two\n\n----\nx = 1       <1>\nlonger = 22 <2>\n----\n"
+    }
+  ],
+  "range_cases": [
+    {
+      "name": "second_heading",
+      "input": "=   A  \n=   B  \n",
+      "start": 8,
+      "end": 16,
+      "formatted": "=   A  \n= B\n"
+    }
+  ],
+  "on_type_cases": [
+    {
+      "name": "newline_after_heading",
+      "input": "intro\n=   Title  \n",
+      "offset": 18,
+      "typed": "\n",
+      "formatted": "intro\n= Title\n"
+    }
+  ]
+}
