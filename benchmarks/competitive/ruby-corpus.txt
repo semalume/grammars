@@ -1,0 +1,284 @@
+# frozen_string_literal: true
+require "json"
+
+module App
+  class Greeter < Base
+    attr_reader :name
+
+    def initialize(name = "world")
+      @name = name
+      @@count = 0
+    end
+
+    def greet(target = nil)
+      label = target ? "Hello, #{target}!" : "Hello, #{@name}!"
+      puts label
+      return label.length
+    end
+  end
+end
+
+NUMBERS = [0, 42, 1_000, 0x1F, 0b1010, 0755, 3.14, 6.02e23]
+hash = { key: "value", :sym => :other, [1, 2] => nil }
+words = %w[alpha beta] + %i(one two)
+re = /ab+c\/d/imx
+ch = ?A
+char_esc = ?\n
+
+s1 = 'single \' quote \\'
+s2 = "double #{a} and #@foo and #$bar \n\t\x41\101 \""
+s3 = `echo #{cmd}`
+s4 = :sym
+s5 = :@ivar
+s6 = :@@cvar
+s7 = :$gvar
+s8 = :<=>
+s9 = :'single sym'
+s10 = :"double sym #{x}"
+label_key: "value"
+obj.method_name!(arg)
+obj&.chain
+x = y.nil? ? 1 : 2
+
+a = %w[alpha beta]
+b = %i(one two)
+c = %q{plain \{ brace}
+d = %Q[square #{interp}]
+e = %r{foo/bar}im
+f = %x(echo hi)
+g = %s<symbol token>
+h = %|pipe literal|
+i = %q#hash delim \# end#
+j = %Q[curly {nested} #{value}]
+k = %r|regex #{x} body|o
+l = %(no letter delimiters)
+
+text = <<EOF
+plain line
+second "line"
+EOF
+after = 1
+
+msg = <<~EOS
+  hello #{name}
+    indented \n escape
+  EOS
+n = 2
+x = <<-END
+  dash body
+  END
+y = 3
+
+a, b = <<A, <<B
+body one
+A
+body two
+B
+puts a
+
+# line comment
+=begin
+block comment
+=end
+x = 1 # trailing
+if x > 0 && x <= 10
+  puts "pos"
+elsif x == 0
+  puts "zero"
+else
+  puts "neg"
+end
+unless defined? foo
+  y = not true
+end
+z = 1..5
+w = 1...5
+cmp = a <=> b
+same = a === b
+label = a ? b : c
+d = a ?[x] : ""
+=begin
+another block
+=end
+__END__
+data line 1
+data line 2
+
+class Foo::Bar < Baz
+  def self.bar(x); x; end
+  def foo=(v); @v = v; end
+  def +(other); self; end
+  def <=>(other); 0; end
+  def []=(k, v); end
+  def `(cmd); end
+end
+class << self
+  def meta; end
+end
+module A::B
+  def helper; end
+end
+
+puts "hi"
+x = foo / 2
+y = foo /bar/
+z = obj.length
+a = obj.class.name
+b = self.send(:foo)
+c = Array.new(3) { |i| i }
+d = lambda { |x| x * 2 }
+e = proc do |y| y end
+f = is_a?(String)
+g = respond_to?
+h = nil
+i = true
+j = false
+__FILE__
+__LINE__
+
+
+
+
+  	
+
+__END__
+
+x = 1
+__END__
+
+a = ?a
+b = ?\n
+c = ?\M-a
+d = ?\x41
+e = :""
+f = 1 / 2 % 3 ** 4
+x = a.b
+x = a::b
+x = a&.b
+x = a.b!
+x = a[0] ||= 1
+
+# café 😀 comment
+name = "café 😀"
+sym = :café
+labelé: 1
+né = 42
+
+# comment
+x = 1
+s = "ok"
+re = /ab/i
+def foo
+  :sym
+end
+
+x = "unterminated
+
+x = /abc
+
+@ ) \ ? % $ 
+
+=begin
+not closed
+x = 1
+
+x = <<EOF
+body line
+no terminator
+
+s = 'abc
+x = :"unterminated
+y = %w[open
+
+a = b <=> c
+x = a === b
+y = a != b
+z = a !~ b
+w = a =~ b
+q = a ** b
+r = a << 1
+s = a >> 1
+t = a && b
+u = a || b
+v = a & b
+v2 = a | b
+v3 = a ^ b
+v4 = ~a
+v5 = !a
+a1 = b % 2
+a2 = b / 2
+a3 = b * 2
+a4 = b + 2
+a5 = b - 2
+a6 = b >= 1
+a7 = b <= 1
+a8 = b .. c
+a9 = b ... c
+aa = Foo::Bar
+ab = x <= y
+ac = a ||= 1
+ad = a &&= 2
+ae = a **= 3
+af = a <<= 4
+ag = a >>= 5
+ah = a != 2
+ai = a == 2
+aj = a => b
+ak = ->(x) { x }
+
+a = "line \
+continued"
+b = "plain # hash"
+c = "escaped \# brace"
+d = "\#{not} interp"
+e = "#@ivar #@@cvar #$gvar"
+f = "#@1 not"
+g = ""
+h = 'it\'s'
+i = "tab\there"
+j = "\q"
+
+a = <<'EOF'
+no interp \#{x} but \n esc
+EOF
+b = <<-"END"
+  indented \#{y}
+  END
+c = <<`BT`
+backtick body
+BT
+d = 1
+
+a = 0
+b = 0_755
+c = 0x1_F
+x = 0xFF
+n = 0b10_10
+o = 0b0
+p = 1_000_000
+q = 1.5
+r = 1.5e10
+s = 1.5E-3
+t = 1e10
+u = 1_0.2_5
+v = 08
+w = 0_7
+
+x = % q hello world 
+y = %Q Qoo 
+z = %r rx 
+
+a = :foo?
+b = :bar!
+c = :"a b"
+d = :'c d'
+e = :+
+f = :-
+g = :[]=
+h = :<<
+i = :<=>
+j = :===
+k = :~
+l = :`
+m = :&&
+n = :||||
