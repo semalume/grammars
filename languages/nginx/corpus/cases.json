@@ -1,7 +1,44 @@
 [
-  { "name": "config", "tags": ["valid"], "input": "include /etc/nginx/mime.types;\nuser nginx;\nevents { worker_connections 1024; }\nhttp { server { listen 80; location /api { proxy_pass http://127.0.0.1:8080; } } # c\n}\n" },
-  { "name": "values", "tags": ["edge"], "input": "http {\n  sendfile on;\n  keepalive_timeout 65;\n  client_max_body_size 10m;\n  server_name example.com;\n  listen 127.0.0.1:8080;\n}\n" },
-  { "name": "regex", "tags": ["edge"], "input": "location ~ ^/api { proxy_set_header Host $host; }\n" },
-  { "name": "empty", "tags": ["edge"], "input": "" },
-  { "name": "unicode", "tags": ["utf8"], "input": "# café 😀\nserver { server_name café.example; }\n" }
+  {
+    "name": "config",
+    "tags": [
+      "valid"
+    ],
+    "input": "include /etc/nginx/mime.types;\nuser nginx;\nevents { worker_connections 1024; }\nhttp { server { listen 80; location /api { proxy_pass http://127.0.0.1:8080; } } # c\n}\n"
+  },
+  {
+    "name": "values",
+    "tags": [
+      "edge"
+    ],
+    "input": "http {\n  sendfile on;\n  keepalive_timeout 65;\n  client_max_body_size 10m;\n  server_name example.com;\n  listen 127.0.0.1:8080;\n}\n"
+  },
+  {
+    "name": "regex",
+    "tags": [
+      "edge"
+    ],
+    "input": "location ~ ^/api { proxy_set_header Host $host; }\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "# café 😀\nserver { server_name café.example; }\n"
+  },
+  {
+    "name": "mimetype_float",
+    "tags": [
+      "valid"
+    ],
+    "input": "http {\n  types text/html;\n  keepalive_timeout 1.5;\n}\n"
+  }
 ]

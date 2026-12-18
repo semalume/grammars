@@ -1,15 +1,100 @@
 [
-  { "name": "rectangle", "tags": ["valid"], "input": "Rectangle { width: 100; height: 50; color: \"red\" }\n" },
-  { "name": "item_properties", "tags": ["valid"], "input": "Item { id: root; property string name: \"x\"; property var count: 1; signal clicked(int x, int y); signal done; }\n" },
-  { "name": "on_handler", "tags": ["valid"], "input": "Button { text: \"OK\"; onClicked: { console.log(1); } }\n" },
-  { "name": "nested_types", "tags": ["valid"], "input": "Rectangle { Column { Text { text: \"hi\" } } }\n" },
-  { "name": "dots_on", "tags": ["edge"], "input": "foo.bar { on clicked: { x = 1 } }\n" },
-  { "name": "signal_bad_args", "tags": ["edge"], "input": "Item { signal bar(a, b); }\n" },
-  { "name": "js_values", "tags": ["edge"], "input": "// c\nRectangle { text: 'a\\n'; n: 0x1F + 2.5e3; re: /ab+c/gi; t: `x${y}` }\n" },
-  { "name": "brace_nesting", "tags": ["edge"], "input": "Rectangle { width: { a } }\n" },
-  { "name": "unicode", "tags": ["utf8"], "input": "// café 😀\nRectangle { text: \"café\"; }\n" },
-  { "name": "crlf", "tags": ["crlf"], "input": "Rectangle {\r\n  width: 10;\r\n}\r\n" },
-  { "name": "empty", "tags": ["edge"], "input": "" },
-  { "name": "recovery_unclosed", "tags": ["recovery"], "input": "Rectangle { width: 1\n" },
-  { "name": "recovery_stray", "tags": ["recovery"], "input": "Rectangle { signal ; property x }\n" }
+  {
+    "name": "rectangle",
+    "tags": [
+      "valid"
+    ],
+    "input": "Rectangle { width: 100; height: 50; color: \"red\" }\n"
+  },
+  {
+    "name": "item_properties",
+    "tags": [
+      "valid"
+    ],
+    "input": "Item { id: root; property string name: \"x\"; property var count: 1; signal clicked(int x, int y); signal done; }\n"
+  },
+  {
+    "name": "on_handler",
+    "tags": [
+      "valid"
+    ],
+    "input": "Button { text: \"OK\"; onClicked: { console.log(1); } }\n"
+  },
+  {
+    "name": "nested_types",
+    "tags": [
+      "valid"
+    ],
+    "input": "Rectangle { Column { Text { text: \"hi\" } } }\n"
+  },
+  {
+    "name": "dots_on",
+    "tags": [
+      "edge"
+    ],
+    "input": "foo.bar { on clicked: { x = 1 } }\n"
+  },
+  {
+    "name": "signal_bad_args",
+    "tags": [
+      "edge"
+    ],
+    "input": "Item { signal bar(a, b); }\n"
+  },
+  {
+    "name": "js_values",
+    "tags": [
+      "edge"
+    ],
+    "input": "// c\nRectangle { text: 'a\\n'; n: 0x1F + 2.5e3; re: /ab+c/gi; t: `x${y}` }\n"
+  },
+  {
+    "name": "brace_nesting",
+    "tags": [
+      "edge"
+    ],
+    "input": "Rectangle { width: { a } }\n"
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "// café 😀\nRectangle { text: \"café\"; }\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "Rectangle {\r\n  width: 10;\r\n}\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "recovery_unclosed",
+    "tags": [
+      "recovery"
+    ],
+    "input": "Rectangle { width: 1\n"
+  },
+  {
+    "name": "recovery_stray",
+    "tags": [
+      "recovery"
+    ],
+    "input": "Rectangle { signal ; property x }\n"
+  },
+  {
+    "name": "rich_constructs",
+    "tags": [
+      "valid"
+    ],
+    "input": "#!/usr/bin/env qml\nimport QtQuick 2.0\nclass Foo extends Bar {}\nFoo(1)\n@foo\nRectangle { width: { a: 1 }; property bool ok: true; property var n: Math; function f(x) { if (x) { return 0b10 + 0o17 + 0x1F; } } }\n/* block */ <!-- html -->\nenum E { A }\n"
+  }
 ]

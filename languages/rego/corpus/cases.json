@@ -1,5 +1,30 @@
 [
-  { "name": "policy", "tags": ["valid"], "input": "package authz\nimport future.keywords\ndefault allow = false\nallow { input.user == \"admin\" }\ncount := 3\nrate := 1.5e2\n# comment\n" },
-  { "name": "empty", "tags": ["edge"], "input": "" },
-  { "name": "unicode", "tags": ["utf8"], "input": "msg := \"café 😀\"\n" }
+  {
+    "name": "policy",
+    "tags": [
+      "valid"
+    ],
+    "input": "package authz\nimport future.keywords\ndefault allow = false\nallow { input.user == \"admin\" }\ncount := 3\nrate := 1.5e2\n# comment\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "msg := \"café 😀\"\n"
+  },
+  {
+    "name": "escapes",
+    "tags": [
+      "edge"
+    ],
+    "input": "\\u0041 \\n \\\" \\/\n"
+  }
 ]

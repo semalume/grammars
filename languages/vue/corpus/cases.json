@@ -75,5 +75,19 @@
       "recovery"
     ],
     "input": "<template>\n  <div class=\"oops\">hi\n"
+  },
+  {
+    "name": "script_style_rich",
+    "tags": [
+      "valid"
+    ],
+    "input": "<template>\n  <div class=\"x\">Hello {{ foo + bar }}</div>\n</template>\n<script>\n// line\n/* block */\nlet x = true && false;\nenum E {}\nvar n = 0b10 + 0o17 + 0xFF + 1.5;\nMath.max(1);\n</script>\n<style>\n.a { color: foo; --my-var: 1; background: url(x.png) !important; width: var(--my-var); font-weight: true; }\n</style>\n"
+  },
+  {
+    "name": "invalid_close_tag",
+    "tags": [
+      "edge"
+    ],
+    "input": "<template>\n  <div>{{ a }}</div>\n  </1>\n</template>\n"
   }
 ]

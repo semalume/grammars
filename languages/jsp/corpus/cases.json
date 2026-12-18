@@ -81,5 +81,12 @@
       "crlf"
     ],
     "input": "<%@ page pageEncoding=\"UTF-8\" %>\r\n<p>line</p>\r\n<% int n = 1; %>\r\n"
+  },
+  {
+    "name": "coverage_roles",
+    "tags": [
+      "edge"
+    ],
+    "input": "<%-- jsp comment --%>\n<%@ page contentType=\"text/html\" %>\n<c:if test=\"${'foo'}\">x</c:if>\n<% import java.util.List;\n// line comment\n/* block comment */\nint a = 0b101 + 0x1F + 017 + 1.5;\nchar c = 'x';\nboolean b = true;\n@Foo\nlabel:\nint foo() {}\nconst int FOO = 1;\nString s = \"\"\"\nhello\n\"\"\";\n%>\n"
   }
 ]

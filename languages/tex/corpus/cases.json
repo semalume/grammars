@@ -1,62 +1,93 @@
 [
   {
     "name": "document",
-    "tags": ["valid"],
+    "tags": [
+      "valid"
+    ],
     "input": "\\documentclass[12pt]{article}\n% preface comment\n\\begin{document}\nHello $x^2 + y_1 \\alpha$ and\n\\[a + b = c\\]\n$$\n\\sum_{i=1}^{n} i\n$$\n\\end{document}\n"
   },
   {
     "name": "commands",
-    "tags": ["valid"],
+    "tags": [
+      "valid"
+    ],
     "input": "\\textbf{hi}*[opt] \\section*{Title}\n\\foo[a][b]*[c]* \\, \\_ \\%\n"
   },
   {
     "name": "math_states",
-    "tags": ["edge"],
+    "tags": [
+      "edge"
+    ],
     "input": "$a\\,b\\$c$ $$x$y$$ \\[a$$b\\] $$a\\]b$$ $$x\\]y$$\n"
   },
   {
     "name": "verbatim_verb",
-    "tags": ["edge"],
+    "tags": [
+      "edge"
+    ],
     "input": "\\verb|code| \\verb++x++ \\verb|| \\verb\\|x\\| \\verb*|y|\n"
   },
   {
     "name": "begin_end",
-    "tags": ["valid"],
+    "tags": [
+      "valid"
+    ],
     "input": "\\begin{itemize}\n\\item one\n\\end{itemize}\n\\begin{a}b\\end{a}\n"
   },
   {
     "name": "comments",
-    "tags": ["valid"],
+    "tags": [
+      "valid"
+    ],
     "input": "% line comment\nSome text % trailing\n$a % inside math\n b$ tail\n"
   },
   {
     "name": "unicode",
-    "tags": ["utf8"],
+    "tags": [
+      "utf8"
+    ],
     "input": "% café 😀\nHello $café + 日本語$ \\café \\verb§x§\n\\begin{document}texte\\125\\end{document}\n"
   },
   {
     "name": "crlf",
-    "tags": ["crlf"],
+    "tags": [
+      "crlf"
+    ],
     "input": "% crlf comment\r\n\\documentclass{article}\r\n$a + b$\r\n\\verb|v|\r\n"
   },
   {
     "name": "empty",
-    "tags": ["edge"],
+    "tags": [
+      "edge"
+    ],
     "input": ""
   },
   {
     "name": "recovery_unclosed_math",
-    "tags": ["recovery"],
+    "tags": [
+      "recovery"
+    ],
     "input": "\\begin{document}\n$unclosed math + x\n\\end{document}\n"
   },
   {
     "name": "recovery_unclosed_verb",
-    "tags": ["recovery"],
+    "tags": [
+      "recovery"
+    ],
     "input": "\\verb|unterminated body\nnext line $x$\n"
   },
   {
     "name": "recovery_unclosed_group",
-    "tags": ["recovery"],
+    "tags": [
+      "recovery"
+    ],
     "input": "\\foo[unterminated option\n\\begin{env\n text \\}\n"
+  },
+  {
+    "name": "error_trailing_backslash",
+    "tags": [
+      "recovery"
+    ],
+    "input": "a \\"
   }
 ]
