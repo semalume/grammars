@@ -1,0 +1,219 @@
+[
+  {
+    "name": "scheme_class",
+    "tags": [
+      "valid"
+    ],
+    "input": "scheme Foo = class type\n  f(x, y) is x\n"
+  },
+  {
+    "name": "def_rule_word_tail",
+    "tags": [
+      "valid"
+    ],
+    "input": "  foo :bar\n"
+  },
+  {
+    "name": "def_rule_compact",
+    "tags": [
+      "valid"
+    ],
+    "input": "bar:baz\n"
+  },
+  {
+    "name": "def_rule_nonword_tail",
+    "tags": [
+      "edge"
+    ],
+    "input": "foo :!\n"
+  },
+  {
+    "name": "def_rule_tail_newline",
+    "tags": [
+      "edge"
+    ],
+    "input": "foo :\nnext\n"
+  },
+  {
+    "name": "signature",
+    "tags": [
+      "valid"
+    ],
+    "input": "  add(x, y) is x\n  mk (i) as y\n  p() as z\n"
+  },
+  {
+    "name": "signature_empty_ws",
+    "tags": [
+      "edge"
+    ],
+    "input": "add(a,b)is x\n"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "-- line comment\n<: angle :>\n{! brace !}\n/* block */\n"
+  },
+  {
+    "name": "comments_unterminated",
+    "tags": [
+      "recovery"
+    ],
+    "input": "-- tail without newline"
+  },
+  {
+    "name": "comments_unterminated_angle",
+    "tags": [
+      "recovery"
+    ],
+    "input": "<: open without close"
+  },
+  {
+    "name": "comments_unterminated_brace",
+    "tags": [
+      "recovery"
+    ],
+    "input": "{! open without close"
+  },
+  {
+    "name": "comments_unterminated_block",
+    "tags": [
+      "recovery"
+    ],
+    "input": "/* open without close"
+  },
+  {
+    "name": "comments_multiline",
+    "tags": [
+      "edge"
+    ],
+    "input": "-- a\n<: multi\nline :>\n{! multi\nline !}\n/* multi\nline */\n"
+  },
+  {
+    "name": "keywords",
+    "tags": [
+      "valid"
+    ],
+    "input": "theorem T : true end\nvariable x int\ntype Real\nlocal scheme always\n"
+  },
+  {
+    "name": "keyword_boundaries",
+    "tags": [
+      "edge"
+    ],
+    "input": "index inside able in(x) in.x is? of: tl_\n"
+  },
+  {
+    "name": "type_names",
+    "tags": [
+      "valid"
+    ],
+    "input": "Bool Char Int Nat Real Text Unit Foo42 ABC\n"
+  },
+  {
+    "name": "symbol_keywords",
+    "tags": [
+      "valid"
+    ],
+    "input": "x-list a-set b~isin c-inflist d-infset\n"
+  },
+  {
+    "name": "symbol_keyword_boundaries",
+    "tags": [
+      "edge"
+    ],
+    "input": " -list (~isin) = -set\n"
+  },
+  {
+    "name": "operators",
+    "tags": [
+      "valid"
+    ],
+    "input": "a => b -> c -m-> d /\\ e <= f <<= g <. h || i |^| j -~-> k -~m-> l \\/ m >= n >> o .> p ++ q -\\ r <-> s :- t ~= u ** v << w >>= x +> y !! z |=| w #\n"
+  },
+  {
+    "name": "numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "1.25e10f 3.14 0.5d 2E5 0xff 0x1a 42 0\n"
+  },
+  {
+    "name": "number_edges",
+    "tags": [
+      "edge"
+    ],
+    "input": "1.2e 1.2f 0x 0xZ 1. 1.2.3\n"
+  },
+  {
+    "name": "strings_chars",
+    "tags": [
+      "valid"
+    ],
+    "input": "\"hello world\" 'a' 'b'\n"
+  },
+  {
+    "name": "string_greedy",
+    "tags": [
+      "edge"
+    ],
+    "input": "\"a\" \"b\" 'x' 'y'\n"
+  },
+  {
+    "name": "string_unterminated",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\"alone\n"
+  },
+  {
+    "name": "char_unterminated",
+    "tags": [
+      "recovery"
+    ],
+    "input": "'a\n'zz'\n"
+  },
+  {
+    "name": "verbatim_word_op",
+    "tags": [
+      "edge"
+    ],
+    "input": "x >< y <= z >= w\n"
+  },
+  {
+    "name": "whitespace",
+    "tags": [
+      "edge"
+    ],
+    "input": "   \t \n\n"
+  },
+  {
+    "name": "text_fallback",
+    "tags": [
+      "valid"
+    ],
+    "input": "lowercase identifier foo_bar baz.\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "λ x λ-list héllo \"日本語\"  y\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "scheme X = class type\r\nfoo :bar\r\n"
+  }
+]

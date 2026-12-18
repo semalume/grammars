@@ -1,0 +1,233 @@
+[
+  {
+    "name": "define_simple",
+    "tags": [
+      "valid"
+    ],
+    "input": "(define foo X)"
+  },
+  {
+    "name": "define_signature",
+    "tags": [
+      "valid"
+    ],
+    "input": "(define f { X -> (g X) })"
+  },
+  {
+    "name": "define_signature_literals",
+    "tags": [
+      "edge"
+    ],
+    "input": "(define f { foo -> Bar ; X -> 1 })"
+  },
+  {
+    "name": "define_signature_paren",
+    "tags": [
+      "edge"
+    ],
+    "input": "(define f { (Foo X) -> (foo) })"
+  },
+  {
+    "name": "define_plain_body",
+    "tags": [
+      "valid"
+    ],
+    "input": "(define f X Y)"
+  },
+  {
+    "name": "datatype_decl",
+    "tags": [
+      "valid"
+    ],
+    "input": "(datatype foo : nat ; bar : nat)"
+  },
+  {
+    "name": "datatype_first_token",
+    "tags": [
+      "edge"
+    ],
+    "input": "(datatype datatype x)"
+  },
+  {
+    "name": "datatype_colon_reset",
+    "tags": [
+      "edge"
+    ],
+    "input": "(datatype foo : X : bar ; baz)"
+  },
+  {
+    "name": "package_decl",
+    "tags": [
+      "valid"
+    ],
+    "input": "(package foo)"
+  },
+  {
+    "name": "lambda_and",
+    "tags": [
+      "valid"
+    ],
+    "input": "(lambda X X) (and X Y)"
+  },
+  {
+    "name": "builtins",
+    "tags": [
+      "valid"
+    ],
+    "input": "(map f X) (set x 1) where skip >> _ ! <e> <!>"
+  },
+  {
+    "name": "function_call",
+    "tags": [
+      "valid"
+    ],
+    "input": "(foo bar)"
+  },
+  {
+    "name": "special_forms",
+    "tags": [
+      "valid"
+    ],
+    "input": "(let X Y) (cond X) (trap-error X) (make-string X) (/. X Y) @p @s @v"
+  },
+  {
+    "name": "keywords",
+    "tags": [
+      "valid"
+    ],
+    "input": "(declare X) (type X Y) (function foo -> X)"
+  },
+  {
+    "name": "pseudo_keywords",
+    "tags": [
+      "valid"
+    ],
+    "input": "true false <> []"
+  },
+  {
+    "name": "variables",
+    "tags": [
+      "valid"
+    ],
+    "input": "[X Y Z _X]"
+  },
+  {
+    "name": "literals_and_punctuation",
+    "tags": [
+      "valid"
+    ],
+    "input": "abc : { } :- ; := | -> --> <- <-- [ ] ( )"
+  },
+  {
+    "name": "numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "42 -7 +3 3.14 -.5 +1.25e3 2e-4"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "\\* block comment *\\ \\\\ line comment\nx"
+  },
+  {
+    "name": "strings",
+    "tags": [
+      "valid"
+    ],
+    "input": "\"abc~Ac#65;~R~S~%~d\""
+  },
+  {
+    "name": "strings_edge",
+    "tags": [
+      "edge"
+    ],
+    "input": "\"\" \"a c#1234; ~Z c#0;\" \"multi\nline\""
+  },
+  {
+    "name": "underscores_equals",
+    "tags": [
+      "edge"
+    ],
+    "input": "_____ ===== __ == ="
+  },
+  {
+    "name": "symbol_names",
+    "tags": [
+      "edge"
+    ],
+    "input": "x->y <=? !@#$"
+  },
+  {
+    "name": "symbol_anywhere_boundary",
+    "tags": [
+      "edge"
+    ],
+    "input": "(where) wherex xwhere"
+  },
+  {
+    "name": "declaration_after_space",
+    "tags": [
+      "edge"
+    ],
+    "input": "( define foo X )"
+  },
+  {
+    "name": "nested_declarations",
+    "tags": [
+      "edge"
+    ],
+    "input": "(define f { X -> (define g X) })"
+  },
+  {
+    "name": "unterminated_string",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\"abc"
+  },
+  {
+    "name": "invalid_char",
+    "tags": [
+      "recovery"
+    ],
+    "input": "a ^ b ` c"
+  },
+  {
+    "name": "whitespace_only",
+    "tags": [
+      "edge"
+    ],
+    "input": "   \n\t  "
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "λ 中文 foo中 (define 函 { 數 -> 结果 })"
+  },
+  {
+    "name": "unicode_vars",
+    "tags": [
+      "utf8"
+    ],
+    "input": "X中 Yλ Baré"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "(define foo X)\r\n(if X true false)\r\n"
+  }
+]
