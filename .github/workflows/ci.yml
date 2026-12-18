@@ -1,0 +1,161 @@
+name: ci
+
+# Fast, self-contained validation for the grammar registry:
+# - All schema/*.json files and the vocabulary JSON parse as valid JSON.
+# - The data-distribution tooling self-test runs on synthetic fixtures
+#   (the optional real-artifact smoke is skipped when build/artifacts is
+#   absent from this machine).
+# - Changed language directories are validated with tools/validate_language.rb
+#   after building their compiled artifacts from the embedded-language closure
+#   using the semalume-ruby compiler (--only languages).
+#
+# Language directories that are still work-in-progress (missing manifest.json,
+# <id>.parg or <id>.smls) are reported and skipped. Snapshot/conformance
+# suites that need the semalume-rs binary and full 500+ language builds are
+# intentionally out of scope here to keep the job fast.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      language:
+        description: Optional language id to validate on manual dispatch (e.g. json)
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+
+      - name: Validate schema JSON and tool syntax
+        run: |
+          ruby -rjson -e 'Dir["schema/*.json"].sort.each { |f| JSON.parse(File.read(f)) }; JSON.parse(File.read("vocabulary/semalume-vocabulary.json")); puts "schema + vocabulary JSON valid"'
+          for file in tools/*.rb tools/lib/*.rb; do
+            ruby -c "$file" >/dev/null
+          done
+
+      - name: Data distribution self-test
+        run: ruby tools/test_data_distribution.rb
+
+      - name: Resolve changed language directories
+        id: changed
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+          BEFORE_SHA: ${{ github.event.before }}
+          DISPATCH_LANGUAGE: ${{ inputs.language }}
+        run: |
+          set -euo pipefail
+          CHANGED=""
+          DIRECT=""
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            CHANGED=$(git diff --name-only "origin/${BASE_REF}...HEAD" -- languages || true)
+          elif [ "$EVENT_NAME" = "push" ]; then
+            if [ -n "${BEFORE_SHA:-}" ] && [ "$BEFORE_SHA" != "0000000000000000000000000000000000000000" ]; then
+              CHANGED=$(git diff --name-only "$BEFORE_SHA" "$GITHUB_SHA" -- languages || true)
+            fi
+          elif [ "$EVENT_NAME" = "workflow_dispatch" ] && [ -n "${DISPATCH_LANGUAGE:-}" ]; then
+            DIRECT="languages/${DISPATCH_LANGUAGE}"
+          fi
+
+          if [ -n "$DIRECT" ]; then
+            DIRS="$DIRECT"
+          else
+            DIRS=$(printf '%s\n' "$CHANGED" | awk -F/ 'NF >= 2 && $1 == "languages" { print $1 "/" $2 }' | sort -u)
+          fi
+
+          if [ -n "$DIRS" ]; then
+            {
+              echo "dirs<<CHANGED_DIRS_EOF"
+              echo "$DIRS"
+              echo "CHANGED_DIRS_EOF"
+            } >> "$GITHUB_OUTPUT"
+          fi
+          echo "Changed language dirs: ${DIRS:-<none>}"
+
+      - name: Select complete changed language directories
+        id: select
+        if: steps.changed.outputs.dirs != ''
+        env:
+          CHANGED_DIRS: ${{ steps.changed.outputs.dirs }}
+        run: |
+          set -euo pipefail
+          : > "$RUNNER_TEMP/complete-dirs.txt"
+          while IFS= read -r dir; do
+            [ -n "$dir" ] || continue
+            id=$(basename "$dir")
+            if [ -f "$dir/manifest.json" ] && [ -f "$dir/$id.parg" ] && [ -f "$dir/$id.smls" ]; then
+              echo "$dir" >> "$RUNNER_TEMP/complete-dirs.txt"
+            else
+              echo "::notice::skipping incomplete language directory: $dir (missing manifest/parg/smls)"
+            fi
+          done <<< "$CHANGED_DIRS"
+
+          if [ ! -s "$RUNNER_TEMP/complete-dirs.txt" ]; then
+            echo "has_dirs=false" >> "$GITHUB_OUTPUT"
+            echo "no complete changed language directories to validate"
+            exit 0
+          fi
+          echo "has_dirs=true" >> "$GITHUB_OUTPUT"
+          cat "$RUNNER_TEMP/complete-dirs.txt"
+
+      - name: Build artifacts and validate changed language directories
+        if: steps.select.outputs.has_dirs == 'true'
+        run: |
+          set -euo pipefail
+          ROOTS="$RUNNER_TEMP/semalume-roots"
+          mkdir -p "$ROOTS/grammars/languages"
+
+          # Transitive embedded-language closure of the changed languages.
+          ruby - "$RUNNER_TEMP/complete-dirs.txt" > "$RUNNER_TEMP/closure.txt" <<'RUBY'
+          ids = File.read(ARGV[0]).split.map { |path| File.basename(path) }
+          queue = ids.dup
+          seen = {}
+          until queue.empty?
+            id = queue.shift
+            next if seen[id]
+            next unless File.directory?(File.join("languages", id))
+            seen[id] = true
+            source = File.join("languages", id, "#{id}.smls")
+            next unless File.file?(source)
+            File.read(source).scan(/"\.\.\/([A-Za-z0-9_]+)\//).flatten.each { |dep| queue << dep }
+          end
+          puts seen.keys.sort
+          RUBY
+
+          while IFS= read -r id; do
+            [ -n "$id" ] || continue
+            ln -s "$GITHUB_WORKSPACE/languages/$id" "$ROOTS/grammars/languages/$id"
+          done < "$RUNNER_TEMP/closure.txt"
+
+          git clone --depth 1 https://github.com/semalume/semalume-ruby.git "$RUNNER_TEMP/semalume-ruby"
+          gem install parsanol --no-document
+          ruby -I "$RUNNER_TEMP/semalume-ruby/lib" "$RUNNER_TEMP/semalume-ruby/exe/semalume" build \
+            --only languages \
+            --roots "$ROOTS" \
+            --vocabulary "$GITHUB_WORKSPACE/vocabulary/semalume-vocabulary.json"
+
+          while IFS= read -r dir; do
+            [ -n "$dir" ] || continue
+            ruby tools/validate_language.rb \
+              --language-dir "$dir" \
+              --vocabulary vocabulary/semalume-vocabulary.json \
+              --build-dir "$ROOTS/build/artifacts/languages"
+          done < "$RUNNER_TEMP/complete-dirs.txt"
