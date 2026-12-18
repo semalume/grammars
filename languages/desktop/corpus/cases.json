@@ -1,0 +1,51 @@
+[
+  {
+    "name": "entry",
+    "tags": [
+      "valid"
+    ],
+    "input": "[Desktop Entry]\nName=Foo\nComment=Hi there\nName[fr]=Truc\n\n"
+  },
+  {
+    "name": "blank_lines",
+    "tags": [
+      "valid"
+    ],
+    "input": "  \t\n[A]\n\n"
+  },
+  {
+    "name": "invalid_section",
+    "tags": [
+      "edge"
+    ],
+    "input": "# c\n[Invalid\nkey = value\nnodot\n"
+  },
+  {
+    "name": "no_trailing_newline",
+    "tags": [
+      "edge"
+    ],
+    "input": "[Desktop Entry]\nName=Foo"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "[Desktop Entry]\nName=\u3053\u3093\u306b\u3061\u306f\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "[Desktop Entry]\r\nName=Foo\r\n"
+  }
+]

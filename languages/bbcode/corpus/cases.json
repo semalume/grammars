@@ -1,0 +1,72 @@
+[
+  {
+    "name": "basic_tags",
+    "tags": [
+      "valid"
+    ],
+    "input": "[b]bold[/b] text\n"
+  },
+  {
+    "name": "attr",
+    "tags": [
+      "valid"
+    ],
+    "input": "[color=red]x[/color]\n[url=http://x]y[/url]\n"
+  },
+  {
+    "name": "bare_assign",
+    "tags": [
+      "valid"
+    ],
+    "input": "[=x]\n[x=1]\n"
+  },
+  {
+    "name": "malformed",
+    "tags": [
+      "edge"
+    ],
+    "input": "[tag a b]\n"
+  },
+  {
+    "name": "unterminated",
+    "tags": [
+      "recovery"
+    ],
+    "input": "x[broken\n"
+  },
+  {
+    "name": "stray_bracket",
+    "tags": [
+      "edge"
+    ],
+    "input": "[]\n[a=]\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "[b]\u3053\u3093\u306b\u3061\u306f[/b]\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "[b]x[/b]\r\n"
+  },
+  {
+    "name": "named_attr",
+    "tags": [
+      "valid"
+    ],
+    "input": "[tag foo=bar]\n"
+  }
+]
