@@ -1,0 +1,72 @@
+[
+  {
+    "name": "query_kw",
+    "tags": [
+      "valid"
+    ],
+    "input": "select X where Y and ORDERBY desc\n"
+  },
+  {
+    "name": "builtins",
+    "tags": [
+      "valid"
+    ],
+    "input": "Any X WHERE X is CWEType AND X name 'foo'\n"
+  },
+  {
+    "name": "strings",
+    "tags": [
+      "valid"
+    ],
+    "input": "DELETE X WHERE X name 'a''b'\n\"a\"\"b\"\n"
+  },
+  {
+    "name": "operators",
+    "tags": [
+      "valid"
+    ],
+    "input": "= + * / < > % - ; : ( ) [ ] , .\n"
+  },
+  {
+    "name": "numbers_names",
+    "tags": [
+      "valid"
+    ],
+    "input": "x>=1 AND y<2.5 12 X? _y A1\n"
+  },
+  {
+    "name": "keyword_edges",
+    "tags": [
+      "edge"
+    ],
+    "input": "OR ORDERBY ASC DESC TODAY NOW TRUE FALSE NULL EXISTS\n"
+  },
+  {
+    "name": "errors",
+    "tags": [
+      "edge"
+    ],
+    "input": "$ @\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "WHERE X name '\u3053\u3093\u306b\u3061\u306f'\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "WHERE X\r\n"
+  }
+]

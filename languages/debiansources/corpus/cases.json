@@ -1,0 +1,72 @@
+[
+  {
+    "name": "fields",
+    "tags": [
+      "valid"
+    ],
+    "input": "Types: deb\nURIs: http://x\nSuites: stable\n"
+  },
+  {
+    "name": "signed_by_block",
+    "tags": [
+      "valid"
+    ],
+    "input": "Signed-By:\n -----BEGIN PGP PUBLIC KEY BLOCK-----\nabc\n -----END PGP PUBLIC KEY BLOCK-----\nSuites: stable\n"
+  },
+  {
+    "name": "signed_inline",
+    "tags": [
+      "valid"
+    ],
+    "input": "Signed-By: inline\nnext\n"
+  },
+  {
+    "name": "no_leading_space_end",
+    "tags": [
+      "edge"
+    ],
+    "input": "Signed-By:\n-----BEGIN PGP PUBLIC KEY BLOCK-----\nx\n-----END PGP PUBLIC KEY BLOCK-----\n"
+  },
+  {
+    "name": "signed_blank",
+    "tags": [
+      "edge"
+    ],
+    "input": "Signed-By:\n\nAfter: y\n"
+  },
+  {
+    "name": "multi_line_field",
+    "tags": [
+      "edge"
+    ],
+    "input": "Key:\nValue\nNext: x\n"
+  },
+  {
+    "name": "errors",
+    "tags": [
+      "edge"
+    ],
+    "input": "\nNoColonLine\nKey2:\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "Types: \u3053\u3093\u306b\u3061\u306f\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "Types: deb\r\nURIs: http://x\r\n"
+  }
+]
