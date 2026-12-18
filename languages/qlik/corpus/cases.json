@@ -1,0 +1,62 @@
+[
+  {
+    "name": "load_script",
+    "tags": ["valid"],
+    "input": "LET vSum = Sum(Amount);\nLOAD * FROM Sales WHERE Year = 2024;\n"
+  },
+  {
+    "name": "strings_comments_symbols",
+    "tags": ["valid"],
+    "input": "// line comment\n/* block comment */\nSET x = 'a $(v) b';\nSET y = \"fld\" & [key];\n"
+  },
+  {
+    "name": "operators_and_constants",
+    "tags": ["valid"],
+    "input": "x: LOAD * FROM t WHERE a < 10 AND b >= 2 OR NOT c;\nSET NullValue = 1;\n"
+  },
+  {
+    "name": "floats",
+    "tags": ["valid"],
+    "input": "SET n = 1.5 + 2.5e3f + 1.25D;\n"
+  },
+  {
+    "name": "nested_functions",
+    "tags": ["valid"],
+    "input": "SET v = Sum(Count(a), Max(b)) / Min(c);\n"
+  },
+  {
+    "name": "comment_star_error",
+    "tags": ["edge"],
+    "input": "/* a * b */\n"
+  },
+  {
+    "name": "line_comment_no_newline",
+    "tags": ["recovery"],
+    "input": "// hi"
+  },
+  {
+    "name": "unterminated_string_and_field",
+    "tags": ["recovery"],
+    "input": "SET s = 'abc\nSET f = \"abc\nSET g = [abc\n"
+  },
+  {
+    "name": "invalid_and_error",
+    "tags": ["recovery"],
+    "input": "x := @ #;\n"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "/* 日本語 */\nSET x = 'こんにちは $(名前)';\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "LET x = 1;\r\nLOAD * FROM t;\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  }
+]

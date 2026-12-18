@@ -1,0 +1,107 @@
+[
+  {
+    "name": "basic_document",
+    "tags": ["valid"],
+    "input": "!!! 5\np\n  | text #{x + 1} end\n  span#main.box Hello\n  a(href=\"/home\") Home\n"
+  },
+  {
+    "name": "classes_ids_attributes",
+    "tags": ["valid"],
+    "input": ".top\n#main\np.one.two#three\ninput(type=\"text\" name='user' disabled)\n%p(x=y)\n"
+  },
+  {
+    "name": "attributes_vars",
+    "tags": ["valid"],
+    "input": "a(href=@url data-id=$id title=v) link\n"
+  },
+  {
+    "name": "comments_and_blocks",
+    "tags": ["valid"],
+    "input": "/ html comment\n  continued\n\n  after blank\n/[special] rest\n-# scaml comment\n  block line\n:filter\n  text #{x}\n  more\nnext\n"
+  },
+  {
+    "name": "tag_braces_brackets_angles",
+    "tags": ["valid"],
+    "input": "div{ data: { x: 1 }, class: \"box\" } body\ndiv[aria-label=\"toggle\"] x\ndiv< text\nbr/\np> tail\n"
+  },
+  {
+    "name": "eval_lines",
+    "tags": ["valid"],
+    "input": "p= user.name\np== escaped #{x}\np!= unescaped\np&= code\np~ text\nspan= 1 + 2\n"
+  },
+  {
+    "name": "pipes",
+    "tags": ["valid"],
+    "input": "p\n  | plain text\n  | more #{a + b} tail\n  |== literal #{x}\n  |= expr\n"
+  },
+  {
+    "name": "dash_scala",
+    "tags": ["valid"],
+    "input": "- x = 1\n-@ import foo\n-@x\n- val y: Int = 2\n"
+  },
+  {
+    "name": "scala_declarations",
+    "tags": ["valid"],
+    "input": "- def foo(x: Int) = x + 1\n- trait Bar\n- case class Baz(x: Int) extends Foo with Bar\n- object Obj\n- enum E\n- type T = Int\n- var v = 1\n- package p\n- given Int = 1\n- extension (x: Int) def inc = x + 1\n- private val z = this.super\n"
+  },
+  {
+    "name": "scala_constants_and_strings",
+    "tags": ["valid"],
+    "input": "- true false null 0x1F 1.5 1.5e3 1e3F 12L 42\n- \"hello \\n \\x41\"\n- \"\"\"triple\nline\"\"\"\n- raw\"a\\\\b\"\n- 'a' '\\n' '\\u0041'\n- 'symbol\n- .type\n- @annot (using x)\n"
+  },
+  {
+    "name": "scala_ops_names",
+    "tags": ["valid"],
+    "input": "- val a = x => x match { case 1 => \"one\" }\n- val b = list.map(_ + 1)\n- `back tick` . foo\n- x :: y, a + b * c / d % e\n- !x && y || z\n- ++ x\n- foo_bar_+ baz\n"
+  },
+  {
+    "name": "scala_comments",
+    "tags": ["valid"],
+    "input": "- // line comment\n  x\n- /* block */ y\n- /* multi\n  line */ z\n"
+  },
+  {
+    "name": "scala_brace_newline_hashbang",
+    "tags": ["edge"],
+    "input": "div{ a: 1,\n#!line,\n b: 2 }\n"
+  },
+  {
+    "name": "edge_tags_no_newline",
+    "tags": ["edge"],
+    "input": "p= 1"
+  },
+  {
+    "name": "edge_empty_lines",
+    "tags": ["edge"],
+    "input": "   \n\t\np text\n\n"
+  },
+  {
+    "name": "recovery_lines",
+    "tags": ["recovery"],
+    "input": "= not pug eval\n@bad\np(a=\"unterminated\np(b)= 1\n"
+  },
+  {
+    "name": "recovery_attrs",
+    "tags": ["recovery"],
+    "input": "div( a=@ b=$ c='x d=\"unclosed)\npara bang )\n"
+  },
+  {
+    "name": "recovery_blocks",
+    "tags": ["recovery"],
+    "input": "/ root comment\n  body\n:filter\n  ok #{no close\n  after\n"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "p Café 😀 #{naïve}\n| héllo wörld\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "p text\r\n  | indented\r\n- x = 1\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "name": "basic_declarations",
+    "tags": ["valid"],
+    "input": "pred foo i:int, o:string.\nexternal pred p.\nfunc f i:int -> o:int.\npred p (pred q (func g) r) s.\nexternal type t1, t2.\nkind k1, k2.\ntypeabbrev t1 t.\ntypeabbrev t2 (a -> b).\n"
+  },
+  {
+    "name": "mode_strings",
+    "tags": ["valid"],
+    "input": ":before \"x\" :after \"y\" :if \"z\" :name \"w\"\n:before  \"spaced\"\n"
+  },
+  {
+    "name": "indexing",
+    "tags": ["valid", "edge"],
+    "input": ":index (1 2 3) x :index(4)\n:index (a)\n:index (1\n"
+  },
+  {
+    "name": "type_details",
+    "tags": ["valid", "edge"],
+    "input": "type t prop. type u ctype \"str\" a. type v ( -> a ) $ .\ntype t1, t2, . kind k1, .\n"
+  },
+  {
+    "name": "accumulate_shorten_pi",
+    "tags": ["valid"],
+    "input": "accumulate \"f\".\naccumulate x.\nnamespace ns.\nlocal y.\nshorten x.\npi x y\\ sigma A\\ z\n"
+  },
+  {
+    "name": "constraint_rules",
+    "tags": ["valid", "edge"],
+    "input": "constraint c { rule \\ x $ } z.\nconstraint c $ { rule y }\nconstraint c x y\n"
+  },
+  {
+    "name": "pred_func_errors",
+    "tags": ["edge"],
+    "input": "pred p { .\nfunc f { .\npred p ( { ) .\nfunc f ( { ) .\nfunc f (a) .\n"
+  },
+  {
+    "name": "tokens_operators",
+    "tags": ["valid"],
+    "input": "X Y foo _ _a a\\ i+ r< div mod as uvar 12 1_2 + - * / ^ . [ ] | => ; !\n\"abc\" \"unterminated\n`x`\n$ rootbad\n"
+  },
+  {
+    "name": "spill_and_parens",
+    "tags": ["valid", "edge"],
+    "input": "{ a { b } c } d\n{} x\n{a}}\n(a (b) c)\n($)\n(\n"
+  },
+  {
+    "name": "comments",
+    "tags": ["valid", "edge"],
+    "input": "% line\n/* block\ncomment */\n% no newline"
+  },
+  {
+    "name": "quote_rocq_basic",
+    "tags": ["valid"],
+    "input": "{{ Definition x . }}\n{{ match x with y end }}\n{{ Prop }}\n{{ exact x }}\n{{ try x }}\n{{ true () [] }}\n{{ 1 + 2 }}\n{{ \"str\" }}\n{{ 'a' '\\n' '\\101' }}\n{{ a.b. x }}\n{{ Equations? }}\n{{ λ → x }}\n{{ @ }} {{ (* c *) }}\n"
+  },
+  {
+    "name": "quote_lp_and_regions",
+    "tags": ["valid", "edge"],
+    "input": "x {{ lp:X }} y\nz {{ lp:{{ a }} }} w\n{{ lp:a }} {{ lp:{{ $ }} }}\n{{ { a { b } } }}\n{{ Elpi Program x }}\n"
+  },
+  {
+    "name": "quote_notation_states",
+    "tags": ["valid", "edge"],
+    "input": "{{ Set Universe 1. Set x. }}\n{{ Unset foo. bar }}\n{{ String Notation via x y. }}\n{{ String Notation => : , ( ) [ ] . }}\n{{ Set x y. z }}\n"
+  },
+  {
+    "name": "string_and_quotes_unterminated",
+    "tags": ["recovery"],
+    "input": "\"abc\nx {{ \"unterminated\n{{ lp:X\n"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "é x {{ λ }} {é}\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "pred foo i:int.\r\n% c\r\nx {{ 1 + 2 }}\r\n"
+  }
+]

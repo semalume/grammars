@@ -1,0 +1,62 @@
+[
+  {
+    "name": "machine_basic",
+    "tags": ["valid"],
+    "input": "machine foo;\nmain := \"abc\" | 'd' -> y;\n"
+  },
+  {
+    "name": "keywords_actions",
+    "tags": ["valid"],
+    "input": "action act { todo(); }\nalphtype int;\nmain := any* @act >eof <: x;\n"
+  },
+  {
+    "name": "numbers_literals",
+    "tags": ["valid"],
+    "input": "x = 0x1F + 42 - 7;\ny = [a-z] /foo\\/bar/ 'q' \"dq\";\n"
+  },
+  {
+    "name": "host_nested",
+    "tags": ["valid"],
+    "input": "machine m {\n  action a {\n    if (x) { y = 1; }\n  }\n}\n"
+  },
+  {
+    "name": "host_comments_strings",
+    "tags": ["edge"],
+    "input": "action b { \"a}b\" /* c } */ // hi }\n  # r } \n x }\n"
+  },
+  {
+    "name": "host_escaped_brace",
+    "tags": ["edge"],
+    "input": "action x { a }\\{b }\n"
+  },
+  {
+    "name": "operators_edge",
+    "tags": ["edge"],
+    "input": "x := a -- b | c & d . e :>> f :> g <>eof >/ err ! ^ * ? + {1,2} {1} @ $ %;\n"
+  },
+  {
+    "name": "comment_eof",
+    "tags": ["edge"],
+    "input": "# trailing comment"
+  },
+  {
+    "name": "recovery_unterminated",
+    "tags": ["recovery"],
+    "input": "\"unterminated\n'also\n} \\ \n"
+  },
+  {
+    "name": "host_unterminated_quote",
+    "tags": ["recovery"],
+    "input": "action x { \"oops } y\n"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "x = été;\n# café\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "machine m;\r\nmain := 1;\r\n"
+  }
+]

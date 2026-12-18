@@ -1,0 +1,82 @@
+[
+  {
+    "name": "class_formal",
+    "tags": ["valid"],
+    "input": "class Foo(x:integer, y:real)\n"
+  },
+  {
+    "name": "record_type_def",
+    "tags": ["valid"],
+    "input": "record Point (x) \nnext\n"
+  },
+  {
+    "name": "numbers",
+    "tags": ["valid"],
+    "input": "x := 2r1010 + 36rabc - 10r1 * 5. + 1.5e3 .5 -.5 + 5K\n"
+  },
+  {
+    "name": "keywords_builtins_constants",
+    "tags": ["valid"],
+    "input": "if then else while &clock &errorvalue &null &fail by global link\nwrite(s, \"hi\")\n"
+  },
+  {
+    "name": "comments_preproc",
+    "tags": ["valid"],
+    "input": "# comment\n$C $Cend $define $undef\n#line x\n"
+  },
+  {
+    "name": "strings_operators",
+    "tags": ["valid"],
+    "input": "\"a\\\"b\" 'c\\'d' === ~=== ** ++ -- == ~== <<= :=: <-> +:= || |\n"
+  },
+  {
+    "name": "word_rule_edges",
+    "tags": ["valid"],
+    "input": "foo bar 123 +5 x+5 10kmg write\n"
+  },
+  {
+    "name": "subprogram_strings",
+    "tags": ["valid"],
+    "input": "class A \"s\" \"\" 123 .5 +5 ; next\n"
+  },
+  {
+    "name": "method_formal_types",
+    "tags": ["valid"],
+    "input": "method m(a, b:string, c:integer, d:real)\n"
+  },
+  {
+    "name": "record_errors_and_reset",
+    "tags": ["edge"],
+    "input": "record A (x) record B\nnext\n"
+  },
+  {
+    "name": "string_recovery",
+    "tags": ["recovery"],
+    "input": "\"bad\\\nline\" '\n"
+  },
+  {
+    "name": "root_and_state_errors",
+    "tags": ["recovery"],
+    "input": "class A (x) \"unclosed\n"
+  },
+  {
+    "name": "unicode_words",
+    "tags": ["utf8"],
+    "input": "class Café(é:integer)\n\"héllo\" fooé\n"
+  },
+  {
+    "name": "crlf_lines",
+    "tags": ["crlf"],
+    "input": "class Foo(x)\r\nrecord R (y)\r\n"
+  },
+  {
+    "name": "non_number_hex_edges",
+    "tags": ["edge"],
+    "input": "1r0 37r1 2r 36r 10r 3r5 +3r5 -2r1 10r1\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "name": "contract",
+    "tags": ["valid"],
+    "input": "# transfer comment\n@external\ndef transfer(to: address, amount: uint256) -> bool:\n    x: uint256 = 1\n    self.balance = x\n    assert amount > 0\n    return True\n"
+  },
+  {
+    "name": "imports",
+    "tags": ["valid"],
+    "input": "from vyper.math import Min\nimport math\n"
+  },
+  {
+    "name": "events_structs",
+    "tags": ["valid"],
+    "input": "event Transfer:\n    sender: indexed(address)\nstruct Foo:\n    x: uint256\ninterface IERC20:\n    def totalSupply() -> uint256: view\n"
+  },
+  {
+    "name": "visibility_and_builtins",
+    "tags": ["valid"],
+    "input": "public private view pure constant immutable nonpayable\nlen convert print range keccak256\nmsg.sender msg.value block.timestamp block.number msg.gas\n"
+  },
+  {
+    "name": "numbers",
+    "tags": ["valid"],
+    "input": "0x1F 0xdeadBEEF 123 1_000 12_345 1_23 1.5 1. 1.23x 1.x 12. .5\n"
+  },
+  {
+    "name": "strings_and_comments",
+    "tags": ["valid"],
+    "input": "'str' \"str\" \"\"\"doc\nline\"\"\" # tail\n\"a\\nb\\\"c\" 'd\\'e'\n"
+  },
+  {
+    "name": "names_and_types",
+    "tags": ["valid"],
+    "input": "self ERC20 EMPTY_BYTES32 Bytes[32] __init__ __a__b__ @external @foo. x\nuint uint8 uint256 int int128 bool decimal bytes bytes32 string String address enum struct\n"
+  },
+  {
+    "name": "operators_punctuation",
+    "tags": ["valid"],
+    "input": "a = b + c - d * e / f <= g >= h == i != j | k & l % m; n: o, p ( q ) [ r ] { s }\n"
+  },
+  {
+    "name": "line_continuation",
+    "tags": ["edge"],
+    "input": "x = 1 \\\n    + 2\n"
+  },
+  {
+    "name": "unterminated_comment",
+    "tags": ["recovery"],
+    "input": "\"\"\"doc without close\nstill comment\n"
+  },
+  {
+    "name": "string_bad_escape",
+    "tags": ["recovery"],
+    "input": "'abc\\\nx' \"y\\"
+  },
+  {
+    "name": "invalid_chars",
+    "tags": ["recovery"],
+    "input": "? ! ~ é\n"
+  },
+  {
+    "name": "edge_dots",
+    "tags": ["edge"],
+    "input": ". .. 1. .5\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "utf8",
+    "tags": ["utf8"],
+    "input": "café: uint256 # ü中\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "x: uint256\r\n# c\r\n"
+  }
+]

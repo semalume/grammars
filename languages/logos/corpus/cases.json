@@ -1,0 +1,130 @@
+[
+  {
+    "name": "hook_method",
+    "tags": [
+      "valid"
+    ],
+    "input": "%hook SpringBoard\n- (void)applicationDidFinishLaunching:(id)application {\n  self->x = application;\n}\n%end\n"
+  },
+  {
+    "name": "group_subclass",
+    "tags": [
+      "valid"
+    ],
+    "input": "%group Foo\n- (void)f {}\n%end\n%subclass MyView : UIView\n@end\n"
+  },
+  {
+    "name": "ctor_new_config",
+    "tags": [
+      "valid"
+    ],
+    "input": "%ctor { NSLog(@\"hi\"); }\n%new(x = 1)\n%config (enabled = 1)\n"
+  },
+  {
+    "name": "c_init_orig_log",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "%c(MyClass)\n%init(alpha = beta, gamma = delta)\n%init;\n%orig; %log;\n"
+  },
+  {
+    "name": "interfaces",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "@interface Foo : NSObject\n@end\n@interface Bar : NSBaz {\n  int x;\n  NSString *name;\n}\n@end\n@interface Foo (Category)\n@end\n@protocol P, Q;\n@class A, B;\n"
+  },
+  {
+    "name": "literals",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "id a = @(1 + 2);\nid b = @[1, @\"a\", @2];\nid c = @{@\"k\": @YES};\nid d = @NO;\nid e = @true;\n@YES\nBOOL b = YES;\nid n = nil;\nid s = self;\nBoolean t = TRUE;\n"
+  },
+  {
+    "name": "objective_keywords_types",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "@selector(foo) @private @protected @public @encode(id) @synchronized(self) @try @throw @catch @finally @end @property @synthesize __bridge __block weak strong copy retain assign atomic nonatomic readonly setter getter typeof in out inout release class @dynamic @optional @required @autoreleasepool @import\nid instancetype Class IMP SEL BOOL IBOutlet IBAction unichar UInt8 SInt32\n"
+  },
+  {
+    "name": "numbers",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "int a = 0x1F; int b = 0b1010; int c = 0755; int d = 42; float e = 1.5f; double f = .25; double g = 1e10; double h = 0x1.8p2; int i = 1'000'000;\n"
+  },
+  {
+    "name": "strings_chars",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "NSString *s = @\"hello\\nworld\";\nconst char *a = \"int\";\nconst char *w = L\"wide\";\nchar c = 'x'; char d = '\\x41';\nconst char *r = R\"(raw text)\";\nconst char *r2 = R\"delim(raw)delim\";\nid ch = @'a';\n"
+  },
+  {
+    "name": "cpp_features",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "namespace myns { int x; }\nstruct Foo { int a; };\nenum Color { RED, GREEN };\ntemplate <typename T> T max(T a, T b) { return a > b ? a : b; }\nvoid myFunc(int x) { if (x) return; }\nlabel: x = 1;\nswitch (x) { case FOO: break; }\n"
+  },
+  {
+    "name": "preprocessor_comments",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "#include <Foundation/Foundation.h>\n#import <UIKit/UIKit.h>\n#define X 1\n#if 0\nskipped text\n#endif\n// line comment\n/* block comment */\nint y = 2; // tail\n#define LONG \\\n  3\n"
+  },
+  {
+    "name": "recovery_errors",
+    "tags": [
+      "recovery"
+    ],
+    "input": "/* unterminated\n\"unterminated\n@ ` $ \\\n- (void\nvoid f() { $ @ ` }\n"
+  },
+  {
+    "name": "unterminated_and_eof",
+    "tags": [
+      "recovery"
+    ],
+    "input": "%hook Foo\n- (void)f\n@class A,\n@interface Bar\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "// caf\u00e9\nNSString *s = @\"h\u00e9llo \u65e5\u672c\u8a9e\";\nint \u03c0 = 1;\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "%hook Foo\r\n- (void)f {}\r\n%end\r\n"
+  },
+  {
+    "name": "reserved_keywords",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "inline int x; _inline int y; __inline int z; naked int a; restrict int b; thread int c; __m128 m; __m128i n; __based p; __asm q; unsigned __int128 big;\n"
+  }
+]

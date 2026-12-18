@@ -1,0 +1,67 @@
+[
+  {
+    "name": "script",
+    "tags": ["valid"],
+    "input": "default\n{\n    state_entry()\n    {\n        integer i = 1;\n        float f = 1.5;\n        list l = [\"a\", \"b\"];\n        vector v = <1.0, 2.0, 3.0>;\n        if (i > 0)\n        {\n            llOwnerSay(\"hello\");\n        }\n        else\n        {\n            llSay(0, \"bye\");\n        }\n    }\n}\n"
+  },
+  {
+    "name": "word_tables",
+    "tags": ["valid"],
+    "input": "state running { state_entry() {} state_exit() {} }\ntouch_start changed listen timer control money email attach\nllSin(llCos(TWO_PI)) PI DEG_TO_RAD ZERO_ROTATION ZERO_VECTOR\nLINK_ROOT STATUS_PHYSICS JSON_APPEND TRUE FALSE TOUCH_INVALID_FACE\nLAND_LARGE_BRUSH ATTACH_LPEC event llGodLikeRezObject print\n"
+  },
+  {
+    "name": "numbers",
+    "tags": ["valid"],
+    "input": "1e 1e+ 1e+3 1.5 .5 1. 1.5e-2 0x1F 0Xab 12 0x 42\n"
+  },
+  {
+    "name": "strings",
+    "tags": ["valid"],
+    "input": "\"a\\nb\\tc\\\"d\\\\e\" \"bad\\q\" \"x\\\n y\"\n"
+  },
+  {
+    "name": "comments",
+    "tags": ["valid"],
+    "input": "// line comment\n/* block /* nested */ end */\n x\n"
+  },
+  {
+    "name": "operators_punctuation",
+    "tags": ["valid"],
+    "input": "x += 1; y <<= 2; z &= 3; a || b && c ^ ~d; e:=f; g:=; h : ; , ( ) [ ] { }\n"
+  },
+  {
+    "name": "unterminated_comment",
+    "tags": ["recovery"],
+    "input": "/* unterminated\n still comment\n"
+  },
+  {
+    "name": "unterminated_string",
+    "tags": ["recovery"],
+    "input": "\"unterminated\nnext line\n"
+  },
+  {
+    "name": "invalid_chars",
+    "tags": ["recovery"],
+    "input": "é ' @ # ?\n"
+  },
+  {
+    "name": "comment_without_newline",
+    "tags": ["edge"],
+    "input": "// no newline"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "utf8",
+    "tags": ["utf8"],
+    "input": "\"café中\" x\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "default\r\n{\r\n    state_entry()\r\n    {\r\n    }\r\n}\r\n"
+  }
+]

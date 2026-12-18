@@ -1,0 +1,87 @@
+[
+  {
+    "name": "transforms_valid",
+    "tags": ["valid"],
+    "input": "from employees\nfilter age > 30\nselect {name, age}\n"
+  },
+  {
+    "name": "prql_header_let",
+    "tags": ["valid"],
+    "input": "prql target:sql.duckdb\nlet x = 5\n"
+  },
+  {
+    "name": "module_import",
+    "tags": ["valid"],
+    "input": "module foo.bar\nfrom t\n"
+  },
+  {
+    "name": "module_error",
+    "tags": ["recovery"],
+    "input": "module : x\n"
+  },
+  {
+    "name": "numbers",
+    "tags": ["valid"],
+    "input": "let a = 1.5e3\nlet b = 0x1F\nlet c = 0o17\nlet d = 0b1010\nlet e = .5\nlet f = 1.\nlet g = 1_000\nlet h = 1e3j\n"
+  },
+  {
+    "name": "dates",
+    "tags": ["valid"],
+    "input": "@2020-01-01 @2020-01-01T12:30:00Z @12:30\n"
+  },
+  {
+    "name": "fstrings_s_raw",
+    "tags": ["valid"],
+    "input": "f\"hi {x}\"\ns\"SELECT {x}\"\nr\"raw\\n\"\nf\"\"\"\nline {x}\n\"\"\"\nr\"\"\"raw {x} {{y}}\"\"\"\n"
+  },
+  {
+    "name": "escapes",
+    "tags": ["edge"],
+    "input": "\"esc \\n \\t \\u{1F600} \\x41 \\101 \\q\"\n'\\u{41} \\x41'\n"
+  },
+  {
+    "name": "single_triple",
+    "tags": ["valid"],
+    "input": "'''triple\nline'''\n'single'\n"
+  },
+  {
+    "name": "keywords_types",
+    "tags": ["valid"],
+    "input": "let x = true\nlet y = false\nlet z = null\nint8 int float text set bool internal case type into\n"
+  },
+  {
+    "name": "functions_operators",
+    "tags": ["valid"],
+    "input": "from t\nfilter x != null\nderive {a = 1, b = 2}\naggregate {s = sum x, c = count}\nas in rank_dense row_number read_csv\nlet z = a ?? b -> c => d ~= e && f || g\n"
+  },
+  {
+    "name": "shebang_comment",
+    "tags": ["valid"],
+    "input": "#!/usr/bin/env prql\n# comment\nfrom t\n"
+  },
+  {
+    "name": "nested_fstring",
+    "tags": ["edge"],
+    "input": "f\"{(a + b)[0]} = {x:>10.5f}\"\nf\"{x=}\"\n"
+  },
+  {
+    "name": "unicode_error",
+    "tags": ["utf8", "recovery"],
+    "input": "let café = \"töst\"\nfrom t $ x\n"
+  },
+  {
+    "name": "unterminated_string",
+    "tags": ["recovery"],
+    "input": "let a = \"unterm\nfrom t\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "from t\r\nlet x = 1\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  }
+]

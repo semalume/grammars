@@ -1,0 +1,100 @@
+[
+  {
+    "name": "module_import",
+    "tags": [
+      "valid"
+    ],
+    "input": "module Main where\nimport Data.List (sort, nub)\nimport qualified Data.Map as M\nimport X hiding (foo)\nf xs = map (\\x -> x + 1) xs\n"
+  },
+  {
+    "name": "types_and_reserved",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "type Result = { ok : Bit, val : [8] }\nproperty check x = if x == True then max x else min x\nnewtype Foo = Bar { field : inf }\ne = error\n"
+  },
+  {
+    "name": "builtins_and_names",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "x = join ys\ny = split z + width w\nz = reverse v # transpose u # tail t\np = const q\nr = par (seq s)\nimport Foo as ASSERT\n"
+  },
+  {
+    "name": "numbers",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "a = 0x1F\nb = 0o17\nc = 0b11\nd = 1e5\ne = 1.5e-3\nf = 42\ng = 1.\nh = 123abc\n"
+  },
+  {
+    "name": "char_and_string_literals",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "c1 = 'a'\nc2 = '\\n'\nc3 = '\\^A'\nc4 = '\\NUL'\nc5 = '\\o17'\nc6 = '\\x41'\nc7 = '\\123'\nc8 = '\\  \\'\ns = \"hello\\tworld\\n\"\n"
+  },
+  {
+    "name": "operators",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "f x = x <- y\ng x = x :: y\nh x = x -> y\ni x = x => y\nj x = x = y\nk x = x +.//< y\nl x = () : []\n"
+  },
+  {
+    "name": "comments_nested",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "// a line comment\n/* outer /* inner */ still */\nx = 1 // trailing\n/* unterminated\n"
+  },
+  {
+    "name": "edge_empty_and_quotes",
+    "tags": [
+      "edge"
+    ],
+    "input": "'' 'ab' 'a ' width width' min\nx = '\\\n y\n"
+  },
+  {
+    "name": "recovery_invalid",
+    "tags": [
+      "recovery"
+    ],
+    "input": "éif foo\n'\\ x' @ ## $\nimport X (a, _) ;;;\n"
+  },
+  {
+    "name": "recovery_abort_newline",
+    "tags": [
+      "recovery",
+      "edge"
+    ],
+    "input": "\"abc\\\n x\"\n'\\\nx'\n"
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "// comment with 日本語\ns = \"héllo ✓\"\nx = 1 -- é\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "module M where\r\nimport X as Y\r\nx = 0x1F // c\r\nf x = \"a\\tb\"\r\n"
+  },
+  {
+    "name": "error_exception",
+    "tags": [
+      "valid"
+    ],
+    "input": "error\nx = error\n"
+  }
+]

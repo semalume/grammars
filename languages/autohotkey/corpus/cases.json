@@ -1,0 +1,72 @@
+[
+  {
+    "name": "msgbox_string",
+    "tags": ["valid"],
+    "input": "MsgBox, \"Hello World\"\n"
+  },
+  {
+    "name": "loop_escape",
+    "tags": ["valid"],
+    "input": "Loop, 3 {\n  Send, abc`n\n}\n"
+  },
+  {
+    "name": "labels_functions_vars",
+    "tags": ["valid"],
+    "input": "MyLabel:\nAbs(1)\nA_Index := 1\n::btw::by the way\n"
+  },
+  {
+    "name": "comments",
+    "tags": ["valid"],
+    "input": "; line comment\n  ; indented comment\n/* block\ncomment */\nx\n"
+  },
+  {
+    "name": "numbers",
+    "tags": ["valid"],
+    "input": "x := 1.5e3 + 012 + 0x1F + 7L + 42 + 1e5\n"
+  },
+  {
+    "name": "continuation",
+    "tags": ["valid"],
+    "input": "(\ncontinuation\n)\nx\n"
+  },
+  {
+    "name": "operators_word_and_percent",
+    "tags": ["valid"],
+    "input": "if x in y and z or not w\nx := %var%\n"
+  },
+  {
+    "name": "strings_escapes",
+    "tags": ["valid"],
+    "input": "x := \"a\"\"b\"\ny := \"a`nb\"\nz := \"a`\"b\"\n"
+  },
+  {
+    "name": "unterminated_string",
+    "tags": ["recovery"],
+    "input": "x := \"unterminated\nnext\n"
+  },
+  {
+    "name": "unterminated_block_comment",
+    "tags": ["recovery"],
+    "input": "/* unterminated\nxx\n"
+  },
+  {
+    "name": "invalid_and_escape",
+    "tags": ["recovery"],
+    "input": "x := `q + €\n"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "; コメント\nMsgBox, \"日本語\"\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "MsgBox, \"hi\"\r\nLoop, 2\r\n{\r\n}\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  }
+]

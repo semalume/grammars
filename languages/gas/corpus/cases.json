@@ -1,0 +1,107 @@
+[
+  {
+    "name": "directive_label_instruction",
+    "tags": [
+      "valid"
+    ],
+    "input": ".text\n.globl foo\nfoo:\n mov %rax, %rbx\n"
+  },
+  {
+    "name": "directive_args",
+    "tags": [
+      "valid"
+    ],
+    "input": ".byte 1, 2\n.ascii \"abc\", @foo, 0x1f, -5, #9\n"
+  },
+  {
+    "name": "lock_rep_data",
+    "tags": [
+      "valid"
+    ],
+    "input": "lock xadd %eax, (%edx)\nrepnz repz rep data1 data123\n"
+  },
+  {
+    "name": "disassembly_forms",
+    "tags": [
+      "valid"
+    ],
+    "input": "mov 1234 <foo+1>, 10 <foo-bar>, 0 <a.b>\n"
+  },
+  {
+    "name": "root_comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "; semi\n# hash\n// slash\n/* multi\nline */\n"
+  },
+  {
+    "name": "state_comments",
+    "tags": [
+      "valid"
+    ],
+    "input": ".byte 1 ; tail\n.byte /* single */ 2\n.globl /* multi\nline */ foo\n"
+  },
+  {
+    "name": "register_edges",
+    "tags": [
+      "edge"
+    ],
+    "input": "mov %rax. %a.b %... %$ %_ %..a x\n"
+  },
+  {
+    "name": "state_pop_and_reenter",
+    "tags": [
+      "valid"
+    ],
+    "input": ".byte 1\nfoo:\n add $0x10, %rax\n"
+  },
+  {
+    "name": "string_and_punct",
+    "tags": [
+      "valid"
+    ],
+    "input": ".ascii \"a b\\\"c\", ( ) [ ] : { } ! * , . -\n"
+  },
+  {
+    "name": "unterminated_comment_and_dollar",
+    "tags": [
+      "recovery"
+    ],
+    "input": "mov $'a', %al\n/* unterminated\nline\n"
+  },
+  {
+    "name": "line_comment_without_newline",
+    "tags": [
+      "recovery"
+    ],
+    "input": ".text # comment no nl"
+  },
+  {
+    "name": "root_invalid_chars",
+    "tags": [
+      "recovery"
+    ],
+    "input": "1234 <foo>\n@,$%\n"
+  },
+  {
+    "name": "unicode_registers_and_names",
+    "tags": [
+      "utf8"
+    ],
+    "input": "mov %é, %rax\nfooé: nop\n; коммент\n.byte \"héllo\"\n"
+  },
+  {
+    "name": "crlf_lines",
+    "tags": [
+      "crlf"
+    ],
+    "input": ".text\r\nfoo:\r\n mov %rax, %rbx\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  }
+]
