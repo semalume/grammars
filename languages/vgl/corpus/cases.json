@@ -1,0 +1,72 @@
+[
+  {
+    "name": "control",
+    "tags": [
+      "valid"
+    ],
+    "input": "{ comment }\ndeclare x;\nif value then name := \"str\"; endif\n"
+  },
+  {
+    "name": "routine",
+    "tags": [
+      "valid"
+    ],
+    "input": "routine foo { set x = 1.5; endroutine\n"
+  },
+  {
+    "name": "names_numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "NAME = FOO.BAR 0x1 1.5e3\n"
+  },
+  {
+    "name": "keyword_lookahead",
+    "tags": [
+      "valid"
+    ],
+    "input": "if= if thenx name notprotected ( )\n"
+  },
+  {
+    "name": "case_insensitive",
+    "tags": [
+      "valid"
+    ],
+    "input": "IF a THEN b ENDIF TRUE FALSE NULL\n"
+  },
+  {
+    "name": "unterminated",
+    "tags": [
+      "recovery"
+    ],
+    "input": "unterminated { comment\n\"unterminated\n"
+  },
+  {
+    "name": "errors",
+    "tags": [
+      "edge"
+    ],
+    "input": "} \\ `\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "{ \u3053\u3093\u306b\u3061\u306f }\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "declare x;\r\n"
+  }
+]
