@@ -1,0 +1,37 @@
+semalume_formatting "adoc" {
+  option indent_width 2
+  option line_width 80
+  option line_ending "lf"
+  option final_newline true
+  option max_blank_lines 1
+
+  on_type_trigger "\n"
+
+  block heading {
+    marker "="
+    max_level 5
+    space_after true
+    trim_indent true
+  }
+  block fence {
+    marker "----"
+    min_length 4
+    allow_info false
+  }
+  block fence {
+    marker "...."
+    min_length 4
+    allow_info false
+  }
+  block list {
+    bullets "*"
+    ordered "."
+    repeat true
+    indent "content"
+  }
+  block callout {
+    open "<"
+    close ">"
+    align_columns true
+  }
+}
