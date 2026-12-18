@@ -1,0 +1,210 @@
+#!/usr/bin/env python3
+# sample module
+import os.path
+from collections import OrderedDict
+
+CONSTANT = 42
+
+@dataclass
+def greet(name, count=2):
+    """Return a greeting."""
+    if count > 0:
+        return f"Hello, {name}! x{count}"
+    return None
+
+class Greeter(Base):
+    def __init__(self, prefix='hi'):
+        self.prefix = prefix
+
+    async def run(self, items):
+        for item in items:
+            self.emit(item)
+        return await self.flush()
+
+a = 0
+b = 0777
+c = 0123
+d = 0x1f
+e = 0XDEAD_BEEF
+f = 0b1010
+g = 0b_11_00
+h = 0o77
+i = 1_000_000
+j = 42L
+k = 42l
+l = 3.14
+m = .5
+n = 1.
+o = 1_0.5e-3j
+p = 1e10
+q = 1E+5J
+r = 1j
+s = 1_2L
+t = 'single' "double" '''triple''' """triple"""
+u = r'\n' rb"\x" fr'hi'
+v = b'bytes' u'uni' t'x'
+w = `backtick`
+x = 'a\nb\t\x41\101\N{EM DASH}\q\
+'
+y = r'a\nb'
+z = f"{x} {{literal}} {y:>10} {x!r}"
+f2 = f'{a:{w}}'
+
+// not comment
+# real comment
+#   with stuff
+x = 1  # trailing
+\
+	indented = 2
+#
+  # indented comment
+
+case = 1
+match = 2
+case x:
+    _ = 3
+    pass
+match y:
+    pass
+case x == 1:
+    pass
+case x: # comment
+    _ = 1
+case _ :
+    pass
+casein
+
+import os
+import os.path
+import a, b
+from . import x
+from ..pkg.mod import thing as alias
+from a.b import *
+from + 1
+import ;
+from
+import
+
+x.Foo(1)
+y.bar()
+z.if
+z.if()
+a.Foo .Bar(2)
+b.foo bar(
+c.\
+dotted(3)
+foo.bar.baz()
+Foo.bar(1)
+obj.method (x)
+obj.  spaced()
+obj.  if
+
+def foo(x):
+    return x
+class Bar(Base):
+    pass
+def (
+123
+x = 1
+def 1
+foo
+class 1
+bar
+
+def f():
+    '''
+    >>> 1 + 1
+    2
+
+    '''
+    """Doc with '" inside"""
+    pass
+: r"""colon docstring"""
+"""
+>>> x = 'inner'
+>>> '''abc
+not string
+
+'a'''b'
+"""a " b"""
+"""a ''' b"""
+'a\
+b'
+'a\
+b'
+'abc''def'
+'''unterminated
+
+f"{a != b}"
+f"{a!s}"
+f"{a!x}"
+f"{a!}"
+f"{{a}}"
+f"{a} }"
+f"{import os}"
+f"{def foo}"
+f"{'a:b'}"
+f"{x:\n}"
+rf"{raw}"
+
+# café 😀 日本語
+class Café:
+    def 方法(self, é=1):
+        return "café 😀" + '变量'
+变量 = 42
+x = iné
+y = defé
+
+# crlf comment
+import os
+class Demo:
+    def run(self):
+        s = "hi"
+        return 0x1F
+
+
+def broken(
+    s = 'unterminated
+    t = """
+no closing
+
+! ? $ ` `unclosed
+@ 123
+1__2
+0b_
+case:
+
+f"{def } {class } {import os} {x:'a:b'} {x!r:>10} {a != b} {a!x} {a!} {'a'} {'''abc} {a:{w:{z}}} {{{a}}} {a}}b {a
+b}"
+
+"""
+>>> '''exit
+"rest"
+"""
+'''
+>>> a
+
+
+b'''
+'x
+>>> 1
+
+'
+
+foré iné ifé defé classé caseé matché
+casein
+caseif
+case \
+ x:
+ pass
+from \
+ a \
+ import \
+ b
+import \
+ os.path
+
+try:
+    raise ValueError("x")
+except KeyError:
+    pass
