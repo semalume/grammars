@@ -1,0 +1,79 @@
+[
+  {
+    "name": "struct",
+    "tags": [
+      "valid"
+    ],
+    "input": "struct { uint16 a; opaque b<0..10>; };\n"
+  },
+  {
+    "name": "enum_comment",
+    "tags": [
+      "valid"
+    ],
+    "input": "enum { case 1: uint8; } /* comment */\n"
+  },
+  {
+    "name": "multiline_comment",
+    "tags": [
+      "valid"
+    ],
+    "input": "/* multi\nline */ x\n"
+  },
+  {
+    "name": "numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "0x1F 0xFF 123\n"
+  },
+  {
+    "name": "strings",
+    "tags": [
+      "valid"
+    ],
+    "input": "\"a\\\"b\" \"c\\n\"\n"
+  },
+  {
+    "name": "operators",
+    "tags": [
+      "valid"
+    ],
+    "input": "a.b .. ... == != <= >= | & ^ + - * /\n"
+  },
+  {
+    "name": "identifiers",
+    "tags": [
+      "edge"
+    ],
+    "input": "_foo x1 \u00e9 x\u00e9 uint8x opaqueX\n"
+  },
+  {
+    "name": "unterminated",
+    "tags": [
+      "recovery"
+    ],
+    "input": "/* unterminated\n@ $ \"open\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "struct { opaque \u540d\u524d; };\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "struct { uint8 a; }\r\n"
+  }
+]

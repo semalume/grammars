@@ -1,0 +1,72 @@
+[
+  {
+    "name": "config",
+    "tags": [
+      "valid"
+    ],
+    "input": "# comment\nserver.document-root = \"/var/www\"\n$HTTP[\"host\"] == \"x\" => 1\n"
+  },
+  {
+    "name": "numbers_paths",
+    "tags": [
+      "valid"
+    ],
+    "input": "server.port = 80\n127.0.0.1/24\n/usr/bin/x 1.2.3.4/32\n"
+  },
+  {
+    "name": "strings",
+    "tags": [
+      "valid"
+    ],
+    "input": "\"a\\\"b\" 'c'\n"
+  },
+  {
+    "name": "operators",
+    "tags": [
+      "valid"
+    ],
+    "input": "a==b += c => d =~ e +=> 1 + 2\n"
+  },
+  {
+    "name": "vars_punct",
+    "tags": [
+      "valid"
+    ],
+    "input": "$A $ab ${X} {}(),[];\n"
+  },
+  {
+    "name": "comment_eof",
+    "tags": [
+      "edge"
+    ],
+    "input": "# eof"
+  },
+  {
+    "name": "unterminated",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\"open\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "# \u3053\u3093\u306b\u3061\u306f\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "# c\r\nserver.port = 80\r\n"
+  }
+]
