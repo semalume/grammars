@@ -1,0 +1,82 @@
+[
+  {
+    "name": "vars_and_rules",
+    "tags": ["valid"],
+    "input": "VAR = value\nCC := gcc\nCFLAGS += -O2\nall: dep\n\tcc -o app main.o\n"
+  },
+  {
+    "name": "export_lines",
+    "tags": ["valid", "edge"],
+    "input": "export FOO BAR\nunexport x\nexport x = 1\nexport\nexport \nexport  \n"
+  },
+  {
+    "name": "block_headers",
+    "tags": ["edge"],
+    "input": "all: main.o util.o\nnext:: a, b\nfoo: a \\\n  b c\nbars: # trailing\n\techo hi\n"
+  },
+  {
+    "name": "comments_and_errors",
+    "tags": ["recovery"],
+    "input": "# comment\n#comment\ninclude target\nVAR=1\n# eof no newline"
+  },
+  {
+    "name": "assignments_continuation",
+    "tags": ["valid", "edge"],
+    "input": "X = a \\\n  b\nY = a \\\n  b \\\n  c\nZ =   \nW =\n"
+  },
+  {
+    "name": "strings",
+    "tags": ["valid", "edge"],
+    "input": "A = \"a\\\"b\"\nB = 'a\\'b'\nC = \"unterminated\nD = 'unterminated\n"
+  },
+  {
+    "name": "expansions",
+    "tags": ["valid", "edge"],
+    "input": "x = $(VAR) $(FOO-bar) $(a b (c).d-e_f)\n$(VAR)\n$$(x)\n"
+  },
+  {
+    "name": "shell_recipes",
+    "tags": ["valid"],
+    "input": "t: dep\n\techo \"a $b\" | grep x > out; ls -la && true || false\n\tfor i in 1 2; do echo $i; done\n\tif [ -f x ]; then echo y; fi\n\t# shell comment\n\tx=1\n"
+  },
+  {
+    "name": "shell_expansions",
+    "tags": ["valid", "edge"],
+    "input": "t:\n\techo ${FOO:-bar} ${#x} $((1+2)) $(echo hi) `echo $(y)` $1 $@ $? $# $*\n\techo a\\\n\tb\n"
+  },
+  {
+    "name": "hashbang_value",
+    "tags": ["edge"],
+    "input": "X = #!/bin/sh\n"
+  },
+  {
+    "name": "heredoc_recipe",
+    "tags": ["edge"],
+    "input": "t:\n\tcat <<EOF\n\tbody\n\tEOF\n"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "# café 😀\nNAME = café\nall: 日本語\n\techo \"日本語 $(NAME)\"\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "CC = gcc\r\nall: foo.o\r\n\t@echo hi\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "no_trailing_newline",
+    "tags": ["recovery"],
+    "input": "VAR = 1\n\techo hi"
+  },
+  {
+    "name": "recipes_blocks",
+    "tags": ["valid", "edge"],
+    "input": "\n\techo a\n\n\techo b\n\n"
+  }
+]

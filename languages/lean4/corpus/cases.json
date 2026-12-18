@@ -1,0 +1,163 @@
+[
+  {
+    "name": "theorem_def",
+    "tags": [
+      "valid"
+    ],
+    "input": "theorem add_comm (a b : Nat) : a + b = b + a := by\n  omega\n"
+  },
+  {
+    "name": "import_hash_keywords",
+    "tags": [
+      "valid"
+    ],
+    "input": "import Mathlib\n#check foo\n#eval 1 + 2\nnamespace Foo\nend Foo\n"
+  },
+  {
+    "name": "control_keywords",
+    "tags": [
+      "valid"
+    ],
+    "input": "def f (x : Nat) := if x = 0 then 1 else 2\n"
+  },
+  {
+    "name": "types_and_sorry",
+    "tags": [
+      "valid"
+    ],
+    "input": "theorem t : Prop := by\n  exact sorry\n"
+  },
+  {
+    "name": "attributes",
+    "tags": [
+      "valid"
+    ],
+    "input": "@[simp] def g (x : Type) := x\n@[simp] theorem h : True := by trivial\n"
+  },
+  {
+    "name": "symbol_literals",
+    "tags": [
+      "valid"
+    ],
+    "input": "`foo ``foo.bar `a.b\n"
+  },
+  {
+    "name": "numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "1 42 1.5 1. 1.e5 1.5e3 1.5e+3 1.5e-3\nx.5 .5 1.5.3\n"
+  },
+  {
+    "name": "operators",
+    "tags": [
+      "valid"
+    ],
+    "input": "a + b - c * d / e = f <> g <= h >= i ≠ j ≤ k ≥ l\nλ x Π Σ ∀ ∃ ∧ ∨ → ⟨x⟩ ¬ × ≈ ≡ ⌞ ⌟ ▸ ⬝ ⁻¹ _ | || && :: :> ;; <- => == != .. ... -> -. /\\ \\/ ~ @ ! # & ;\n"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "-- line\n/- block -/\n/- outer /- inner -/ still -/\n/- a*b - c / d -/\n/-- doc -/\n/-- multi\nline -/\n"
+  },
+  {
+    "name": "strings",
+    "tags": [
+      "valid"
+    ],
+    "input": "\"hello\" \"esc \\n \\\" \\\\ \" \"multi\nline\"\n"
+  },
+  {
+    "name": "var_and_names",
+    "tags": [
+      "valid"
+    ],
+    "input": "?foo: ?a: foo_bar foo' a₁ foo!? admit\n"
+  },
+  {
+    "name": "ctx_edges",
+    "tags": [
+      "edge"
+    ],
+    "input": "0Type éType x中Type λType _Type x#check Type\n#check Type foo'#check foo!#check\n℀Type ℝType ⁿType ₉Type a!Type\n"
+  },
+  {
+    "name": "number_edges",
+    "tags": [
+      "edge"
+    ],
+    "input": "?foo:Type 1.Type x.5Type 1.5Type TypeType foo.\n"
+  },
+  {
+    "name": "dot_edges",
+    "tags": [
+      "edge"
+    ],
+    "input": "a..b a... b -1 a.Type\n"
+  },
+  {
+    "name": "attr_edges",
+    "tags": [
+      "edge"
+    ],
+    "input": "@[x]Type @[]Type @[Type x]Type @[a]'Type\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unterminated_string_recovery",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\"abc\\q\" \n"
+  },
+  {
+    "name": "unterminated_string_eof_recovery",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\"abc\\"
+  },
+  {
+    "name": "unclosed_comment_recovery",
+    "tags": [
+      "recovery"
+    ],
+    "input": "/- unclosed /- nested"
+  },
+  {
+    "name": "unclosed_doc_recovery",
+    "tags": [
+      "recovery"
+    ],
+    "input": "/-- unclosed"
+  },
+  {
+    "name": "unclosed_attr_recovery",
+    "tags": [
+      "recovery"
+    ],
+    "input": "@[ x y"
+  },
+  {
+    "name": "unicode_symbols",
+    "tags": [
+      "utf8"
+    ],
+    "input": "α β γ λ Π Σ ≠ ℝ ℂ 𝒜 ⅏ ℀ x℀#check\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "theorem t : Prop := by\r\n  exact sorry\r\n"
+  }
+]

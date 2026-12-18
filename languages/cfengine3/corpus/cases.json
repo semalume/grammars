@@ -1,0 +1,184 @@
+[
+  {
+    "name": "valid_body_control",
+    "tags": [
+      "valid"
+    ],
+    "input": "body common control\n{\n  bundlesequence => { \"main\" };\n}\n"
+  },
+  {
+    "name": "valid_bundle_args",
+    "tags": [
+      "valid"
+    ],
+    "input": "bundle agent main(args, x1)\n{\n  vars:\n    \"x\" string   =>   \"hello $(name)\";\n}\n"
+  },
+  {
+    "name": "valid_bundle_plain",
+    "tags": [
+      "valid"
+    ],
+    "input": "bundle agent main\nbody x y\n"
+  },
+  {
+    "name": "valid_typed_vars",
+    "tags": [
+      "valid"
+    ],
+    "input": "\"a\" string => \"s\"\n\"b\" slist => \"l\"\n\"c\" int => 1\n\"d\" real => 1.5\n"
+  },
+  {
+    "name": "valid_kv_backtrack",
+    "tags": [
+      "valid"
+    ],
+    "input": "a=>b\nx=>y=>z\n\"q=>r\"\na=>b => c\nk => v\n"
+  },
+  {
+    "name": "valid_strings",
+    "tags": [
+      "valid"
+    ],
+    "input": "\"plain $var $(name) ${x} \\n \\\" esc\"\n\"multi\nline\"\n"
+  },
+  {
+    "name": "valid_string_nested_interp",
+    "tags": [
+      "valid"
+    ],
+    "input": "\"a$(b${c}d)e\"\n"
+  },
+  {
+    "name": "valid_class_decl",
+    "tags": [
+      "valid"
+    ],
+    "input": "foo::bar\nx:\n"
+  },
+  {
+    "name": "valid_at_vars",
+    "tags": [
+      "valid"
+    ],
+    "input": "@(foo) @(a b) @{x}\n"
+  },
+  {
+    "name": "valid_ops_nums",
+    "tags": [
+      "valid"
+    ],
+    "input": "{ } ( ) , ; => -> 1.5 42\n"
+  },
+  {
+    "name": "valid_function_call",
+    "tags": [
+      "valid"
+    ],
+    "input": "foo(bar)\n"
+  },
+  {
+    "name": "valid_comment",
+    "tags": [
+      "valid"
+    ],
+    "input": "# comment line\nx = 1\n"
+  },
+  {
+    "name": "edge_body_backtrack",
+    "tags": [
+      "edge"
+    ],
+    "input": "body foo bar control\n"
+  },
+  {
+    "name": "edge_body_control_newlines",
+    "tags": [
+      "edge"
+    ],
+    "input": "body\nfoo\ncontrol\n"
+  },
+  {
+    "name": "edge_bundle_spacing",
+    "tags": [
+      "edge"
+    ],
+    "input": "bundle  x  y  (  a , b ) \nbundle x y baz(\n"
+  },
+  {
+    "name": "edge_arglist_error",
+    "tags": [
+      "edge"
+    ],
+    "input": "bundle x y(a ! b, )\n"
+  },
+  {
+    "name": "edge_interp_errors",
+    "tags": [
+      "edge"
+    ],
+    "input": "\"x $(a{b(c $d)e)f\"\n"
+  },
+  {
+    "name": "edge_comment_no_newline",
+    "tags": [
+      "edge"
+    ],
+    "input": "# comment"
+  },
+  {
+    "name": "edge_at_var_fail",
+    "tags": [
+      "edge"
+    ],
+    "input": "@(foo]\n"
+  },
+  {
+    "name": "edge_error_chars",
+    "tags": [
+      "edge"
+    ],
+    "input": "x = y; % ^ ~ \\ ` ? ' < > * / + - .\n"
+  },
+  {
+    "name": "recovery_unterminated_string",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\"abc $(def"
+  },
+  {
+    "name": "recovery_braces_only",
+    "tags": [
+      "recovery"
+    ],
+    "input": "{\n}\n}else\n"
+  },
+  {
+    "name": "recovery_malformed_bundle",
+    "tags": [
+      "recovery"
+    ],
+    "input": "bundle x\n$\n"
+  },
+  {
+    "name": "utf8_words",
+    "tags": [
+      "utf8"
+    ],
+    "input": "café::bär\n\"é\"\nbody x control\n"
+  },
+  {
+    "name": "utf8_comment",
+    "tags": [
+      "utf8"
+    ],
+    "input": "# 注释\nfoo\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "body common control\r\nbundle agent main(a)\r\n{\r\n  \"x\" string => \"y\";\r\n}\r\n"
+  }
+]

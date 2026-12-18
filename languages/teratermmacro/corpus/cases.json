@@ -1,0 +1,82 @@
+[
+  {
+    "name": "basic_macro",
+    "tags": ["valid"],
+    "input": "; comment\n:label\nmessagebox 'hi' 1\ncall foo\n"
+  },
+  {
+    "name": "control_flow",
+    "tags": ["valid"],
+    "input": "if x == 1 then\n  sendln 'ok'\n  setenv 'A' 'B'\nendif\n"
+  },
+  {
+    "name": "case_insensitive",
+    "tags": ["valid"],
+    "input": "IF result == timeout THEN\n  CALL Foo\n  GOTO Bar\nENDIF\n"
+  },
+  {
+    "name": "typo_commands",
+    "tags": ["edge"],
+    "input": "recvfile recvln recvfilerecvln setspeed setserialdelaychar\n"
+  },
+  {
+    "name": "boundaries",
+    "tags": ["edge"],
+    "input": "1if xif ifx _if if_ 1result xresult result\n"
+  },
+  {
+    "name": "call_goto_edges",
+    "tags": ["edge"],
+    "input": "callfoo\n1call foo\nxcall foo\ngoto\ngoto  \n"
+  },
+  {
+    "name": "labels_whitespace",
+    "tags": ["edge"],
+    "input": "  :Label\n\n  :lbl2\n:lbl rest\n"
+  },
+  {
+    "name": "numbers_strings_chars",
+    "tags": ["valid"],
+    "input": "-42 1-2 -- $1F #$1a #12 'abc' \"def\"\n"
+  },
+  {
+    "name": "operators_and_text",
+    "tags": ["valid"],
+    "input": "\\ a + - * / ! % & | ^ ~ < > = ( ) ` ] }\n"
+  },
+  {
+    "name": "unterminated_quotes",
+    "tags": ["recovery"],
+    "input": "'abc\nxyz\n\"def\nuvw\n"
+  },
+  {
+    "name": "multiline_error_greedy",
+    "tags": ["recovery"],
+    "input": "'abc\nxyz\n"
+  },
+  {
+    "name": "unterminated_quote_eof",
+    "tags": ["edge"],
+    "input": "'unterminated"
+  },
+  {
+    "name": "block_comment_recovery",
+    "tags": ["recovery"],
+    "input": "/* a */ b /* unterminated\nc\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "; こんにちは\nmessagebox 'é😀'\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": ":label\r\nmessagebox 'hi' 1\r\n; comment\r\n"
+  }
+]

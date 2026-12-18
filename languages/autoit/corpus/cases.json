@@ -1,0 +1,72 @@
+[
+  {
+    "name": "basic",
+    "tags": ["valid"],
+    "input": "If $x = 1 Then MsgBox(0, \"hi\", 'ok') EndIf\n"
+  },
+  {
+    "name": "comments",
+    "tags": ["valid"],
+    "input": "; line comment\n#cs block\ncomment\n#ce\n#comments-start x #comments-end\n"
+  },
+  {
+    "name": "keywords",
+    "tags": ["valid"],
+    "input": "and or not AND If ElseIf ExitLoop Exit For Next Dim Global Local Func Return Select Case Step Then To Until Wend While\n#include-once #include #region\n"
+  },
+  {
+    "name": "variables_macros",
+    "tags": ["valid"],
+    "input": "$x1 |abc @error @crlf @sw_show @sw_showmaximized @cr\n"
+  },
+  {
+    "name": "functions",
+    "tags": ["valid"],
+    "input": "MsgBox StringLeft stringregexpreplace Abs CONSOLEWRITE absx\n"
+  },
+  {
+    "name": "strings",
+    "tags": ["valid"],
+    "input": "\"a\"\"b\" 'c''d' \"`n\" '`t' \"raw `z\" `a\n"
+  },
+  {
+    "name": "numbers",
+    "tags": ["valid"],
+    "input": "0x1F 0123 12L 1.5 1. 1e5 0 10 5e+2 .5\n"
+  },
+  {
+    "name": "labels",
+    "tags": ["valid"],
+    "input": "start\n  {ENTER}\n  {x}}\n"
+  },
+  {
+    "name": "operators",
+    "tags": ["valid"],
+    "input": "!= == := .= << >> + - * / = < > & ^ | ? : ! ~ .\n"
+  },
+  {
+    "name": "multiline_string",
+    "tags": ["edge"],
+    "input": "\"ab\ncd\"\n'x\ny'\n"
+  },
+  {
+    "name": "recovery",
+    "tags": ["recovery"],
+    "input": "`z \"unterminated\n#cs no end\n"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "$é = \"héllo\" ; é\nandé x\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "x = 1\r\n  {LBL}\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  }
+]

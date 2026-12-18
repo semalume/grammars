@@ -1,0 +1,268 @@
+[
+  {
+    "name": "module_interface_basic",
+    "tags": [
+      "valid"
+    ],
+    "input": "module M {\n  typedef sequence<int32> IntSeq;\n  interface I : Base {\n    readonly attribute long x;\n    void op(in long a, out string b);\n  };\n};\n"
+  },
+  {
+    "name": "keywords_and_types",
+    "tags": [
+      "valid"
+    ],
+    "input": "abstract const local out in inout typedef unsigned short long double fixed char wchar octet boolean string wstring sequence map native any void;\n"
+  },
+  {
+    "name": "class_constructs",
+    "tags": [
+      "valid"
+    ],
+    "input": "struct S { long a; };\nunion U switch (long) { case 1: long x; };\ninterface I {};\nexception E {};\nvaluetype V {};\neventtype T {};\ncomponent C {};\nbitset B { bitfield a; };\n@annotation A {};\n"
+  },
+  {
+    "name": "stdlib_type_hook",
+    "tags": [
+      "valid"
+    ],
+    "input": "size_t ssize_t off_t wchar_t ptrdiff_t sig_atomic_t FILE DIR int32_t uint64_t atomic_bool atomic_uint_fast8_t clock_t pid_t foo_t size_tx;\n"
+  },
+  {
+    "name": "scoped_names",
+    "tags": [
+      "valid"
+    ],
+    "input": "a::b c:: d:::e ::f size_t::foo size_t:: ::size_t 1size_t;\n"
+  },
+  {
+    "name": "enum_state",
+    "tags": [
+      "valid"
+    ],
+    "input": "enum E { A, B, @ann(1) C };\nbitmask F { X, Y };\n"
+  },
+  {
+    "name": "annotations",
+    "tags": [
+      "valid"
+    ],
+    "input": "@annotation Foo @bar(1, \"s\", x=3) enum E { A };\n@foo(1)(2) bar;\n@baz\nqux;\n"
+  },
+  {
+    "name": "numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "0 00 077 09 0x1F 0XfF +0 -1 +2 1. .5 +1.5 -.5 1.5e3 .5e-2 1.e3;\n"
+  },
+  {
+    "name": "strings_chars",
+    "tags": [
+      "valid"
+    ],
+    "input": "\"hello\" L\"wide\" \"a\\n\\x41\\101\\u1234\\U00012345\" 'a' L'a' '\\n' '\\'' '\\abc';\n"
+  },
+  {
+    "name": "assignment_and_parens",
+    "tags": [
+      "valid"
+    ],
+    "input": "foo = 1; bar = 2; (x) ();\n"
+  },
+  {
+    "name": "line_and_block_comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "// line comment\n/* block comment */\n/**/\n/*/\n/* unclosed\ncomment to eof"
+  },
+  {
+    "name": "line_comment_continuation",
+    "tags": [
+      "valid"
+    ],
+    "input": "// a\\\nb\n// c\\\nd\\\n"
+  },
+  {
+    "name": "labels",
+    "tags": [
+      "valid"
+    ],
+    "input": "label: while;\n  spaced : foo;\npublic: bar;\nprivate: baz;\ndefault: x;\n"
+  },
+  {
+    "name": "preproc_basic",
+    "tags": [
+      "valid"
+    ],
+    "input": "#include <foo.idl>\n#include \"bar.idl\"\n#define X 1\n#ifdef X\n#endif\n"
+  },
+  {
+    "name": "preproc_ws_prefix",
+    "tags": [
+      "valid"
+    ],
+    "input": "  #include <a.idl>\n/* c */ #define X\n#  include   \"a.h\" tail\n"
+  },
+  {
+    "name": "preproc_include_comment",
+    "tags": [
+      "valid"
+    ],
+    "input": "#include /* c */ \"a\"\n#include\n\"b\"\n"
+  },
+  {
+    "name": "preproc_macro_comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "#define X // rest\n#a/*b*/c\n#foo/\n"
+  },
+  {
+    "name": "preproc_if0_block",
+    "tags": [
+      "valid"
+    ],
+    "input": "#if 0\nfoo\n#if 1\nbar\n#endif\n#else\nbaz\n#endif\n"
+  },
+  {
+    "name": "if0_comment_lines",
+    "tags": [
+      "valid"
+    ],
+    "input": "#if 0\n// comment\n#endif\n"
+  },
+  {
+    "name": "if0_truncated",
+    "tags": [
+      "recovery"
+    ],
+    "input": "#if 0\nfoo"
+  },
+  {
+    "name": "if0_blank_lines",
+    "tags": [
+      "edge"
+    ],
+    "input": "#if 0\n\na\n  #if 1\n  x\n  #endif\n#endif\n"
+  },
+  {
+    "name": "string_newline_reset",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\"unterminated\nlong\nnext\n"
+  },
+  {
+    "name": "string_bad_escape",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\"a\\q\\x4\\7778\"\n"
+  },
+  {
+    "name": "string_in_annotation_params_reset",
+    "tags": [
+      "recovery"
+    ],
+    "input": "@foo(\"abc\nsize_t x;\n"
+  },
+  {
+    "name": "string_unterminated_eof",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\"open till eof"
+  },
+  {
+    "name": "char_edges",
+    "tags": [
+      "edge"
+    ],
+    "input": "'ab' '\n' 'a\n' '\n\n'\n"
+  },
+  {
+    "name": "comments_unterminated",
+    "tags": [
+      "recovery"
+    ],
+    "input": "/* open\ncomment\n"
+  },
+  {
+    "name": "comment_slash_edges",
+    "tags": [
+      "edge"
+    ],
+    "input": "// no newline"
+  },
+  {
+    "name": "annotation_params_errors",
+    "tags": [
+      "recovery"
+    ],
+    "input": "@foo(@, 1, (2, 3))\n"
+  },
+  {
+    "name": "enum_errors",
+    "tags": [
+      "recovery"
+    ],
+    "input": "enum E { A, @, ? B\n"
+  },
+  {
+    "name": "unknown_error_fallback",
+    "tags": [
+      "edge"
+    ],
+    "input": "a ? b ! c ' d;\n"
+  },
+  {
+    "name": "keyword_case_insensitive",
+    "tags": [
+      "edge"
+    ],
+    "input": "MODULE M { TYPEDEF SEQUENCE<LONG> S; };\nTrUe FaLsE;\n0X1f 0xAB;\n"
+  },
+  {
+    "name": "keyword_prefixes",
+    "tags": [
+      "edge"
+    ],
+    "input": "int8 int16_t int32_t int8x port porttype public publicx interface interfacex struct structx;\n"
+  },
+  {
+    "name": "unicode_identifiers",
+    "tags": [
+      "utf8"
+    ],
+    "input": "module 契约 { typedef long 値; };\n/* café 中文 */\n\"héllo ☕\"\n"
+  },
+  {
+    "name": "unicode_digits",
+    "tags": [
+      "utf8"
+    ],
+    "input": "x = ١٢٣; y = 1٢3;\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "module M {\r\n  interface I {};\r\n};\r\n// c\r\n#x\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "line_continuation",
+    "tags": [
+      "valid"
+    ],
+    "input": "long \\\nx; // comment\\\nmore\n"
+  }
+]

@@ -1,0 +1,67 @@
+[
+  {
+    "name": "module",
+    "tags": ["valid"],
+    "input": "MODULE Foo;\n  x := 1 + 2;\nEND Foo.\n"
+  },
+  {
+    "name": "comments",
+    "tags": ["valid"],
+    "input": "(* comment *)\n(* multi\nline *)\n"
+  },
+  {
+    "name": "numbers",
+    "tags": ["valid"],
+    "input": "1AX 1AH 1AL 1.5E+3 1.5 123\n"
+  },
+  {
+    "name": "strings",
+    "tags": ["valid"],
+    "input": "'abc' \"def\" '' \"\" 'a\\'\n"
+  },
+  {
+    "name": "builtins",
+    "tags": ["valid"],
+    "input": "ANYPTR BOOLEAN INTEGER SHORTCHAR TRUE FALSE NIL INF\n"
+  },
+  {
+    "name": "keywords",
+    "tags": ["valid"],
+    "input": "BEGIN PROCEDURE VAR WHILE END WITH\n"
+  },
+  {
+    "name": "operators_punctuation",
+    "tags": ["valid"],
+    "input": "x := 1; a .. b ^ $ # < > & ~ * / + -\n"
+  },
+  {
+    "name": "keyword_boundaries",
+    "tags": ["edge"],
+    "input": "1INTEGER INTEGERX INTEGER$ IN INC OR ORD MOD MODULE ABS ABSTRACT\n"
+  },
+  {
+    "name": "comment_edge",
+    "tags": ["edge"],
+    "input": "(*$x*) (**) (***) (*a.b*)\n"
+  },
+  {
+    "name": "unterminated_string",
+    "tags": ["recovery"],
+    "input": "'unterminated\n\"also\n"
+  },
+  {
+    "name": "invalid_chars",
+    "tags": ["recovery"],
+    "input": "! ? @ % 'a\n"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "aé é ١٢ a b\n"
+  },
+  {
+    "name": "crlf_module",
+    "tags": ["crlf"],
+    "input": "MODULE Foo;\r\n  x := 1;\r\n"
+  }
+]

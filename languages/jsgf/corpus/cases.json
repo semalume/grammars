@@ -1,0 +1,157 @@
+[
+  {
+    "name": "basic_grammar",
+    "tags": ["valid"],
+    "input": "#JSGF V1.0;\ngrammar test;\npublic <rule> = hello | world;\n"
+  },
+  {
+    "name": "imports_and_refs",
+    "tags": ["valid"],
+    "input": "#JSGF V1.0 ISO-8859-1;\nimport com.example.grammar;\npublic <start> = <NULL> | <VOID> | <other>;\n"
+  },
+  {
+    "name": "operators_and_groups",
+    "tags": ["valid"],
+    "input": "public <r> = (hello | world) [again] * +;\n"
+  },
+  {
+    "name": "strings_and_tags",
+    "tags": ["valid"],
+    "input": "public <r> = \"hello \\\"world\\\"\" {tag} {a\\}b};\n"
+  },
+  {
+    "name": "weights_and_floats",
+    "tags": ["valid"],
+    "input": "public <r> = /10/ hello | /0.5/ world;\n"
+  },
+  {
+    "name": "comments",
+    "tags": ["valid"],
+    "input": "/* block\ncomment */\n// line comment\npublic <r> = a;\n"
+  },
+  {
+    "name": "rule_names_dotted",
+    "tags": ["valid"],
+    "input": "public <a.b.c> = x;\npublic <a b> = y;\npublic <foo.*> = z;\n"
+  },
+  {
+    "name": "grammar_name_dotted",
+    "tags": ["valid"],
+    "input": "grammar com.example.Grammar;\npublic <r> = x;\n"
+  },
+  {
+    "name": "doc_comment_see",
+    "tags": ["valid"],
+    "input": "/** doc\n * @see <x>\n *   more\n */\n"
+  },
+  {
+    "name": "doc_comment_example",
+    "tags": ["valid"],
+    "input": "/**\n * text\n * @example hello world\n * end\n */\n"
+  },
+  {
+    "name": "doc_comment_same_line",
+    "tags": ["edge"],
+    "input": "/** @example foo bar */\n/** @see x */\n"
+  },
+  {
+    "name": "doc_example_full",
+    "tags": ["valid"],
+    "input": "/**\n * @example public <r> = \"hi\" {tag} | <NULL>; // c\n * @see <x>\n */\n"
+  },
+  {
+    "name": "doc_example_nested_states",
+    "tags": ["edge"],
+    "input": "/**\n * @example grammar g.name;\n * @example public <a.b> = {x\\}y} \"s\\n\";\n */\n"
+  },
+  {
+    "name": "doc_example_unclosed_string_at_stop",
+    "tags": ["edge"],
+    "input": "/**\n * @example \"open\n * @see x\n */\n"
+  },
+  {
+    "name": "doc_example_truncated_literals",
+    "tags": ["edge"],
+    "input": "/**\n * @example import\n * @see x\n */\n"
+  },
+  {
+    "name": "doc_example_star_lines",
+    "tags": ["edge"],
+    "input": "/**\n * @example a\n * b\n * c\n */\n"
+  },
+  {
+    "name": "doc_unterminated",
+    "tags": ["recovery"],
+    "input": "/** open comment\n * @see x\n"
+  },
+  {
+    "name": "block_comment_unterminated",
+    "tags": ["recovery"],
+    "input": "/* open"
+  },
+  {
+    "name": "string_unterminated",
+    "tags": ["recovery"],
+    "input": "public <r> = \"abc\nmore\n"
+  },
+  {
+    "name": "string_bad_escape",
+    "tags": ["recovery"],
+    "input": "\"a\\\nb\" \"\\\"\n"
+  },
+  {
+    "name": "tag_unterminated",
+    "tags": ["recovery"],
+    "input": "public <r> = {tag\nmore\n"
+  },
+  {
+    "name": "tag_escape_newline",
+    "tags": ["recovery"],
+    "input": "{a\\\nb}\n"
+  },
+  {
+    "name": "rulename_error_dot",
+    "tags": ["edge"],
+    "input": "public <r> = <a.b.> ;\n"
+  },
+  {
+    "name": "rulename_unclosed",
+    "tags": ["recovery"],
+    "input": "<abc\n"
+  },
+  {
+    "name": "grammar_unterminated",
+    "tags": ["recovery"],
+    "input": "grammar foo bar\n"
+  },
+  {
+    "name": "float_unterminated",
+    "tags": ["recovery"],
+    "input": "public <r> = /10 hello;\n"
+  },
+  {
+    "name": "preproc_no_semicolon",
+    "tags": ["edge"],
+    "input": "#JSGF V1.0 no semicolon\nmore"
+  },
+  {
+    "name": "text_fallback",
+    "tags": ["edge"],
+    "input": "public <r> = @ # $ % ^ & é;\n"
+  },
+  {
+    "name": "unicode_text",
+    "tags": ["utf8"],
+    "input": "public <r> = café 中文 😀;\n/**\n * @example héllo 世界\n */\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "#JSGF V1.0;\r\ngrammar test;\r\npublic <r> = a | b;\r\n/**\r\n * @see x\r\n */\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  }
+]

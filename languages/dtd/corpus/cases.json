@@ -1,0 +1,67 @@
+[
+  {
+    "name": "full_dtd",
+    "tags": ["valid"],
+    "input": "<!DOCTYPE note SYSTEM \"note.dtd\">\n<!ELEMENT note (to,from,heading,body)>\n<!ATTLIST note id ID #REQUIRED type (a|b) \"x\">\n<!ENTITY copy \"&#169;\">\n<!NOTATION gif SYSTEM \"gif\">\n<!-- comment -->\n<![INCLUDE[\n]]>\n"
+  },
+  {
+    "name": "element_keywords",
+    "tags": ["valid"],
+    "input": "<!ELEMENT br EMPTY>\n<!ELEMENT any ANY>\n<!ELEMENT foo (#PCDATA|a)*>\n"
+  },
+  {
+    "name": "attlist_values",
+    "tags": ["valid"],
+    "input": "<!ATTLIST e a CDATA #IMPLIED b IDREFS #FIXED \"v\" c NMTOKEN xml:space (x|y) 'z'>\n"
+  },
+  {
+    "name": "entity_notation",
+    "tags": ["valid"],
+    "input": "<!ENTITY % pub PUBLIC \"x\" NDATA y>\n<!NOTATION jpg PUBLIC \"z\">\n&name; %pe;"
+  },
+  {
+    "name": "conditional_no_ws",
+    "tags": ["edge"],
+    "input": "<![foo[bar]]>\n<![ a  [ x\n"
+  },
+  {
+    "name": "unterminated_comment",
+    "tags": ["recovery"],
+    "input": "<!-- never closed <!ELEMENT a>\nstill comment"
+  },
+  {
+    "name": "unterminated_string",
+    "tags": ["recovery"],
+    "input": "<!ATTLIST x a \"unterminated\n<!ELEMENT y EMPTY>"
+  },
+  {
+    "name": "unclosed_state",
+    "tags": ["recovery"],
+    "input": "<!ELEMENT foo (bar\n<!ATTLIST x y CDATA"
+  },
+  {
+    "name": "stray_errors",
+    "tags": ["edge"],
+    "input": "plain text <!ELEMENT\n<!DOCTYPEx ?? !!\n"
+  },
+  {
+    "name": "comment_dashes",
+    "tags": ["edge"],
+    "input": "<!-- a -- b ---> x <!--->\n"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "<!ELEMENT café (naïve, 日本)>\n<!-- éèê -->\n<!ENTITY e \"☃\">\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "<!ELEMENT a EMPTY>\r\n<!-- c -->\r\n<!ATTLIST a b CDATA #REQUIRED>\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  }
+]

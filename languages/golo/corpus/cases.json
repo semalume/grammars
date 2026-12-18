@@ -1,0 +1,128 @@
+[
+  {
+    "name": "module_function",
+    "tags": [
+      "valid"
+    ],
+    "input": "module foo.bar*\nimport a.b.*\nfunction main = |args| {\n  println(\"hello\\n\")\n}\n"
+  },
+  {
+    "name": "declarations",
+    "tags": [
+      "valid"
+    ],
+    "input": "let x = 1\nvar y = 2\nstruct Point = { x, y }\nfunction add(a, b) = a + b\n"
+  },
+  {
+    "name": "keywords_and_operators",
+    "tags": [
+      "valid"
+    ],
+    "input": "null true false\naugment pimp if else case match return when then otherwise while for foreach try catch finally throw local continue break\n"
+  },
+  {
+    "name": "operator_words",
+    "tags": [
+      "valid"
+    ],
+    "input": "x is y and z or w not v oftype T in L orIfNull q isnt r\n"
+  },
+  {
+    "name": "operators_and_punct",
+    "tags": [
+      "valid"
+    ],
+    "input": "a = b == c != d <= e >= f -> g ... h ^ i ?: j : k + * % / < > . | ] { } ( ) , [\n"
+  },
+  {
+    "name": "numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "1 42 -5 1.5 1.5e3 1.5e-3F .5 0.5 077j 0x1F 0Xaf 12L 1_2.3_4\n"
+  },
+  {
+    "name": "collections_builtins_calls",
+    "tags": [
+      "valid"
+    ],
+    "input": "map[1] array[2] list[3] set[4] vector[5] tuple[6]\nprint(x) println `weird$name(1) asInterfaceInstance readln raise fun\n"
+  },
+  {
+    "name": "strings",
+    "tags": [
+      "valid"
+    ],
+    "input": "\"hello \\n \\x41 \\u0041 \\U00000041 \\101 \\N{SPACE}\"\n'world \\t \\''\n\"\"\"triple \"quoted\"\nline2\"\"\"\n"
+  },
+  {
+    "name": "doc_and_decorators",
+    "tags": [
+      "valid"
+    ],
+    "input": "---- documentation ----\n@decorator @a.b.c\n"
+  },
+  {
+    "name": "names_and_dotted",
+    "tags": [
+      "valid"
+    ],
+    "input": "foo bar_baz a.b.c a.b$.c a.b$\nFoo::Bar x::y\n"
+  },
+  {
+    "name": "dash_and_whitespace",
+    "tags": [
+      "valid"
+    ],
+    "input": "a - b -\n\t  x\r\n"
+  },
+  {
+    "name": "state_errors",
+    "tags": [
+      "recovery"
+    ],
+    "input": "module !bad\nlet !x\nstruct !y\nfunction !z\n"
+  },
+  {
+    "name": "unterminated_strings",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\"abc\n'def\n\"\"\"ghi\n"
+  },
+  {
+    "name": "edge_operators",
+    "tags": [
+      "edge"
+    ],
+    "input": "-5 -- -x -. .5 a- b---c\n"
+  },
+  {
+    "name": "empty_and_comment",
+    "tags": [
+      "edge"
+    ],
+    "input": "# just a comment\n#\n"
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "let café = \"héllo 😀\"\n# éd\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "module foo\r\nlet x = 1\r\nprint(\"hi\")\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  }
+]

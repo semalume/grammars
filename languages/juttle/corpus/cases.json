@@ -1,0 +1,57 @@
+[
+  {
+    "name": "program_basic",
+    "tags": ["valid"],
+    "input": "var x = 1;\n// comment\nfunction f(a) { return a + 1; }\n"
+  },
+  {
+    "name": "regex_and_ops",
+    "tags": ["valid", "edge"],
+    "input": "emit * | filter x > 1;\n= /ab+c/gi;\nif /x/ y\n"
+  },
+  {
+    "name": "moments",
+    "tags": ["valid", "edge"],
+    "input": ":2016-01-02T03:04:05Z: :1 day ago: :now: :12:34:56.5:\n"
+  },
+  {
+    "name": "numbers_strings",
+    "tags": ["valid"],
+    "input": "var a = 1.5e2f + 12; var s = \"hi\\n\" + 'yo';\n"
+  },
+  {
+    "name": "keywords_builtins",
+    "tags": ["valid", "edge"],
+    "input": "const r = Array('x'); reducer sub input true false null Infinity Math String;\n"
+  },
+  {
+    "name": "comments_blocks",
+    "tags": ["valid"],
+    "input": "/* block\ncomment */\nvar x = 1;\n"
+  },
+  {
+    "name": "recovery_badregex",
+    "tags": ["recovery"],
+    "input": "= /x/z\n// no newline"
+  },
+  {
+    "name": "invalid_chars",
+    "tags": ["recovery"],
+    "input": "@ # \"unterminated\n'also\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "var café = 1; // こんにちは\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "var x = 1;\r\n// c\r\n"
+  }
+]

@@ -1,0 +1,87 @@
+[
+  {
+    "name": "valid_query",
+    "tags": ["valid"],
+    "input": "T | where x > 1 and name = 'a'\n"
+  },
+  {
+    "name": "valid_keywords",
+    "tags": ["valid"],
+    "input": "project-away a, b\n| summarize count() by bin\n"
+  },
+  {
+    "name": "valid_keyword_phrases",
+    "tags": ["valid"],
+    "input": "T | where msg matches regex \"x\" | make-series s = count()\n"
+  },
+  {
+    "name": "valid_numbers",
+    "tags": ["valid"],
+    "input": "1 1.5 .5 1. 12; 1..2\n"
+  },
+  {
+    "name": "valid_escapes",
+    "tags": ["valid"],
+    "input": "\"a\\'b\" 'c\\'d'\n"
+  },
+  {
+    "name": "valid_verbatim",
+    "tags": ["valid"],
+    "input": "@'raw\\path' @\"raw\\x\"\n"
+  },
+  {
+    "name": "valid_multi",
+    "tags": ["valid"],
+    "input": "```multi `x` line```\n"
+  },
+  {
+    "name": "valid_comment",
+    "tags": ["valid"],
+    "input": "// comment here\nx\n"
+  },
+  {
+    "name": "valid_names",
+    "tags": ["valid"],
+    "input": "let x = datatable(a:int)[1];\n"
+  },
+  {
+    "name": "edge_unterminated_single",
+    "tags": ["edge"],
+    "input": "'abc\n"
+  },
+  {
+    "name": "edge_unterminated_double",
+    "tags": ["edge"],
+    "input": "\"abc\n"
+  },
+  {
+    "name": "edge_escape_newline",
+    "tags": ["edge"],
+    "input": "'\\\n'\n"
+  },
+  {
+    "name": "edge_unterminated_multi",
+    "tags": ["edge"],
+    "input": "```abc\n"
+  },
+  {
+    "name": "edge_empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "recovery_punct_errors",
+    "tags": ["recovery"],
+    "input": "!x .. ..! a.b\n"
+  },
+  {
+    "name": "utf8",
+    "tags": ["utf8"],
+    "input": "café = ١٢ + ²x\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "where x == 1 // c\r\n"
+  }
+]

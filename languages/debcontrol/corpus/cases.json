@@ -1,0 +1,47 @@
+[
+  {
+    "name": "basic_control",
+    "tags": ["valid"],
+    "input": "Package: foo\nVersion: 1.0\nMaintainer: A <a@b.c>\nDepends: foo (>= 1.0), bar\nDescription: hi\n more\n"
+  },
+  {
+    "name": "description_homepage",
+    "tags": ["valid"],
+    "input": "Description: xx Homepage: http://a/b y\n indented\n"
+  },
+  {
+    "name": "deps_rich",
+    "tags": ["valid", "edge"],
+    "input": "Depends: ${foo: bar} baz [amd64] | qux (!= 2.0), lib (>\n)\n"
+  },
+  {
+    "name": "maintainer_edges",
+    "tags": ["valid", "edge"],
+    "input": "Uploaders: A <a@b>, B\nChanged-By: C\n"
+  },
+  {
+    "name": "version_size_hash",
+    "tags": ["valid", "edge"],
+    "input": "Python-Version: 2\nInstalled-Size: 42\nSHA256: abc123\nRecommended: x\n"
+  },
+  {
+    "name": "recovery_errors",
+    "tags": ["recovery"],
+    "input": "@@ bad line\nDepends: (>\n)\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "Description: café\nMaintainer: A <a@b.c>\nDepends: パッケージ\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "Package: foo\r\nVersion: 1.0\r\nDepends: bar\r\n"
+  }
+]

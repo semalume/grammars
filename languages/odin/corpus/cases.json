@@ -1,0 +1,89 @@
+[
+  {
+    "name": "archetype_path",
+    "tags": [
+      "valid"
+    ],
+    "input": "/data[at0000::value]/name, x = 42\n-- note\n"
+  },
+  {
+    "name": "term_code",
+    "tags": [
+      "valid"
+    ],
+    "input": "[at0000::value] = \"x\"\n"
+  },
+  {
+    "name": "values",
+    "tags": [
+      "valid"
+    ],
+    "input": "true false 42 -7 +42% 0x1F 1.5 .25 3.5e2 -1e-3 2020-01-02T 03:04:05.123+0100 P1Y2M3DT4H5M\n"
+  },
+  {
+    "name": "chars_strings",
+    "tags": [
+      "valid"
+    ],
+    "input": "\"hello\\nworld\\u1234\" 'a' '\\x41' '\\123'\n"
+  },
+  {
+    "name": "uri_interval",
+    "tags": [
+      "valid"
+    ],
+    "input": "http://example.org/a?b <3 > |1..2| |< 5| |+/- 2|\n"
+  },
+  {
+    "name": "type_cast_punct",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "(Type) a < b > c; d, e = f ...\n"
+  },
+  {
+    "name": "path_slash",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "/x/y/z, 1 2\n/foo[bar]/baz\n"
+  },
+  {
+    "name": "recovery_key_newline",
+    "tags": [
+      "recovery"
+    ],
+    "input": "[abc\nfoo = 1\n[1,2\n"
+  },
+  {
+    "name": "edge_unterminated",
+    "tags": [
+      "edge",
+      "recovery"
+    ],
+    "input": "\"unterminated\n'x\n@\n"
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "\"こんにちは😀\" a名前 = 'é'\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "x = 1\r\n\"abc\"\r\n-- c\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  }
+]

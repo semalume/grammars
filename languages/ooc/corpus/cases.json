@@ -1,0 +1,82 @@
+[
+  {
+    "name": "class_methods",
+    "tags": ["valid"],
+    "input": "class Point {\n  x, y: Int\n  init: func ~init (nx, ny: Int) {\n    this x = nx\n  }\n}\n"
+  },
+  {
+    "name": "include_cover",
+    "tags": ["valid"],
+    "input": "include foo/bar, baz;\ncover from Point@\n"
+  },
+  {
+    "name": "calls",
+    "tags": ["valid"],
+    "input": "foo()\nobj.move()\nfunc ~add (a, b: Int) -> Int { a + b }\n"
+  },
+  {
+    "name": "numbers",
+    "tags": ["valid"],
+    "input": "x = 0x1F + 0c7 + 0b101 + 1.5 + 2.3.4 + 42 + _1_\n"
+  },
+  {
+    "name": "strings",
+    "tags": ["valid"],
+    "input": "s = \"hello\\nworld\"\nc = 'a'\nd = '\\123'\ne = '\\x41'\n"
+  },
+  {
+    "name": "comments_ops",
+    "tags": ["valid"],
+    "input": "// line comment\n/* block\ncomment */ a == b\n"
+  },
+  {
+    "name": "operators",
+    "tags": ["valid"],
+    "input": "a = b != c += 1 -= 2 *= 3 /= 4 %= 5 ^= 6 && d || e <<< f >>> g -> h .. i ? j : k\n"
+  },
+  {
+    "name": "class_constant",
+    "tags": ["valid"],
+    "input": "MAX_SIZE = FOO_Bar + Baz[ ] + Qux*\n"
+  },
+  {
+    "name": "dot_chain",
+    "tags": ["valid"],
+    "input": "x = obj .  field + .call()\n"
+  },
+  {
+    "name": "include_edge",
+    "tags": ["edge"],
+    "input": "include a\ninclude b; c\n"
+  },
+  {
+    "name": "unterminated_block",
+    "tags": ["recovery"],
+    "input": "/* unterminated\nx /* y */\n"
+  },
+  {
+    "name": "unterminated_string",
+    "tags": ["recovery"],
+    "input": "x = \"abc\nc = '\n"
+  },
+  {
+    "name": "include_error",
+    "tags": ["recovery"],
+    "input": "include 1@x\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "class Café {\n  naïve: String\n  s = \"こんにちは\"\n}\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "class Foo\r\nx = 1\r\n// c\r\n"
+  }
+]

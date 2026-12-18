@@ -1,0 +1,219 @@
+[
+  {
+    "name": "valid_constraint",
+    "tags": [
+      "valid"
+    ],
+    "input": "OBSERVATION[at0000] matches {\n  data matches {\n    magnitude matches {|0.0..1000.0|}\n    units matches {\"mm[Hg]\"}\n    property matches {[at0.90]}\n  }\n}\n"
+  },
+  {
+    "name": "valid_cardinality",
+    "tags": [
+      "valid"
+    ],
+    "input": "events cardinality matches {0..*} matches {\n  x matches {1..1}\n}\n"
+  },
+  {
+    "name": "valid_cardinality_ordered",
+    "tags": [
+      "valid"
+    ],
+    "input": "{0..*;ordered;unique} {10..20; ordered} {0..*;ordered} {5}\n"
+  },
+  {
+    "name": "valid_regex_braces",
+    "tags": [
+      "valid"
+    ],
+    "input": "{ /a+/ } {/a/b/} {^a^} { ^a^b^ } {/a\nb/}\n"
+  },
+  {
+    "name": "valid_dates",
+    "tags": [
+      "valid"
+    ],
+    "input": "2010-10-10 12:30:45 P1Y2M3D PT1H P1Y2M3DT4H5M6S PT 2001-01-01T\n"
+  },
+  {
+    "name": "valid_numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "1.5 -2.5e3 .5 1.5% 0x1F +3 12 1e5 -0x1F 1. 12. .5e3 +.5E-2\n"
+  },
+  {
+    "name": "valid_literals",
+    "tags": [
+      "valid"
+    ],
+    "input": "true False false true 'x' '\\n' '\\x41' '\\101' '\\400' \"abc\" \"a\\nb\" \"\\x41\" \"\\u0041\"\n"
+  },
+  {
+    "name": "valid_uris",
+    "tags": [
+      "valid"
+    ],
+    "input": "http://x mailto:a@b a: ab:cd a+b:c\n"
+  },
+  {
+    "name": "valid_term_codes",
+    "tags": [
+      "valid"
+    ],
+    "input": "[at0000::at0001] [at0000(1)::at0001] [a::b] [a(b)::c] [123::x] [a::123]\n"
+  },
+  {
+    "name": "valid_adl14",
+    "tags": [
+      "valid"
+    ],
+    "input": "[a::b;c] [a::b, c] [a::b; c] [a::b-c;] [at0000::at0001; at0002::at0003]\n"
+  },
+  {
+    "name": "valid_ordinal",
+    "tags": [
+      "valid"
+    ],
+    "input": "10|[at1::at2] |[at1::at2] 3|[at0::at1]; 10|20\n"
+  },
+  {
+    "name": "valid_any_code",
+    "tags": [
+      "valid"
+    ],
+    "input": "[at0000] [at0000, at0001] [foo] [a1] [at0000@x] [openEHR-EHR-CLUSTER.foo.v1] [a::b]\n"
+  },
+  {
+    "name": "valid_any_code_rubric",
+    "tags": [
+      "valid"
+    ],
+    "input": "[at0000 | rubric text |] [at0000|rubric|, at1] [at0.90] [123] [a-b]\n"
+  },
+  {
+    "name": "valid_path",
+    "tags": [
+      "valid"
+    ],
+    "input": "/foo/bar[at0000] /a[x] /foo.bar baz /a[b][c]x\n"
+  },
+  {
+    "name": "valid_types",
+    "tags": [
+      "valid"
+    ],
+    "input": "List<List<Text>> List<A1> Foo<Bar>Baz A1 DV_QUANTITY OBSERVATION List<List<Text>> more\n"
+  },
+  {
+    "name": "valid_operators",
+    "tags": [
+      "valid"
+    ],
+    "input": "~ matches is_in not ! != = <= >= < >] > < << >> =  \n"
+  },
+  {
+    "name": "valid_unicode_ops",
+    "tags": [
+      "valid"
+    ],
+    "input": "∈ ∉ ∃ ∄ ∀ ∧ ∨ ⊻ C\n"
+  },
+  {
+    "name": "valid_comment",
+    "tags": [
+      "valid"
+    ],
+    "input": "-- comment\nx -- c\n  -- indented\n"
+  },
+  {
+    "name": "edge_keyword_nonword",
+    "tags": [
+      "edge"
+    ],
+    "input": "cardinality\nmatches\nnot\nnotx is_in and_or\n"
+  },
+  {
+    "name": "edge_any_code_break",
+    "tags": [
+      "edge"
+    ],
+    "input": "[at0000\n] [at0000\n, at0001] [at0000\nx]\n"
+  },
+  {
+    "name": "edge_path_reset",
+    "tags": [
+      "edge"
+    ],
+    "input": "/a[x\ny] /a[x\n, y] /foo/bar \n/a-b /a.b /a\tb\n"
+  },
+  {
+    "name": "edge_regex_brace_fail",
+    "tags": [
+      "edge"
+    ],
+    "input": "{/a/ x} { /a/+ / } {\n/abc/}\n"
+  },
+  {
+    "name": "edge_invalid",
+    "tags": [
+      "edge"
+    ],
+    "input": "] @ % ; :\n"
+  },
+  {
+    "name": "edge_empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "recovery_unterminated_string",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\"unterminated\nnext\" tail\n"
+  },
+  {
+    "name": "recovery_bad_escapes",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\"a\\q\" \"a\\\" \"a\\\n\" '\\1234' '\\x414' '\\q'\n"
+  },
+  {
+    "name": "recovery_adl14_bad",
+    "tags": [
+      "recovery"
+    ],
+    "input": "[a::b%] [a::b ;] [a::b,;] [a::b(c)] [a::b\n, at1]\n"
+  },
+  {
+    "name": "recovery_interval_bad",
+    "tags": [
+      "recovery"
+    ],
+    "input": "{|abc|} {10..|} {>=10} {||} {| 1..2 |}\n"
+  },
+  {
+    "name": "recovery_card_bad",
+    "tags": [
+      "recovery"
+    ],
+    "input": "{0..*;ordered;unique;unique} { 10..20 } {-1..* }\n"
+  },
+  {
+    "name": "utf8_content",
+    "tags": [
+      "utf8"
+    ],
+    "input": "é[name] OBSERVATION[at0000] matches {\"名前 日本語\"} -- コメント\n"
+  },
+  {
+    "name": "crlf_lines",
+    "tags": [
+      "crlf"
+    ],
+    "input": "OBSERVATION[at0000] matches {\r\n  data matches {|0.0..1.0|}\r\n}\r\n"
+  }
+]

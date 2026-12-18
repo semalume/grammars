@@ -1,0 +1,107 @@
+[
+  {
+    "name": "piped_two_lines",
+    "tags": [
+      "valid"
+    ],
+    "input": "00000000  7f 45 4c 46 02 01 01 00  00 00 00 00 00 00 00 00  |.ELF............|\n00000010  02 00 3e 00 01 00 00 00  c5 48 40 00 00 00 00 00  |..>......H@.....|\n"
+  },
+  {
+    "name": "xxd_colon_lines",
+    "tags": [
+      "valid"
+    ],
+    "input": "00000000: 7f45 4c46 0201 0100 0000 0000 0000 0000  .ELF............\n00000010: 0200 3e00 0100 0000 c548 4000 0000 0000  ..>......H@.....\n"
+  },
+  {
+    "name": "bracket_two_lines",
+    "tags": [
+      "valid"
+    ],
+    "input": "00000000  7f 45 4c 46 02 01 01 00  00 00 00 00 00 00 00 00  >.ELF............<\n00000010  02 00 3e 00 01 00 00 00  c5 48 40 00 00 00 00 00  >..>......H@.....<\n"
+  },
+  {
+    "name": "default_hexdump_words",
+    "tags": [
+      "valid"
+    ],
+    "input": "0000000 457f 464c 0102 0001 0000 0000 0000 0000\n0000010 0002 003e 0001 0000 4845 0040 0000 0000\n0000020\n"
+  },
+  {
+    "name": "star_repeat_line",
+    "tags": [
+      "valid"
+    ],
+    "input": "00000000  7f 45 4c 46 02 01 01 00  00 00 00 00 00 00 00 00  |.ELF............|\n*\n00000010  02 00 3e 00 01 00 00 00  c5 48 40 00 00 00 00 00  |..>......H@.....|\n"
+  },
+  {
+    "name": "offset_mode_multi",
+    "tags": [
+      "valid"
+    ],
+    "input": "0BFD:0123 41 42 43\n00000000 ff-ff-ff\n"
+  },
+  {
+    "name": "short_string_15",
+    "tags": [
+      "edge"
+    ],
+    "input": "00000000  7f 45 4c 46\n"
+  },
+  {
+    "name": "nonpiped_long_gap",
+    "tags": [
+      "edge"
+    ],
+    "input": "00000000 7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00                .ELF............\n"
+  },
+  {
+    "name": "nonpiped_20_chars",
+    "tags": [
+      "edge"
+    ],
+    "input": "00000000  7f 45 4c 46 02 01 01 00  00 00 00 00 00 00 00 00  .ELF................\n00000010  02 00 3e 00 01 00 00 00  c5 48 40 00 00 00 00 00  ..>......H@.....\n"
+  },
+  {
+    "name": "bracket_15_chars",
+    "tags": [
+      "edge"
+    ],
+    "input": "00000000  14 15 16 17 18 19 1a 1b 1c 1d 1e 1f  >........ .....<\n"
+  },
+  {
+    "name": "piped_state_absorbs_text",
+    "tags": [
+      "recovery"
+    ],
+    "input": "00000000  7f 45 4c 46 02 01 01 00  00 00 00 00 00 00 00 00  |.ELF............|\nrandom text here\nmore\n"
+  },
+  {
+    "name": "offset_mode_error",
+    "tags": [
+      "recovery"
+    ],
+    "input": "00000000:zz41 42\n"
+  },
+  {
+    "name": "standalone_star",
+    "tags": [
+      "edge"
+    ],
+    "input": "*\n"
+  },
+  {
+    "name": "utf8_text",
+    "tags": [
+      "utf8"
+    ],
+    "input": "00000000  éà 41 42\n"
+  },
+  {
+    "name": "crlf_piped",
+    "tags": [
+      "crlf"
+    ],
+    "input": "00000000  7f 45 4c 46\r\n"
+  }
+]

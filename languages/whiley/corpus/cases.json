@@ -1,0 +1,62 @@
+[
+  {
+    "name": "function_decl",
+    "tags": ["valid"],
+    "input": "public function add(int x, int y) -> int:\n  return x + y\n"
+  },
+  {
+    "name": "keywords_and_builtins",
+    "tags": ["valid"],
+    "input": "if (x is null) { debug skip } else while (true) { break }\nint i32 u64 toString\n"
+  },
+  {
+    "name": "constant_type_decl",
+    "tags": ["valid"],
+    "input": "constant MAX is 10\ntype Foo is bool\n"
+  },
+  {
+    "name": "imports_package",
+    "tags": ["valid"],
+    "input": "package test\nimport * from std::io\nimport List from std::collections\n"
+  },
+  {
+    "name": "comments",
+    "tags": ["valid"],
+    "input": "// line comment\n/** doc comment\n   spanning */\n/* block */\n/**/\n"
+  },
+  {
+    "name": "strings_chars",
+    "tags": ["valid"],
+    "input": "\"hello\\n\\u1234\\xworld\" 'a' '\\n' '\\''\n"
+  },
+  {
+    "name": "numbers",
+    "tags": ["valid"],
+    "input": "101b 0x1F 3.14 1. 42\n"
+  },
+  {
+    "name": "unicode_operators",
+    "tags": ["utf8"],
+    "input": "∀ x ≤ y ∧ z ∈ S ∪ T ≥ 1 é\n"
+  },
+  {
+    "name": "recovery_unterminated",
+    "tags": ["recovery"],
+    "input": "/* unterminated\n\"unterminated \\\n\"\n"
+  },
+  {
+    "name": "backslash_eof",
+    "tags": ["recovery"],
+    "input": "\"abc\\"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "function f() -> int:\r\n  return 1\r\n"
+  }
+]

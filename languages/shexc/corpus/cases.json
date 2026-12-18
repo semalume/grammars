@@ -1,0 +1,72 @@
+[
+  {
+    "name": "schema",
+    "tags": ["valid"],
+    "input": "PREFIX ex: <http://example.org/>\nex:Person { a ex:Thing ; ex:name \"Alice\" }\n"
+  },
+  {
+    "name": "qnames",
+    "tags": ["valid"],
+    "input": ":x foo:bar foo: foo:bar.baz a:Person ab:x _:b1 _:b.c _:a.\n"
+  },
+  {
+    "name": "literals",
+    "tags": ["valid"],
+    "input": "\"abc\" 'x' \"abc\"@en-US 'z'^^x:dt true false 1 -2 +3 1.5 .5 1. 1e3 1.5e-2 .5E+3 -1.e2\n"
+  },
+  {
+    "name": "operators",
+    "tags": ["valid"],
+    "input": "@ | $ & = * + ? ^ - ~ and OR Not andx\n"
+  },
+  {
+    "name": "comments",
+    "tags": ["valid"],
+    "input": "# comment here\nPREFIX p: <http://x> # tail\n"
+  },
+  {
+    "name": "string_escapes",
+    "tags": ["valid"],
+    "input": "\"a\\nb\" \"\\u0041\" \"\\U0001F600\" \"\\x\" \"tail\\\" 'q\\'r'\n"
+  },
+  {
+    "name": "triple_strings",
+    "tags": ["edge"],
+    "input": "\"\"\"abc\"\"\"\n'''x'''\n\"\"\"\"\"\"\n'''abc''' more\n"
+  },
+  {
+    "name": "string_newline_reset",
+    "tags": ["edge"],
+    "input": "\"a\nb\" \"x\\\ny\" 'a\nb'\n"
+  },
+  {
+    "name": "string_eof",
+    "tags": ["edge"],
+    "input": "\"abc\\"
+  },
+  {
+    "name": "unterminated",
+    "tags": ["recovery"],
+    "input": "x @ \"abc 'q\n<unclosed\n"
+  },
+  {
+    "name": "iri_escapes",
+    "tags": ["valid"],
+    "input": "<http://a.com/x> <a\\u0041b>\n"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "é:x \"héllo\" # é\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "PREFIX p: <http://x>\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  }
+]

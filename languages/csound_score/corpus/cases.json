@@ -1,0 +1,95 @@
+[
+  {
+    "name": "score_basic",
+    "tags": [
+      "valid"
+    ],
+    "input": "i1 0 1 440 0.5\nf1 0 4096 10 1\n"
+  },
+  {
+    "name": "keywords_numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "0x1F 3.5e2 1. .5 12 np5 a b B C d e f i q s t v x y z\n"
+  },
+  {
+    "name": "preprocessor",
+    "tags": [
+      "valid"
+    ],
+    "input": "#include \"file.sco\"\n#includestr \"x\"\n#define FOO(a)#a#\n#ifdef X\n#end\n@12\n###\n"
+  },
+  {
+    "name": "comments_operators",
+    "tags": [
+      "valid"
+    ],
+    "input": "/* block comment */ // line comment\n; semi line\n! + - * / ^ % & | < > # ~ . ( ) [ ]\n"
+  },
+  {
+    "name": "strings_macros",
+    "tags": [
+      "valid"
+    ],
+    "input": "\"hello $FOO(x) world\" $FOO(\"a#b\" {{z}} (w))\n"
+  },
+  {
+    "name": "loops_braces",
+    "tags": [
+      "valid"
+    ],
+    "input": "{ 2 loop } x\n{ 3 inner { 4 nested } } y\n"
+  },
+  {
+    "name": "mark_statements",
+    "tags": [
+      "valid"
+    ],
+    "input": "m label\nn other\n"
+  },
+  {
+    "name": "backslash_newline",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "i1 0 1 \\\n2\n"
+  },
+  {
+    "name": "recovery_reset_newline",
+    "tags": [
+      "recovery"
+    ],
+    "input": "#ifdef\nfoo\n{ \nbar\n"
+  },
+  {
+    "name": "edge_unterminated",
+    "tags": [
+      "edge",
+      "recovery"
+    ],
+    "input": "\"unterminated\n/* unterminated\n@ } ~ \\\n"
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "\"こんにちは\" ; 注\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "i1 0 1 2\r\n{ 2 x }\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "name": "statements",
+    "tags": ["valid"],
+    "input": "if (foo == 1) return application.client( 2 );\ntrue false null\n"
+  },
+  {
+    "name": "strings",
+    "tags": ["valid"],
+    "input": "\"a\"\"b\"#c#\"\n'x'\n\"#a#\"\n"
+  },
+  {
+    "name": "comments_and_operators",
+    "tags": ["valid"],
+    "input": "// c\n/* b */\nMOD x EQ y || z && w <= v ? 1 : 2\n"
+  },
+  {
+    "name": "operator_edges",
+    "tags": ["edge"],
+    "input": "a ++ -- b += c = d\nfoo (1)\nfoo()\nfoo.bar(2)\nfoo..(3)\n"
+  },
+  {
+    "name": "string_edges",
+    "tags": ["edge"],
+    "input": "\"##\" \"###\" \"#a\nb#\" \"\"\n''\n"
+  },
+  {
+    "name": "recovery_invalid",
+    "tags": ["recovery"],
+    "input": "/* open\n\"open\né %\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "unicode_identifiers",
+    "tags": ["utf8"],
+    "input": "ſx İ ٣\nİſ\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "if x\r\n"
+  }
+]

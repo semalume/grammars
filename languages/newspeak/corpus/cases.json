@@ -1,0 +1,82 @@
+[
+  {
+    "name": "class_def",
+    "tags": ["valid"],
+    "input": "class Point extends Object (\n  x: Object = nil\n  at:put: value <note>\n)\n"
+  },
+  {
+    "name": "keywords",
+    "tags": ["valid"],
+    "input": "mixin public self super private protected nil true false\n"
+  },
+  {
+    "name": "literals",
+    "tags": ["valid"],
+    "input": "'hello' #sym #foo: #+/- $x \"comment\"\n"
+  },
+  {
+    "name": "numbers",
+    "tags": ["valid"],
+    "input": "a = 1.5f + 2f + .5 + 3 + 1.2.3\n"
+  },
+  {
+    "name": "selectors",
+    "tags": ["valid"],
+    "input": "x:y a:bc foo::bar 12\n"
+  },
+  {
+    "name": "blocks",
+    "tags": ["valid"],
+    "input": "foo() { bar; [1, 2] }.\n"
+  },
+  {
+    "name": "special_comment",
+    "tags": ["valid"],
+    "input": "<note>\n"
+  },
+  {
+    "name": "newsqueak_decl",
+    "tags": ["valid"],
+    "input": "Newsqueak2\n"
+  },
+  {
+    "name": "unterminated_string",
+    "tags": ["recovery"],
+    "input": "'unterminated\n"
+  },
+  {
+    "name": "hash_errors",
+    "tags": ["recovery"],
+    "input": "#### #\n"
+  },
+  {
+    "name": "dollar_eof",
+    "tags": ["edge"],
+    "input": "$"
+  },
+  {
+    "name": "colon_prefix",
+    "tags": ["edge"],
+    "input": "::foo x::=\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "class 円 {\n  'こんにちは' #世界\n  x: 名前 = nil\n}\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "class Foo\r\n  x = 1\r\n"
+  },
+  {
+    "name": "attr_assign",
+    "tags": ["valid"],
+    "input": "x = 1 y=2\n"
+  }
+]
