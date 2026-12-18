@@ -1,0 +1,121 @@
+[
+  {
+    "name": "program",
+    "tags": [
+      "valid"
+    ],
+    "input": "PROC foo(a, b)\n  PRINT (a, b)\nENDPROC\n"
+  },
+  {
+    "name": "control",
+    "tags": [
+      "valid"
+    ],
+    "input": "FOR i := 1 TO 10 DO\n  IF i = 5 THEN PRINT i\nENDFOR\n"
+  },
+  {
+    "name": "operators",
+    "tags": [
+      "valid"
+    ],
+    "input": "x := a + b * c / d - e\nIF x <> 1 AND y >= 2 OR z <= 3 THEN STOP\n"
+  },
+  {
+    "name": "word_ops",
+    "tags": [
+      "valid"
+    ],
+    "input": "IF a AND THEN b OR ELSE c\n"
+  },
+  {
+    "name": "labels",
+    "tags": [
+      "valid"
+    ],
+    "input": "start: GOTO start\n"
+  },
+  {
+    "name": "numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "n := 10 + %101 + $1F + 1.5 + 1.e3 + .5\n"
+  },
+  {
+    "name": "builtins_constants",
+    "tags": [
+      "valid"
+    ],
+    "input": "x := abs(-1) + len(s$)\nIF true AND pi THEN y := false\n"
+  },
+  {
+    "name": "strings",
+    "tags": [
+      "valid"
+    ],
+    "input": "\"a\"12\"b\"\n\"plain\\n\"\n"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "// line comment\nx\n"
+  },
+  {
+    "name": "recovery_invalid",
+    "tags": [
+      "recovery"
+    ],
+    "input": "x := ?\ny := $\n"
+  },
+  {
+    "name": "edge_unterminated_string",
+    "tags": [
+      "edge"
+    ],
+    "input": "\"abc"
+  },
+  {
+    "name": "edge_labels",
+    "tags": [
+      "edge"
+    ],
+    "input": "x:y\nx: z\n"
+  },
+  {
+    "name": "edge_suffix",
+    "tags": [
+      "edge"
+    ],
+    "input": "unit$ unit$1 unit$ str$1 str$\n"
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "a←b ←abc\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "PROC foo\r\nENDPROC\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "edge_dot_numbers",
+    "tags": [
+      "edge"
+    ],
+    "input": ".\n..\n1..5\n"
+  }
+]

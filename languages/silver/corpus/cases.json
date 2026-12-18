@@ -1,0 +1,114 @@
+[
+  {
+    "name": "method_contract",
+    "tags": [
+      "valid"
+    ],
+    "input": "method m(x: Int) returns (y: Bool)\nrequires x > 0\nensures y\n{ inhale x > 0; exhale x > 0 }\n"
+  },
+  {
+    "name": "keywords",
+    "tags": [
+      "valid"
+    ],
+    "input": "result true false null function predicate program domain axiom var field define fold unfold new assert assume goto while if elseif else fresh constraining Seq Set Multiset union intersection setminus subset unfolding in old forall exists acc wildcard write none epsilon perm unique apply package folding label forperm invariant\n"
+  },
+  {
+    "name": "keywords_boundaries",
+    "tags": [
+      "edge"
+    ],
+    "input": "methodx method _method foldx fold foldingx folding inx in oldx old unionx union\n"
+  },
+  {
+    "name": "comments_nested",
+    "tags": [
+      "valid"
+    ],
+    "input": "// single\n//! doc\n/// doc\n/* block /* nested */ end */\n"
+  },
+  {
+    "name": "operators",
+    "tags": [
+      "valid"
+    ],
+    "input": "a ! b % c & d * e + f = g | h ? i : j < k > l / m - n [ o ]\n"
+  },
+  {
+    "name": "punctuation",
+    "tags": [
+      "valid"
+    ],
+    "input": ",\n;\n.\n(\n)\n{\n}\n"
+  },
+  {
+    "name": "triggers",
+    "tags": [
+      "valid"
+    ],
+    "input": "{ x > 0 }\n{}\n"
+  },
+  {
+    "name": "numbers_names",
+    "tags": [
+      "valid"
+    ],
+    "input": "123 $x _y $ 0\n"
+  },
+  {
+    "name": "line_cont",
+    "tags": [
+      "valid"
+    ],
+    "input": "a \\\nb\n"
+  },
+  {
+    "name": "unterminated_line",
+    "tags": [
+      "edge"
+    ],
+    "input": "// no newline"
+  },
+  {
+    "name": "recovery_unterminated_block",
+    "tags": [
+      "recovery"
+    ],
+    "input": "/* unterminated\nstill comment\n"
+  },
+  {
+    "name": "recovery_nested_unclosed",
+    "tags": [
+      "recovery"
+    ],
+    "input": "/* a /* b */ c\n"
+  },
+  {
+    "name": "invalid_symbols",
+    "tags": [
+      "edge"
+    ],
+    "input": "@ # `\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "é 日本 Ünïcode\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "method m()\r\nrequires true\r\n"
+  }
+]

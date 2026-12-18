@@ -1,0 +1,86 @@
+[
+  {
+    "name": "basic",
+    "tags": [
+      "valid"
+    ],
+    "input": "deb http://deb.debian.org/debian stable main contrib\n"
+  },
+  {
+    "name": "deb_src_escaped",
+    "tags": [
+      "valid"
+    ],
+    "input": "deb-src [arch=amd64] http://x stable main\n"
+  },
+  {
+    "name": "variables",
+    "tags": [
+      "valid"
+    ],
+    "input": "deb http://x $(ARCH) main\ndeb [arch=$(ARCH)] http://y stable\n"
+  },
+  {
+    "name": "comment",
+    "tags": [
+      "valid"
+    ],
+    "input": "# comment line\ndeb http://x stable\n"
+  },
+  {
+    "name": "components_comment",
+    "tags": [
+      "edge"
+    ],
+    "input": "deb http://x stable main # trailing\n"
+  },
+  {
+    "name": "invalid_lines",
+    "tags": [
+      "recovery"
+    ],
+    "input": "foo http://x\nnot a deb line\n"
+  },
+  {
+    "name": "multiline",
+    "tags": [
+      "edge"
+    ],
+    "input": "deb http://x stable main\nmore stuff here\ndeb-src http://y src\n"
+  },
+  {
+    "name": "unterminated_bracket",
+    "tags": [
+      "edge"
+    ],
+    "input": "deb [arch=amd64 http://x stable\n"
+  },
+  {
+    "name": "no_trailing_newline",
+    "tags": [
+      "edge"
+    ],
+    "input": "deb http://x stable main"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "deb http://x こんにちは\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "deb http://x stable main\r\n"
+  }
+]

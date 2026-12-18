@@ -1,0 +1,93 @@
+[
+  {
+    "name": "model_block",
+    "tags": [
+      "valid"
+    ],
+    "input": "model {\n  for (i in 1:N) {\n    y[i] ~ dnorm(mu, tau)\n  }\n}\n"
+  },
+  {
+    "name": "data_and_var",
+    "tags": [
+      "valid"
+    ],
+    "input": "data {\n  x <- 1.5\n}\nvar mu\n"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "# line comment\n/* multi\nline */\nmodel { }\n"
+  },
+  {
+    "name": "numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "a <- 1 + .5 + 1e5 + 1.2e-3\n"
+  },
+  {
+    "name": "builtins_lookahead",
+    "tags": [
+      "valid"
+    ],
+    "input": "dnorm(0, 1) logit(p) t(1) T(0)\n"
+  },
+  {
+    "name": "quirk_operators",
+    "tags": [
+      "edge"
+    ],
+    "input": "a <- b; c ||&& d; e % x % f; g <= h\n"
+  },
+  {
+    "name": "invalid_chars",
+    "tags": [
+      "recovery"
+    ],
+    "input": "a & b ! c\n"
+  },
+  {
+    "name": "unterminated_comment",
+    "tags": [
+      "recovery"
+    ],
+    "input": "/* not closed\nmodel {\n"
+  },
+  {
+    "name": "utf8",
+    "tags": [
+      "utf8"
+    ],
+    "input": "model { μ ~ dnorm(0, 1) } # café\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "model {\r\n  x <- 1\r\n}\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "name_dots",
+    "tags": [
+      "edge"
+    ],
+    "input": "foo.bar <- 1. a. b\n"
+  },
+  {
+    "name": "block_whitespace",
+    "tags": [
+      "edge"
+    ],
+    "input": "model\n\t{\n}\n"
+  }
+]

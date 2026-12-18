@@ -1,0 +1,100 @@
+[
+  {
+    "name": "basic",
+    "tags": [
+      "valid"
+    ],
+    "input": "prefix=/usr\nName: ${prefix}/lib\nVersion: 1.0\n"
+  },
+  {
+    "name": "comment",
+    "tags": [
+      "valid"
+    ],
+    "input": "Name: foo # comment\nRequires: glib >= 1.0\n"
+  },
+  {
+    "name": "spvalue_newline",
+    "tags": [
+      "valid"
+    ],
+    "input": "Name: foo\nbar=1\n"
+  },
+  {
+    "name": "spvalue_space_newline",
+    "tags": [
+      "edge"
+    ],
+    "input": "Name: foo \nbar=1\n"
+  },
+  {
+    "name": "curly_error",
+    "tags": [
+      "edge"
+    ],
+    "input": "Name: ${p q}\n"
+  },
+  {
+    "name": "curly_newline_reset",
+    "tags": [
+      "recovery"
+    ],
+    "input": "Name: ${p\nfoo}\n"
+  },
+  {
+    "name": "nested_interp",
+    "tags": [
+      "edge"
+    ],
+    "input": "x: ${a${b}c}\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "Nämé: café\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "a=1\r\nName: x\r\n"
+  },
+  {
+    "name": "line_edges",
+    "tags": [
+      "edge"
+    ],
+    "input": "abc = 1\n$=1\n.\n"
+  },
+  {
+    "name": "interp_root",
+    "tags": [
+      "valid"
+    ],
+    "input": "${x}abc a$$b\n"
+  },
+  {
+    "name": "dot_dollar",
+    "tags": [
+      "edge"
+    ],
+    "input": "a.b=1\na$b\n"
+  },
+  {
+    "name": "unterminated_curly",
+    "tags": [
+      "recovery"
+    ],
+    "input": "Name: ${p\n"
+  }
+]

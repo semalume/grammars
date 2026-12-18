@@ -1,0 +1,114 @@
+[
+  {
+    "name": "valid_program",
+    "tags": [
+      "valid"
+    ],
+    "input": "public define foo(x: Int) { return x + 1; }\n"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "// line comment\n/* block\n comment */\nx := 1;\n"
+  },
+  {
+    "name": "strings",
+    "tags": [
+      "valid"
+    ],
+    "input": "\"hello\\n\" \"x\\x41\"\n"
+  },
+  {
+    "name": "triple_string",
+    "tags": [
+      "valid"
+    ],
+    "input": "\"\"\"multi\nline\"\"\"\n"
+  },
+  {
+    "name": "numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "0x1F 0xFFuL 123 123LL 0xZZ\n"
+  },
+  {
+    "name": "identifiers",
+    "tags": [
+      "valid"
+    ],
+    "input": "foo? _baz publicx PUBLIC verify? a1\n"
+  },
+  {
+    "name": "operators_punct",
+    "tags": [
+      "valid"
+    ],
+    "input": "a != b; c + d; # x\n"
+  },
+  {
+    "name": "recovery_unterminated_comment",
+    "tags": [
+      "recovery"
+    ],
+    "input": "x /* unterminated\n"
+  },
+  {
+    "name": "recovery_invalid",
+    "tags": [
+      "recovery"
+    ],
+    "input": "x ` @ $ y\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "edge_string_backslash",
+    "tags": [
+      "edge"
+    ],
+    "input": "\"a\\\nb\"\n"
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "é fooé épublic public\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "public x;\r\n"
+  },
+  {
+    "name": "edge_number_boundary",
+    "tags": [
+      "edge"
+    ],
+    "input": "1public public 0x1Fpublic\n"
+  },
+  {
+    "name": "edge_dqs_unterminated",
+    "tags": [
+      "edge"
+    ],
+    "input": "\"abc"
+  },
+  {
+    "name": "edge_tdqs_quotes",
+    "tags": [
+      "edge"
+    ],
+    "input": "\"\"\"x\" \"\"\"\n"
+  }
+]

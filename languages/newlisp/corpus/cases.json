@@ -1,0 +1,114 @@
+[
+  {
+    "name": "define_comment",
+    "tags": [
+      "valid"
+    ],
+    "input": "(define x 1) ; a comment\n"
+  },
+  {
+    "name": "shebang_preproc",
+    "tags": [
+      "valid"
+    ],
+    "input": "#!/usr/bin/newlisp\n(println \"hi\")\n"
+  },
+  {
+    "name": "string_escapes",
+    "tags": [
+      "valid"
+    ],
+    "input": "(setq s \"a\\\"b\")\n"
+  },
+  {
+    "name": "braced_string",
+    "tags": [
+      "valid"
+    ],
+    "input": "{a {b} c}\n"
+  },
+  {
+    "name": "tag_string",
+    "tags": [
+      "valid"
+    ],
+    "input": "[text]hello [text] world[/text]\n"
+  },
+  {
+    "name": "call_variable",
+    "tags": [
+      "valid"
+    ],
+    "input": "(foo 1 2)\n"
+  },
+  {
+    "name": "quote_colon_operators",
+    "tags": [
+      "valid"
+    ],
+    "input": "(foo 'x :y)\n"
+  },
+  {
+    "name": "keyword_boundaries",
+    "tags": [
+      "edge"
+    ],
+    "input": "define-macro if-not NaN?x $0x --\n"
+  },
+  {
+    "name": "bracket_names",
+    "tags": [
+      "edge"
+    ],
+    "input": "(foo [bar]) x[b]y\n"
+  },
+  {
+    "name": "unterminated_string",
+    "tags": [
+      "edge"
+    ],
+    "input": "\"abc\n"
+  },
+  {
+    "name": "unterminated_tag",
+    "tags": [
+      "recovery"
+    ],
+    "input": "[text]abc\ndef\n"
+  },
+  {
+    "name": "bare_brace",
+    "tags": [
+      "recovery"
+    ],
+    "input": "x } y\n"
+  },
+  {
+    "name": "nested_braces",
+    "tags": [
+      "edge"
+    ],
+    "input": "{{a} b}\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "(define café 1) [text]naïve[/text]\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "(define x 1)\r\n"
+  }
+]

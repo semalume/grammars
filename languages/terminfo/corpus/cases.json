@@ -1,0 +1,86 @@
+[
+  {
+    "name": "entry",
+    "tags": [
+      "valid"
+    ],
+    "input": "xterm|xterm terminal emulator,\n\tam, cols#80, clear=\\E[H\\E[J,\n"
+  },
+  {
+    "name": "names_comma_ws",
+    "tags": [
+      "valid"
+    ],
+    "input": "foo|bar, baz,\n\tco#80,\n"
+  },
+  {
+    "name": "data_escapes",
+    "tags": [
+      "valid"
+    ],
+    "input": "x,\n\tk=\\,v\\\\w,\n"
+  },
+  {
+    "name": "data_dot",
+    "tags": [
+      "edge"
+    ],
+    "input": "x,\n\tk=\\E,\n"
+  },
+  {
+    "name": "comma_ws",
+    "tags": [
+      "edge"
+    ],
+    "input": "x,\n\tk=1,  \n\tl=2,\n"
+  },
+  {
+    "name": "defs_error",
+    "tags": [
+      "recovery"
+    ],
+    "input": "x,\n\ta b,\n"
+  },
+  {
+    "name": "invalid_root",
+    "tags": [
+      "recovery"
+    ],
+    "input": ",bad\n|x,\n"
+  },
+  {
+    "name": "comment",
+    "tags": [
+      "valid"
+    ],
+    "input": "# terminfo comment\nx,\n\tk=1,\n"
+  },
+  {
+    "name": "no_trailing_newline",
+    "tags": [
+      "edge"
+    ],
+    "input": "x, co#1"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "café|xé, cols#80,\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "xterm|xterm,\n\tam, co#80,\r\n"
+  }
+]

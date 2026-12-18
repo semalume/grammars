@@ -1,0 +1,100 @@
+[
+  {
+    "name": "procedure_body",
+    "tags": [
+      "valid"
+    ],
+    "input": "procedure P(x: int) returns (y: bool)\nrequires x > 0;\nensures y;\nmodifies g;\n{\n  var z: ref;\n  if (x != 0) { call P(z); y := true; }\n  while (x > 0) { break; }\n}\n"
+  },
+  {
+    "name": "keywords_boundaries",
+    "tags": [
+      "edge"
+    ],
+    "input": "ifx if_x consty const boolx bool invariantx invariant function forall exists axiom then else\n"
+  },
+  {
+    "name": "comments_nested",
+    "tags": [
+      "valid"
+    ],
+    "input": "// single\n//! doc\n/// doc\n/* block /* nested */ end */\n"
+  },
+  {
+    "name": "operators",
+    "tags": [
+      "valid"
+    ],
+    "input": "a >= b <= c := d != e ==> f && g || h + i / j - k = l > m * n < o [p]\n"
+  },
+  {
+    "name": "triggers_punctuation",
+    "tags": [
+      "valid"
+    ],
+    "input": "{ x > 0 }\n{}\n,\n;\n.\n(\n)\n{\n}\n"
+  },
+  {
+    "name": "numbers_ident",
+    "tags": [
+      "valid"
+    ],
+    "input": "123 abc_1 0 x0\n"
+  },
+  {
+    "name": "line_cont",
+    "tags": [
+      "valid"
+    ],
+    "input": "a \\\nb\n"
+  },
+  {
+    "name": "unterminated_lines",
+    "tags": [
+      "edge"
+    ],
+    "input": "// no newline"
+  },
+  {
+    "name": "recovery_unterminated_block",
+    "tags": [
+      "recovery"
+    ],
+    "input": "/* unterminated\nstill comment\n"
+  },
+  {
+    "name": "recovery_nested_unclosed",
+    "tags": [
+      "recovery"
+    ],
+    "input": "/* a /* b */ c\n"
+  },
+  {
+    "name": "invalid_chars",
+    "tags": [
+      "edge"
+    ],
+    "input": "& | ! @ #\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "é xé\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "procedure P()\r\nx := 1;\r\n// c\r\n"
+  }
+]
