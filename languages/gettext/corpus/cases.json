@@ -1,0 +1,65 @@
+[
+  {
+    "name": "msgid_msgstr",
+    "tags": [
+      "valid"
+    ],
+    "input": "msgid \"hello\"\nmsgstr \"hola\"\n"
+  },
+  {
+    "name": "flags_and_comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "#, fuzzy\n#: file.c:1\n# comment\n"
+  },
+  {
+    "name": "context_plural",
+    "tags": [
+      "valid"
+    ],
+    "input": "msgctxt \"ctx\"\nmsgid_plural \"xs\"\nmsgstr[0] \"x\"\n"
+  },
+  {
+    "name": "header",
+    "tags": [
+      "valid"
+    ],
+    "input": "\"Project-Id-Version: app 1.0\"\n\"plain\"\n"
+  },
+  {
+    "name": "errors",
+    "tags": [
+      "edge"
+    ],
+    "input": "bad line\nmsgstr[12] \"x\"\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unterminated",
+    "tags": [
+      "recovery"
+    ],
+    "input": "msgid \"unterminated\n"
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "msgid \"\u3053\u3093\u306b\u3061\u306f\"\nmsgstr \"\ud83d\ude00\"\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "msgid \"a\"\r\nmsgstr \"b\"\r\n"
+  }
+]
