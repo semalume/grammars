@@ -1,0 +1,177 @@
+[
+  {
+    "name": "headings",
+    "tags": [
+      "valid"
+    ],
+    "input": "= One =\n== Two ==\n=== Three === # trailing note\n"
+  },
+  {
+    "name": "headings_inner_markup",
+    "tags": [
+      "valid"
+    ],
+    "input": "== a ''b'' [[Macro]] [link text] * c ==\n"
+  },
+  {
+    "name": "headings_multiline",
+    "tags": [
+      "valid"
+    ],
+    "input": "== foo\nbar ==\n"
+  },
+  {
+    "name": "headings_spanning_comment_line",
+    "tags": [
+      "valid"
+    ],
+    "input": "== foo ==\n# next comment\n"
+  },
+  {
+    "name": "headings_first_inner_comment",
+    "tags": [
+      "valid"
+    ],
+    "input": "==# inner comment\nmore==\n"
+  },
+  {
+    "name": "headings_first_inner_list",
+    "tags": [
+      "valid"
+    ],
+    "input": "== * item\n==\n"
+  },
+  {
+    "name": "headings_inner_code",
+    "tags": [
+      "valid"
+    ],
+    "input": "== {{{ code }}} and ---- ==\n"
+  },
+  {
+    "name": "ignore_next",
+    "tags": [
+      "valid"
+    ],
+    "input": "!Word ! also a!b !!x\n"
+  },
+  {
+    "name": "code_blocks",
+    "tags": [
+      "valid"
+    ],
+    "input": "{{{code}}}\n{{{\n#!/bin/sh\necho hi\n}}}\n"
+  },
+  {
+    "name": "code_blocks_nested",
+    "tags": [
+      "valid"
+    ],
+    "input": "{{{a{{{b}}}c}}}\n"
+  },
+  {
+    "name": "formatting",
+    "tags": [
+      "valid"
+    ],
+    "input": "'''bold''' ''italic'' || `tick` __u__ ~~s~~ ^x^ ,,y,, ::z::\n"
+  },
+  {
+    "name": "lists",
+    "tags": [
+      "valid"
+    ],
+    "input": " * one\n  * two\n * * nested\n 1. num\n  AbCdE. alpha\n abcde. five\n"
+  },
+  {
+    "name": "macros",
+    "tags": [
+      "valid"
+    ],
+    "input": "[[Macro arg]] [[m a]] [[x]] [[y]]\n"
+  },
+  {
+    "name": "links",
+    "tags": [
+      "valid"
+    ],
+    "input": "[link] [link text] [http://x y z] [a\nb c] [a]b] [abc def ]\n"
+  },
+  {
+    "name": "rules_hr",
+    "tags": [
+      "valid"
+    ],
+    "input": "----\n-----\n---\nx----\n"
+  },
+  {
+    "name": "plain_text",
+    "tags": [
+      "valid"
+    ],
+    "input": "a_b~c^d,e|f'g[h{i!j\n"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "# comment\n  # not a comment\n"
+  },
+  {
+    "name": "edge_empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "edge_lone_specials",
+    "tags": [
+      "edge"
+    ],
+    "input": "' [ { ! _ ~ ^ , |\n"
+  },
+  {
+    "name": "edge_code_loose",
+    "tags": [
+      "edge"
+    ],
+    "input": "{{{a}}\n{{{ \n#!notnewline\n}}}\n"
+  },
+  {
+    "name": "edge_link_failures",
+    "tags": [
+      "edge"
+    ],
+    "input": "[abc ] [ abc] [abc\n]\n"
+  },
+  {
+    "name": "recovery_unterminated_code",
+    "tags": [
+      "recovery"
+    ],
+    "input": "{{{unterminated\n"
+  },
+  {
+    "name": "recovery_unterminated_title",
+    "tags": [
+      "recovery"
+    ],
+    "input": "== title without close\n"
+  },
+  {
+    "name": "utf8_heading",
+    "tags": [
+      "utf8"
+    ],
+    "input": "== \u6807\u9898 ==\n\u4e2d\u6587 ''\u6587\u5b57'' \u00e9\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "a\r\nb\r\n"
+  }
+]

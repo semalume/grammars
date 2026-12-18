@@ -1,0 +1,100 @@
+[
+  {
+    "name": "comment_and_herald",
+    "tags": [
+      "valid"
+    ],
+    "input": "; a comment\n(herald \"hello\")\n"
+  },
+  {
+    "name": "defrole_vars_builtins",
+    "tags": [
+      "valid"
+    ],
+    "input": "(defrole r (vars x y) (cat (enc k m) (hash x) (privk k) (pubk k) (invk k) (ltk k) (gen y) (exp k m)))\n"
+  },
+  {
+    "name": "skeleton_keywords",
+    "tags": [
+      "valid"
+    ],
+    "input": "(defskeleton s (defstrand r 2 (name n) (skey k) (data d)) (deflistener x) (precedes a b) (non-orig k) (uniq-orig n) (pen-non-orig p) (trace t) (send x) (recv y))\n(defprotocol p)\n(defmacro m)\n(include \"x\")\n(text akey mesg)\n"
+  },
+  {
+    "name": "numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "0 7 12 -3 -45 1.5 2.75 -0.5\n"
+  },
+  {
+    "name": "strings_and_chars",
+    "tags": [
+      "valid"
+    ],
+    "input": "\"plain\" \"escaped \\\" quote\" \"backslash \\\\ end\" #\\a #\\Space #\\( #\\) #\\/ #\\' #\\\" #\\. #\\_ #\\! #\\\u00a7 #\\$ #\\% #\\& #\\  #\\? #\\= #\\+ #\\-\n"
+  },
+  {
+    "name": "quoted_vars_and_symbols",
+    "tags": [
+      "valid"
+    ],
+    "input": "'foo '(a b) #(c d) 'a-b #t #f\n"
+  },
+  {
+    "name": "functions_operators_vars",
+    "tags": [
+      "valid"
+    ],
+    "input": "(+ 1 2) (foo-bar x) 'x ,@ @ # ` , . ! $ % & * + / : < = > ? ^ ~ | -\n"
+  },
+  {
+    "name": "keywords_and_brackets",
+    "tags": [
+      "valid"
+    ],
+    "input": "[herald] (notbuiltin value)\n"
+  },
+  {
+    "name": "edge_empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "edge_lone_quote_dash",
+    "tags": [
+      "edge"
+    ],
+    "input": "' - . ;\n"
+  },
+  {
+    "name": "edge_unicode_names",
+    "tags": [
+      "utf8"
+    ],
+    "input": "(h\u00e9llo \u4e16\u754c) \u00a7 #\\\u00e9\n"
+  },
+  {
+    "name": "recovery_unterminated_string",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\"unterminated\n"
+  },
+  {
+    "name": "recovery_unmatched_chars",
+    "tags": [
+      "recovery"
+    ],
+    "input": "{ } ) [ ] ! %\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "(herald \"a\")\r\n; comment\r\n"
+  }
+]

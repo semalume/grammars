@@ -1,0 +1,128 @@
+[
+  {
+    "name": "keywords",
+    "tags": [
+      "valid"
+    ],
+    "input": "if x then return 1 end if\nwhile true do end while\nfunction f(integer a) return a end function\n"
+  },
+  {
+    "name": "types",
+    "tags": [
+      "valid"
+    ],
+    "input": "string s = \"hi\"\ninteger i = 0\natom_string a\nsequence q = {}\n"
+  },
+  {
+    "name": "routines",
+    "tags": [
+      "valid"
+    ],
+    "input": "printf(1, \"x\")\nlength(q)\nsqrt(2)\nIupOpen()\n"
+  },
+  {
+    "name": "constants",
+    "tags": [
+      "valid"
+    ],
+    "input": "TRUE FALSE true false PI CD_RED IUP_BLUE\n"
+  },
+  {
+    "name": "preproc",
+    "tags": [
+      "valid"
+    ],
+    "input": "ifdef X\nelsifdef Y\nelsedef\n"
+  },
+  {
+    "name": "strings_and_operators",
+    "tags": [
+      "valid"
+    ],
+    "input": "\"a\\nb\" 'x' `y` := + - * / % = != == << >> < > & ^ | . ( ) { } , ? : [ ] $ \\ ; #\n"
+  },
+  {
+    "name": "line_comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "// slash\n-- dash\n#! bang\n"
+  },
+  {
+    "name": "block_comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "/* block */ x\n/* a /* nested */ b */ y\n#[ a #[ b #] c #] z\n"
+  },
+  {
+    "name": "comment_loose_and_pop",
+    "tags": [
+      "valid"
+    ],
+    "input": "/* a * b */ x\n/* a #] b */ y\n#[ a */ b\n"
+  },
+  {
+    "name": "identifier_words",
+    "tags": [
+      "valid"
+    ],
+    "input": "foo_bar x-y a-b c_d\n"
+  },
+  {
+    "name": "ifdef_word_boundaries",
+    "tags": [
+      "valid"
+    ],
+    "input": "ifdefX ifdef if ifx while whilex NOT NOTx\n"
+  },
+  {
+    "name": "edge_empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "edge_lone_symbols",
+    "tags": [
+      "edge"
+    ],
+    "input": "@ ! !x @x\n"
+  },
+  {
+    "name": "edge_unterminated_strings",
+    "tags": [
+      "edge"
+    ],
+    "input": "\"unterm 'unterm `unterm\n"
+  },
+  {
+    "name": "recovery_unterminated_comment",
+    "tags": [
+      "recovery"
+    ],
+    "input": "/* unterminated\n"
+  },
+  {
+    "name": "recovery_nested_unterminated",
+    "tags": [
+      "recovery"
+    ],
+    "input": "#[ a #[ b #]\n"
+  },
+  {
+    "name": "utf8",
+    "tags": [
+      "utf8"
+    ],
+    "input": "/* caf\u00e9 */ \u00e9 \"\u4e2d\u6587\" if\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "if x then\r\nreturn\r\nend if\r\n"
+  }
+]

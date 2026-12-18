@@ -1,0 +1,52 @@
+[
+  {
+    "name": "simple_changes",
+    "tags": ["valid"],
+    "input": "hello [-old-] world {+new+}!\n"
+  },
+  {
+    "name": "nested_mixed",
+    "tags": ["valid"],
+    "input": "a {+b [-c-] d+} e\n"
+  },
+  {
+    "name": "nested_deleted",
+    "tags": ["valid"],
+    "input": "[-x {+y+} z-]\n"
+  },
+  {
+    "name": "multiline_changes",
+    "tags": ["valid"],
+    "input": "line one\n[-old\ntext-] {+new\ntext+}\nend\n"
+  },
+  {
+    "name": "unterminated_inserted",
+    "tags": ["recovery"],
+    "input": "start {+unterminated\n"
+  },
+  {
+    "name": "unterminated_deleted",
+    "tags": ["recovery"],
+    "input": "start [-unterminated\n"
+  },
+  {
+    "name": "stray_markers",
+    "tags": ["edge"],
+    "input": "+} -] {+ [- + - { } [ ]\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "café [-naïve-] {+résumé+} 😀\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "a [-b-] {+c+}\r\nd\r\n"
+  }
+]
