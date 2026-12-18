@@ -1,0 +1,72 @@
+[
+  {
+    "name": "rule_definition",
+    "tags": ["valid"],
+    "input": "rule = \"a\" / %x41-5A\n"
+  },
+  {
+    "name": "literal_forms",
+    "tags": ["valid"],
+    "input": "%s\"x\" %i\"y\" \"z\" %b01-10 %b01.11 %d12-34 %d5.6 %x0A-0F %x1F.20\n"
+  },
+  {
+    "name": "repetition_operators",
+    "tags": ["valid"],
+    "input": "2*3DIGIT 4*  5  *  =/ = / ( ) [ ]\n"
+  },
+  {
+    "name": "core_rules_and_names",
+    "tags": ["valid"],
+    "input": "CRLF CR LF ALPHA foo-bar name1 = DIGIT\n"
+  },
+  {
+    "name": "comment_line",
+    "tags": ["valid"],
+    "input": "; comment text\nrule = ALPHA\n"
+  },
+  {
+    "name": "concat_backtrack",
+    "tags": ["edge"],
+    "input": "%b01.01a %d1.2.3x %x0A.0F0y\n"
+  },
+  {
+    "name": "name_backtrack",
+    "tags": ["edge"],
+    "input": "a-b.c foo- bar-- baz-é qux-1z\n"
+  },
+  {
+    "name": "range_no_boundary",
+    "tags": ["edge"],
+    "input": "%b01-01a %d1-2x %x0F-1Fq\n"
+  },
+  {
+    "name": "quoted_unterminated",
+    "tags": ["recovery"],
+    "input": "\"unterminated\n"
+  },
+  {
+    "name": "comment_no_newline",
+    "tags": ["edge"],
+    "input": "; eof comment"
+  },
+  {
+    "name": "unicode_words",
+    "tags": ["utf8"],
+    "input": "éDIGIT 中文 ALPHAé\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "rule = ALPHA\r\n; c\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "text_fallback",
+    "tags": ["edge"],
+    "input": "@#$ & ~ ?\n"
+  }
+]

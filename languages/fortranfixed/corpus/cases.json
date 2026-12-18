@@ -1,0 +1,62 @@
+[
+  {
+    "name": "basic_program",
+    "tags": ["valid"],
+    "input": "      PROGRAM X\n      INTEGER I\n      I = 1\n      END\n"
+  },
+  {
+    "name": "comments_and_preproc",
+    "tags": ["valid"],
+    "input": "C full line comment\n* star comment\n# preprocessor line\n   ! bang comment\n      ! indented comment\n"
+  },
+  {
+    "name": "continuations",
+    "tags": ["valid"],
+    "input": "      CALL FOO\n     &     BAR\n    0 continuation comment\n"
+  },
+  {
+    "name": "keywords_and_types",
+    "tags": ["valid"],
+    "input": "      INTEGER :: I\n      REAL X\n      X = REAL(3) + SIN(X)\n      IF (X .AND. Y) THEN\n      ENDIF\n"
+  },
+  {
+    "name": "strings_and_numbers",
+    "tags": ["valid"],
+    "input": "      PRINT *, 'hi'\n      X = \"ab\\n\" // 'q'\n      X = 12.5 + 1e3 + 12_8 + 1._8\n"
+  },
+  {
+    "name": "labels_and_short_lines",
+    "tags": ["edge"],
+    "input": "12345 CONTINUE\n a\n ab\n     X\n"
+  },
+  {
+    "name": "long_line_comment_tail",
+    "tags": ["edge"],
+    "input": "      X = 1234567890123456789012345678901234567890123456789012345678901234567890\n"
+  },
+  {
+    "name": "recovery_malformed",
+    "tags": ["recovery"],
+    "input": "      X = 'unterminated\n      X = \"abc\\\n     X = 1\n     ! cont\n     ?bad\n"
+  },
+  {
+    "name": "no_trailing_newline",
+    "tags": ["recovery"],
+    "input": "      X = 1"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "      X = 'héllo'\n      é = 1\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "      X = 1\r\nC comment\r\n      PRINT *, 'hi'\r\n"
+  }
+]

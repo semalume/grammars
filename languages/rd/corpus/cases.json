@@ -1,0 +1,79 @@
+[
+  {
+    "name": "name_braces_comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "\\name{title}\n% comment\n"
+  },
+  {
+    "name": "escapes_constants",
+    "tags": [
+      "valid"
+    ],
+    "input": "\\cr \\dots \\ldots \\R \\tab \\% \\{ \\}\n"
+  },
+  {
+    "name": "preproc",
+    "tags": [
+      "valid"
+    ],
+    "input": "  #ifdef DEBUG\n#endif\n  #ifndef X\n"
+  },
+  {
+    "name": "paragraph_text",
+    "tags": [
+      "valid"
+    ],
+    "input": "Plain text with tabs\tand spaces.\n"
+  },
+  {
+    "name": "preproc_blank_lines",
+    "tags": [
+      "edge"
+    ],
+    "input": "\n\n  #ifdef X\n"
+  },
+  {
+    "name": "preproc_trailing_nonword",
+    "tags": [
+      "edge"
+    ],
+    "input": "#ifdef FOO \n#endif.\n"
+  },
+  {
+    "name": "keyword_boundaries",
+    "tags": [
+      "edge"
+    ],
+    "input": "\\foo123 bar\n\\abc_def \\R123\n"
+  },
+  {
+    "name": "backslash_unicode",
+    "tags": [
+      "edge"
+    ],
+    "input": "\\é \\nameé\n"
+  },
+  {
+    "name": "lone_backslash_trailing_ws",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\\\n  #ifdef   \n"
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "% café\n\\name{naïve}\n #endif\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "\\name{x}\r\n% c\r\n"
+  }
+]

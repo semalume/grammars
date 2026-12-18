@@ -1,0 +1,121 @@
+[
+  {
+    "name": "normal_msg",
+    "tags": [
+      "valid"
+    ],
+    "input": "12:34 <alice> hello\n"
+  },
+  {
+    "name": "join_part",
+    "tags": [
+      "valid"
+    ],
+    "input": "*** alice joined #chan\n"
+  },
+  {
+    "name": "me_msg",
+    "tags": [
+      "valid"
+    ],
+    "input": "12:34 * alice waves\n"
+  },
+  {
+    "name": "plain_text",
+    "tags": [
+      "valid"
+    ],
+    "input": "plain line\n"
+  },
+  {
+    "name": "timestamp_iso",
+    "tags": [
+      "valid"
+    ],
+    "input": "2020-01-01T12:34:56 <alice> hi\n"
+  },
+  {
+    "name": "timestamp_weechat",
+    "tags": [
+      "valid"
+    ],
+    "input": "2019 Jan 05 12:34:56 <nick> msg\n"
+  },
+  {
+    "name": "action_prefix",
+    "tags": [
+      "edge"
+    ],
+    "input": "12:34 <alice> alice: foo: bar\n"
+  },
+  {
+    "name": "log_start",
+    "tags": [
+      "edge"
+    ],
+    "input": "**** begin log ****\n"
+  },
+  {
+    "name": "join_partial_ws",
+    "tags": [
+      "edge"
+    ],
+    "input": "12:34 -!- alice \n"
+  },
+  {
+    "name": "me_partial_ws",
+    "tags": [
+      "edge"
+    ],
+    "input": "12:34 * alice \n"
+  },
+  {
+    "name": "timestamp_branch_fallback",
+    "tags": [
+      "edge"
+    ],
+    "input": "123 45 12:34:56 <a> b\n"
+  },
+  {
+    "name": "msg_prefix_urls",
+    "tags": [
+      "edge"
+    ],
+    "input": "12:34 <a> foo:bar://baz qux\n"
+  },
+  {
+    "name": "hack_no_message",
+    "tags": [
+      "edge"
+    ],
+    "input": "12:34 <a> \nnext\n"
+  },
+  {
+    "name": "recovery_no_newline",
+    "tags": [
+      "recovery"
+    ],
+    "input": "12:34 <alice> no newline"
+  },
+  {
+    "name": "recovery_plain_error",
+    "tags": [
+      "recovery"
+    ],
+    "input": "plain no newline"
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "١٢:٣٤ <alice> café\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "12:34 <alice> hi\r\n*** bob joined\r\n"
+  }
+]

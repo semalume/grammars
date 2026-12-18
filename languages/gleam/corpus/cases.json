@@ -1,0 +1,114 @@
+[
+  {
+    "name": "module_and_fn",
+    "tags": [
+      "valid"
+    ],
+    "input": "pub fn main() {\n  let x = 1\n}\n"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "// line comment\n/// doc comment\n//// four\n"
+  },
+  {
+    "name": "strings",
+    "tags": [
+      "valid"
+    ],
+    "input": "\"hello\" \"a\\\"b\" \"multi\nline\"\n"
+  },
+  {
+    "name": "numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "1 1_000 1.5 .5 1_0.2_0e1 0x1F 0b1010 0o755 0x1.8p2 1e5 1.5f3\n"
+  },
+  {
+    "name": "operators_punctuation",
+    "tags": [
+      "valid"
+    ],
+    "input": "+ - +. <=. <> == != -> <- |> || | && << >> .. . , ; : @ ( ) [ ] { } #\n"
+  },
+  {
+    "name": "keywords",
+    "tags": [
+      "valid"
+    ],
+    "input": "as assert auto case const delegate derive echo else fn if implement import let macro opaque panic pub test todo type use\n"
+  },
+  {
+    "name": "keyword_prefixes",
+    "tags": [
+      "edge"
+    ],
+    "input": "asx as_ asé assertx as. xas\n"
+  },
+  {
+    "name": "ident_dot",
+    "tags": [
+      "edge"
+    ],
+    "input": "a.b foo. list.map\n"
+  },
+  {
+    "name": "number_edges",
+    "tags": [
+      "edge"
+    ],
+    "input": "1..2 1.e5 1._3 1.2_ 0x1.8 0x1.p2 0x 0b2 1.2e+\n"
+  },
+  {
+    "name": "comment_eof",
+    "tags": [
+      "edge"
+    ],
+    "input": "// comment"
+  },
+  {
+    "name": "doc_eof",
+    "tags": [
+      "edge"
+    ],
+    "input": "/// doc"
+  },
+  {
+    "name": "unterminated_string",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\"abc\n"
+  },
+  {
+    "name": "invalid_chars",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\\ ^ $ ` ' ~\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode_tokens",
+    "tags": [
+      "utf8"
+    ],
+    "input": "let xé = 1\n٣.٥ asé // コメント\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "// c\r\nlet x = 1\r\n"
+  }
+]

@@ -1,0 +1,100 @@
+[
+  {
+    "name": "function_definition",
+    "tags": [
+      "valid"
+    ],
+    "input": "(fn add [a b] (+ a b))\n"
+  },
+  {
+    "name": "comment_string_symbol",
+    "tags": [
+      "valid"
+    ],
+    "input": "; line comment\n(print \"hi\") :foo\n"
+  },
+  {
+    "name": "constants_numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "true false nil 42 -7 3.14 -0.5\n"
+  },
+  {
+    "name": "vararg_names",
+    "tags": [
+      "valid"
+    ],
+    "input": "... xs x-y foo.bar\n"
+  },
+  {
+    "name": "commas_text",
+    "tags": [
+      "valid"
+    ],
+    "input": "a,b,,c\n"
+  },
+  {
+    "name": "keywords_builtins",
+    "tags": [
+      "valid"
+    ],
+    "input": "(if and or not (string format x)) (with-open [f] (print f))\n"
+  },
+  {
+    "name": "keyword_space_edges",
+    "tags": [
+      "edge"
+    ],
+    "input": "if(1) +1 #x : foo :bar\n"
+  },
+  {
+    "name": "dots_and_bare",
+    "tags": [
+      "edge"
+    ],
+    "input": "... .. . .5 - @\n"
+  },
+  {
+    "name": "string_escapes",
+    "tags": [
+      "edge"
+    ],
+    "input": "\"a\\\"b\" \"c\\\\\" \"multi\nline\"\n"
+  },
+  {
+    "name": "unterminated_string",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\"unterminated\n"
+  },
+  {
+    "name": "invalid_chars",
+    "tags": [
+      "recovery"
+    ],
+    "input": "@ λx ` #\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode_tokens",
+    "tags": [
+      "utf8"
+    ],
+    "input": "xé :xé ; コメント\né\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "(fn f []\r\n  \"x\"\r\n)\r\n"
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "name": "header_basic",
+    "tags": ["valid"],
+    "input": "Module: dylan\n"
+  },
+  {
+    "name": "comment_and_header",
+    "tags": ["valid"],
+    "input": "// a comment\nsome: value\n"
+  },
+  {
+    "name": "multiline_continuation",
+    "tags": ["valid"],
+    "input": "Module: dylan\n   foo\n   bar\n"
+  },
+  {
+    "name": "tabs_and_spaces",
+    "tags": ["edge"],
+    "input": "foo  :\t bar\n"
+  },
+  {
+    "name": "colon_inside_value",
+    "tags": ["edge"],
+    "input": "a:b:c\n"
+  },
+  {
+    "name": "empty_attribute",
+    "tags": ["edge"],
+    "input": ":\n"
+  },
+  {
+    "name": "blank_lines",
+    "tags": ["edge"],
+    "input": "  \n  foo: bar\n"
+  },
+  {
+    "name": "comment_no_newline",
+    "tags": ["recovery"],
+    "input": "// comment without newline"
+  },
+  {
+    "name": "no_colon_line",
+    "tags": ["recovery"],
+    "input": "foo bar\n//comment: x"
+  },
+  {
+    "name": "continuation_blank",
+    "tags": ["edge"],
+    "input": "foo: bar\n\n baz\n"
+  },
+  {
+    "name": "trailing_spaces",
+    "tags": ["edge"],
+    "input": "foo:  \n  \n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "é: héllo\nModule: 中\n  続き\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "Module: dylan\r\n   foo\r\n// c\r\n"
+  }
+]
