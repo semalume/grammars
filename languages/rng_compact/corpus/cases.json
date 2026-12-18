@@ -1,0 +1,86 @@
+[
+  {
+    "name": "namespace_and_comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "namespace foo = \"urn:x\"\n# comment\n## preproc\n"
+  },
+  {
+    "name": "element_variable_state",
+    "tags": [
+      "valid"
+    ],
+    "input": "element bar { attribute baz { mixed { text } } }\n"
+  },
+  {
+    "name": "maybe_xsdattributes",
+    "tags": [
+      "valid"
+    ],
+    "input": "datatype = xsd:string { minLength = \"1\" } \n"
+  },
+  {
+    "name": "maybe_xsd_newline_reset",
+    "tags": [
+      "recovery"
+    ],
+    "input": "text extra\nnext\n"
+  },
+  {
+    "name": "maybe_xsd_close",
+    "tags": [
+      "edge"
+    ],
+    "input": "text } after\n"
+  },
+  {
+    "name": "xsdattributes_chars",
+    "tags": [
+      "valid"
+    ],
+    "input": "xsd:int { a = \"1\" b }"
+  },
+  {
+    "name": "operators_and_punctuation",
+    "tags": [
+      "valid"
+    ],
+    "input": "start = (a, b?) & c* | d+ ~ e >> { elem }\n"
+  },
+  {
+    "name": "strings_and_hashes",
+    "tags": [
+      "valid"
+    ],
+    "input": "x = \"multi\nline\" # tail\n## pp\n"
+  },
+  {
+    "name": "unterminated_string",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\"abc\n"
+  },
+  {
+    "name": "unicode_and_words",
+    "tags": [
+      "utf8"
+    ],
+    "input": "namespace café\nelement naïve { text }\n# 中文\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "namespace x\r\n# c\r\nelement y { text }\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  }
+]

@@ -1,0 +1,97 @@
+[
+  {
+    "name": "function_def",
+    "tags": ["valid"],
+    "input": "int main(int argc, string *argv) {\n  write(\"hi\\n\");\n  return 0;\n}\n"
+  },
+  {
+    "name": "function_decl",
+    "tags": ["valid"],
+    "input": "void f();\nstatic int g(int a, int b);\nmixed h(string s);\n"
+  },
+  {
+    "name": "class_enum",
+    "tags": ["valid"],
+    "input": "class Foo {\n  int x;\n}\nenum Color { RED, GREEN }\n"
+  },
+  {
+    "name": "namespace_inline",
+    "tags": ["valid"],
+    "input": "namespace Foo {\n  inline int x;\n}\n"
+  },
+  {
+    "name": "preprocessor",
+    "tags": ["valid"],
+    "input": "#include <stdio.h>\n#include \"local.h\"\n#define X 1\n"
+  },
+  {
+    "name": "if0_block",
+    "tags": ["valid", "edge"],
+    "input": "#if 0\ndead\n#if 1\nnested\n#endif\n#else\nlive\n#endif\nint x;\n"
+  },
+  {
+    "name": "comments",
+    "tags": ["valid"],
+    "input": "// line comment\n/* block comment */\nint x; // tail\n"
+  },
+  {
+    "name": "case_values",
+    "tags": ["valid"],
+    "input": "switch (x) { case RED: break; case 1: break; default: break; }\n"
+  },
+  {
+    "name": "numbers",
+    "tags": ["valid"],
+    "input": "int h = 0x1F; int o = 077; int b = 0b101; int d = 1'000; float f = 1.5e2; float g = 1f; int dec = 42;\n"
+  },
+  {
+    "name": "strings_chars",
+    "tags": ["valid"],
+    "input": "string s = \"hi\\n\";\nstring t = L\"wide\";\nstring r = R\"(raw)\";\nchar c = 'a'; char e = '\\x41'; char f = L'q';\n"
+  },
+  {
+    "name": "globals_builtins",
+    "tags": ["valid"],
+    "input": "NULL; nullptr; true; false; null;\nmapping(string:int) m = ([]);\narray(string) a = ({});\n"
+  },
+  {
+    "name": "labels_linecont",
+    "tags": ["valid", "edge"],
+    "input": "loop:\n  x\\\ny;\n"
+  },
+  {
+    "name": "types_override",
+    "tags": ["valid", "edge"],
+    "input": "size_t n;\nint_t i;\nfoo_t j;\nuint32_t k;\n"
+  },
+  {
+    "name": "unclosed_block_comment",
+    "tags": ["recovery"],
+    "input": "/* unterminated\nstill comment\n"
+  },
+  {
+    "name": "classname_recovery",
+    "tags": ["recovery"],
+    "input": "class ; / @\nint x;\n"
+  },
+  {
+    "name": "unterminated_string_recovery",
+    "tags": ["recovery"],
+    "input": "string s = \"abc\nint x;\n"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "string s = \"café 中文\";\nint 变量;\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "int main(int argc) {\r\n  return 0;\r\n}\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  }
+]

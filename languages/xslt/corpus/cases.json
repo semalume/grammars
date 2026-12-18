@@ -1,0 +1,67 @@
+[
+  {
+    "name": "stylesheet_basic",
+    "tags": ["valid"],
+    "input": "<?xml version=\"1.0\"?>\n<xsl:stylesheet version=\"1.0\" xmlns:xsl=\"http://www.w3.org/1999/XSL/Transform\">\n  <xsl:template match=\"a\">\n    <xsl:value-of select=\"b\"/>\n  </xsl:template>\n</xsl:stylesheet>\n"
+  },
+  {
+    "name": "all_xsl_keywords",
+    "tags": ["valid", "edge"],
+    "input": "<xsl:apply-imports/><xsl:apply-templates/><xsl:attribute/><xsl:attribute-set/><xsl:call-template/><xsl:choose/><xsl:comment/><xsl:copy/><xsl:copy-of/><xsl:decimal-format/><xsl:element/><xsl:fallback/><xsl:for-each/><xsl:if/><xsl:import/><xsl:include/><xsl:key/><xsl:message/><xsl:namespace-alias/><xsl:number/><xsl:otherwise/><xsl:output/><xsl:param/><xsl:preserve-space/><xsl:processing-instruction/><xsl:sort/><xsl:strip-space/><xsl:stylesheet/><xsl:template/><xsl:text/><xsl:transform/><xsl:value-of/><xsl:variable/><xsl:when/><xsl:with-param/>\n</xsl:apply-imports><xsl:template></xsl:template>\n"
+  },
+  {
+    "name": "non_xsl_tags",
+    "tags": ["valid", "edge"],
+    "input": "<html><body><xsl:unknown/><XSL:IF/><foo-bar a.b=\"1\">text</foo-bar></body></html>\n"
+  },
+  {
+    "name": "attributes",
+    "tags": ["valid", "edge"],
+    "input": "<xsl:template match=\"a\" mode = 'b' flag data-x=bare>\n  <xsl:if test=\"@x &gt; 1 and a &amp; b\">...</xsl:if>\n</xsl:template>\n"
+  },
+  {
+    "name": "comments_pi_cdata_doctype",
+    "tags": ["valid", "edge"],
+    "input": "<?xml version=\"1.0\"?>\n<!DOCTYPE stylesheet [\n<!ENTITY nbsp \"&#160;\">\n]>\n<!-- comment -->\n<![CDATA[<raw & stuff>]]>\n<xsl:text>x</xsl:text>\n"
+  },
+  {
+    "name": "close_tag_forms",
+    "tags": ["edge"],
+    "input": "</xsl:template>\n</xsl:template >\n< /xsl:template>\n</ xsl:template>\n</xsl:template/>\n"
+  },
+  {
+    "name": "tag_whitespace_end",
+    "tags": ["edge"],
+    "input": "<xsl:if test=\"x\"   >\n<xsl:if test=\"x\"/ >\n<xsl:if test=\"x\"\t>\n"
+  },
+  {
+    "name": "unterminated_quote_and_errors",
+    "tags": ["recovery"],
+    "input": "<tag attr=\"unterminated>\n<tag attr='x\n<tag \"str\">\n<& &; &bad;\n<!-- unclosed >\n"
+  },
+  {
+    "name": "error_root_chars",
+    "tags": ["recovery"],
+    "input": "<<> <!x> <a b=c d=> <\n?bad?>\n"
+  },
+  {
+    "name": "entity_forms",
+    "tags": ["valid", "edge"],
+    "input": "<a>&amp; &lt; &#123; &; &bad text; &x</a>\n"
+  },
+  {
+    "name": "utf8",
+    "tags": ["valid", "utf8"],
+    "input": "<xsl:template match=\"é\">日本語 — café &amp; 😀</xsl:template>\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["valid", "crlf"],
+    "input": "<?xml version=\"1.0\"?>\r\n<xsl:stylesheet>\r\n<xsl:template match=\"a\">x</xsl:template>\r\n</xsl:stylesheet>\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  }
+]

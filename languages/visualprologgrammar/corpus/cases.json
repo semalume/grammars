@@ -1,0 +1,100 @@
+[
+  {
+    "name": "grammar_header",
+    "tags": [
+      "valid"
+    ],
+    "input": "grammar Test\nopen\nnamespace foo\nnonterminals\n  a, b\nterminals\n  id\nstartsymbols\n  a\nrules\n  a :- b.\nend grammar\n"
+  },
+  {
+    "name": "directives",
+    "tags": [
+      "valid"
+    ],
+    "input": "#bininclude \"pre.i\"\n#stringinclude \"pre.txt\"\n"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "/* block @short @detail @end @withdomain @other */\n% line @short @x\n"
+  },
+  {
+    "name": "strings",
+    "tags": [
+      "valid"
+    ],
+    "input": "\"hello\\n\\u0041\" 'single\\t' @\"raw\"\"quoted\"\"\"\n"
+  },
+  {
+    "name": "numbers_vars",
+    "tags": [
+      "valid"
+    ],
+    "input": "A = 0x1F + 1_000 + 12.5 + 3e2\n_anon @var lower NAME\n"
+  },
+  {
+    "name": "minor_keywords",
+    "tags": [
+      "valid"
+    ],
+    "input": "if a then b else c elseif d and e or f orelse g otherwise h try i catch j finally k foreach l do m div n mod o rem p quot q errorneous r externally s failure t\n"
+  },
+  {
+    "name": "end_forms",
+    "tags": [
+      "valid"
+    ],
+    "input": "end\nend if\nend try\nend foreach\nendx\n"
+  },
+  {
+    "name": "text_and_punct",
+    "tags": [
+      "valid"
+    ],
+    "input": "é 中文 $ , . [ ] | ( ) { } \\ @ ; ?\n"
+  },
+  {
+    "name": "recovery_badslashes",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\"abc\\q\nxyz'\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "edge_boundaries",
+    "tags": [
+      "edge"
+    ],
+    "input": "9end if end if\nend\nxend foreach\n@detailx @detail\n"
+  },
+  {
+    "name": "edge_trailing",
+    "tags": [
+      "edge"
+    ],
+    "input": "A = 1. * 2.\n\"unterm\n"
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "/* 日本語 @detail */\nA = \"é\\u00e9\"\nB 中文\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "grammar G\r\nrules\r\nend grammar\r\n"
+  }
+]

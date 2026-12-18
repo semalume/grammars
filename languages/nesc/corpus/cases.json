@@ -1,0 +1,163 @@
+[
+  {
+    "name": "nesc_module",
+    "tags": [
+      "valid"
+    ],
+    "input": "module M { provides interface I; }\ninterface I { command void start(); event void done(); }\nconfiguration C { } implementation { components M; }\n"
+  },
+  {
+    "name": "function_def",
+    "tags": [
+      "valid"
+    ],
+    "input": "int f(int x) { return x + 1; }\n"
+  },
+  {
+    "name": "function_decl",
+    "tags": [
+      "valid"
+    ],
+    "input": "static inline int *g(const char *s, unsigned long n);\n"
+  },
+  {
+    "name": "struct_class_case",
+    "tags": [
+      "valid"
+    ],
+    "input": "struct S { int x; };\nunion U { char c; };\nswitch (a) { case FOO: break; default: return 0; }\n"
+  },
+  {
+    "name": "numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "int a = 0x1F + 0b1010 + 077 + 1'000 + 1.5 + 1.5e3 + .5 + 1. + 0x1p3 + 1.5f + 1ull;\n"
+  },
+  {
+    "name": "strings",
+    "tags": [
+      "valid"
+    ],
+    "input": "const char *s = \"hi\\n\\x41\\u1234\\U0001F600\\123\";\nchar a = 'x', b = '\\n', c = L'y';\nwchar_t *w = L\"wide\"; char *u8s = u8\"utf8\";\n"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "// line comment\n/* block comment */\nint x; // tail\n"
+  },
+  {
+    "name": "preproc",
+    "tags": [
+      "valid"
+    ],
+    "input": "#include <stdio.h>\n#include \"local.h\"\n#include /*c*/ <a.h> rest\n#define X 1\n"
+  },
+  {
+    "name": "if0",
+    "tags": [
+      "valid"
+    ],
+    "input": "#if 0\nthis is skipped\n#if 1\nnested\n#endif\n#else\nstill\n#endif\nint after;\n"
+  },
+  {
+    "name": "typesets",
+    "tags": [
+      "valid"
+    ],
+    "input": "size_t s; uint8_t a; atomic_int ai; pid_t p; FILE *fp; wchar_t w; bool b; int8_t i8;\n"
+  },
+  {
+    "name": "builtins",
+    "tags": [
+      "valid"
+    ],
+    "input": "int *p = NULL; bool ok = true; auto q = nullptr; bool f = false;\n"
+  },
+  {
+    "name": "label",
+    "tags": [
+      "valid"
+    ],
+    "input": "void f() {\nlabel:\n  x = 1;\n}\n"
+  },
+  {
+    "name": "line_continuation",
+    "tags": [
+      "valid"
+    ],
+    "input": "int x = 1 + \\\n2;\n"
+  },
+  {
+    "name": "nesc_extras",
+    "tags": [
+      "valid"
+    ],
+    "input": "event void Timer.fired() { call Cmd.start(); post done(); signal x(); }\nasync task void t() { atomic { x = 1; } }\ngeneric module G() { } nx_struct S { int x; };\n"
+  },
+  {
+    "name": "function_header_comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "int /*c*/ f(/*x*/ int a) { return a; }\n"
+  },
+  {
+    "name": "invalid_char",
+    "tags": [
+      "edge"
+    ],
+    "input": "int x = @ `;\n"
+  },
+  {
+    "name": "recovery_unterminated_string",
+    "tags": [
+      "recovery"
+    ],
+    "input": "char *s = \"unterminated\nint y;\n"
+  },
+  {
+    "name": "recovery_unterminated_comment",
+    "tags": [
+      "recovery"
+    ],
+    "input": "int x; /* never closed\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "/* 日本語 */\nint café = 1;\nchar *s = \"héllo\";\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "int f(int x) {\r\n  return x;\r\n}\r\n"
+  },
+  {
+    "name": "edge_define",
+    "tags": [
+      "edge"
+    ],
+    "input": "#define MAX(a,b) ((a)>(b)?(a):(b))\n"
+  },
+  {
+    "name": "edge_operators",
+    "tags": [
+      "edge"
+    ],
+    "input": "a->b; c::d; x <<= 2; y |= 1; --z; ++w;\n"
+  }
+]

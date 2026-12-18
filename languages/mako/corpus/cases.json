@@ -1,0 +1,92 @@
+[
+  {
+    "name": "markup_and_tags",
+    "tags": ["valid"],
+    "input": "<div class=\"x\">hello</div>\n<%page args=\"x\" />\n</%page>\n"
+  },
+  {
+    "name": "pct_directives",
+    "tags": ["valid"],
+    "input": "% x = 1\n  % endfor\n% # comment\n"
+  },
+  {
+    "name": "hash_comment_and_doc",
+    "tags": ["valid"],
+    "input": "## hello\n<%doc>multi\nline</%doc>\n"
+  },
+  {
+    "name": "hashbang_line",
+    "tags": ["edge"],
+    "input": "%#!x\n"
+  },
+  {
+    "name": "block_python",
+    "tags": ["valid"],
+    "input": "<%! import os, sys as s %>\n<% def f(a):\n    return a + 1 %>\n"
+  },
+  {
+    "name": "imports_and_from",
+    "tags": ["valid"],
+    "input": "<% from .pkg import a, b as c %>\n"
+  },
+  {
+    "name": "substitution_and_expressions",
+    "tags": ["valid"],
+    "input": "Hello ${user.name}\n${print(True) if x is not None else Exception('e')}\n"
+  },
+  {
+    "name": "numbers_and_magic_names",
+    "tags": ["valid"],
+    "input": "${0xff + 0b10 + 0o7 + 1_000 + 1.5e-3j} ${__name__} ${__init__}\n"
+  },
+  {
+    "name": "strings_and_escapes",
+    "tags": ["valid"],
+    "input": "<% s = \"a\\nb\\x41\"; t = 'c\\'d'; u = r'raw\\n'; b = b'bytes\\x41'; %>\n"
+  },
+  {
+    "name": "docstrings_and_triples",
+    "tags": ["valid"],
+    "input": "<% r\"\"\"doc\nstring\"\"\" %>\n<% x = '''tri\nple''' %>\n"
+  },
+  {
+    "name": "fstrings",
+    "tags": ["valid"],
+    "input": "<% x = f\"hi {name!r:>10} {{esc}}\" %>\n<% y = rf'{a + 1}' %>\n"
+  },
+  {
+    "name": "decorator_class_def",
+    "tags": ["valid"],
+    "input": "<% @decorator\nclass A(B):\n    pass %>\n"
+  },
+  {
+    "name": "soft_keywords",
+    "tags": ["edge"],
+    "input": "<% match x as _:\n    case 1:\n        pass %>\n"
+  },
+  {
+    "name": "set_and_comment_inline",
+    "tags": ["valid"],
+    "input": "<% x = {k: v for k, v in d.items()} # tail %>\n"
+  },
+  {
+    "name": "unterminated_and_errors",
+    "tags": ["recovery"],
+    "input": "<%foo%> ${x\n<% x = ! %>\n"
+  },
+  {
+    "name": "unicode_text_and_code",
+    "tags": ["utf8"],
+    "input": "こんにちは ${café}\n<% 名前 = \"値\" %>\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "% x = 1\r\n## c\r\n<div>${x}</div>\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  }
+]

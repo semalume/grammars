@@ -1,0 +1,93 @@
+[
+  {
+    "name": "interpolation_and_tags",
+    "tags": [
+      "valid"
+    ],
+    "input": "<div class=\"x\">{{meal.name}}</div>\n"
+  },
+  {
+    "name": "attributes_and_bindings",
+    "tags": [
+      "valid"
+    ],
+    "input": "<button (click)=\"deleteOrder()\" [value]=\"test\" [(twoWay)]=\"foo.bar\">*ngIf=\"ok\" #f=\"ngForm\"</button>\n"
+  },
+  {
+    "name": "expression_literals",
+    "tags": [
+      "valid"
+    ],
+    "input": "{{ true || :false || \"hi\\n\" || 'a\\'b' || 12.5e+3f || 0x1F || foo.bar(1, 2) }}\n"
+  },
+  {
+    "name": "inline_if",
+    "tags": [
+      "valid"
+    ],
+    "input": "{{ a ? foo : bar }}{{ a ? b:c }}\n"
+  },
+  {
+    "name": "inline_if_backtrack",
+    "tags": [
+      "edge"
+    ],
+    "input": "{{ ? a:b:c }}{{?x:y}}\n"
+  },
+  {
+    "name": "attr_unquoted_and_single",
+    "tags": [
+      "valid"
+    ],
+    "input": "[attr]=value (ev)='single' *ref=bare\n"
+  },
+  {
+    "name": "attr_newline_reset",
+    "tags": [
+      "recovery"
+    ],
+    "input": "(a)= >\nnext\n"
+  },
+  {
+    "name": "attr_error_space",
+    "tags": [
+      "recovery"
+    ],
+    "input": "(a)= >\"unterminated\n"
+  },
+  {
+    "name": "root_error_and_unterminated_expr",
+    "tags": [
+      "recovery"
+    ],
+    "input": "{ (x {{ a ? b }}\n"
+  },
+  {
+    "name": "whitespace_in_expression",
+    "tags": [
+      "edge"
+    ],
+    "input": "{{   |   x }}\n"
+  },
+  {
+    "name": "unicode_names",
+    "tags": [
+      "utf8"
+    ],
+    "input": "{{ café }}〔x〕\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "<p>{{x}}</p>\r\n(b)=\"v\"\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  }
+]

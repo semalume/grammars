@@ -1,0 +1,62 @@
+[
+  {
+    "name": "single_line_fsm",
+    "tags": ["valid"],
+    "input": "%%foo := bar;\n"
+  },
+  {
+    "name": "multi_line_fsm",
+    "tags": ["valid"],
+    "input": "%%{ access foo; main := (\"a\" | 'b')*; }%%\n"
+  },
+  {
+    "name": "embedded_host_text",
+    "tags": ["valid"],
+    "input": "host code { %%%%{ inline }%%%% } more\n"
+  },
+  {
+    "name": "host_strings_comments",
+    "tags": ["valid"],
+    "input": "%%{ \"a\\\"b\" 'c' [x y] 0x1F -12 # comment\n>/\n}%%\n"
+  },
+  {
+    "name": "operator_forms",
+    "tags": ["valid"],
+    "input": "%%{ a = /ab/ . 'c' | 'd' -- 'e'; x = {2,3}; y = !a; }%%\n"
+  },
+  {
+    "name": "nested_host_braces",
+    "tags": ["valid"],
+    "input": "%%{ foo { bar { baz } } }%%\n"
+  },
+  {
+    "name": "unterminated_string",
+    "tags": ["recovery"],
+    "input": "%%{ \"abc }%%\n"
+  },
+  {
+    "name": "unterminated_ml",
+    "tags": ["recovery"],
+    "input": "%%{ access foo;\n"
+  },
+  {
+    "name": "unclosed_quote_host",
+    "tags": ["recovery"],
+    "input": "host \"unclosed\nmore\n"
+  },
+  {
+    "name": "percent_edges",
+    "tags": ["edge"],
+    "input": "%%%{ x }%% %%%%{ y }%%%%\n"
+  },
+  {
+    "name": "utf8",
+    "tags": ["utf8"],
+    "input": "%%{ café := 'é'; }%%\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "%%{ access foo; }%%\r\n%%x := y;\r\n"
+  }
+]

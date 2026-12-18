@@ -1,0 +1,86 @@
+[
+  {
+    "name": "valid_program",
+    "tags": [
+      "valid"
+    ],
+    "input": "map_query :- distribution(gaussian(0,1), X).\nfoo(X) :- bar(X), X is 1 + 2 mod 3.\n"
+  },
+  {
+    "name": "valid_values",
+    "tags": [
+      "valid"
+    ],
+    "input": "a :- 0'a 0b101 0o17 0x1F 16'ff 1.5e2 42 _ Foo.\n"
+  },
+  {
+    "name": "labels_and_atoms",
+    "tags": [
+      "valid"
+    ],
+    "input": "foo: bar :- 'quoted atom', [a, b|c]; X = ?.\n"
+  },
+  {
+    "name": "comments_nested",
+    "tags": [
+      "valid"
+    ],
+    "input": "/* outer /* inner */ still */ % line comment\nx.\n"
+  },
+  {
+    "name": "operators",
+    "tags": [
+      "valid"
+    ],
+    "input": "a =:= b =< c >= d == e // f = g ~ h => i.\n"
+  },
+  {
+    "name": "strings_escapes",
+    "tags": [
+      "valid"
+    ],
+    "input": "\"a\\n\\x41\\ \\u1234 \\U0001F600 \\123\\ \\\"q\" \"x\"\n"
+  },
+  {
+    "name": "string_atom_quotes",
+    "tags": [
+      "edge"
+    ],
+    "input": "'' 'a''b' '''' ''' '''a\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "recovery_unterminated",
+    "tags": [
+      "recovery"
+    ],
+    "input": "/* unterminated comment\n\"unterminated string\n"
+  },
+  {
+    "name": "recovery_invalid",
+    "tags": [
+      "recovery"
+    ],
+    "input": "x ` @ y\n"
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "héllo(é) :- λ(X), X = 42.\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "a :- b.\r\nc is 1 + 2.\r\n"
+  }
+]
