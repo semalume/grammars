@@ -1,0 +1,62 @@
+[
+  {
+    "name": "valid_basic",
+    "tags": ["valid"],
+    "input": "if (x > 1) {\n  $a = 'hello';\n  msg(\"hi\\\\n\"); # note\n}\n"
+  },
+  {
+    "name": "valid_operators",
+    "tags": ["valid"],
+    "input": "$x = a + b * c / d % e; if x == 1 && y != 2 { z <<= 3; w++; } q >= r\n"
+  },
+  {
+    "name": "valid_numbers",
+    "tags": ["valid", "edge"],
+    "input": "0x1F 123 42 0X2A 0xzz 9 123.45\n"
+  },
+  {
+    "name": "valid_keywords",
+    "tags": ["valid", "edge"],
+    "input": "if else foreach for in while do break sub return import ifx foreachx forx forEach each\n"
+  },
+  {
+    "name": "valid_strings",
+    "tags": ["valid"],
+    "input": "'a\\'b\\nc' '\\\\' 'x' \"a\\tb\\s\\nend\"\n"
+  },
+  {
+    "name": "valid_comment",
+    "tags": ["valid"],
+    "input": "# just a comment\nx#tail comment\n"
+  },
+  {
+    "name": "edge_unterminated_single",
+    "tags": ["recovery"],
+    "input": "'unterminated\n"
+  },
+  {
+    "name": "edge_unterminated_double",
+    "tags": ["recovery", "edge"],
+    "input": "\"unterminated\nnext"
+  },
+  {
+    "name": "edge_backslashes",
+    "tags": ["edge"],
+    "input": "\\\\ $1 @ _ foo.bar.baz a1_2.b $é é\n"
+  },
+  {
+    "name": "edge_empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "utf8",
+    "tags": ["utf8"],
+    "input": "é $é ifé \"héllo\" 'ü' ٣ $a٣ iffoo\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "if x\r\n# c\r\n\"a\r\nb\"\r\n"
+  }
+]

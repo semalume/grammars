@@ -1,0 +1,135 @@
+[
+  {
+    "name": "names_punct",
+    "tags": [
+      "valid"
+    ],
+    "input": "foo_bar(1): [x] {y};\n"
+  },
+  {
+    "name": "line_comment",
+    "tags": [
+      "valid"
+    ],
+    "input": "// hello world\nx = 2\n"
+  },
+  {
+    "name": "block_comment",
+    "tags": [
+      "valid"
+    ],
+    "input": "/* outer /* inner */ still */ a\n"
+  },
+  {
+    "name": "tags",
+    "tags": [
+      "valid"
+    ],
+    "input": "#< #<= ## #fff_ $101_ #a_ # $ \n"
+  },
+  {
+    "name": "operators",
+    "tags": [
+      "valid"
+    ],
+    "input": "+ - * = ? ~ . ^ == < > <= >= !=\n"
+  },
+  {
+    "name": "nested_edges",
+    "tags": [
+      "edge"
+    ],
+    "input": "/**/ /*/ /*/*/ /* /* */\n"
+  },
+  {
+    "name": "unterminated_comment",
+    "tags": [
+      "recovery"
+    ],
+    "input": "/* abc /* def\n"
+  },
+  {
+    "name": "invalid_stray",
+    "tags": [
+      "recovery"
+    ],
+    "input": "*/ @ é /\n"
+  },
+  {
+    "name": "numbers_names",
+    "tags": [
+      "edge"
+    ],
+    "input": "1.2 1abc 0 12345\n"
+  },
+  {
+    "name": "tag_edges",
+    "tags": [
+      "edge"
+    ],
+    "input": "#<a ##a #A #_ $_ $ _ #@ ## #<\n"
+  },
+  {
+    "name": "operator_edges",
+    "tags": [
+      "edge"
+    ],
+    "input": "<=> === !== ++ a+b\n"
+  },
+  {
+    "name": "comment_eof",
+    "tags": [
+      "edge"
+    ],
+    "input": "//"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "unicode_ws",
+    "tags": [
+      "utf8"
+    ],
+    "input": "x y\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "// c\r\nx = 1\r\n"
+  },
+  {
+    "name": "single_slash",
+    "tags": [
+      "recovery"
+    ],
+    "input": "/\n"
+  },
+  {
+    "name": "nested_deep",
+    "tags": [
+      "edge"
+    ],
+    "input": "/* a /* b /* c */ d */ e */\n"
+  },
+  {
+    "name": "line_comment_slashes",
+    "tags": [
+      "edge"
+    ],
+    "input": "////\n///\n"
+  },
+  {
+    "name": "block_special",
+    "tags": [
+      "edge"
+    ],
+    "input": "/* * / */\n"
+  }
+]
