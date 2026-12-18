@@ -1,0 +1,200 @@
+[
+  {
+    "name": "basic_assign",
+    "tags": [
+      "valid"
+    ],
+    "input": "x = 1\nif x then foo.bar()\nlet y = \"hi\"\n"
+  },
+  {
+    "name": "control_forms",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "foo bar baz\nx 'str'\ny 3\nz {\nw (\na:\nwith b:\n=> c:\neach* d:\n% e:\nwhere f:\n-> g:\n"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "valid"
+    ],
+    "input": ";; a comment here\nx = 1 ; not a comment\n"
+  },
+  {
+    "name": "strings",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "a = \"hello \\n world %d\"\nb = 'it\\'s {x + 1} ok'\nc = \"\"\"multi\nline\"\"\"\nr = r\"raw\\n\"\nq = r.gmi\"re\"\n"
+  },
+  {
+    "name": "backticks",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "a = `code ^= x`\nb = ```triple\n^= y```\nc = r`raw`\n"
+  },
+  {
+    "name": "numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "1.5 2e3 1.5e-3 8r77 2r101 16rFF 36rZZ 42 1..2 1...2 3r10.5 12r3\n"
+  },
+  {
+    "name": "names",
+    "tags": [
+      "valid"
+    ],
+    "input": "@foo bar++ baz--\n"
+  },
+  {
+    "name": "symbols",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "a .sym\n(.foo) [.bar] {.baz} .qux(\n"
+  },
+  {
+    "name": "dbs_entities",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "Foo.bar [^abc] [#z] % x\n"
+  },
+  {
+    "name": "dbs",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "Foo.bar % baz\n[^abc]  \n"
+  },
+  {
+    "name": "nested",
+    "tags": [
+      "valid"
+    ],
+    "input": "a.b\n(x).y\nthis.z q\n.field\nobj.fn(1)\n"
+  },
+  {
+    "name": "imports",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "import ./foo/bar, ../baz/ : mod/path;\n"
+  },
+  {
+    "name": "keywords",
+    "tags": [
+      "valid"
+    ],
+    "input": "each each* mod await break chain continue elif expr-value if match return yield pass else require var let async method gen\nthis self @\nFunction Object Array String Number Boolean ErrorFactory ENode Promise\nsend object keys items enumerate zip product neighbours predicate equal nequal contains repr clone range getChecker get-checker getProperty get-property getProjector get-projector consume take promisify spawn constructor\ntrue false null undefined\n"
+  },
+  {
+    "name": "decl",
+    "tags": [
+      "valid"
+    ],
+    "input": "var x = 1\nlet y = 2\n"
+  },
+  {
+    "name": "ops",
+    "tags": [
+      "valid"
+    ],
+    "input": "a += b\nx -> y\n.. ...\n! ~ @@ x\n# y\n= z\n+ - * / ^ < > & | ?\n"
+  },
+  {
+    "name": "errors",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "Error TypeError ReferenceError\nE.foo.bar(x) E.a.b.c.y\n"
+  },
+  {
+    "name": "line_cont",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "x = 1 \\\n + 2\ny \\\n= 3\n"
+  },
+  {
+    "name": "tuples",
+    "tags": [
+      "valid"
+    ],
+    "input": "#Foo x\n( #bar_baz )\n"
+  },
+  {
+    "name": "num_edge",
+    "tags": [
+      "edge"
+    ],
+    "input": "36r abc 37r abc 30r x 7r x\n16r f 2r 01 8r 7 9r x\n"
+  },
+  {
+    "name": "recovery_unterminated",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\"abc\nnext line `unterminated\n"
+  },
+  {
+    "name": "recovery_backslash",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\\ @ # ?\n"
+  },
+  {
+    "name": "tricky_identifier",
+    "tags": [
+      "edge"
+    ],
+    "input": "foo- a--b -x foo-bar x1 _u $v\n"
+  },
+  {
+    "name": "tricky_keyword_suffix",
+    "tags": [
+      "edge"
+    ],
+    "input": "each*this then#await@->var\\returneach foo.bar.bazx1@@\n"
+  },
+  {
+    "name": "edge_empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "edge_ws",
+    "tags": [
+      "edge"
+    ],
+    "input": "  \t\n\n"
+  },
+  {
+    "name": "utf8_text",
+    "tags": [
+      "utf8"
+    ],
+    "input": "π = \"héllo\"\n;; éèê\n"
+  },
+  {
+    "name": "crlf_case",
+    "tags": [
+      "crlf"
+    ],
+    "input": "x = 1\r\n;; c\r\nlet y = 2\r\n"
+  }
+]
