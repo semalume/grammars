@@ -215,6 +215,40 @@ module ValidateLanguage
       end
     end
 
+    if semantics_artifact.key?("delegate")
+      delegate = semantics_artifact["delegate"]
+      if !delegate.is_a?(Hash)
+        errors << "compiled semantics delegate must be an object"
+      else
+        case delegate["kind"]
+        when "delegating"
+          %w[root language].each do |name|
+            ref = delegate[name]
+            unless ref.is_a?(Hash) && ref["language"].is_a?(String) && !ref["language"].empty? &&
+                   ref["entry"].is_a?(String) && !ref["entry"].empty?
+              errors << "compiled semantics delegate #{name} must name a language and entry"
+            end
+          end
+          unless delegate["needle"].is_a?(String) && !delegate["needle"].empty?
+            errors << "compiled semantics delegate needle must be a non-empty string"
+          end
+        when "literate"
+          %w[base tex].each do |name|
+            ref = delegate[name]
+            unless ref.is_a?(Hash) && ref["language"].is_a?(String) && !ref["language"].empty? &&
+                   ref["entry"].is_a?(String) && !ref["entry"].empty?
+              errors << "compiled semantics delegate #{name} must name a language and entry"
+            end
+          end
+          unless %w[auto bird latex].include?(delegate["style"])
+            errors << "compiled semantics delegate style #{delegate["style"].inspect} is not auto, bird, or latex"
+          end
+        else
+          errors << "compiled semantics delegate kind #{delegate["kind"].inspect} is not delegating or literate"
+        end
+      end
+    end
+
     corpus_path = File.join(language_dir, manifest["corpus"].to_s)
     if manifest["corpus"] && File.file?(corpus_path)
       corpus = load_json(corpus_path)

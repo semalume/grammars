@@ -190,6 +190,24 @@ module BuildBundle
     Semalume::DataSupport.load_json(path, what: "language manifest #{id}")
   end
 
+  # Language ids a compiled semantics package depends on for tokenization:
+  # embedded languages plus delegate/literate composition references.
+  def dependency_language_ids(artifact)
+    ids = Array(artifact["embedded"]).filter_map { |embed| embed.is_a?(Hash) ? embed["language"] : nil }
+    delegate = artifact["delegate"]
+    if delegate.is_a?(Hash)
+      refs = case delegate["kind"]
+             when "delegating" then [delegate["root"], delegate["language"]]
+             when "literate" then [delegate["base"], delegate["tex"]]
+             else []
+             end
+      refs.each do |ref|
+        ids << ref["language"] if ref.is_a?(Hash) && ref["language"].is_a?(String)
+      end
+    end
+    ids.compact.reject(&:empty?)
+  end
+
   # Transitive embedded-language closure from compiled semantics packages:
   # sorted ids, excluding the language itself.
   def embedded_closure(language_id, language_dirs, smls_cache)
@@ -207,7 +225,7 @@ module BuildBundle
 
     result = []
     visited = { language_id => true }
-    queue = Array(start["embedded"]).map { |embedded| embedded["language"] }.compact
+    queue = dependency_language_ids(start)
     until queue.empty?
       current = queue.shift
       next if visited[current]
@@ -218,8 +236,7 @@ module BuildBundle
         raise "embedded language #{current.inspect} (required by #{language_id.inspect}) not found in artifacts"
       end
       result << current
-      Array(smls["embedded"]).each do |embedded|
-        nested = embedded["language"]
+      dependency_language_ids(smls).each do |nested|
         queue << nested if nested && !visited[nested]
       end
     end
