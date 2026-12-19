@@ -3,6 +3,8 @@
 # with an inlined port of Pygments 2.20.0 Python2Lexer used for code lines
 # (indented 4-space source lines inside traceback frames).
 grammar Py2tb version "1.0.0" edition 2 {
+  state p2_stop1: string
+  state p2_stop2: string
   py2tb_ls = ( !< ANY / &< %x0A / &< %x0D )
   tb_line_any = ( *( !( %x0A ) ANY ) )
 

@@ -10,6 +10,7 @@
 # a zero-width branch that ends the dotted sequence and returns to root.
 
 grammar Sophia version "1.0.0" edition 2 {
+  state sophia_mode: string
   ws = ( %x09-0D / %x1C-1F / %x85 / %p{Z} )
   word = ( %p{L} / %p{N} / "_" )
   digit_nd = %p{Nd}

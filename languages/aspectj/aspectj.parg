@@ -9,6 +9,9 @@
 # recursive using(this) re-lex of the return-argument prefix.
 
 grammar AspectJ version "1.0.0" edition 2 {
+  state aj_bol: string
+  state aj_ph: string
+  state aj_pre: string
   # ---- character classes ----
   ws_all = ( %x09-0D / %x1C-1F / %x20 / %x85 / %p{Z} )
   ws_non_nl = ( %x09 / %x0B-0D / %x1C-1F / %x20 / %x85 / %p{Z} )

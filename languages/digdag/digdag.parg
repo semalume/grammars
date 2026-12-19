@@ -13,6 +13,14 @@
 # content indentation, bs_extra for explicit indentation indicators).
 
 grammar Digdag version "1.0.0" edition 2 {
+  state blmode: string
+  state bs_extra: string
+  state bs_first: string
+  state bs_mode: string
+  state haskey: string
+  state ia: string
+  state li: string
+  state mid: string
   # ---- helpers (glue: never become captures) ----
   ws_all = ( %x09 / %x0A / %x0B / %x0C / %x0D / %x20 )
   word_ascii = ( %x30-39 / %x41-5A / %x5F / %x61-7A )

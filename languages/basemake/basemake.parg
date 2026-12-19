@@ -5,6 +5,8 @@
 # guards reproducing the sub-lexer's input substring boundary.
 
 grammar Basemake version "1.0.0" edition 2 {
+  state bm_heredoc_delim: string
+  state bm_mode: string
   ws = ( %x09-0D / %x1C-1F / %x85 / %p{Z} )
   ws_no_nl = ( %x09 / %x0B-0D / %x1C-1F / %x85 / %p{Z} )
   word = ( %p{L} / %p{N} / "_" )

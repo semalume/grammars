@@ -2,6 +2,14 @@
 # Port of Pygments 2.20.0 MyghtyLexer (pygments/lexers/templates.py), with an
 # inlined port of Pygments 2.20.0 PythonLexer for the embedded Python groups.
 grammar Myghty version "1.0.0" edition 2 {
+  state my_cap1: string
+  state my_cap2: string
+  state my_cap3: string
+  state my_cap4: string
+  state p3_stop1: string
+  state p3_stop2: string
+  state p3_stop3: string
+  state p3_stop4: string
   my_line_start = ( !< ANY / &< %x0A / &< %x0D )
   my_close_cap1 = ( "</%" ( state my_cap1 ) *( p3_ws ) ">" )
   my_close_cap2 = ( "</%" ( state my_cap2 ) *( p3_ws ) ">" )

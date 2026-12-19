@@ -7,6 +7,9 @@
 # pushes and virtual start-of-string line anchors; state slots track the
 # nested-lexer unit phase and anchor state.
 grammar Java_Pygments version "1.0.0" edition 2 {
+  state j_bol: string
+  state j_ph: string
+  state j_pre: string
   # ---- character classes ----
   ws_all = ( %x09-0D / %x1C-1F / %x20 / %x85 / %p{Z} )
   ws_non_nl = ( %x09 / %x0B-0D / %x1C-1F / %x20 / %x85 / %p{Z} )

@@ -14,6 +14,8 @@
   # Rouge's PHP keyword list and BUILTINS table. Escape (?>) sets the
   # php_closed state slot so every nested region unwinds to root.
   grammar Php version "1.0.0" edition 2 {
+  state hd_name: string
+  state php_closed: string
   
     # ---- PARG helper guards ----
     p_always = &( ANY / !( ANY ) )

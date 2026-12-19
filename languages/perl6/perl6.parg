@@ -2,6 +2,11 @@
 # Port of Pygments 2.20.0 Perl6Lexer (pygments/lexers/perl.py).
 
 grammar Perl6 version "1.0.0" edition 2 {
+  state p6_d1: string
+  state p6_open: string
+  state p6_pod_ind: string
+  state p6_pod_name: string
+  state p6_term: string
   ws = ( %x09-0D / %x1C-1F / %x85 / %p{Z} )
   ws_non_nl = ( %x09 / %x0B-0D / %x1C-1F / %x85 / %p{Z} )
   p6_word = ( %p{L} / %p{N} / "_" )
