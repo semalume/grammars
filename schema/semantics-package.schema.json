@@ -4,6 +4,26 @@
   "title": "Semalume semantics package (.smls.json)",
   "description": "Compiled semantics package built from a .smls DSL source (build output; never authored) and paired with a compiled PARG grammar package.",
   "type": "object",
+  "$defs": {
+    "delegateRef": {
+      "type": "object",
+      "required": [
+        "language",
+        "entry"
+      ],
+      "properties": {
+        "language": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "entry": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  },
   "required": [
     "kind",
     "schema_version",
@@ -203,6 +223,64 @@
         },
         "additionalProperties": false
       }
+    },
+    "delegate": {
+      "description": "Optional lexer composition (Pygments DelegatingLexer / LiterateLexer).",
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "root",
+            "language",
+            "needle"
+          ],
+          "properties": {
+            "kind": {
+              "const": "delegating"
+            },
+            "root": {
+              "$ref": "#/$defs/delegateRef"
+            },
+            "language": {
+              "$ref": "#/$defs/delegateRef"
+            },
+            "needle": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "base",
+            "tex",
+            "style"
+          ],
+          "properties": {
+            "kind": {
+              "const": "literate"
+            },
+            "base": {
+              "$ref": "#/$defs/delegateRef"
+            },
+            "tex": {
+              "$ref": "#/$defs/delegateRef"
+            },
+            "style": {
+              "enum": [
+                "auto",
+                "bird",
+                "latex"
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
     },
     "diagnostics": {
       "type": "array",

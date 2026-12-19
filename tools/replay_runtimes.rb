@@ -76,8 +76,26 @@ module ReplayRuntimes
     stdout
   end
 
-  # Dependency closure of embedded languages for a compiled semantics package:
-  # [{ "language" => ..., "grammar" => path, "classification" => path }]
+  # Language ids this compiled semantics package depends on for tokenization:
+  # embedded languages plus delegate/literate composition references.
+  def dependency_language_ids(artifact)
+    ids = Array(artifact["embedded"]).filter_map { |embed| embed.is_a?(Hash) ? embed["language"] : nil }
+    delegate = artifact["delegate"]
+    if delegate.is_a?(Hash)
+      refs = case delegate["kind"]
+             when "delegating" then [delegate["root"], delegate["language"]]
+             when "literate" then [delegate["base"], delegate["tex"]]
+             else []
+             end
+      refs.each do |ref|
+        ids << ref["language"] if ref.is_a?(Hash) && ref["language"].is_a?(String)
+      end
+    end
+    ids.reject { |id| id.nil? || id.empty? }
+  end
+
+  # Dependency closure of embedded/delegate languages for a compiled semantics
+  # package: [{ "language" => ..., "grammar" => path, "classification" => path }]
   def embedded_closure(build_dir, language, visited = {})
     return [] if visited[language]
 
@@ -87,8 +105,7 @@ module ReplayRuntimes
 
     artifact = JSON.parse(File.read(classification_path))
     out = []
-    Array(artifact["embedded"]).each do |embed|
-      nested = embed["language"]
+    dependency_language_ids(artifact).each do |nested|
       next if nested.nil? || nested.empty? || visited[nested]
 
       nested_grammar = File.join(build_dir, nested, "#{nested}.parg.json")
