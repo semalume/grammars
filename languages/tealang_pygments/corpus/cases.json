@@ -1,0 +1,72 @@
+[
+  {
+    "name": "method_signature",
+    "tags": ["valid"],
+    "input": "int foo(int x) {\n  return x;\n}\n"
+  },
+  {
+    "name": "method_signature_complex",
+    "tags": ["valid"],
+    "input": "List[int] get(String s) {}\na b c(\na.b c ("
+  },
+  {
+    "name": "keywords_and_literals",
+    "tags": ["valid"],
+    "input": "if else foreach reverse as call define true false null isa isa_x\n"
+  },
+  {
+    "name": "template_and_import",
+    "tags": ["valid"],
+    "input": "template foo\nimport a.b\n"
+  },
+  {
+    "name": "comments_and_decorator",
+    "tags": ["valid"],
+    "input": "// line\n/* block\ncomment */\n@dec.field\n"
+  },
+  {
+    "name": "strings_and_numbers",
+    "tags": ["valid"],
+    "input": "x.y 1.5 0x1f 12L 12 'a\\nb' \"x\\\"y\"\n"
+  },
+  {
+    "name": "labels_and_operators",
+    "tags": ["valid"],
+    "input": "foo: x = a[0] + b..c ... d.e\n"
+  },
+  {
+    "name": "template_state_errors",
+    "tags": ["recovery"],
+    "input": "template .foo\n"
+  },
+  {
+    "name": "import_state_errors",
+    "tags": ["recovery"],
+    "input": "import !abc*\n"
+  },
+  {
+    "name": "unterminated_strings",
+    "tags": ["recovery"],
+    "input": "\"unclosed\n? :\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "int foo(int x) {\r\n  return x;\r\n}\r\n"
+  },
+  {
+    "name": "utf8",
+    "tags": ["utf8"],
+    "input": "/* café */ @décor x.é ifé name123\n"
+  },
+  {
+    "name": "signature_prefix_tricky",
+    "tags": ["edge"],
+    "input": "int a[0] foo(\na[1.5] bar(\na[0x1f] baz(\ntemplate x qux(\nimport a.b quux(\n"
+  }
+]
