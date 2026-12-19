@@ -1,0 +1,263 @@
+{
+  "kind": "semalume.corpus",
+  "schema_version": "1.0.0",
+  "language": "iex_session",
+  "artifacts": {
+    "grammar_checksum": "sha256:350fb55b6cc77491e3df04e8eb89b7487affbb3e77a196d8d2fb0def734a9c44",
+    "semantics_checksum": "sha256:656cb274da04246cb23cda88f4d3ce9f82d93deeefa53decdf3f790500512479"
+  },
+  "cases": [
+    {
+      "name": "prompt_output_error",
+      "input": "iex> x = 1\n1\n** (RuntimeError) boom\nmore\niex> y = 2\n2\n",
+      "tags": [
+        "valid"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 5,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 6,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 5,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 2,
+          "line": 2,
+          "modifiers": [],
+          "offset": 11,
+          "role": "markup.output"
+        },
+        {
+          "column": 1,
+          "length": 22,
+          "line": 3,
+          "modifiers": [],
+          "offset": 13,
+          "role": "markup.error"
+        },
+        {
+          "column": 23,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 35,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 5,
+          "line": 4,
+          "modifiers": [],
+          "offset": 36,
+          "role": "markup.error"
+        },
+        {
+          "column": 1,
+          "length": 5,
+          "line": 5,
+          "modifiers": [],
+          "offset": 41,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 6,
+          "length": 6,
+          "line": 5,
+          "modifiers": [],
+          "offset": 46,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 2,
+          "line": 6,
+          "modifiers": [],
+          "offset": 52,
+          "role": "markup.output"
+        }
+      ]
+    },
+    {
+      "name": "numbered_prompts",
+      "input": "iex(1)> a = 1\n1\niex(2)> b = a + 1\n2\n",
+      "tags": [
+        "valid"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 8,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 9,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 8,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 2,
+          "line": 2,
+          "modifiers": [],
+          "offset": 14,
+          "role": "markup.output"
+        },
+        {
+          "column": 1,
+          "length": 8,
+          "line": 3,
+          "modifiers": [],
+          "offset": 16,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 9,
+          "length": 10,
+          "line": 3,
+          "modifiers": [],
+          "offset": 24,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 2,
+          "line": 4,
+          "modifiers": [],
+          "offset": 34,
+          "role": "markup.output"
+        }
+      ]
+    },
+    {
+      "name": "continuation",
+      "input": "iex> sum = [1, 2, 3]\n...> |> Enum.sum()\n6\n",
+      "tags": [
+        "valid"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 5,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 6,
+          "length": 16,
+          "line": 1,
+          "modifiers": [],
+          "offset": 5,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 5,
+          "line": 2,
+          "modifiers": [],
+          "offset": 21,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 6,
+          "length": 14,
+          "line": 2,
+          "modifiers": [],
+          "offset": 26,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 2,
+          "line": 3,
+          "modifiers": [],
+          "offset": 40,
+          "role": "markup.output"
+        }
+      ]
+    },
+    {
+      "name": "error_continuation",
+      "input": "** (CompileError) x\n** (SyntaxError) y\niex> ok\n1\n",
+      "tags": [
+        "valid"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 19,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.error"
+        },
+        {
+          "column": 20,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 19,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 18,
+          "line": 2,
+          "modifiers": [],
+          "offset": 20,
+          "role": "markup.error"
+        },
+        {
+          "column": 19,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 38,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 5,
+          "line": 3,
+          "modifiers": [],
+          "offset": 39,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 6,
+          "length": 3,
+          "line": 3,
+          "modifiers": [],
+          "offset": 44,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 2,
+          "line": 4,
+          "modifiers": [],
+          "offset": 47,
+          "role": "markup.output"
+        }
+      ]
+    }
+  ]
+}
