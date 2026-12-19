@@ -1,0 +1,42 @@
+[
+  {
+    "name": "host_only",
+    "tags": [
+      "valid",
+      "host"
+    ],
+    "input": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root id=\"1\">\n  <child>foo &amp; bar</child>\n</root>\n"
+  },
+  {
+    "name": "template_only",
+    "tags": [
+      "valid",
+      "template"
+    ],
+    "input": "## a comment\n#* block comment *#\n#slurp\n#set x = 1\n"
+  },
+  {
+    "name": "mixed_basic",
+    "tags": [
+      "valid",
+      "mixed"
+    ],
+    "input": "<note><to>Tove</to><from>Jani</from></note>\nHello $name and ${user.name}!\n<!-- comment -->\n<doc attr='two'><empty/></doc>\n"
+  },
+  {
+    "name": "mixed_directives",
+    "tags": [
+      "valid",
+      "mixed"
+    ],
+    "input": "<!-- comment -->\n<doc attr='two'><empty/></doc>\n#if $x > 1#\nyes\n#end if#\n"
+  },
+  {
+    "name": "mixed_comments",
+    "tags": [
+      "valid",
+      "mixed"
+    ],
+    "input": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root id=\"1\">\n  <child>foo &amp; bar</child>\n</root>\n$foo.bar ${1 + 2}\n<note><to>Tove</to><from>Jani</from></note>\n"
+  }
+]

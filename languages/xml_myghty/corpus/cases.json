@@ -1,0 +1,42 @@
+[
+  {
+    "name": "host_only",
+    "tags": [
+      "valid",
+      "host"
+    ],
+    "input": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root id=\"1\">\n  <child>foo &amp; bar</child>\n</root>\n"
+  },
+  {
+    "name": "template_only",
+    "tags": [
+      "valid",
+      "template"
+    ],
+    "input": "plain text\n<% x = 1 %>\n<%! import os %>\n"
+  },
+  {
+    "name": "mixed_basic",
+    "tags": [
+      "valid",
+      "mixed"
+    ],
+    "input": "<note><to>Tove</to><from>Jani</from></note>\nhello\n% x = 1\n<!-- comment -->\n<doc attr='two'><empty/></doc>\n"
+  },
+  {
+    "name": "mixed_directives",
+    "tags": [
+      "valid",
+      "mixed"
+    ],
+    "input": "<!-- comment -->\n<doc attr='two'><empty/></doc>\n<%def hello>hi there</%>\n"
+  },
+  {
+    "name": "mixed_comments",
+    "tags": [
+      "valid",
+      "mixed"
+    ],
+    "input": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root id=\"1\">\n  <child>foo &amp; bar</child>\n</root>\n# comment\n% if x:\n  world\n<note><to>Tove</to><from>Jani</from></note>\n"
+  }
+]

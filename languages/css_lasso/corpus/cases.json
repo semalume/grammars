@@ -1,0 +1,50 @@
+[
+  {
+    "name": "template_delimiters",
+    "tags": [
+      "valid",
+      "template"
+    ],
+    "input": "[if $name]Hello[/if] <?lasso $x + 1; ?>\n"
+  },
+  {
+    "name": "template_square_only",
+    "tags": [
+      "valid",
+      "template"
+    ],
+    "input": "[if $x]hello[/if]\n"
+  },
+  {
+    "name": "mixed_basic",
+    "tags": [
+      "valid",
+      "mixed"
+    ],
+    "input": "[if $name]Hello[/if]\nbody, html { margin: 0; padding: 0; }\n.card > .title, #main a:hover { font-size: 1.5rem; }\n"
+  },
+  {
+    "name": "mixed_second",
+    "tags": [
+      "valid",
+      "mixed"
+    ],
+    "input": "[if $x]hello[/if]\n@media screen and (max-width: 600px) {\n  .a { color: #fff; }\n}\n"
+  },
+  {
+    "name": "mixed_third",
+    "tags": [
+      "valid",
+      "mixed"
+    ],
+    "input": "<?lasso local($x = 1) echo $x; ?>\na[href=\"x\"] { text-decoration: none; }\n.hero { color: #333; }\n"
+  },
+  {
+    "name": "mixed_fourth",
+    "tags": [
+      "valid",
+      "mixed"
+    ],
+    "input": "[if $x]hello[/if]\n/* comment */\n.note { margin: 1px 2px; }\n"
+  }
+]
