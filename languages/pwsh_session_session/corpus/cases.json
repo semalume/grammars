@@ -1,0 +1,70 @@
+[
+  {
+    "name": "basic_session",
+    "tags": [
+      "valid",
+      "prompt"
+    ],
+    "input": "PS> Get-ChildItem\nfile.txt\nPS> Write-Output 'hi'\nhi\n"
+  },
+  {
+    "name": "path_prompt",
+    "tags": [
+      "valid",
+      "prompt"
+    ],
+    "input": "PS C:\\> echo hi\nhi\n"
+  },
+  {
+    "name": "prefix_prompt",
+    "tags": [
+      "valid",
+      "prompt"
+    ],
+    "input": "[user]: PS> dir\nfile.txt\n"
+  },
+  {
+    "name": "bare_continuation",
+    "tags": [
+      "valid",
+      "prompt",
+      "continuation"
+    ],
+    "input": "PS> Get-Process |\n> Where-Object { $_.Name -eq 'x' }\n"
+  },
+  {
+    "name": "backslash_continuation",
+    "tags": [
+      "valid",
+      "prompt",
+      "continuation"
+    ],
+    "input": "PS> echo hello \\\n> world\nhello world\n"
+  },
+  {
+    "name": "venv_prompt",
+    "tags": [
+      "valid",
+      "prompt"
+    ],
+    "input": "(venv) PS> Get-Date\nMonday\n"
+  },
+  {
+    "name": "bare_prompt_only",
+    "tags": [
+      "valid",
+      "prompt",
+      "edge"
+    ],
+    "input": "> \n"
+  },
+  {
+    "name": "prompt_no_space_and_output",
+    "tags": [
+      "valid",
+      "prompt",
+      "output"
+    ],
+    "input": "PS>Write-Output hi\nhi\nplain output line\n"
+  }
+]

@@ -1,0 +1,71 @@
+[
+  {
+    "name": "basic_session",
+    "tags": [
+      "valid",
+      "prompt"
+    ],
+    "input": "sqlite> CREATE TABLE t (x INTEGER);\nsqlite> INSERT INTO t VALUES (1);\nsqlite> SELECT * FROM t;\n1\n"
+  },
+  {
+    "name": "continuation_prompt",
+    "tags": [
+      "valid",
+      "prompt",
+      "continuation"
+    ],
+    "input": "sqlite> SELECT\n   ...> 1 + 2;\n3\n"
+  },
+  {
+    "name": "output_only",
+    "tags": [
+      "valid",
+      "output"
+    ],
+    "input": "1|a\n2|b\n"
+  },
+  {
+    "name": "sql_error_traceback",
+    "tags": [
+      "valid",
+      "output",
+      "error"
+    ],
+    "input": "sqlite> SELECT * FROM missing;\nSQL error: no such table: missing\nSQL error: trailing\n"
+  },
+  {
+    "name": "prompt_extra_space",
+    "tags": [
+      "valid",
+      "prompt",
+      "edge"
+    ],
+    "input": "sqlite>  SELECT 1;\n1\n"
+  },
+  {
+    "name": "plain_lines_output",
+    "tags": [
+      "valid",
+      "output"
+    ],
+    "input": "SELECT 1;\n1\n"
+  },
+  {
+    "name": "empty_statement_prompt",
+    "tags": [
+      "valid",
+      "prompt",
+      "edge"
+    ],
+    "input": "sqlite> \n"
+  },
+  {
+    "name": "errors_and_values",
+    "tags": [
+      "valid",
+      "prompt",
+      "output"
+    ],
+    "input": "sqlite> INSERT INTO t VALUES ('a''b', 2.5);\nsqlite> SELECT * FROM t;\n'a''b'|2.5\n"
+  }
+]

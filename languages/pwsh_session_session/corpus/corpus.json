@@ -1,0 +1,351 @@
+{
+  "kind": "semalume.corpus",
+  "schema_version": "1.0.0",
+  "language": "pwsh_session_session",
+  "artifacts": {
+    "grammar_checksum": "sha256:9f33a5f762765228c31f4f8669328a6200c8a2b7a22789514df7c6a59c554090",
+    "semantics_checksum": "sha256:41a2b86be4e9ef1d84e10c11998278c69b9c9c1fc4da07e5def0ff411f44bb9a"
+  },
+  "cases": [
+    {
+      "name": "basic_session",
+      "input": "PS> Get-ChildItem\nfile.txt\nPS> Write-Output 'hi'\nhi\n",
+      "tags": [
+        "valid",
+        "prompt"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 5,
+          "length": 14,
+          "line": 1,
+          "modifiers": [],
+          "offset": 4,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 9,
+          "line": 2,
+          "modifiers": [],
+          "offset": 18,
+          "role": "markup.output"
+        },
+        {
+          "column": 1,
+          "length": 4,
+          "line": 3,
+          "modifiers": [],
+          "offset": 27,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 5,
+          "length": 18,
+          "line": 3,
+          "modifiers": [],
+          "offset": 31,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 3,
+          "line": 4,
+          "modifiers": [],
+          "offset": 49,
+          "role": "markup.output"
+        }
+      ]
+    },
+    {
+      "name": "path_prompt",
+      "input": "PS C:\\> echo hi\nhi\n",
+      "tags": [
+        "valid",
+        "prompt"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 8,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 9,
+          "length": 8,
+          "line": 1,
+          "modifiers": [],
+          "offset": 8,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 3,
+          "line": 2,
+          "modifiers": [],
+          "offset": 16,
+          "role": "markup.output"
+        }
+      ]
+    },
+    {
+      "name": "prefix_prompt",
+      "input": "[user]: PS> dir\nfile.txt\n",
+      "tags": [
+        "valid",
+        "prompt"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 12,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 13,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 12,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 9,
+          "line": 2,
+          "modifiers": [],
+          "offset": 16,
+          "role": "markup.output"
+        }
+      ]
+    },
+    {
+      "name": "bare_continuation",
+      "input": "PS> Get-Process |\n> Where-Object { $_.Name -eq 'x' }\n",
+      "tags": [
+        "valid",
+        "prompt",
+        "continuation"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 5,
+          "length": 14,
+          "line": 1,
+          "modifiers": [],
+          "offset": 4,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 2,
+          "line": 2,
+          "modifiers": [],
+          "offset": 18,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 3,
+          "length": 33,
+          "line": 2,
+          "modifiers": [],
+          "offset": 20,
+          "role": "other"
+        }
+      ]
+    },
+    {
+      "name": "backslash_continuation",
+      "input": "PS> echo hello \\\n> world\nhello world\n",
+      "tags": [
+        "valid",
+        "prompt",
+        "continuation"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 5,
+          "length": 13,
+          "line": 1,
+          "modifiers": [],
+          "offset": 4,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 2,
+          "line": 2,
+          "modifiers": [],
+          "offset": 17,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 3,
+          "length": 6,
+          "line": 2,
+          "modifiers": [],
+          "offset": 19,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 12,
+          "line": 3,
+          "modifiers": [],
+          "offset": 25,
+          "role": "markup.output"
+        }
+      ]
+    },
+    {
+      "name": "venv_prompt",
+      "input": "(venv) PS> Get-Date\nMonday\n",
+      "tags": [
+        "valid",
+        "prompt"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 6,
+          "role": "text"
+        },
+        {
+          "column": 8,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 7,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 12,
+          "length": 9,
+          "line": 1,
+          "modifiers": [],
+          "offset": 11,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 7,
+          "line": 2,
+          "modifiers": [],
+          "offset": 20,
+          "role": "markup.output"
+        }
+      ]
+    },
+    {
+      "name": "bare_prompt_only",
+      "input": "> \n",
+      "tags": [
+        "valid",
+        "prompt",
+        "edge"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 3,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 2,
+          "role": "other"
+        }
+      ]
+    },
+    {
+      "name": "prompt_no_space_and_output",
+      "input": "PS>Write-Output hi\nhi\nplain output line\n",
+      "tags": [
+        "valid",
+        "prompt",
+        "output"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 3,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 4,
+          "length": 16,
+          "line": 1,
+          "modifiers": [],
+          "offset": 3,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 3,
+          "line": 2,
+          "modifiers": [],
+          "offset": 19,
+          "role": "markup.output"
+        },
+        {
+          "column": 1,
+          "length": 18,
+          "line": 3,
+          "modifiers": [],
+          "offset": 22,
+          "role": "markup.output"
+        }
+      ]
+    }
+  ]
+}

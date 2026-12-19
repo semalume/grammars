@@ -1,0 +1,59 @@
+[
+  {
+    "name": "inline_simple",
+    "tags": [
+      "valid"
+    ],
+    "input": "echo 1 + 2;\n"
+  },
+  {
+    "name": "inline_function",
+    "tags": [
+      "valid"
+    ],
+    "input": "$greeting = function($name): string {\n    return \"Hello, {$name}\";\n};\n"
+  },
+  {
+    "name": "inline_builtins",
+    "tags": [
+      "valid"
+    ],
+    "input": "$s = strtoupper('abc'); count([1, 2, 3]);\n"
+  },
+  {
+    "name": "inline_close_tag",
+    "tags": [
+      "edge"
+    ],
+    "input": "$x = 1; ?>\nplain html text\n<?php echo $x; ?>\n"
+  },
+  {
+    "name": "inline_class",
+    "tags": [
+      "valid"
+    ],
+    "input": "class Foo { public function bar() { return isset($this->x) ? 'y' : 'n'; } }\n"
+  },
+  {
+    "name": "inline_comment_string",
+    "tags": [
+      "valid"
+    ],
+    "input": "// note\n$s = \"hi $name\";\n"
+  },
+  {
+    "name": "inline_empty",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "inline_utf8",
+    "tags": [
+      "utf8"
+    ],
+    "input": "$x = 'café';\n"
+  }
+]

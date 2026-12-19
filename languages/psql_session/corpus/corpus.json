@@ -1,0 +1,1014 @@
+{
+  "kind": "semalume.corpus",
+  "schema_version": "1.0.0",
+  "language": "psql_session",
+  "artifacts": {
+    "grammar_checksum": "sha256:a73f5200fa7982763b3a97ab1fc3db8c0fd689586974330e70313fb4d10c9af9",
+    "semantics_checksum": "sha256:0530a9a0639943e52d9cf751c5ac1d97c89d943ec759a92c3549a7716ac4e4ad"
+  },
+  "cases": [
+    {
+      "name": "prompt_and_output",
+      "input": "postgres=# SELECT 1;\n ?column?\n----------\n        1\n(1 row)\n",
+      "tags": [
+        "valid",
+        "prompt",
+        "output"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 10,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 11,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 10,
+          "role": "other"
+        },
+        {
+          "column": 12,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 11,
+          "role": "other"
+        },
+        {
+          "column": 18,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 17,
+          "role": "other"
+        },
+        {
+          "column": 19,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 18,
+          "role": "other"
+        },
+        {
+          "column": 20,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 19,
+          "role": "other"
+        },
+        {
+          "column": 21,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 20,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 10,
+          "line": 2,
+          "modifiers": [],
+          "offset": 21,
+          "role": "markup.output"
+        },
+        {
+          "column": 1,
+          "length": 11,
+          "line": 3,
+          "modifiers": [],
+          "offset": 31,
+          "role": "markup.output"
+        },
+        {
+          "column": 1,
+          "length": 10,
+          "line": 4,
+          "modifiers": [],
+          "offset": 42,
+          "role": "markup.output"
+        },
+        {
+          "column": 1,
+          "length": 8,
+          "line": 5,
+          "modifiers": [],
+          "offset": 52,
+          "role": "markup.output"
+        }
+      ]
+    },
+    {
+      "name": "continuation_prompt",
+      "input": "postgres=# SELECT 1\npostgres-# + 2;\n ?column?\n----------\n        3\n(1 row)\n",
+      "tags": [
+        "valid",
+        "prompt",
+        "continuation"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 10,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 11,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 10,
+          "role": "other"
+        },
+        {
+          "column": 12,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 11,
+          "role": "other"
+        },
+        {
+          "column": 18,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 17,
+          "role": "other"
+        },
+        {
+          "column": 19,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 18,
+          "role": "other"
+        },
+        {
+          "column": 20,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 19,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 10,
+          "line": 2,
+          "modifiers": [],
+          "offset": 20,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 11,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 30,
+          "role": "other"
+        },
+        {
+          "column": 12,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 31,
+          "role": "other"
+        },
+        {
+          "column": 13,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 32,
+          "role": "other"
+        },
+        {
+          "column": 14,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 33,
+          "role": "other"
+        },
+        {
+          "column": 15,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 34,
+          "role": "other"
+        },
+        {
+          "column": 16,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 35,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 10,
+          "line": 3,
+          "modifiers": [],
+          "offset": 36,
+          "role": "markup.output"
+        },
+        {
+          "column": 1,
+          "length": 11,
+          "line": 4,
+          "modifiers": [],
+          "offset": 46,
+          "role": "markup.output"
+        },
+        {
+          "column": 1,
+          "length": 10,
+          "line": 5,
+          "modifiers": [],
+          "offset": 57,
+          "role": "markup.output"
+        },
+        {
+          "column": 1,
+          "length": 8,
+          "line": 6,
+          "modifiers": [],
+          "offset": 67,
+          "role": "markup.output"
+        }
+      ]
+    },
+    {
+      "name": "error_message_state",
+      "input": "postgres=# SELECT * FROM missing;\nERROR:  relation \"missing\" does not exist\nLINE 1: SELECT * FROM missing;\n                    ^\n",
+      "tags": [
+        "valid",
+        "output",
+        "error"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 10,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 11,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 10,
+          "role": "other"
+        },
+        {
+          "column": 12,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 11,
+          "role": "other"
+        },
+        {
+          "column": 18,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 17,
+          "role": "other"
+        },
+        {
+          "column": 19,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 18,
+          "role": "other"
+        },
+        {
+          "column": 20,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 19,
+          "role": "other"
+        },
+        {
+          "column": 21,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 20,
+          "role": "other"
+        },
+        {
+          "column": 25,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 24,
+          "role": "other"
+        },
+        {
+          "column": 26,
+          "length": 7,
+          "line": 1,
+          "modifiers": [],
+          "offset": 25,
+          "role": "other"
+        },
+        {
+          "column": 33,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 32,
+          "role": "other"
+        },
+        {
+          "column": 34,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 33,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 6,
+          "line": 2,
+          "modifiers": [],
+          "offset": 34,
+          "role": "markup.strong"
+        },
+        {
+          "column": 7,
+          "length": 36,
+          "line": 2,
+          "modifiers": [],
+          "offset": 40,
+          "role": "markup.error"
+        },
+        {
+          "column": 1,
+          "length": 7,
+          "line": 3,
+          "modifiers": [],
+          "offset": 76,
+          "role": "markup.strong"
+        },
+        {
+          "column": 8,
+          "length": 24,
+          "line": 3,
+          "modifiers": [],
+          "offset": 83,
+          "role": "markup.error"
+        },
+        {
+          "column": 1,
+          "length": 22,
+          "line": 4,
+          "modifiers": [],
+          "offset": 107,
+          "role": "markup.error"
+        }
+      ]
+    },
+    {
+      "name": "backslash_command",
+      "input": "postgres=# \\dt\nList of relations\n Schema | Name\n--------+------\n public | t\n(1 row)\n",
+      "tags": [
+        "valid",
+        "prompt",
+        "psql-command"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 10,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 11,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 10,
+          "role": "other"
+        },
+        {
+          "column": 12,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 11,
+          "role": "other"
+        },
+        {
+          "column": 13,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 12,
+          "role": "other"
+        },
+        {
+          "column": 15,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 14,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 18,
+          "line": 2,
+          "modifiers": [],
+          "offset": 15,
+          "role": "markup.output"
+        },
+        {
+          "column": 1,
+          "length": 15,
+          "line": 3,
+          "modifiers": [],
+          "offset": 33,
+          "role": "markup.output"
+        },
+        {
+          "column": 1,
+          "length": 16,
+          "line": 4,
+          "modifiers": [],
+          "offset": 48,
+          "role": "markup.output"
+        },
+        {
+          "column": 1,
+          "length": 12,
+          "line": 5,
+          "modifiers": [],
+          "offset": 64,
+          "role": "markup.output"
+        },
+        {
+          "column": 1,
+          "length": 8,
+          "line": 6,
+          "modifiers": [],
+          "offset": 76,
+          "role": "markup.output"
+        }
+      ]
+    },
+    {
+      "name": "bare_backslash_command",
+      "input": "\\dt\nList of relations\n",
+      "tags": [
+        "valid",
+        "psql-command"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "other"
+        },
+        {
+          "column": 2,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 1,
+          "role": "other"
+        },
+        {
+          "column": 4,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 3,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 18,
+          "line": 2,
+          "modifiers": [],
+          "offset": 4,
+          "role": "markup.output"
+        }
+      ]
+    },
+    {
+      "name": "shell_prompt_path",
+      "input": "$ psql -U postgres\npsql (16.1)\nType \"help\" for help.\npostgres=# SELECT 1;\n ?column?\n----------\n        1\n(1 row)\n",
+      "tags": [
+        "valid",
+        "shell",
+        "output"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 3,
+          "language": "bash_pygments",
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 2,
+          "role": "text"
+        },
+        {
+          "column": 7,
+          "language": "bash_pygments",
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 6,
+          "role": "whitespace"
+        },
+        {
+          "column": 8,
+          "language": "bash_pygments",
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 7,
+          "role": "text"
+        },
+        {
+          "column": 10,
+          "language": "bash_pygments",
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 9,
+          "role": "whitespace"
+        },
+        {
+          "column": 11,
+          "language": "bash_pygments",
+          "length": 8,
+          "line": 1,
+          "modifiers": [],
+          "offset": 10,
+          "role": "text"
+        },
+        {
+          "column": 19,
+          "language": "bash_pygments",
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 18,
+          "role": "whitespace"
+        },
+        {
+          "column": 1,
+          "length": 12,
+          "line": 2,
+          "modifiers": [],
+          "offset": 19,
+          "role": "markup.output"
+        },
+        {
+          "column": 1,
+          "length": 22,
+          "line": 3,
+          "modifiers": [],
+          "offset": 31,
+          "role": "markup.output"
+        },
+        {
+          "column": 1,
+          "length": 10,
+          "line": 4,
+          "modifiers": [],
+          "offset": 53,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 11,
+          "length": 1,
+          "line": 4,
+          "modifiers": [],
+          "offset": 63,
+          "role": "other"
+        },
+        {
+          "column": 12,
+          "length": 6,
+          "line": 4,
+          "modifiers": [],
+          "offset": 64,
+          "role": "other"
+        },
+        {
+          "column": 18,
+          "length": 1,
+          "line": 4,
+          "modifiers": [],
+          "offset": 70,
+          "role": "other"
+        },
+        {
+          "column": 19,
+          "length": 1,
+          "line": 4,
+          "modifiers": [],
+          "offset": 71,
+          "role": "other"
+        },
+        {
+          "column": 20,
+          "length": 1,
+          "line": 4,
+          "modifiers": [],
+          "offset": 72,
+          "role": "other"
+        },
+        {
+          "column": 21,
+          "length": 1,
+          "line": 4,
+          "modifiers": [],
+          "offset": 73,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 10,
+          "line": 5,
+          "modifiers": [],
+          "offset": 74,
+          "role": "markup.output"
+        },
+        {
+          "column": 1,
+          "length": 11,
+          "line": 6,
+          "modifiers": [],
+          "offset": 84,
+          "role": "markup.output"
+        },
+        {
+          "column": 1,
+          "length": 10,
+          "line": 7,
+          "modifiers": [],
+          "offset": 95,
+          "role": "markup.output"
+        },
+        {
+          "column": 1,
+          "length": 8,
+          "line": 8,
+          "modifiers": [],
+          "offset": 105,
+          "role": "markup.output"
+        }
+      ]
+    },
+    {
+      "name": "shell_prompt_quotes",
+      "input": "$ echo 'hi' $USER\n",
+      "tags": [
+        "valid",
+        "shell"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 3,
+          "language": "bash_pygments",
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 2,
+          "role": "entity.name.builtin"
+        },
+        {
+          "column": 7,
+          "language": "bash_pygments",
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 6,
+          "role": "whitespace"
+        },
+        {
+          "column": 8,
+          "language": "bash_pygments",
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 7,
+          "role": "string.quoted.single"
+        },
+        {
+          "column": 12,
+          "language": "bash_pygments",
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 11,
+          "role": "whitespace"
+        },
+        {
+          "column": 13,
+          "language": "bash_pygments",
+          "length": 5,
+          "line": 1,
+          "modifiers": [],
+          "offset": 12,
+          "role": "entity.name.variable"
+        },
+        {
+          "column": 18,
+          "language": "bash_pygments",
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 17,
+          "role": "whitespace"
+        }
+      ]
+    },
+    {
+      "name": "multiple_messages",
+      "input": "postgres=# INSERT INTO t VALUES (1);\nINSERT 0 1\npostgres=# SELECT 1/0;\nERROR:  division by zero\nHINT:  check the values\nDETAIL:  detail line\n next plain line\n",
+      "tags": [
+        "valid",
+        "prompt",
+        "output",
+        "error"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 10,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 11,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 10,
+          "role": "other"
+        },
+        {
+          "column": 12,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 11,
+          "role": "other"
+        },
+        {
+          "column": 18,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 17,
+          "role": "other"
+        },
+        {
+          "column": 19,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 18,
+          "role": "other"
+        },
+        {
+          "column": 23,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 22,
+          "role": "other"
+        },
+        {
+          "column": 24,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 23,
+          "role": "other"
+        },
+        {
+          "column": 25,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 24,
+          "role": "other"
+        },
+        {
+          "column": 26,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 25,
+          "role": "other"
+        },
+        {
+          "column": 32,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 31,
+          "role": "other"
+        },
+        {
+          "column": 33,
+          "length": 3,
+          "line": 1,
+          "modifiers": [],
+          "offset": 32,
+          "role": "other"
+        },
+        {
+          "column": 36,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 35,
+          "role": "other"
+        },
+        {
+          "column": 37,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 36,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 11,
+          "line": 2,
+          "modifiers": [],
+          "offset": 37,
+          "role": "markup.output"
+        },
+        {
+          "column": 1,
+          "length": 10,
+          "line": 3,
+          "modifiers": [],
+          "offset": 48,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 11,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 58,
+          "role": "other"
+        },
+        {
+          "column": 12,
+          "length": 6,
+          "line": 3,
+          "modifiers": [],
+          "offset": 59,
+          "role": "other"
+        },
+        {
+          "column": 18,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 65,
+          "role": "other"
+        },
+        {
+          "column": 19,
+          "length": 3,
+          "line": 3,
+          "modifiers": [],
+          "offset": 66,
+          "role": "other"
+        },
+        {
+          "column": 22,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 69,
+          "role": "other"
+        },
+        {
+          "column": 23,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 70,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 6,
+          "line": 4,
+          "modifiers": [],
+          "offset": 71,
+          "role": "markup.strong"
+        },
+        {
+          "column": 7,
+          "length": 19,
+          "line": 4,
+          "modifiers": [],
+          "offset": 77,
+          "role": "markup.error"
+        },
+        {
+          "column": 1,
+          "length": 5,
+          "line": 5,
+          "modifiers": [],
+          "offset": 96,
+          "role": "markup.strong"
+        },
+        {
+          "column": 6,
+          "length": 19,
+          "line": 5,
+          "modifiers": [],
+          "offset": 101,
+          "role": "markup.error"
+        },
+        {
+          "column": 1,
+          "length": 7,
+          "line": 6,
+          "modifiers": [],
+          "offset": 120,
+          "role": "markup.strong"
+        },
+        {
+          "column": 8,
+          "length": 14,
+          "line": 6,
+          "modifiers": [],
+          "offset": 127,
+          "role": "markup.error"
+        },
+        {
+          "column": 1,
+          "length": 17,
+          "line": 7,
+          "modifiers": [],
+          "offset": 141,
+          "role": "markup.error"
+        }
+      ]
+    }
+  ]
+}

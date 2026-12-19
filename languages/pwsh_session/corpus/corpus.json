@@ -1,0 +1,599 @@
+{
+  "kind": "semalume.corpus",
+  "schema_version": "1.0.0",
+  "language": "pwsh_session",
+  "artifacts": {
+    "grammar_checksum": "sha256:92a17dde42c2cbb9c92f7cb21771fa688ee42bdd6660df2bd8563482a89728d7",
+    "semantics_checksum": "sha256:26ec392b15b553ac88c6ebda41c241ebabb4110cdd191bc67f6c5975f6d5d9d3"
+  },
+  "cases": [
+    {
+      "name": "basic_session",
+      "input": "PS> Get-ChildItem\nfile.txt\nPS> Write-Output 'hi'\nhi\n",
+      "tags": [
+        "valid",
+        "prompt"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 5,
+          "length": 13,
+          "line": 1,
+          "modifiers": [],
+          "offset": 4,
+          "role": "entity.name.builtin"
+        },
+        {
+          "column": 18,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 17,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 9,
+          "line": 2,
+          "modifiers": [],
+          "offset": 18,
+          "role": "markup.output"
+        },
+        {
+          "column": 1,
+          "length": 4,
+          "line": 3,
+          "modifiers": [],
+          "offset": 27,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 5,
+          "length": 12,
+          "line": 3,
+          "modifiers": [],
+          "offset": 31,
+          "role": "entity.name.builtin"
+        },
+        {
+          "column": 17,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 43,
+          "role": "text"
+        },
+        {
+          "column": 18,
+          "length": 4,
+          "line": 3,
+          "modifiers": [],
+          "offset": 44,
+          "role": "string.quoted.single"
+        },
+        {
+          "column": 22,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 48,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 3,
+          "line": 4,
+          "modifiers": [],
+          "offset": 49,
+          "role": "markup.output"
+        }
+      ]
+    },
+    {
+      "name": "path_prompt",
+      "input": "PS C:\\> echo hi\nhi\n",
+      "tags": [
+        "valid",
+        "prompt"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 8,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 9,
+          "length": 5,
+          "line": 1,
+          "modifiers": [],
+          "offset": 8,
+          "role": "entity.name.builtin"
+        },
+        {
+          "column": 14,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 13,
+          "role": "entity.name"
+        },
+        {
+          "column": 16,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 15,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 3,
+          "line": 2,
+          "modifiers": [],
+          "offset": 16,
+          "role": "markup.output"
+        }
+      ]
+    },
+    {
+      "name": "prefix_prompt",
+      "input": "[user]: PS> dir\nfile.txt\n",
+      "tags": [
+        "valid",
+        "prompt"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 12,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 13,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 12,
+          "role": "entity.name.builtin"
+        },
+        {
+          "column": 1,
+          "length": 9,
+          "line": 2,
+          "modifiers": [],
+          "offset": 16,
+          "role": "markup.output"
+        }
+      ]
+    },
+    {
+      "name": "bare_continuation",
+      "input": "PS> Get-Process |\n> Where-Object { $_.Name -eq 'x' }\n",
+      "tags": [
+        "valid",
+        "prompt",
+        "continuation"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 5,
+          "length": 11,
+          "line": 1,
+          "modifiers": [],
+          "offset": 4,
+          "role": "entity.name.builtin"
+        },
+        {
+          "column": 16,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 15,
+          "role": "text"
+        },
+        {
+          "column": 17,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 16,
+          "role": "punctuation"
+        },
+        {
+          "column": 18,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 17,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 2,
+          "line": 2,
+          "modifiers": [],
+          "offset": 18,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 3,
+          "length": 12,
+          "line": 2,
+          "modifiers": [],
+          "offset": 20,
+          "role": "entity.name.builtin"
+        },
+        {
+          "column": 15,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 32,
+          "role": "text"
+        },
+        {
+          "column": 16,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 33,
+          "role": "punctuation"
+        },
+        {
+          "column": 17,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 34,
+          "role": "text"
+        },
+        {
+          "column": 18,
+          "length": 2,
+          "line": 2,
+          "modifiers": [],
+          "offset": 35,
+          "role": "entity.name.variable"
+        },
+        {
+          "column": 20,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 37,
+          "role": "punctuation"
+        },
+        {
+          "column": 21,
+          "length": 4,
+          "line": 2,
+          "modifiers": [],
+          "offset": 38,
+          "role": "entity.name"
+        },
+        {
+          "column": 25,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 42,
+          "role": "text"
+        },
+        {
+          "column": 26,
+          "length": 3,
+          "line": 2,
+          "modifiers": [],
+          "offset": 43,
+          "role": "operator"
+        },
+        {
+          "column": 29,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 46,
+          "role": "text"
+        },
+        {
+          "column": 30,
+          "length": 3,
+          "line": 2,
+          "modifiers": [],
+          "offset": 47,
+          "role": "string.quoted.single"
+        },
+        {
+          "column": 33,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 50,
+          "role": "text"
+        },
+        {
+          "column": 34,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 51,
+          "role": "punctuation"
+        },
+        {
+          "column": 35,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 52,
+          "role": "text"
+        }
+      ]
+    },
+    {
+      "name": "backslash_continuation",
+      "input": "PS> echo hello \\\n> world\nhello world\n",
+      "tags": [
+        "valid",
+        "prompt",
+        "continuation"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 5,
+          "length": 5,
+          "line": 1,
+          "modifiers": [],
+          "offset": 4,
+          "role": "entity.name.builtin"
+        },
+        {
+          "column": 10,
+          "length": 5,
+          "line": 1,
+          "modifiers": [],
+          "offset": 9,
+          "role": "entity.name"
+        },
+        {
+          "column": 15,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 14,
+          "role": "text"
+        },
+        {
+          "column": 16,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 15,
+          "role": "punctuation"
+        },
+        {
+          "column": 17,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 16,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 2,
+          "line": 2,
+          "modifiers": [],
+          "offset": 17,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 3,
+          "length": 5,
+          "line": 2,
+          "modifiers": [],
+          "offset": 19,
+          "role": "entity.name"
+        },
+        {
+          "column": 8,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 24,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 12,
+          "line": 3,
+          "modifiers": [],
+          "offset": 25,
+          "role": "markup.output"
+        }
+      ]
+    },
+    {
+      "name": "venv_prompt",
+      "input": "(venv) PS> Get-Date\nMonday\n",
+      "tags": [
+        "valid",
+        "prompt"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 6,
+          "role": "text"
+        },
+        {
+          "column": 8,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 7,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 12,
+          "length": 8,
+          "line": 1,
+          "modifiers": [],
+          "offset": 11,
+          "role": "entity.name.builtin"
+        },
+        {
+          "column": 20,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 19,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 7,
+          "line": 2,
+          "modifiers": [],
+          "offset": 20,
+          "role": "markup.output"
+        }
+      ]
+    },
+    {
+      "name": "bare_prompt_only",
+      "input": "> \n",
+      "tags": [
+        "valid",
+        "prompt",
+        "edge"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 3,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 2,
+          "role": "text"
+        }
+      ]
+    },
+    {
+      "name": "prompt_no_space_and_output",
+      "input": "PS>Write-Output hi\nhi\nplain output line\n",
+      "tags": [
+        "valid",
+        "prompt",
+        "output"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 3,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 4,
+          "length": 12,
+          "line": 1,
+          "modifiers": [],
+          "offset": 3,
+          "role": "entity.name.builtin"
+        },
+        {
+          "column": 16,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 15,
+          "role": "text"
+        },
+        {
+          "column": 17,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 16,
+          "role": "entity.name"
+        },
+        {
+          "column": 19,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 18,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 3,
+          "line": 2,
+          "modifiers": [],
+          "offset": 19,
+          "role": "markup.output"
+        },
+        {
+          "column": 1,
+          "length": 18,
+          "line": 3,
+          "modifiers": [],
+          "offset": 22,
+          "role": "markup.output"
+        }
+      ]
+    }
+  ]
+}

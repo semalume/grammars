@@ -1,0 +1,390 @@
+{
+  "kind": "semalume.corpus",
+  "schema_version": "1.0.0",
+  "language": "psysh_session",
+  "artifacts": {
+    "grammar_checksum": "sha256:320e5c8ec55f430f44ab92eaf75c32ab5b3a02d249982f4465f75734799f4d5f",
+    "semantics_checksum": "sha256:eaa84939d54e2f1c7910940b6d89417230c18e30284129a8515b95b13854d23a"
+  },
+  "cases": [
+    {
+      "name": "basic_session",
+      "input": ">>> $greeting = function($name): string {\n...     return \"Hello, {$name}\";\n... };\n=> Closure($name): string {#2371 …3}\n>>> $greeting('World')\n=> \"Hello, World\"\n",
+      "tags": [
+        "valid",
+        "prompt"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 5,
+          "length": 38,
+          "line": 1,
+          "modifiers": [],
+          "offset": 4,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 4,
+          "line": 2,
+          "modifiers": [],
+          "offset": 42,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 5,
+          "length": 29,
+          "line": 2,
+          "modifiers": [],
+          "offset": 46,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 4,
+          "line": 3,
+          "modifiers": [],
+          "offset": 75,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 5,
+          "length": 3,
+          "line": 3,
+          "modifiers": [],
+          "offset": 79,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 39,
+          "line": 4,
+          "modifiers": [],
+          "offset": 82,
+          "role": "markup.output"
+        },
+        {
+          "column": 1,
+          "length": 4,
+          "line": 5,
+          "modifiers": [],
+          "offset": 121,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 5,
+          "length": 19,
+          "line": 5,
+          "modifiers": [],
+          "offset": 125,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 18,
+          "line": 6,
+          "modifiers": [],
+          "offset": 144,
+          "role": "markup.output"
+        }
+      ]
+    },
+    {
+      "name": "simple_echo",
+      "input": ">>> echo 1 + 2;\n3\n",
+      "tags": [
+        "valid",
+        "prompt"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 5,
+          "length": 12,
+          "line": 1,
+          "modifiers": [],
+          "offset": 4,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 2,
+          "line": 2,
+          "modifiers": [],
+          "offset": 16,
+          "role": "markup.output"
+        }
+      ]
+    },
+    {
+      "name": "continuation_prompt",
+      "input": ">>> function add($a, $b) {\n...     return $a + $b;\n... }\n",
+      "tags": [
+        "valid",
+        "prompt",
+        "continuation"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 5,
+          "length": 23,
+          "line": 1,
+          "modifiers": [],
+          "offset": 4,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 4,
+          "line": 2,
+          "modifiers": [],
+          "offset": 27,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 5,
+          "length": 20,
+          "line": 2,
+          "modifiers": [],
+          "offset": 31,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 4,
+          "line": 3,
+          "modifiers": [],
+          "offset": 51,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 5,
+          "length": 2,
+          "line": 3,
+          "modifiers": [],
+          "offset": 55,
+          "role": "other"
+        }
+      ]
+    },
+    {
+      "name": "output_only",
+      "input": "=> 42\nNotice: Undefined variable $x in demo.php on line 2\n",
+      "tags": [
+        "valid",
+        "output",
+        "error"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.output"
+        },
+        {
+          "column": 1,
+          "length": 52,
+          "line": 2,
+          "modifiers": [],
+          "offset": 6,
+          "role": "markup.output"
+        }
+      ]
+    },
+    {
+      "name": "dots_whitespace",
+      "input": ">>> echo 1;\n...\n...   \noutput\n",
+      "tags": [
+        "valid",
+        "prompt",
+        "edge"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 5,
+          "length": 8,
+          "line": 1,
+          "modifiers": [],
+          "offset": 4,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 3,
+          "line": 2,
+          "modifiers": [],
+          "offset": 12,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 4,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 15,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 4,
+          "line": 3,
+          "modifiers": [],
+          "offset": 16,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 5,
+          "length": 3,
+          "line": 3,
+          "modifiers": [],
+          "offset": 20,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 7,
+          "line": 4,
+          "modifiers": [],
+          "offset": 23,
+          "role": "markup.output"
+        }
+      ]
+    },
+    {
+      "name": "builtins_and_vars",
+      "input": ">>> $s = strtoupper('abc');\n=> 'ABC'\n>>> count([1, 2, 3]);\n=> 3\n",
+      "tags": [
+        "valid",
+        "prompt",
+        "startinline"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 5,
+          "length": 24,
+          "line": 1,
+          "modifiers": [],
+          "offset": 4,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 9,
+          "line": 2,
+          "modifiers": [],
+          "offset": 28,
+          "role": "markup.output"
+        },
+        {
+          "column": 1,
+          "length": 4,
+          "line": 3,
+          "modifiers": [],
+          "offset": 37,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 5,
+          "length": 18,
+          "line": 3,
+          "modifiers": [],
+          "offset": 41,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 5,
+          "line": 4,
+          "modifiers": [],
+          "offset": 59,
+          "role": "markup.output"
+        }
+      ]
+    },
+    {
+      "name": "eof_after_prompt",
+      "input": ">>> $a = 1;\n... $b = 2;\n",
+      "tags": [
+        "valid",
+        "prompt",
+        "edge"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 5,
+          "length": 8,
+          "line": 1,
+          "modifiers": [],
+          "offset": 4,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 4,
+          "line": 2,
+          "modifiers": [],
+          "offset": 12,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 5,
+          "length": 8,
+          "line": 2,
+          "modifiers": [],
+          "offset": 16,
+          "role": "other"
+        }
+      ]
+    }
+  ]
+}
