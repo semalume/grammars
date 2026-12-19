@@ -1,0 +1,42 @@
+[
+  {
+    "name": "host_only",
+    "tags": [
+      "valid",
+      "host"
+    ],
+    "input": "function greet(name) {\n  const msg = \"Hello, \" + name;\n  return msg;\n}\n"
+  },
+  {
+    "name": "template_only",
+    "tags": [
+      "valid",
+      "template"
+    ],
+    "input": "plain text\n<% x = 1 %>\n<%! import os %>\n"
+  },
+  {
+    "name": "mixed_basic",
+    "tags": [
+      "valid",
+      "mixed"
+    ],
+    "input": "const total = 1 + 2 * 3;\nlet label = 'ok';\nconsole.log(label, total);\nhello\n% x = 1\n// a comment\nvar xs = [1, 2, 3];\nvar sum = 0;\n"
+  },
+  {
+    "name": "mixed_directives",
+    "tags": [
+      "valid",
+      "mixed"
+    ],
+    "input": "// a comment\nvar xs = [1, 2, 3];\nvar sum = 0;\n<%def hello>hi there</%>\n"
+  },
+  {
+    "name": "mixed_comments",
+    "tags": [
+      "valid",
+      "mixed"
+    ],
+    "input": "function greet(name) {\n  const msg = \"Hello, \" + name;\n  return msg;\n}\n# comment\n% if x:\n  world\nconst total = 1 + 2 * 3;\nlet label = 'ok';\nconsole.log(label, total);\n"
+  }
+]

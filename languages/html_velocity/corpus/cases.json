@@ -1,0 +1,42 @@
+[
+  {
+    "name": "host_only",
+    "tags": [
+      "valid",
+      "host"
+    ],
+    "input": "<!DOCTYPE html>\n<div class=\"hero\" id='main'>Hello &amp; welcome</div>\n"
+  },
+  {
+    "name": "template_only",
+    "tags": [
+      "valid",
+      "template"
+    ],
+    "input": "Hello world!\n#foreach ($item in $items)\n  $item.name\n#end\n"
+  },
+  {
+    "name": "mixed_basic",
+    "tags": [
+      "valid",
+      "mixed"
+    ],
+    "input": "<ul class=\"items\">\n  <li data-id=\"1\">One</li>\n  <li data-id=\"2\">Two</li>\n</ul>\n## a line comment\n$name $!name ${name}\n<p class=\"note\">A <strong>bold</strong> word</p>\n"
+  },
+  {
+    "name": "mixed_directives",
+    "tags": [
+      "valid",
+      "mixed"
+    ],
+    "input": "<p class=\"note\">A <strong>bold</strong> word</p>\n#set($x = 1)\n#if($x == 1)ok#end\n"
+  },
+  {
+    "name": "mixed_comments",
+    "tags": [
+      "valid",
+      "mixed"
+    ],
+    "input": "<!DOCTYPE html>\n<div class=\"hero\" id='main'>Hello &amp; welcome</div>\n#if($a == true)\n$obj.method(1)\n#end\n<ul class=\"items\">\n  <li data-id=\"1\">One</li>\n  <li data-id=\"2\">Two</li>\n</ul>\n"
+  }
+]

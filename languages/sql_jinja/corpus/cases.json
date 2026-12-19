@@ -1,0 +1,42 @@
+[
+  {
+    "name": "host_only",
+    "tags": [
+      "valid",
+      "host"
+    ],
+    "input": "SELECT id, COUNT(*) FROM users WHERE name = 'alice';\n"
+  },
+  {
+    "name": "template_only",
+    "tags": [
+      "valid",
+      "template"
+    ],
+    "input": "Hello {{ name | upper }} and {{ user.profile }}!\n"
+  },
+  {
+    "name": "mixed_basic",
+    "tags": [
+      "valid",
+      "mixed"
+    ],
+    "input": "CREATE TABLE t (id INTEGER PRIMARY KEY, name VARCHAR(50));\n{% if x %}yes{% else %}no{% endif %}\nINSERT INTO logs (msg) VALUES ('started');\n"
+  },
+  {
+    "name": "mixed_directives",
+    "tags": [
+      "valid",
+      "mixed"
+    ],
+    "input": "INSERT INTO logs (msg) VALUES ('started');\n{# comment #}\n{% for item in items %}{{ item }}{% endfor %}\n"
+  },
+  {
+    "name": "mixed_comments",
+    "tags": [
+      "valid",
+      "mixed"
+    ],
+    "input": "SELECT id, COUNT(*) FROM users WHERE name = 'alice';\n{{ value|default:\"fallback\" }} {% if a and not b %}ok{% endif %}\nCREATE TABLE t (id INTEGER PRIMARY KEY, name VARCHAR(50));\n"
+  }
+]

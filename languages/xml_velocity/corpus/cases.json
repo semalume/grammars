@@ -1,0 +1,42 @@
+[
+  {
+    "name": "host_only",
+    "tags": [
+      "valid",
+      "host"
+    ],
+    "input": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root id=\"1\">\n  <child>foo &amp; bar</child>\n</root>\n"
+  },
+  {
+    "name": "template_only",
+    "tags": [
+      "valid",
+      "template"
+    ],
+    "input": "Hello world!\n#foreach ($item in $items)\n  $item.name\n#end\n"
+  },
+  {
+    "name": "mixed_basic",
+    "tags": [
+      "valid",
+      "mixed"
+    ],
+    "input": "<note><to>Tove</to><from>Jani</from></note>\n## a line comment\n$name $!name ${name}\n<!-- comment -->\n<doc attr='two'><empty/></doc>\n"
+  },
+  {
+    "name": "mixed_directives",
+    "tags": [
+      "valid",
+      "mixed"
+    ],
+    "input": "<!-- comment -->\n<doc attr='two'><empty/></doc>\n#set($x = 1)\n#if($x == 1)ok#end\n"
+  },
+  {
+    "name": "mixed_comments",
+    "tags": [
+      "valid",
+      "mixed"
+    ],
+    "input": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root id=\"1\">\n  <child>foo &amp; bar</child>\n</root>\n#if($a == true)\n$obj.method(1)\n#end\n<note><to>Tove</to><from>Jani</from></note>\n"
+  }
+]

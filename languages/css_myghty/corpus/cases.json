@@ -1,0 +1,42 @@
+[
+  {
+    "name": "host_only",
+    "tags": [
+      "valid",
+      "host"
+    ],
+    "input": "body, html { margin: 0; padding: 0; }\n.card > .title, #main a:hover { font-size: 1.5rem; }\n"
+  },
+  {
+    "name": "template_only",
+    "tags": [
+      "valid",
+      "template"
+    ],
+    "input": "plain text\n<% x = 1 %>\n<%! import os %>\n"
+  },
+  {
+    "name": "mixed_basic",
+    "tags": [
+      "valid",
+      "mixed"
+    ],
+    "input": "@media screen and (max-width: 600px) {\n  .a { color: #fff; }\n}\nhello\n% x = 1\na[href=\"x\"] { text-decoration: none; }\n.hero { color: #333; }\n"
+  },
+  {
+    "name": "mixed_directives",
+    "tags": [
+      "valid",
+      "mixed"
+    ],
+    "input": "a[href=\"x\"] { text-decoration: none; }\n.hero { color: #333; }\n<%def hello>hi there</%>\n"
+  },
+  {
+    "name": "mixed_comments",
+    "tags": [
+      "valid",
+      "mixed"
+    ],
+    "input": "body, html { margin: 0; padding: 0; }\n.card > .title, #main a:hover { font-size: 1.5rem; }\n# comment\n% if x:\n  world\n@media screen and (max-width: 600px) {\n  .a { color: #fff; }\n}\n"
+  }
+]

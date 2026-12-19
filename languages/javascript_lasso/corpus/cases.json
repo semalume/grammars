@@ -1,0 +1,50 @@
+[
+  {
+    "name": "template_delimiters",
+    "tags": [
+      "valid",
+      "template"
+    ],
+    "input": "[if $name]Hello[/if] <?lasso $x + 1; ?>\n"
+  },
+  {
+    "name": "template_square_only",
+    "tags": [
+      "valid",
+      "template"
+    ],
+    "input": "[if $x]hello[/if]\n"
+  },
+  {
+    "name": "mixed_basic",
+    "tags": [
+      "valid",
+      "mixed"
+    ],
+    "input": "[if $name]Hello[/if]\nfunction greet(name) {\n  const msg = \"Hello, \" + name;\n  return msg;\n}\n"
+  },
+  {
+    "name": "mixed_second",
+    "tags": [
+      "valid",
+      "mixed"
+    ],
+    "input": "[if $x]hello[/if]\nconst total = 1 + 2 * 3;\nlet label = 'ok';\nconsole.log(label, total);\n"
+  },
+  {
+    "name": "mixed_third",
+    "tags": [
+      "valid",
+      "mixed"
+    ],
+    "input": "<?lasso local($x = 1) echo $x; ?>\n// a comment\nvar xs = [1, 2, 3];\nvar sum = 0;\n"
+  },
+  {
+    "name": "mixed_fourth",
+    "tags": [
+      "valid",
+      "mixed"
+    ],
+    "input": "[if $x]hello[/if]\nclass Foo extends Bar {\n  method() { return 42; }\n}\n"
+  }
+]

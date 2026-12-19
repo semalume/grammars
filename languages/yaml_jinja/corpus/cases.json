@@ -1,0 +1,42 @@
+[
+  {
+    "name": "host_only",
+    "tags": [
+      "valid",
+      "host"
+    ],
+    "input": "name: Semalume\nversion: 1.0\nenabled: true\ncount: 42\n"
+  },
+  {
+    "name": "template_only",
+    "tags": [
+      "valid",
+      "template"
+    ],
+    "input": "Hello {{ name | upper }} and {{ user.profile }}!\n"
+  },
+  {
+    "name": "mixed_basic",
+    "tags": [
+      "valid",
+      "mixed"
+    ],
+    "input": "server:\n  host: localhost\n  port: 8080\n{% if x %}yes{% else %}no{% endif %}\nitems:\n  - one\n  - two\n"
+  },
+  {
+    "name": "mixed_directives",
+    "tags": [
+      "valid",
+      "mixed"
+    ],
+    "input": "items:\n  - one\n  - two\n{# comment #}\n{% for item in items %}{{ item }}{% endfor %}\n"
+  },
+  {
+    "name": "mixed_comments",
+    "tags": [
+      "valid",
+      "mixed"
+    ],
+    "input": "name: Semalume\nversion: 1.0\nenabled: true\ncount: 42\n{{ value|default:\"fallback\" }} {% if a and not b %}ok{% endif %}\nserver:\n  host: localhost\n  port: 8080\n"
+  }
+]
