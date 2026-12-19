@@ -1,0 +1,116 @@
+[
+  {
+    "name": "smarty_basic_template",
+    "tags": [
+      "valid"
+    ],
+    "input": "Hello {if $name}world{/if} and {$user.name} {#cache#}\n"
+  },
+  {
+    "name": "smarty_comments_and_errors",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "{* block * comment *} {* multi\nline *}\n{ \\ } { $1 }\n"
+  },
+  {
+    "name": "smarty_expressions_and_literals",
+    "tags": [
+      "valid"
+    ],
+    "input": "{if true or false and null}{foo bar}{$x + 1 - 2}\n"
+  },
+  {
+    "name": "smarty_strings_numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "{\"double \\\"esc\\\" \\n\"} {'single'} {1.5} {1.5e+3f} {1e+5} {0x1f} {012} {1.} {.5} {12abc}\n"
+  },
+  {
+    "name": "smarty_nested_braces",
+    "tags": [
+      "edge"
+    ],
+    "input": "{if $x > 1}{$x}{/if} { $y } { } {a{b}c} {/close}\n"
+  },
+  {
+    "name": "smarty_name_tests",
+    "tags": [
+      "valid"
+    ],
+    "input": "{$a.b} {$a.b.c} {foo_bar1} {true} {false} {\"a\\\"b\"}\n"
+  },
+  {
+    "name": "smarty_utf8",
+    "tags": [
+      "utf8"
+    ],
+    "input": "{if $café}héllo 😀{/if}\n"
+  },
+  {
+    "name": "smarty_crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "{if $x}\r\n{/if}\r\n"
+  },
+  {
+    "name": "php_basic",
+    "tags": [
+      "valid"
+    ],
+    "input": "{php}echo 1; // line\n# hash\n/* block */ /** doc */ true false null 0x1f 012 08 1.5 1.5e+3 1e+5{/php}\n"
+  },
+  {
+    "name": "php_defs",
+    "tags": [
+      "valid"
+    ],
+    "input": "{php}function foo(&$a) { return new Bar(); } class Baz {} const QUX = 1; $o->prop = Baz::method(); echo __LINE__; function __construct(){} strlen(\"x\");{/php}\n"
+  },
+  {
+    "name": "php_strings",
+    "tags": [
+      "valid"
+    ],
+    "input": "{php}$a = \"text $b {$c} $d[0] \\n \\x41 \\101\"; $s = 'single'; $bt = `backtick`; $w = \"{$x}\"; $z = \"{${$y}}\"; ${foo}{/php}\n"
+  },
+  {
+    "name": "php_attributes",
+    "tags": [
+      "valid"
+    ],
+    "input": "{php}#[Attr(param)] function f() {} #[Foo] $x = 1;{/php}\n"
+  },
+  {
+    "name": "php_root_transition",
+    "tags": [
+      "edge"
+    ],
+    "input": "{php}$x = 1;?>plain <b>html</b><?php $y = 2;{/php}\n"
+  },
+  {
+    "name": "php_fallback",
+    "tags": [
+      "recovery"
+    ],
+    "input": "{php}# $ 1\n{/php}\n"
+  },
+  {
+    "name": "smart_indexing",
+    "tags": [
+      "valid"
+    ],
+    "input": "{php}$a[0] = \"x\"; $v = $a[0]; ${bar} = 1;{/php}\n"
+  },
+  {
+    "name": "php_heredocs",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "{php}<<<EOT\nhello $x\nEOT;\n<<<\"EOT2\"\nline\nEOT2;\n<<<'EOT3'\nraw\nEOT3\n{/php}\n"
+  }
+]

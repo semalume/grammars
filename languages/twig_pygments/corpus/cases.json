@@ -1,0 +1,107 @@
+[
+  {
+    "name": "basic_text_var_tag",
+    "tags": [
+      "valid"
+    ],
+    "input": "Hello {{ user.name }}!\n{% if true %}yes{% endif %}\n"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "{# a comment #}x{# multi\nline #}\n"
+  },
+  {
+    "name": "raw_and_verbatim",
+    "tags": [
+      "valid"
+    ],
+    "input": "{% raw %}{{ not parsed }}{% endraw %}\n{%- verbatim -%}a {% b %}{% endverbatim -%}\n"
+  },
+  {
+    "name": "filter_block",
+    "tags": [
+      "valid"
+    ],
+    "input": "{% filter upper %}hello {{ name|lower }}\n{% endfilter %}\n"
+  },
+  {
+    "name": "expressions",
+    "tags": [
+      "valid"
+    ],
+    "input": "{{ foo|default('x') is not defined and b-or c ? 1 : 2 }}\n"
+  },
+  {
+    "name": "keywords_builtins",
+    "tags": [
+      "valid"
+    ],
+    "input": "{{ in or and not b-and b-or b-xor isif elseif else importconstant defined divisibleby empty even iterable odd sameasmatches starts with ends with loop block parent }}\n"
+  },
+  {
+    "name": "literals",
+    "tags": [
+      "valid"
+    ],
+    "input": "{{ true FALSE nOnE NULL 1.5e+3f .5 42 1e+5 0x1f \"a\\\"b\" :'c\\'d' }}\n"
+  },
+  {
+    "name": "strings_numbers_edges",
+    "tags": [
+      "edge"
+    ],
+    "input": "{{ \"a\\nb\\x41\" }} {{ 'it\\'s' }} {{ 1.5e+3 1e+5 1.5 1. .5 12abc }}\n"
+  },
+  {
+    "name": "tag_operators",
+    "tags": [
+      "valid"
+    ],
+    "input": "{% set x = [1, 2] ~ {'a': b} %}\n{% if x >= 10 and y != 5 %}{{ x }}{% endif %}\n"
+  },
+  {
+    "name": "tag_punctuation_fallback",
+    "tags": [
+      "edge"
+    ],
+    "input": "{% set x = @ ! & # $ ; ^ ` | %}\n{{ @ ! }}\n"
+  },
+  {
+    "name": "is_tests",
+    "tags": [
+      "valid"
+    ],
+    "input": "{{ is foo }}{{ is not bar }}\n"
+  },
+  {
+    "name": "unicode_identifiers",
+    "tags": [
+      "utf8"
+    ],
+    "input": "{{ café }} {{ 日本 }} {{ \\foo }} {{ _bar }} {{ A }} {{ dot.name }} {{ .5 }} {{ .. }}\n"
+  },
+  {
+    "name": "multiline_raw",
+    "tags": [
+      "valid"
+    ],
+    "input": "{% raw %}\nline {{ x }}\n{% endraw %}\n{% verbatim %}a{b%}c{% endverbatim %}\n"
+  },
+  {
+    "name": "unterminated_recovery",
+    "tags": [
+      "recovery"
+    ],
+    "input": "{% raw %}no end {{ x }}\n{{ \"unterminated }}\n{% if foo"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "Hello {{ x }}\r\n{% if y %}z{% endif %}\r\n"
+  }
+]
