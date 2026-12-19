@@ -1,0 +1,37 @@
+[
+  {
+    "name": "c_host_with_ragel_machine",
+    "tags": [
+      "valid"
+    ],
+    "input": "#include <stdio.h>\nint main(void) {\n  %%{ machine foo; main := 'a'+; }%%\n  printf(\"hi\");\n  return 0;\n}\n"
+  },
+  {
+    "name": "c_comments_and_inline_fsm",
+    "tags": [
+      "valid"
+    ],
+    "input": "/* leading block */\nstatic int x = 1;\n%%foo := bar;\nint y = 2; // trailing\n"
+  },
+  {
+    "name": "c_strings_and_multiline_fsm",
+    "tags": [
+      "valid"
+    ],
+    "input": "int f(int n) {\n  const char *s = \"text\";\n  if (n > 0) {\n    %%{ access foo; main := (\"a\" | 'b')*; }%%\n    return n;\n  }\n  return 0;\n}\n"
+  },
+  {
+    "name": "c_nested_braces_ragel",
+    "tags": [
+      "valid"
+    ],
+    "input": "#define MAX 10\nint g(void) { %%{ foo { bar { baz } } }%% return 1; }\n"
+  },
+  {
+    "name": "c_host_only_with_ragel",
+    "tags": [
+      "valid"
+    ],
+    "input": "#include <stdlib.h>\n%%{ machine m; main := 'a'; }%%\nint main(void) { return EXIT_SUCCESS; }\n"
+  }
+]

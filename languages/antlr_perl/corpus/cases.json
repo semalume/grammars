@@ -1,0 +1,37 @@
+[
+  {
+    "name": "perl_action_statements",
+    "tags": [
+      "valid"
+    ],
+    "input": "grammar Expr;\nr : INT { print \"int\\n\"; } ;\n"
+  },
+  {
+    "name": "perl_my_and_loop",
+    "tags": [
+      "valid"
+    ],
+    "input": "grammar G;\nr : ID { my $x = 1; if ($x > 0) { print \"ok\\n\"; } } ;\n"
+  },
+  {
+    "name": "perl_strings_comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "grammar S;\nr : A { # comment\n  my $s = \"a\\\"b\";\n  print $s;\n} ;\n"
+  },
+  {
+    "name": "perl_regex_action",
+    "tags": [
+      "valid"
+    ],
+    "input": "grammar R;\nr : ID { if ($x =~ /foo/) { return 1; } } ;\n"
+  },
+  {
+    "name": "antlr_options_and_action",
+    "tags": [
+      "valid"
+    ],
+    "input": "lexer grammar L;\noptions { language = Perl5; k = *; }\nr : ID ('+' INT)* -> ^(PLUS r+);\n"
+  }
+]

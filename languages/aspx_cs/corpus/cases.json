@@ -1,0 +1,37 @@
+[
+  {
+    "name": "aspx_page_directive_and_code",
+    "tags": [
+      "valid"
+    ],
+    "input": "<%@ Page Language=\"C#\" %><html><body><% int x = 1; Response.Write(x); %></body></html>\n"
+  },
+  {
+    "name": "aspx_loop_blocks",
+    "tags": [
+      "valid"
+    ],
+    "input": "<html><body><% for (int i = 0; i < 3; i++) { %>x<% } %></body></html>\n"
+  },
+  {
+    "name": "aspx_script_server",
+    "tags": [
+      "valid"
+    ],
+    "input": "<script runat=\"server\">string s = \"hi\"; if (x < y) { Run(s); }</script>\n<div>tail</div>\n"
+  },
+  {
+    "name": "aspx_page_and_script",
+    "tags": [
+      "valid"
+    ],
+    "input": "<%@ Page Language=\"C#\" %><script runat=\"server\">\npublic void Run() {\n  Console.WriteLine(\"ok\");\n}\n</script>\n"
+  },
+  {
+    "name": "aspx_markup_and_bind",
+    "tags": [
+      "valid"
+    ],
+    "input": "<div class=\"hero\">Hello &amp; welcome</div>\n<%# Bind(\"Name\") %>\n"
+  }
+]

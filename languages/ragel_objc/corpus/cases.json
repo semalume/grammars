@@ -1,0 +1,30 @@
+[
+  {
+    "name": "objc_host_with_ragel_machine",
+    "tags": [
+      "valid"
+    ],
+    "input": "#import <Foundation/Foundation.h>\nint main(void) {\n  NSString *s = @\"hi\";\n  %%{ machine m; main := 'a'; }%%\n  NSLog(@\"%@\", s);\n  return 0;\n}\n"
+  },
+  {
+    "name": "objc_interface_and_multiline_fsm",
+    "tags": [
+      "valid"
+    ],
+    "input": "#include \"local.h\"\n/* comment */\n@interface Foo : NSObject\n@end\n%%{ access foo; main := (\"a\" | 'b')*; }%%\n"
+  },
+  {
+    "name": "objc_preproc_and_inline_fsm",
+    "tags": [
+      "valid"
+    ],
+    "input": "#if 0\nint skipped = 1;\n#endif\n%%foo := bar;\nint y = 2;\n"
+  },
+  {
+    "name": "objc_implementation_and_nested_ragel",
+    "tags": [
+      "valid"
+    ],
+    "input": "@implementation Foo\n- (int)value { return 42; }\n@end\n%%{ foo { bar { baz } } }%%\n"
+  }
+]

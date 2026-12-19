@@ -1,0 +1,37 @@
+[
+  {
+    "name": "ruby_action_statements",
+    "tags": [
+      "valid"
+    ],
+    "input": "grammar Expr;\nr : INT { puts \"int\" } ;\n"
+  },
+  {
+    "name": "ruby_method_definition",
+    "tags": [
+      "valid"
+    ],
+    "input": "grammar G;\nr : ID { def greet(name); \"Hello, \" + name; end } ;\n"
+  },
+  {
+    "name": "ruby_string_interp",
+    "tags": [
+      "valid"
+    ],
+    "input": "grammar S;\nr : A { x = 1; puts \"x is #{x}\" } ;\n"
+  },
+  {
+    "name": "ruby_block_and_comment",
+    "tags": [
+      "valid"
+    ],
+    "input": "grammar C;\nr : ID { # comment\n  [1, 2].each { |i| puts i }\n} ;\n"
+  },
+  {
+    "name": "antlr_options_and_action",
+    "tags": [
+      "valid"
+    ],
+    "input": "lexer grammar L;\noptions { language = Ruby; k = *; }\nr : ID ('+' INT)* -> ^(PLUS r+);\n"
+  }
+]

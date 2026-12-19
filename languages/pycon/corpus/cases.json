@@ -1,0 +1,58 @@
+[
+  {
+    "name": "simple_console",
+    "tags": [
+      "valid"
+    ],
+    "input": ">>> x = 1\n>>> print(x)\n1\n"
+  },
+  {
+    "name": "continuation_def",
+    "tags": [
+      "valid"
+    ],
+    "input": ">>> def f():\n...     return 1\n...\n>>> f()\n1\n"
+  },
+  {
+    "name": "zero_division_traceback",
+    "tags": [
+      "valid"
+    ],
+    "input": ">>> 1 / 0\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\nZeroDivisionError: division by zero\n"
+  },
+  {
+    "name": "keyboard_interrupt_traceback",
+    "tags": [
+      "valid"
+    ],
+    "input": ">>> time.sleep(10)\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\nKeyboardInterrupt\n"
+  },
+  {
+    "name": "syntax_error_traceback",
+    "tags": [
+      "valid"
+    ],
+    "input": ">>> x =\n  File \"<stdin>\", line 1\n    x =\n      ^\nSyntaxError: invalid syntax\n"
+  },
+  {
+    "name": "empty_prompts_and_output",
+    "tags": [
+      "valid"
+    ],
+    "input": ">>>\n...\n>>>\nplain output\n"
+  },
+  {
+    "name": "annotation_and_list_comprehension",
+    "tags": [
+      "valid"
+    ],
+    "input": ">>> def g(a, b=2):\n...     return [a, b]\n...\n>>> g(1)\n[1, 2]\n"
+  },
+  {
+    "name": "traceback_then_more_code",
+    "tags": [
+      "valid"
+    ],
+    "input": ">>> 1/0\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\nZeroDivisionError: division by zero\n>>> 2 + 2\n4\n"
+  }
+]

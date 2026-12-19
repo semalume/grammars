@@ -1,0 +1,30 @@
+[
+  {
+    "name": "ruby_host_with_ragel_machine",
+    "tags": [
+      "valid"
+    ],
+    "input": "class Demo\n  def run\n    x = 1\n    %%{ machine m; main := 'a'; }%%\n    puts \"hi\"\n  end\nend\n"
+  },
+  {
+    "name": "ruby_hashbang_and_inline_fsm",
+    "tags": [
+      "valid"
+    ],
+    "input": "#!/usr/bin/env ruby\n# comment\n%%foo := bar;\nx = 1\ny = [1, 2].map { |i| i + 1 }\n"
+  },
+  {
+    "name": "ruby_module_and_multiline_fsm",
+    "tags": [
+      "valid"
+    ],
+    "input": "module M\n  MAX = 100\n  def self.f(x)\n    return x * 2\n  end\nend\n%%{ access foo; main := (\"a\" | 'b')*; }%%\n"
+  },
+  {
+    "name": "ruby_string_interp_and_ragel",
+    "tags": [
+      "valid"
+    ],
+    "input": "x = \"hello #{name}\"\n%%{ foo := /ab/ . 'c'; }%%\nputs x\n"
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "name": "treetop_grammar_with_ruby_action",
+    "tags": [
+      "valid"
+    ],
+    "input": "grammar Arithmetic\n  rule number\n    [0-9]+\n  end\n  rule add\n    number '+' number { def value; 3; end }\n  end\nend\n"
+  },
+  {
+    "name": "require_and_module",
+    "tags": [
+      "valid"
+    ],
+    "input": "require 'treetop'\nrequire \"my_grammar\"\nmodule Foo\n  grammar Bar\n    rule a\n      \"x\" / \"y\"\n    end\n  end\nend\n"
+  },
+  {
+    "name": "ruby_inline_nested_braces",
+    "tags": [
+      "valid"
+    ],
+    "input": "grammar G\n  rule a\n    'x' { { x = 1; } }\n  end\nend\n"
+  },
+  {
+    "name": "grammar_comments_and_strings",
+    "tags": [
+      "valid"
+    ],
+    "input": "# top comment\ngrammar X\n  rule a \"a\\\"b\" 'c\\'d' \"multi\nline\"\n  end\nend\n"
+  },
+  {
+    "name": "ruby_block_with_comment",
+    "tags": [
+      "valid"
+    ],
+    "input": "grammar Words\n  rule word\n    [a-z]+ {\n      # count letters\n      word.length\n    }\n  end\nend\n"
+  }
+]

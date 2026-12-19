@@ -1,0 +1,37 @@
+[
+  {
+    "name": "objdump_with_cpp_source_lines",
+    "tags": [
+      "valid"
+    ],
+    "input": "demo:     file format elf64-x86-64\n\nDisassembly of section .text:\n\n0000000000000000 <main>:\n   0:\t55                   \tpush   %rbp\n  std::cout << \"hi\" << std::endl;\n   1:\t48 89 e5             \tmov    %rsp,%rbp\n  return 0;\n"
+  },
+  {
+    "name": "objdump_header_and_cpp_comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "prog:     file format elf64-x86-64\n\nDisassembly of section .text:\n\n/* main entry */\n0000000000000000 <main>:\n  std::vector<int> v;\n   0:\t55                   \tpush   %rbp\n"
+  },
+  {
+    "name": "objdump_no_raw_insn_with_cpp",
+    "tags": [
+      "valid"
+    ],
+    "input": "   0:\tmov    %eax,%ebx\n  auto y = x + 1;\n   3:\tret\n  return y;\n"
+  },
+  {
+    "name": "objdump_relocations_and_cpp",
+    "tags": [
+      "valid"
+    ],
+    "input": "\t\t\t1: R_X86_64_PC32\tbar-0x4\n  extern int bar(int);\n\t\t\t2: R_X86_64_PLT32\tbaz\n"
+  },
+  {
+    "name": "objdump_cpp_strings_and_source",
+    "tags": [
+      "valid"
+    ],
+    "input": "0000000000000000 <foo>:\n   0:\t48 89 e5              \t!ASCII\n  std::string msg = \"Hello, world!\\n\";\n"
+  }
+]
