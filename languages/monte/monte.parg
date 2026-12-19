@@ -2,6 +2,7 @@
 # Port of Pygments 2.20.0 MonteLexer (pygments/lexers/monte.py).
 
 grammar Monte version "1.0.0" edition 2 {
+  state mn_esc: string
   word = ( %p{L} / %p{N} / "_" )
   wb = ( !< %x30-39 !< %x41-5A !< %x61-7A !< "_" )
   ident_start = ( %x41-5A / %x61-7A / "_" )

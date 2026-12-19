@@ -3,6 +3,8 @@
 # which extends HaskellLexer with three Hspec-specific root rules.
 
 grammar Hspec version "1.0.0" edition 2 {
+  state hs_abort: string
+  state hs_ctx: string
   ws = ( %x09-0D / %x1C-1F / %x85 / %p{Z} )
   word = ( %p{L} / %p{N} / "_" )
   nd = %p{Nd}

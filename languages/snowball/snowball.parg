@@ -11,6 +11,9 @@
 # state loops).
 
 grammar Snowball version "1.0.0" edition 2 {
+  state sb_end: string
+  state sb_reset: string
+  state sb_start: string
   ws_sb = ( %x0A / %x0D / %x09 / %x20 )
   digit = ( %p{Nd} )
   word = ( %p{L} / %p{N} / "_" )

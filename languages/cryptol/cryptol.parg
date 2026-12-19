@@ -16,6 +16,8 @@
 # Name sources are the root '?[_a-z][\w']* rule and the import-as group 5.
 
 grammar Cryptol version "1.0.0" edition 2 {
+  state cr_abort: string
+  state cr_pw: string
   ws = ( %x09-0D / %x1C-1F / %x85 / %p{Z} )
   word = ( %p{L} / %p{N} / "_" )
   nd = %p{Nd}

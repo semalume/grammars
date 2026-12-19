@@ -4,6 +4,26 @@
 # multipart body splitter are modeled with per-recursion-depth state slots;
 # body content-type dispatch is inlined (text/plain, multipart/*, unknown).
 grammar Mime version "1.0.0" edition 2 {
+  state ms0_bdr: string
+  state ms0_bdrok: string
+  state ms0_cte: string
+  state ms0_mode: string
+  state ms1_bdr: string
+  state ms1_bdrok: string
+  state ms1_cte: string
+  state ms1_mode: string
+  state ms2_bdr: string
+  state ms2_bdrok: string
+  state ms2_cte: string
+  state ms2_mode: string
+  state ms3_bdr: string
+  state ms3_bdrok: string
+  state ms3_cte: string
+  state ms3_mode: string
+  state ms4_bdr: string
+  state ms4_bdrok: string
+  state ms4_cte: string
+  state ms4_mode: string
   mime_line_start = ( !< ANY / &< %x0A / &< %x0D )
   mime_space_tab = ( " " / %x09 )
   mime_nl = %x0A

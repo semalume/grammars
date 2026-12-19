@@ -2,6 +2,7 @@
 # Port of Pygments 2.20.0 MakoLexer (pygments/lexers/templates.py),
 # with an inlined Pygments PythonLexer subset for the using(PythonLexer) chunks.
 grammar Mako version "1.0.0" edition 2 {
+  state py_term: string
   ws = ( %x09-0D / %x1C-1F / %x85 / %p{Z} )
   word = ( %p{L} / %p{N} / "_" )
   digit = %x30-39

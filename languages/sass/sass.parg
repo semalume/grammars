@@ -1,6 +1,8 @@
 # Sass (indented syntax) stylesheet grammar for Semalume (port of Rouge::Lexers::Sass, Rouge 5.1.0).
 # Models the Rouge SassCommon + Sass state machine.
 grammar Sass version "1.0.0" edition 2 {
+  state block_indent: string
+  state block_state: string
   # ---- character classes and glue helpers ----
   ws_h = ( %x20 / %x09 )
   ws_any = ( %x09 / %x0A / %x0B / %x0C / %x0D / %x20 )

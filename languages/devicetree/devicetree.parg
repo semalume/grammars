@@ -8,6 +8,8 @@
 # backtracking explicitly.
 
 grammar Devicetree version "1.0.0" edition 2 {
+  state dt_depth: counter
+  state dt_mode: string
   # ---- character classes ----
   ws_char = ( %x09-0D / %x1C-1F / %x20 / %x85 / %p{Z} )
   word_char = ( %p{L} / %p{N} / "_" )

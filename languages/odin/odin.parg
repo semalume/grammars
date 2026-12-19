@@ -9,6 +9,7 @@
 # path/key regions, and the document loop clears the slot after each item.
 
 grammar Odin version "1.0.0" edition 2 {
+  state od_reset: string
   ws = ( %x09-0D / %x1C-1F / %x85 / %p{Z} )
   word = ( %p{L} / %p{N} / "_" )
   digit = ( %p{Nd} )

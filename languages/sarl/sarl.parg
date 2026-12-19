@@ -9,6 +9,7 @@
 # (?:word\s+)+? regex.
 
 grammar Sarl version "1.0.0" edition 2 {
+  state mstate: string
   ws = ( %x09-0D / %x1C-1F / %x85 / %p{Z} )
   ws_non_nl = ( %x09 / %x0B-0D / %x1C-1F / %x85 / %p{Z} )
   word = ( %p{L} / %p{N} / "_" )
