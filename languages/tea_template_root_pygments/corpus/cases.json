@@ -1,0 +1,82 @@
+[
+  {
+    "name": "plain_text",
+    "tags": ["valid"],
+    "input": "<html><body>Hello</body></html>\n"
+  },
+  {
+    "name": "define_block",
+    "tags": ["valid"],
+    "input": "<% define foo(x) %>"
+  },
+  {
+    "name": "expression_block",
+    "tags": ["valid"],
+    "input": "<%= user.name %>"
+  },
+  {
+    "name": "if_block",
+    "tags": ["valid"],
+    "input": "hello <% if x %>world<% end %>"
+  },
+  {
+    "name": "multiple_blocks",
+    "tags": ["valid"],
+    "input": "<% int a = 1; %> text <% template item %> <% import m.n %>"
+  },
+  {
+    "name": "unterminated_block",
+    "tags": ["recovery"],
+    "input": "<% int x = 1; // trailing"
+  },
+  {
+    "name": "newline_in_block",
+    "tags": ["edge"],
+    "input": "<%\n%>"
+  },
+  {
+    "name": "percent_edge",
+    "tags": ["edge"],
+    "input": "<%%> <% %> <%"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "angles_and_text",
+    "tags": ["valid"],
+    "input": "<notjsp> a < b > c & d"
+  },
+  {
+    "name": "comments_and_decorator",
+    "tags": ["valid"],
+    "input": "<% @decorator // line\n/* block\n*/ %>"
+  },
+  {
+    "name": "strings_numbers",
+    "tags": ["valid"],
+    "input": "<% x.y 1.5 0x1f 12L 12 'a\\nb' \"x\\\"y\" %>"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "<% int x = 1; %>\r\n<p>hi</p>\r\n"
+  },
+  {
+    "name": "utf8",
+    "tags": ["utf8"],
+    "input": "text café <% if café %>ok<% end %>"
+  },
+  {
+    "name": "template_state_errors",
+    "tags": ["edge"],
+    "input": "<% template .foo bar %>"
+  },
+  {
+    "name": "open_at_eof",
+    "tags": ["recovery"],
+    "input": "abc <%"
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "name": "plain_text",
+    "tags": ["valid"],
+    "input": "<html><body>Hello</body></html>\n"
+  },
+  {
+    "name": "scriptlet_java",
+    "tags": ["valid"],
+    "input": "<% int x = 1; %>"
+  },
+  {
+    "name": "expression_java",
+    "tags": ["valid"],
+    "input": "<%= user.getName() %>"
+  },
+  {
+    "name": "declaration_java",
+    "tags": ["valid"],
+    "input": "<%! private static final int N = 0x1F; %>"
+  },
+  {
+    "name": "jsp_tags",
+    "tags": ["valid"],
+    "input": "<jsp:include page=\"a.jsp\"/>\n<jsp:forward/>\n<jsp:useBean id=\"x\"/>\n<jsp:getProperty name=\"x\" property=\"y\"/>\n<jsp:setProperty name=\"x\" property=\"y\"/>\n<jsp:plugin/>\n"
+  },
+  {
+    "name": "jsp_tag_with_newline",
+    "tags": ["edge"],
+    "input": "<jsp:include\npage=\"x\">text</jsp:include>"
+  },
+  {
+    "name": "unterminated_scriptlet",
+    "tags": ["recovery"],
+    "input": "<% int x = 1; // trailing comment"
+  },
+  {
+    "name": "percent_edge",
+    "tags": ["edge"],
+    "input": "<%%> <jsp:forward x> <jsp:bogus> <\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  },
+  {
+    "name": "angles_and_text",
+    "tags": ["valid"],
+    "input": "<notjsp> a < b > c & d"
+  },
+  {
+    "name": "java_strings_comments",
+    "tags": ["valid"],
+    "input": "<% String s = \"hi\\n\"; /* c */ char ch = 'a'; // end\n%>"
+  },
+  {
+    "name": "java_percent_operator",
+    "tags": ["valid"],
+    "input": "<% int a = 1; if (a % 2 == 0) { a++; } %>"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "<% int x = 1; %>\r\n<p>hi</p>\r\n"
+  },
+  {
+    "name": "utf8",
+    "tags": ["utf8"],
+    "input": "text café <% int café = 1; %>"
+  },
+  {
+    "name": "multiple_blocks",
+    "tags": ["valid"],
+    "input": "<%= a %> text <% b %> <%! int c; %>"
+  },
+  {
+    "name": "open_at_eof",
+    "tags": ["recovery"],
+    "input": "abc <%"
+  }
+]
