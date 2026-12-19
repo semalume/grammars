@@ -1,0 +1,63 @@
+[
+  {
+    "name": "basic_session",
+    "tags": [
+      "valid",
+      "prompt"
+    ],
+    "input": ">>> $greeting = function($name): string {\n...     return \"Hello, {$name}\";\n... };\n=> Closure($name): string {#2371 …3}\n>>> $greeting('World')\n=> \"Hello, World\"\n"
+  },
+  {
+    "name": "simple_echo",
+    "tags": [
+      "valid",
+      "prompt"
+    ],
+    "input": ">>> echo 1 + 2;\n3\n"
+  },
+  {
+    "name": "continuation_prompt",
+    "tags": [
+      "valid",
+      "prompt",
+      "continuation"
+    ],
+    "input": ">>> function add($a, $b) {\n...     return $a + $b;\n... }\n"
+  },
+  {
+    "name": "output_only",
+    "tags": [
+      "valid",
+      "output",
+      "error"
+    ],
+    "input": "=> 42\nNotice: Undefined variable $x in demo.php on line 2\n"
+  },
+  {
+    "name": "dots_whitespace",
+    "tags": [
+      "valid",
+      "prompt",
+      "edge"
+    ],
+    "input": ">>> echo 1;\n...\n...   \noutput\n"
+  },
+  {
+    "name": "builtins_and_vars",
+    "tags": [
+      "valid",
+      "prompt",
+      "startinline"
+    ],
+    "input": ">>> $s = strtoupper('abc');\n=> 'ABC'\n>>> count([1, 2, 3]);\n=> 3\n"
+  },
+  {
+    "name": "eof_after_prompt",
+    "tags": [
+      "valid",
+      "prompt",
+      "edge"
+    ],
+    "input": ">>> $a = 1;\n... $b = 2;\n"
+  }
+]

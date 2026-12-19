@@ -1,0 +1,71 @@
+[
+  {
+    "name": "basic_session",
+    "tags": [
+      "valid",
+      "prompt"
+    ],
+    "input": "> x <- 1\n> y <- x + 2\n> print(y)\n[1] 3\n"
+  },
+  {
+    "name": "continuation_prompt",
+    "tags": [
+      "valid",
+      "prompt",
+      "continuation"
+    ],
+    "input": "> f <- function(x) {\n+   x * 2\n+ }\n> f(3)\n[1] 6\n"
+  },
+  {
+    "name": "output_then_prompt",
+    "tags": [
+      "valid",
+      "output"
+    ],
+    "input": "Loading required package: stats\n> library(stats)\n> mean(c(1, 2, 3))\n[1] 2\n"
+  },
+  {
+    "name": "strings_and_vectors",
+    "tags": [
+      "valid",
+      "prompt"
+    ],
+    "input": "> x <- c(1, 2, 3)\n> s <- \"hello\"\n> sum(x)\n[1] 6\n"
+  },
+  {
+    "name": "prompt_tight",
+    "tags": [
+      "valid",
+      "prompt",
+      "edge"
+    ],
+    "input": ">x <- 1\n>x\n[1] 1\n"
+  },
+  {
+    "name": "output_error_text",
+    "tags": [
+      "valid",
+      "output",
+      "error"
+    ],
+    "input": "Error in eval(expr, envir, enclos): object 'z' not found\n> z\nError: object 'z' not found\n"
+  },
+  {
+    "name": "bare_prompt_line",
+    "tags": [
+      "valid",
+      "prompt",
+      "edge"
+    ],
+    "input": ">\n> 1 + 1\n[1] 2\n"
+  },
+  {
+    "name": "eof_after_prompt_line",
+    "tags": [
+      "valid",
+      "prompt",
+      "edge"
+    ],
+    "input": "> x <- 1\n"
+  }
+]

@@ -1,0 +1,448 @@
+{
+  "kind": "semalume.corpus",
+  "schema_version": "1.0.0",
+  "language": "rconsole_session",
+  "artifacts": {
+    "grammar_checksum": "sha256:6866c69ec23fdd2f93ab58106782e0b82544a8589c0245cf4c4126d64e7e3863",
+    "semantics_checksum": "sha256:e599e4a82078bf3f7e95119fb1de31830e82f3b6388024d96b67939ebe9830dd"
+  },
+  "cases": [
+    {
+      "name": "basic_session",
+      "input": "> x <- 1\n> y <- x + 2\n> print(y)\n[1] 3\n",
+      "tags": [
+        "valid",
+        "prompt"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 3,
+          "length": 7,
+          "line": 1,
+          "modifiers": [],
+          "offset": 2,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 2,
+          "line": 2,
+          "modifiers": [],
+          "offset": 9,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 3,
+          "length": 11,
+          "line": 2,
+          "modifiers": [],
+          "offset": 11,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 2,
+          "line": 3,
+          "modifiers": [],
+          "offset": 22,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 3,
+          "length": 9,
+          "line": 3,
+          "modifiers": [],
+          "offset": 24,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 6,
+          "line": 4,
+          "modifiers": [],
+          "offset": 33,
+          "role": "markup.output"
+        }
+      ]
+    },
+    {
+      "name": "continuation_prompt",
+      "input": "> f <- function(x) {\n+   x * 2\n+ }\n> f(3)\n[1] 6\n",
+      "tags": [
+        "valid",
+        "prompt",
+        "continuation"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 3,
+          "length": 19,
+          "line": 1,
+          "modifiers": [],
+          "offset": 2,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 2,
+          "line": 2,
+          "modifiers": [],
+          "offset": 21,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 3,
+          "length": 8,
+          "line": 2,
+          "modifiers": [],
+          "offset": 23,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 2,
+          "line": 3,
+          "modifiers": [],
+          "offset": 31,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 3,
+          "length": 2,
+          "line": 3,
+          "modifiers": [],
+          "offset": 33,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 2,
+          "line": 4,
+          "modifiers": [],
+          "offset": 35,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 3,
+          "length": 5,
+          "line": 4,
+          "modifiers": [],
+          "offset": 37,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 6,
+          "line": 5,
+          "modifiers": [],
+          "offset": 42,
+          "role": "markup.output"
+        }
+      ]
+    },
+    {
+      "name": "output_then_prompt",
+      "input": "Loading required package: stats\n> library(stats)\n> mean(c(1, 2, 3))\n[1] 2\n",
+      "tags": [
+        "valid",
+        "output"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 32,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.output"
+        },
+        {
+          "column": 1,
+          "length": 2,
+          "line": 2,
+          "modifiers": [],
+          "offset": 32,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 3,
+          "length": 15,
+          "line": 2,
+          "modifiers": [],
+          "offset": 34,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 2,
+          "line": 3,
+          "modifiers": [],
+          "offset": 49,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 3,
+          "length": 17,
+          "line": 3,
+          "modifiers": [],
+          "offset": 51,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 6,
+          "line": 4,
+          "modifiers": [],
+          "offset": 68,
+          "role": "markup.output"
+        }
+      ]
+    },
+    {
+      "name": "strings_and_vectors",
+      "input": "> x <- c(1, 2, 3)\n> s <- \"hello\"\n> sum(x)\n[1] 6\n",
+      "tags": [
+        "valid",
+        "prompt"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 3,
+          "length": 16,
+          "line": 1,
+          "modifiers": [],
+          "offset": 2,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 2,
+          "line": 2,
+          "modifiers": [],
+          "offset": 18,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 3,
+          "length": 13,
+          "line": 2,
+          "modifiers": [],
+          "offset": 20,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 2,
+          "line": 3,
+          "modifiers": [],
+          "offset": 33,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 3,
+          "length": 7,
+          "line": 3,
+          "modifiers": [],
+          "offset": 35,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 6,
+          "line": 4,
+          "modifiers": [],
+          "offset": 42,
+          "role": "markup.output"
+        }
+      ]
+    },
+    {
+      "name": "prompt_tight",
+      "input": ">x <- 1\n>x\n[1] 1\n",
+      "tags": [
+        "valid",
+        "prompt",
+        "edge"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 3,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 2,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 2,
+          "line": 2,
+          "modifiers": [],
+          "offset": 8,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 3,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 10,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 6,
+          "line": 3,
+          "modifiers": [],
+          "offset": 11,
+          "role": "markup.output"
+        }
+      ]
+    },
+    {
+      "name": "output_error_text",
+      "input": "Error in eval(expr, envir, enclos): object 'z' not found\n> z\nError: object 'z' not found\n",
+      "tags": [
+        "valid",
+        "output",
+        "error"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 57,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.output"
+        },
+        {
+          "column": 1,
+          "length": 2,
+          "line": 2,
+          "modifiers": [],
+          "offset": 57,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 3,
+          "length": 2,
+          "line": 2,
+          "modifiers": [],
+          "offset": 59,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 28,
+          "line": 3,
+          "modifiers": [],
+          "offset": 61,
+          "role": "markup.output"
+        }
+      ]
+    },
+    {
+      "name": "bare_prompt_line",
+      "input": ">\n> 1 + 1\n[1] 2\n",
+      "tags": [
+        "valid",
+        "prompt",
+        "edge"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 1,
+          "length": 2,
+          "line": 2,
+          "modifiers": [],
+          "offset": 2,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 3,
+          "length": 6,
+          "line": 2,
+          "modifiers": [],
+          "offset": 4,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 6,
+          "line": 3,
+          "modifiers": [],
+          "offset": 10,
+          "role": "markup.output"
+        }
+      ]
+    },
+    {
+      "name": "eof_after_prompt_line",
+      "input": "> x <- 1\n",
+      "tags": [
+        "valid",
+        "prompt",
+        "edge"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 3,
+          "length": 7,
+          "line": 1,
+          "modifiers": [],
+          "offset": 2,
+          "role": "other"
+        }
+      ]
+    }
+  ]
+}

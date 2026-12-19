@@ -1,0 +1,344 @@
+{
+  "kind": "semalume.corpus",
+  "schema_version": "1.0.0",
+  "language": "doscon_session",
+  "artifacts": {
+    "grammar_checksum": "sha256:fb9703a3a922e99f535111996aea19edc3a0daf94e95fd140049ad949a82ec2d",
+    "semantics_checksum": "sha256:7401e5d543d2d7339300ca4ea37d01ba9756919b0412d4509795bad8c98a61ff"
+  },
+  "cases": [
+    {
+      "name": "basic_session",
+      "input": "C:\\>dir\n Volume in drive C is System\nC:\\>echo hello\nhello\n",
+      "tags": [
+        "valid",
+        "prompt"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 5,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 4,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 29,
+          "line": 2,
+          "modifiers": [],
+          "offset": 8,
+          "role": "markup.output"
+        },
+        {
+          "column": 1,
+          "length": 4,
+          "line": 3,
+          "modifiers": [],
+          "offset": 37,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 5,
+          "length": 11,
+          "line": 3,
+          "modifiers": [],
+          "offset": 41,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 6,
+          "line": 4,
+          "modifiers": [],
+          "offset": 52,
+          "role": "markup.output"
+        }
+      ]
+    },
+    {
+      "name": "backslash_continuation_ps2",
+      "input": "C:\\>echo hello \\\nMore? world\nhello world\n",
+      "tags": [
+        "valid",
+        "prompt",
+        "continuation"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 5,
+          "length": 13,
+          "line": 1,
+          "modifiers": [],
+          "offset": 4,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 6,
+          "line": 2,
+          "modifiers": [],
+          "offset": 17,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 7,
+          "length": 6,
+          "line": 2,
+          "modifiers": [],
+          "offset": 23,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 12,
+          "line": 3,
+          "modifiers": [],
+          "offset": 29,
+          "role": "markup.output"
+        }
+      ]
+    },
+    {
+      "name": "backslash_continuation_plain",
+      "input": "C:\\>echo hello \\\nworld\nhello world\n",
+      "tags": [
+        "valid",
+        "prompt",
+        "continuation"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 5,
+          "length": 13,
+          "line": 1,
+          "modifiers": [],
+          "offset": 4,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 6,
+          "line": 2,
+          "modifiers": [],
+          "offset": 17,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 12,
+          "line": 3,
+          "modifiers": [],
+          "offset": 23,
+          "role": "markup.output"
+        }
+      ]
+    },
+    {
+      "name": "venv_prompt",
+      "input": "(venv) C:\\>dir\nfile.txt\n",
+      "tags": [
+        "valid",
+        "prompt"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 6,
+          "role": "text"
+        },
+        {
+          "column": 8,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 7,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 12,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 11,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 9,
+          "line": 2,
+          "modifiers": [],
+          "offset": 15,
+          "role": "markup.output"
+        }
+      ]
+    },
+    {
+      "name": "venv_output_line",
+      "input": "(venv) hello\n",
+      "tags": [
+        "valid",
+        "output",
+        "edge"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 6,
+          "role": "text"
+        },
+        {
+          "column": 8,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 7,
+          "role": "markup.output"
+        }
+      ]
+    },
+    {
+      "name": "venv_eol",
+      "input": "(venv)\n",
+      "tags": [
+        "valid",
+        "prompt",
+        "edge"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 6,
+          "role": "text"
+        }
+      ]
+    },
+    {
+      "name": "bare_prompt_line",
+      "input": ">\n>dir\n",
+      "tags": [
+        "valid",
+        "prompt",
+        "edge"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 2,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 1,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 2,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 2,
+          "length": 4,
+          "line": 2,
+          "modifiers": [],
+          "offset": 3,
+          "role": "other"
+        }
+      ]
+    },
+    {
+      "name": "output_and_ps2_text",
+      "input": "plain output\nMore? not a continuation\n",
+      "tags": [
+        "valid",
+        "output"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 13,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.output"
+        },
+        {
+          "column": 1,
+          "length": 25,
+          "line": 2,
+          "modifiers": [],
+          "offset": 13,
+          "role": "markup.output"
+        }
+      ]
+    }
+  ]
+}

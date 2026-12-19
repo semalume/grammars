@@ -1,0 +1,73 @@
+[
+  {
+    "name": "prompt_and_output",
+    "tags": [
+      "valid",
+      "prompt",
+      "output"
+    ],
+    "input": "postgres=# SELECT 1;\n ?column?\n----------\n        1\n(1 row)\n"
+  },
+  {
+    "name": "continuation_prompt",
+    "tags": [
+      "valid",
+      "prompt",
+      "continuation"
+    ],
+    "input": "postgres=# SELECT 1\npostgres-# + 2;\n ?column?\n----------\n        3\n(1 row)\n"
+  },
+  {
+    "name": "error_message_state",
+    "tags": [
+      "valid",
+      "output",
+      "error"
+    ],
+    "input": "postgres=# SELECT * FROM missing;\nERROR:  relation \"missing\" does not exist\nLINE 1: SELECT * FROM missing;\n                    ^\n"
+  },
+  {
+    "name": "backslash_command",
+    "tags": [
+      "valid",
+      "prompt",
+      "psql-command"
+    ],
+    "input": "postgres=# \\dt\nList of relations\n Schema | Name\n--------+------\n public | t\n(1 row)\n"
+  },
+  {
+    "name": "bare_backslash_command",
+    "tags": [
+      "valid",
+      "psql-command"
+    ],
+    "input": "\\dt\nList of relations\n"
+  },
+  {
+    "name": "shell_prompt_path",
+    "tags": [
+      "valid",
+      "shell",
+      "output"
+    ],
+    "input": "$ psql -U postgres\npsql (16.1)\nType \"help\" for help.\npostgres=# SELECT 1;\n ?column?\n----------\n        1\n(1 row)\n"
+  },
+  {
+    "name": "shell_prompt_quotes",
+    "tags": [
+      "valid",
+      "shell"
+    ],
+    "input": "$ echo 'hi' $USER\n"
+  },
+  {
+    "name": "multiple_messages",
+    "tags": [
+      "valid",
+      "prompt",
+      "output",
+      "error"
+    ],
+    "input": "postgres=# INSERT INTO t VALUES (1);\nINSERT 0 1\npostgres=# SELECT 1/0;\nERROR:  division by zero\nHINT:  check the values\nDETAIL:  detail line\n next plain line\n"
+  }
+]
