@@ -1,0 +1,135 @@
+[
+  {
+    "name": "hashbang_comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "#!/usr/bin/env ruby\n# line comment\n=begin\nblock comment\n=end\nx = 1 # trailing\n"
+  },
+  {
+    "name": "keywords_vars_builtins",
+    "tags": [
+      "valid"
+    ],
+    "input": "BEGIN { @ivar = @@cvar = $gvar }\nEND { puts __FILE__ }\nif defined?(x) then not and or end\nnil true false self\nalias foo bar\n$! = $1\n$-w = 1\nMAX = 100\nK = 1\nobj.class.name\n"
+  },
+  {
+    "name": "defs_classes",
+    "tags": [
+      "valid"
+    ],
+    "input": "module A::B\n  class Foo < Bar\n    attr_reader :x\n    MAX = 1\n    def self.bar(a, b = 1)\n      return a + b\n    end\n    def +(other); self; end\n    def [](i); end\n    def []=(i, v); end\n    def foo!(x); end\n    def foo?(x); end\n  end\nend\n"
+  },
+  {
+    "name": "strings_interp",
+    "tags": [
+      "valid"
+    ],
+    "input": "s1 = 'single \\' quote \\\\'\ns2 = \"double #{a} and #@foo and #$bar \\n\\t\\x41\\101 \\\"\"\ns3 = `echo #{cmd}`\ns4 = \"\"\ns5 = ''\n"
+  },
+  {
+    "name": "symbols_labels",
+    "tags": [
+      "valid"
+    ],
+    "input": "a = :foo\nb = :foo?\nc = :@bar\nd = :@@baz\ne = :+\nf = :[]=\ng = :<=>\nh = :'x y'\ni = :\"a #{b}\"\nlabel: 1\nobj: 2\n"
+  },
+  {
+    "name": "percent_strings",
+    "tags": [
+      "valid"
+    ],
+    "input": "a = %w[alpha beta]\nb = %q{plain \\{ brace}\nc = %Q[square #{interp}]\nd = %r{foo/bar}im\ne = %x(echo hi)\nf = %r!a\\!b!ix\ng = %Q|interp \\| #@x|\nh = %{brace #{x}}\ni = %<angle #{y}>\nx = % q hello world \ny = %Q Qoo \n"
+  },
+  {
+    "name": "regex_contexts",
+    "tags": [
+      "valid"
+    ],
+    "input": "re = /ab/i\nfoo(/bar/)\nx.match /baz/\ny = a / b\nz = /multi\nline/x\n"
+  },
+  {
+    "name": "heredocs_basic",
+    "tags": [
+      "valid"
+    ],
+    "input": "text = <<EOF\nplain line\nsecond line\nEOF\nafter = 1\nx = <<EOF\n"
+  },
+  {
+    "name": "heredocs_tolerant",
+    "tags": [
+      "valid"
+    ],
+    "input": "msg = <<~EOS\n  hello\n    indented \\n escape\n  EOS\nn = 2\nx = <<-END\n  dash body\n  END   \ny = 3\n"
+  },
+  {
+    "name": "heredocs_quoted",
+    "tags": [
+      "valid"
+    ],
+    "input": "a = <<'EOF'\nno interp #{x} but \\n esc\nEOF\nb = <<-\"END\"\n  indented\n  END\nc = <<`BT`\nbacktick body\nBT\n"
+  },
+  {
+    "name": "heredocs_multi",
+    "tags": [
+      "valid"
+    ],
+    "input": "a, b, c = <<A, <<B, <<C\nbody one\nA\nbody two\nB\nbody three\nC\nputs a\n"
+  },
+  {
+    "name": "numbers_ops",
+    "tags": [
+      "valid"
+    ],
+    "input": "a = 0\nb = 0_755\nc = 0x1_F\nd = 0xFF\ne = 0b10_10\nf = 0b0\ng = 1_000_000\nh = 12 / 3\ni = 1 / 2\nj = (x ? 1 : 2)\nk = 0_7\nl = 07_8\n"
+  },
+  {
+    "name": "chars_misc",
+    "tags": [
+      "valid"
+    ],
+    "input": "a = ?a\nb = ?\\n\nc = ?\\M-a\nd = ?\\x41\ne = ?\\101\nf = ?\\s\ng = ?\\C-a\n"
+  },
+  {
+    "name": "operators_punct",
+    "tags": [
+      "valid"
+    ],
+    "input": "a = b <=> c\nx = a === b\ny = a != b\nz = a !~ b\nw = a =~ b\nq = a ** b\nr = a << 1\ns = a >> 1\nt = a && b\nu = a || b\nv = a & b\nd = a..b\ne = a...b\nf = (a ? b : c)\nh = a[0]\ni = {k: 1}\nj = a\\b\np = a.b\nq2 = a&.b\nr2 = a.b!\ns2 = a::b\nt2 = a.==(b)\nu2 = a.length\n"
+  },
+  {
+    "name": "end_marker",
+    "tags": [
+      "valid"
+    ],
+    "input": "x = 1\n__END__\nany data more\n"
+  },
+  {
+    "name": "utf8",
+    "tags": [
+      "utf8"
+    ],
+    "input": "# café 😀 comment\nname = \"café 😀\"\nsym = :café\nlabelé: 1\nné = 42\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "# comment\r\nx = 1\r\ns = \"ok\"\r\nre = /ab/i\r\ndef foo\r\n  :sym\r\nend\r\n"
+  },
+  {
+    "name": "recovery_mix",
+    "tags": [
+      "recovery"
+    ],
+    "input": "@ ) \\ ? % $ \n=begin\nnot closed\nx = \"unterminated\n"
+  },
+  {
+    "name": "edge_empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  }
+]
