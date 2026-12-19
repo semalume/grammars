@@ -1,0 +1,82 @@
+[
+  {
+    "name": "psql_commands_basic",
+    "tags": ["valid"],
+    "input": "\\dt\nSELECT 1;\n"
+  },
+  {
+    "name": "psql_commands_args",
+    "tags": ["valid"],
+    "input": "\\d+ mytable\n\\echo 'hi there' -- ok\n"
+  },
+  {
+    "name": "psql_vars_backtick",
+    "tags": ["valid"],
+    "input": "\\x :foo :'bar' :\"baz\" `bc` 'quoted' plain\n"
+  },
+  {
+    "name": "psql_midline_command",
+    "tags": ["valid"],
+    "input": "SELECT 1; \\echo hi\nSELECT 2;\n"
+  },
+  {
+    "name": "psql_quote_backtrack",
+    "tags": ["edge"],
+    "input": "\\d 'abc''def\n\\d '''\n\\d ''''\n\\d 'a''b\n"
+  },
+  {
+    "name": "psql_ws_absorbs_newline",
+    "tags": ["edge"],
+    "input": "\\d   \nSELECT 1;\n"
+  },
+  {
+    "name": "psql_lone_backslash",
+    "tags": ["edge"],
+    "input": "SELECT 1; \\\n"
+  },
+  {
+    "name": "select_basic",
+    "tags": ["valid"],
+    "input": "SELECT id, COUNT(*) FROM users WHERE name = 'O''Reilly';\n"
+  },
+  {
+    "name": "numbers_types",
+    "tags": ["valid"],
+    "input": "SELECT 1, 1.5, .5, 5., 123e4, 12.3e+4, 1e-5;\nCREATE TABLE t (x INTEGER, y VARCHAR(10), z double precision, w timestamptz);\n"
+  },
+  {
+    "name": "comments_nested",
+    "tags": ["valid"],
+    "input": "-- line comment\n/* outer /* inner */ still */ SELECT 1 /* tail */;\n-- trailing"
+  },
+  {
+    "name": "strings_identifiers",
+    "tags": ["valid"],
+    "input": "SELECT E'a\\nb', e'x', U&'abc', 'x''y', \"Quoted\", U&\"d\\0061t\";\n"
+  },
+  {
+    "name": "dollar_quotes",
+    "tags": ["valid"],
+    "input": "SELECT $$hello$$, $tag$a$b$tag$, $$$$, $$a\nb$$;\n"
+  },
+  {
+    "name": "psql_vars_casts",
+    "tags": ["valid"],
+    "input": "SELECT $1, $12, :foo, :'foo', :\"bar\", a::int, (x)[1];\n"
+  },
+  {
+    "name": "keywords_operators",
+    "tags": ["valid"],
+    "input": "select distinct current_catalog from pg_catalog.pg_class where x is not null order by 1 desc;\na + b * c / d <> e >= f <= g != h || i && j @> k #> l ~ m ! n ^ o % p & q | r ? s - t;\n"
+  },
+  {
+    "name": "recovery_unclosed",
+    "tags": ["recovery"],
+    "input": "SELECT 'unterminated\n/* unclosed\n$tag$unterminated\n\"unterminated\n"
+  },
+  {
+    "name": "unicode_and_errors",
+    "tags": ["utf8"],
+    "input": "SELECT 'café 😀', \"日本語\", café FROM t; $\n"
+  }
+]
