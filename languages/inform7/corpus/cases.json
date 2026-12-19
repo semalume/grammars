@@ -1,0 +1,165 @@
+[
+  {
+    "name": "prose",
+    "tags": [
+      "valid"
+    ],
+    "input": "Hello world.\nThe Hall is a room.\n"
+  },
+  {
+    "name": "headings",
+    "tags": [
+      "valid"
+    ],
+    "input": "Volume One\n\nChapter 1\n\nHello.\n"
+  },
+  {
+    "name": "title",
+    "tags": [
+      "valid"
+    ],
+    "input": "\"My Story\" by Author\n\nHello.\n"
+  },
+  {
+    "name": "comment",
+    "tags": [
+      "valid"
+    ],
+    "input": "[This is a comment [nested].]\nA room is here.\n"
+  },
+  {
+    "name": "quote",
+    "tags": [
+      "valid"
+    ],
+    "input": "Say \"Quotation with [the hall] inside.\"\n"
+  },
+  {
+    "name": "doc",
+    "tags": [
+      "valid"
+    ],
+    "input": "---- Documentation ----\n\n\tChapter: Foo\n\tSection: Bar\n\ttext line\n"
+  },
+  {
+    "name": "i6values",
+    "tags": [
+      "valid"
+    ],
+    "input": "Include (- [ V; x = $+1.5e3; y = $ff; z = $$1011; n = 42; s = 'a'; w = \"string\"; print \"a~n^b\"; ]; -).\n"
+  },
+  {
+    "name": "i6dirs",
+    "tags": [
+      "valid"
+    ],
+    "input": "Include (- #Include \"Parser\";\n#Message \"Hello\";\nAttribute light;\nProperty description;\nGlobal score = 0;\nArray table --> 1 2 3; -).\n"
+  },
+  {
+    "name": "i6class",
+    "tags": [
+      "valid"
+    ],
+    "input": "Include (- Class Foo with bar 3, has light;\nObject -> hat \"hat\" with name 'hat' 'fedora', has wearable;\nNearby hat2 \"hat2\" at room; -).\n"
+  },
+  {
+    "name": "i6stmts",
+    "tags": [
+      "valid"
+    ],
+    "input": "Include (- [ Test x y; if (x == 1) { y = 2; } else { y = 3; }\nfor (x = 0: x < 10: x++) { print x; }\nwhile (x > 0) { x--; }\nobjectloop (a in b && true) print a;\nreturn; ]; -).\n"
+  },
+  {
+    "name": "i6asm",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "Include (- [ Asm x y z; @add x y -> z; @je x y ?lbl; .lbl; jump lbl; ]; -).\n"
+  },
+  {
+    "name": "i6words",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "Include (- [ Words; d = 'dictionary'; c = 'x'; e = 'a@123'; f = 'b~c'; ]; -).\n"
+  },
+  {
+    "name": "i6gram",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "Include (- Verb 'take' 'get' * noun -> Take;\nExtend 'take' * noun 'from' noun -> Remove; -).\n"
+  },
+  {
+    "name": "i6sys",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "Include (- #Iftrue TARGET_ZCODE;\nTop__Routine;\n#Endif;\n[ F; print (string) x; print number, (char) y; ]; -).\n"
+  },
+  {
+    "name": "i6comment",
+    "tags": [
+      "valid"
+    ],
+    "input": "Include (- ! a comment\nObject x; -).\n"
+  },
+  {
+    "name": "i6strings",
+    "tags": [
+      "valid",
+      "utf8"
+    ],
+    "input": "Include (- Object x \"héllo ✓ 日本語\"; -).\n"
+  },
+  {
+    "name": "i6dict",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "Include (- [ F; x = #n$word; ]; -).\n"
+  },
+  {
+    "name": "i6atc",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "Include (- \n@c hello\nConstant X = 1; -).\n"
+  },
+  {
+    "name": "phrase",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "Foo: (- Constant X = 1; -).\n"
+  },
+  {
+    "name": "useopt",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "Use option as (- Constant X = 1; -).\n"
+  },
+  {
+    "name": "ws",
+    "tags": [
+      "edge"
+    ],
+    "input": "Include (- [ F; x = #n$\n -).\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "Volume One\r\n\r\nHello.\r\n"
+  }
+]
