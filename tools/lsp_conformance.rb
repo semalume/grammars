@@ -153,6 +153,9 @@ module LspConformance
     expect.call("range formatting provider", caps["documentRangeFormattingProvider"] == true)
     expect.call("on type formatting provider", caps.dig("documentOnTypeFormattingProvider", "firstTriggerCharacter") == "\n")
     expect.call("lsp319 gate off by default", caps["experimental"].nil?)
+    expect.call("workspace textDocumentContent capability", caps.dig("workspace", "textDocumentContent", "schemes").is_a?(Array))
+    expect.call("code action kinds include refactor rewrite", (caps.dig("codeActionProvider", "codeActionKinds") || []).include?("refactor.rewrite.semalume"))
+    expect.call("code action kind documentation gated off", caps.dig("codeActionProvider", "documentation").nil?)
     client.notify("initialized", {})
 
     uri = "file:///sample.json"
@@ -162,6 +165,32 @@ module LspConformance
     })
     publish = client.wait_notification("textDocument/publishDiagnostics")
     expect.call("diagnostics notification empty for valid document", publish.dig("params", "diagnostics") == [])
+
+    content = client.request("workspace/textDocumentContent", { uri: uri }, id: 35)
+    expect.call("workspace/textDocumentContent returns open document text", content.dig("result", "text") == text)
+    missing_content = client.request("workspace/textDocumentContent", { uri: "file:///unknown-doc.json" }, id: 36)
+    expect.call("workspace/textDocumentContent rejects unknown uri", missing_content.dig("error", "code") == -32602)
+
+    inline = client.request("textDocument/inlineCompletion", {
+      textDocument: { uri: uri },
+      position: { line: 0, character: 12 },
+      context: { triggerKind: 2 },
+    }, id: 37)
+    inline_item = (inline.dig("result", "items") || []).first || {}
+    expect.call("inlineCompletion model-aware picks keyword candidate", inline_item["insertText"] == "true" && inline_item.dig("range", "start", "character") == 10)
+    inline_selected = client.request("textDocument/inlineCompletion", {
+      textDocument: { uri: uri },
+      position: { line: 0, character: 12 },
+      context: {
+        triggerKind: 1,
+        selectedCompletionInfo: {
+          range: { start: { line: 0, character: 10 }, end: { line: 0, character: 12 } },
+          text: "tr",
+        },
+      },
+    }, id: 38)
+    selected_item = (inline_selected.dig("result", "items") || []).first || {}
+    expect.call("inlineCompletion respects selectedCompletionInfo range", selected_item["insertText"] == "true" && selected_item.dig("range", "start", "character") == 10 && selected_item.dig("range", "end", "character") == 12)
 
     full = client.request("textDocument/semanticTokens/full", { textDocument: { uri: uri } }, id: 2)
     data = full.dig("result", "data") || []
@@ -276,6 +305,15 @@ module LspConformance
     action = (actions.dig("result") || []).find { |item| item["kind"] == "source.fixAll.semalume" }
     expect.call("code action source.fixAll", !action.nil?)
     expect.call("codeAction/resolve", client.request("codeAction/resolve", action, id: 23).dig("result", "title") == action["title"])
+    wrap_plain_response = client.request("textDocument/codeAction", {
+      textDocument: { uri: ugly_uri },
+      range: { start: { line: 0, character: 5 }, end: { line: 0, character: 10 } },
+      context: { diagnostics: [] },
+    }, id: 39)
+    plain_wrap = (wrap_plain_response.dig("result") || []).find do |item|
+      item["kind"] == "refactor.rewrite.semalume" && item.dig("edit", "changes", ugly_uri, 0, "newText") == "{[1,2]}"
+    end
+    expect.call("refactor wrap action plain changes when snippet unsupported", !plain_wrap.nil? && plain_wrap.dig("edit", "documentChanges").nil?)
 
     formatted = client.request("textDocument/formatting", {
       textDocument: { uri: ugly_uri }, options: { tabSize: 2, insertSpaces: true },
@@ -382,6 +420,57 @@ module LspConformance
     client2.request("shutdown", nil, id: 4)
     client2.notify("exit", nil)
     client2.close
+
+    # Third connection: LSP 3.18 snippet edits in workspace edits, code action
+    # kind documentation, completion itemDefaults editRange/applyKind + snippets.
+    client3 = Client.new(bin, grammar, classification, vocabulary, model)
+    init3 = client3.request("initialize", {
+      processId: nil, rootUri: nil,
+      capabilities: {
+        general: { positionEncodings: ["utf-16"] },
+        textDocument: {
+          completion: {
+            completionItem: { snippetSupport: true },
+            completionList: {
+              itemDefaults: ["commitCharacters", "editRange", "insertTextFormat", "data"],
+              applyKindSupport: true,
+            },
+          },
+          codeAction: { documentationSupport: true },
+        },
+        workspace: { workspaceEdit: { documentChanges: true, snippetEditSupport: true } },
+      },
+    }, id: 1)
+    caps3 = init3.dig("result", "capabilities") || {}
+    docs3 = caps3.dig("codeActionProvider", "documentation") || []
+    expect.call("code action kind documentation advertised when supported", docs3.any? { |entry| entry["kind"] == "source.fixAll.semalume" && entry.dig("command", "command") == "semalume.documentation" } && docs3.any? { |entry| entry["kind"] == "refactor.rewrite.semalume" })
+    expect.call("lsp319 remains gated for 3.18-only client", caps3["experimental"].nil?)
+    client3.notify("initialized", {})
+    uri3 = "file:///snippet.json"
+    client3.notify("textDocument/didOpen", {
+      textDocument: { uri: uri3, languageId: "json", version: 1, text: "{\"a\":[1,2]}" }
+    })
+    client3.wait_notification("textDocument/publishDiagnostics")
+    completion3 = client3.request("textDocument/completion", {
+      textDocument: { uri: uri3 }, position: { line: 0, character: 11 },
+    }, id: 2)
+    result3 = completion3.dig("result") || {}
+    expect.call("completion itemDefaults editRange honoured", result3.dig("itemDefaults", "editRange").is_a?(Hash))
+    expect.call("completion applyKind replace/merge", result3.dig("applyKind", "commitCharacters") == 1 && result3.dig("applyKind", "data") == 2)
+    expect.call("completion snippet pair items", (result3["items"] || []).any? { |item| item["insertTextFormat"] == 2 && item["kind"] == 15 && item["insertText"].to_s.include?("${1}") })
+    action3 = client3.request("textDocument/codeAction", {
+      textDocument: { uri: uri3 },
+      range: { start: { line: 0, character: 5 }, end: { line: 0, character: 10 } },
+      context: { diagnostics: [] },
+    }, id: 3)
+    snippet_action = (action3.dig("result") || []).find do |item|
+      item["kind"] == "refactor.rewrite.semalume" &&
+        item.dig("edit", "documentChanges", 0, "edits", 0, "snippet", "kind") == "snippet"
+    end
+    expect.call("snippet workspace edit uses SnippetTextEdit", !snippet_action.nil? && snippet_action.dig("edit", "documentChanges", 0, "textDocument", "version").is_a?(Integer) && snippet_action.dig("edit", "documentChanges", 0, "edits", 0, "snippet", "value").to_s.include?("${1:[1,2]}"))
+    client3.request("shutdown", nil, id: 4)
+    client3.notify("exit", nil)
+    client3.close
 
     failures = results.reject { |result| result["passed"] }
     receipt = {
