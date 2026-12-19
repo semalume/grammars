@@ -1,0 +1,77 @@
+[
+  {
+    "name": "python_block",
+    "tags": ["valid"],
+    "input": "<?python x = 1 + 2 ?>\n"
+  },
+  {
+    "name": "tags_and_attrs",
+    "tags": ["valid"],
+    "input": "<div class=\"main\" id='x'>hello</div>\n< y:tag z=1 >\n"
+  },
+  {
+    "name": "variables",
+    "tags": ["valid"],
+    "input": "$name ${user.name} $foo.bar\n$${ignored} ${}\n"
+  },
+  {
+    "name": "strings_and_vars",
+    "tags": ["valid"],
+    "input": "<x a=\"hi ${name} and $x.y'z\">\n<x b='v ${a + b}'>\n"
+  },
+  {
+    "name": "script_style_blocks",
+    "tags": ["valid"],
+    "input": "<script type=\"text/x\">if (a < b) x();</script>\n<style>\nbody { color: red; }\n</style>tail\n<script>a</style>b</script>\n"
+  },
+  {
+    "name": "pytag_attrs",
+    "tags": ["valid"],
+    "input": "<py:block foo='a + b' bar=\"c\">\n<py:if test=\"${x}\">ok</py:if>\n"
+  },
+  {
+    "name": "python_multiline",
+    "tags": ["valid"],
+    "input": "<?python\n    total = len(items) + 1\n?>\n${x >= 2 and not flag}\n"
+  },
+  {
+    "name": "attr_errors_and_quotes",
+    "tags": ["edge"],
+    "input": "<x a='a\"b' b=\"c'd\">\n"
+  },
+  {
+    "name": "pyattr_newline_reset",
+    "tags": ["recovery"],
+    "input": "<x py:a=\n>b</x>\n<py:x a= b>\n"
+  },
+  {
+    "name": "unterminated_inputs",
+    "tags": ["recovery"],
+    "input": "<x a=\"open\nmore\n<?python x\n"
+  },
+  {
+    "name": "error_fallbacks",
+    "tags": ["edge"],
+    "input": "<x $>\n<py:x a=>\n<y:tag z=1/>\n"
+  },
+  {
+    "name": "root_boundaries",
+    "tags": ["edge"],
+    "input": "<?python?>x <?pythony?> $z <$ ${x\n"
+  },
+  {
+    "name": "unicode_text_and_code",
+    "tags": ["utf8"],
+    "input": "<x café=\"值\">héllo $变量 ${变量 + 1}</x>\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "<?python x = 1 ?>\r\n<div class=\"a\">$x</div>\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  }
+]
