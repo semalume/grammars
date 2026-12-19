@@ -261,6 +261,22 @@ module LspConformance
     })
     client.wait_notification("textDocument/publishDiagnostics")
 
+    xref_uri = "file:///xref.json"
+    client.notify("textDocument/didOpen", {
+      textDocument: { uri: xref_uri, languageId: "json", version: 1, text: "{\"a\": 5}\n" }
+    })
+    client.wait_notification("textDocument/publishDiagnostics")
+    xref_refs = client.request("textDocument/references", {
+      textDocument: { uri: uri }, position: { line: 0, character: 2 },
+      context: { includeDeclaration: true },
+    }, id: 40)
+    expect.call("references include cross-document occurrences", (xref_refs.dig("result") || []).any? { |loc| loc["uri"] == xref_uri })
+    xref_rename = client.request("textDocument/rename", {
+      textDocument: { uri: uri }, position: { line: 0, character: 2 }, newName: "alpha",
+    }, id: 41)
+    xref_changes = xref_rename.dig("result", "changes") || {}
+    expect.call("rename includes cross-document edits", xref_changes.key?(xref_uri) && xref_changes.key?(uri) && xref_changes.values.all? { |edits| edits.all? { |edit| edit["newText"] == "alpha" } })
+
     folding = client.request("textDocument/foldingRange", { textDocument: { uri: multi_uri } }, id: 15)
     expect.call("folding ranges", (folding.dig("result") || []).any? { |r| r["startLine"] == 0 && r["endLine"] && r["endLine"] >= 5 })
 
