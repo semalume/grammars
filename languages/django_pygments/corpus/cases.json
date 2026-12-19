@@ -1,0 +1,82 @@
+[
+  {
+    "name": "variables_and_filters",
+    "tags": ["valid"],
+    "input": "Hello {{ name | upper }} and {{ user.profile }}!\n"
+  },
+  {
+    "name": "blocks_and_keywords",
+    "tags": ["valid"],
+    "input": "{% if x %}yes{% else %}no{% endif %}\n{% forloop %}{{ loop }}{% block super %}{% endforloop %}\n"
+  },
+  {
+    "name": "comments",
+    "tags": ["valid"],
+    "input": "{# jinja comment #}\n{% comment %}django body{% endcomment %}\n{%- comment -%}trimmed{%- endcomment -%}\n"
+  },
+  {
+    "name": "raw_blocks",
+    "tags": ["valid"],
+    "input": "{% raw %}{{ untouched }}{% endraw %}\n{%- raw -%}{% if %}{%- endraw -%}\n"
+  },
+  {
+    "name": "filter_blocks",
+    "tags": ["valid"],
+    "input": "{% filter upper %}mixed{% endfilter %}\n{%- filter lower -%}TEXT{%- endfilter -%}\n"
+  },
+  {
+    "name": "is_and_pseudo",
+    "tags": ["valid"],
+    "input": "{{ x is not defined }} {{ y is divisible }} {{ true }} {{ False }} {{ none }} {{ none }} {{ _ }}\n"
+  },
+  {
+    "name": "word_keywords",
+    "tags": ["valid"],
+    "input": "{{ ignore   missing }} {{ with context }} {{ without context }} {{ withcontext }} {{ without }} {{ import }} {{ in }} {{ as }} {{ reversed }} {{ recursive }} {{ scoped }}\n"
+  },
+  {
+    "name": "strings_and_numbers",
+    "tags": ["valid"],
+    "input": "{{ \"double \\\"quote\\\"\" }} {{ 'single' }} {{ :\"colon\" }} {{ 1 }} {{ 12.5 }} {{ 1.5e+3 }} {{ 0x1f }} {{ 9f }}\n"
+  },
+  {
+    "name": "operators_and_punctuation",
+    "tags": ["valid"],
+    "input": "{{ a + b - c * d / e % f == g != h >= i <= j }} {{ [1, 2] }} {{ (x) }} {{ :a }} {{ x ~ y }}\n"
+  },
+  {
+    "name": "block_punctuation_fallback",
+    "tags": ["valid", "edge"],
+    "input": "{% if x @ %}{% endif %}\n"
+  },
+  {
+    "name": "var_error_fallback",
+    "tags": ["valid", "edge"],
+    "input": "{{ ; }} {{ ? }}\n"
+  },
+  {
+    "name": "untrimmed_trim_variants",
+    "tags": ["valid", "edge"],
+    "input": "{{- x -}} {% - if x - %} {% if x -%} {{ x }} {% endif %}\n"
+  },
+  {
+    "name": "comments_across_lines",
+    "tags": ["valid", "edge"],
+    "input": "{# multi\nline #}\n{% comment %}\nline one\nline two\n{% endcomment %}\n"
+  },
+  {
+    "name": "recovery_unclosed",
+    "tags": ["recovery"],
+    "input": "{{ unclosed {{ x }} {% if y %} { # text\n"
+  },
+  {
+    "name": "utf8",
+    "tags": ["utf8"],
+    "input": "héllo {{ naïve }} {{ \"café\" }}\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "{% if x %}\r\n{{ name }}\r\n{% endif %}\r\n"
+  }
+]
