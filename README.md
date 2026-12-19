@@ -27,8 +27,8 @@ compiled packages are build outputs under `../build/artifacts/`.
 - `schema/` — manifest, semantics package, semantic-lint package, corpus, formatting
   schemas, plus the data distribution schemas: `bundle.schema.json` (`semalume.bundle`),
   `collection.schema.json` (`semalume.collection`), `lockfile.schema.json` (`semalume.lock`),
-  `registry.schema.json` (`semalume.registry`) and `cache-index.schema.json`
-  (`semalume.cache-index`).
+  `registry.schema.json` (`semalume.registry`), `register.schema.json` (`semalume.register`)
+  and `cache-index.schema.json` (`semalume.cache-index`).
 - `formatting/<id>.smlf` — formatting DSL sources (`semalume_formatting "<id>" { ... }`).
   `json.smlf` uses the token/pair constructs; `markdown.smlf` and `adoc.smlf` use the SML4
   block constructs (`block heading`, `block fence`, `block list`, `block table`,
@@ -151,6 +151,11 @@ The data distribution formats (contract v1) are plain canonical-JSON manifests v
   `grammar_checksum`/`source_hash`/`embedded` for languages), sorted by `(kind, id)`.
 - `semalume.registry` (`index.json`) — bundles, artifact Refs with URLs + `file_sha256`,
   vocabulary, license aggregation and provenance list.
+- `semalume.register` (`semalume.register.json`) — portable routing table mapping
+  application grammar/theme/formatting keys to artifact ids and fetch sources (`bundle`
+  manifest or `registry` index locations, with optional `mirrors`), plus optional
+  `default_source` fallback and per-binding version constraints; consumed by the
+  semalume-ts `RegisterLoader` for lazy on-demand downloads in browsers and Node.
 - `semalume.cache-index` — shared cache layout index (`<cache>/index.json`).
 
 ```sh
