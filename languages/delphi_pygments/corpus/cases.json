@@ -1,0 +1,142 @@
+[
+  {
+    "name": "program_basic",
+    "tags": [
+      "valid"
+    ],
+    "input": "program Demo;\nvar x: Integer;\nbegin\n  x := 42;\nend.\n"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "{ block comment }\n(* alt comment *)\n// line comment\n{$IFDEF X}\n(*(* x *)*)\nbegin end\n"
+  },
+  {
+    "name": "strings_and_escapes",
+    "tags": [
+      "valid"
+    ],
+    "input": "const s = 'it''s'; c = 'x';\n"
+  },
+  {
+    "name": "char_and_numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "const a = #65; b = #$41; c = $1F; d = 42; e = 0.5; f = 6e2;\n"
+  },
+  {
+    "name": "functions_and_modifiers",
+    "tags": [
+      "valid"
+    ],
+    "input": "function Foo.Bar.T Baz: Integer; cdecl;\nbegin\n  Result := Baz;\nend;\n"
+  },
+  {
+    "name": "property_block",
+    "tags": [
+      "valid"
+    ],
+    "input": "property X: Integer read FY.Z write SetY;\n"
+  },
+  {
+    "name": "labels",
+    "tags": [
+      "valid"
+    ],
+    "input": "label foo; goto foo; begin foo end;\n"
+  },
+  {
+    "name": "asm_state",
+    "tags": [
+      "valid"
+    ],
+    "input": "asm\n  mov eax, 1\n  add eax, $10\n  @@loop\n  mov eax, 'x'\nend;\n"
+  },
+  {
+    "name": "directives_and_builtins",
+    "tags": [
+      "valid"
+    ],
+    "input": "private Length; x.Length; result;\n"
+  },
+  {
+    "name": "operators_and_punctuation",
+    "tags": [
+      "valid"
+    ],
+    "input": "a[1] := (b + c) * 2 - d div e mod f;\n"
+  },
+  {
+    "name": "edge_numbers",
+    "tags": [
+      "edge"
+    ],
+    "input": "12.5 123.45 12e5 1e 12. 1..2 1.e5\n"
+  },
+  {
+    "name": "recovery_errors",
+    "tags": [
+      "recovery"
+    ],
+    "input": "\"unterminated # x ?\n"
+  },
+  {
+    "name": "function_balance",
+    "tags": [
+      "valid"
+    ],
+    "input": "function F(x: Integer): Integer; cdecl;\nbegin end;\n"
+  },
+  {
+    "name": "asm_fallback",
+    "tags": [
+      "recovery"
+    ],
+    "input": "asm mov eax, 1 $ x; end\nend\n"
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "const s = 'h\u00e9llo'; { \u4e2d\u6587 }\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "program P;\r\nbegin\r\nend.\r\n"
+  },
+  {
+    "name": "labels_multi",
+    "tags": [
+      "edge"
+    ],
+    "input": "label a, b; goto b; begin b; a; end;\n"
+  },
+  {
+    "name": "asm_case",
+    "tags": [
+      "edge"
+    ],
+    "input": "ASM\n  MOV EAX, 1\nEND\n"
+  },
+  {
+    "name": "string_edges",
+    "tags": [
+      "edge"
+    ],
+    "input": "s := 'a''b'''''; t := ''';\n"
+  },
+  {
+    "name": "at_and_caret",
+    "tags": [
+      "valid"
+    ],
+    "input": "p := @x; y := p^;\n"
+  }
+]
