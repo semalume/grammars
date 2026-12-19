@@ -48,7 +48,13 @@ compiled packages are build outputs under `../build/artifacts/`.
 
 `semalume build` (in `semalume-ruby`) compiles DSL sources into:
 
-- `build/artifacts/languages/<id>/<id>.parg.json` — compiled PARG package
+- `build/artifacts/languages/<id>/<id>.parg.json` — compiled PARG runtime package
+  (compile-time metadata stripped: `source`, `docs`, `tests` and `lint` are removed and the
+  canonical `checksum` re-derived; `byte_checksum` is sealed over the emitted bytes)
+- `build/artifacts/languages/<id>/<id>.parg.meta.json` — full compile-time metadata sidecar
+  (parsanol-ruby#640/#657 contract; sorted-key JSON with `kind: "parg.lint-meta"`,
+  `schema_version`, `artifact_checksum` bound to the stripped artifact and optional
+  `lint`/`source`/`docs`/`tests` members)
 - `build/artifacts/languages/<id>/<id>.smls.json` — compiled semantics package
   (`kind: "semalume.semantics"`, pairing the grammar checksum and source hashes)
 - `build/artifacts/languages/<id>/<id>.smll.json` — compiled semantic-lint package
@@ -71,6 +77,7 @@ ruby tools/replay_runtimes.rb --language <id> --semalume-rs ../semalume-rs/targe
 ruby tools/validate_render_e2e.rb --themes-dir ../build/artifacts --language <id> \
   --semalume-bin ../semalume-rs/target/release/semalume-rs
 ruby tools/lsp_conformance.rb
+ruby tools/load_budget.rb --baseline-receipt receipts/load-budget.json  # refresh the load-budget receipt
 ruby tools/smp_conformance.rb
 ruby tools/format_conformance.rb
 ruby tools/benchmark.rb --input benchmarks/json-large.json --iterations 25 --receipt receipts/benchmark-json.json
