@@ -1,0 +1,142 @@
+[
+  {
+    "name": "header_basic",
+    "tags": [
+      "valid"
+    ],
+    "input": "Module: dylan\n   foo\n"
+  },
+  {
+    "name": "comments_and_whitespace",
+    "tags": [
+      "valid"
+    ],
+    "input": "// line comment\n  // indented\n"
+  },
+  {
+    "name": "code_tokens",
+    "tags": [
+      "valid"
+    ],
+    "input": "define function add(x, y)\n  let z = x + y;\n  z\nend;\n"
+  },
+  {
+    "name": "numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "let n = #b1010 + #o17 + #x1F + 3.14 + 42 + -7 + .5 + 6e2;\n"
+  },
+  {
+    "name": "strings_and_chars",
+    "tags": [
+      "valid"
+    ],
+    "input": "\"hello\\nworld\" 'a' '\\x41' '\\777'\n"
+  },
+  {
+    "name": "symbols_and_literals",
+    "tags": [
+      "valid"
+    ],
+    "input": "#\"keyword\" #t #f #rest #all-keys\n"
+  },
+  {
+    "name": "block_comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "/* outer /* inner */ still */ x\n"
+  },
+  {
+    "name": "macro_params",
+    "tags": [
+      "valid"
+    ],
+    "input": "?x:token ?:name ?body ?rest ?y:* ?z:case-body\n"
+  },
+  {
+    "name": "classes_and_vars",
+    "tags": [
+      "edge"
+    ],
+    "input": "<integer> *my-var* $CONST <foo>bar *a*b <a>bar>\n"
+  },
+  {
+    "name": "keyword_colon_and_hash",
+    "tags": [
+      "edge"
+    ],
+    "input": "let x: value #rest #\"kw\" #( #[ ## ?? ?= ? => :: :=;\n"
+  },
+  {
+    "name": "errors_and_recovery",
+    "tags": [
+      "recovery"
+    ],
+    "input": "let a : b; /* open comment\n"
+  },
+  {
+    "name": "string_reset_and_lid",
+    "tags": [
+      "recovery"
+    ],
+    "input": "let s = \"unterminated\nModule: foo\n"
+  },
+  {
+    "name": "code_line_comment",
+    "tags": [
+      "valid"
+    ],
+    "input": "let x = 1; // tail\nx // no newline"
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "let \u00e9 = <cl\u00e1sse> #\"k\u00e9y\"\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "Module: dylan\r\n   foo\r\nlet x = 1;\r\n"
+  },
+  {
+    "name": "hash_and_punct_edges",
+    "tags": [
+      "edge"
+    ],
+    "input": "#foo #true #T #F #b102 #o7 #xA #x1G\n"
+  },
+  {
+    "name": "string_escapes",
+    "tags": [
+      "edge"
+    ],
+    "input": "\"esc \\x41 \\101 \\n \\q \\\n cont\" '\\8' '\\x414'\n"
+  },
+  {
+    "name": "float_integer_edges",
+    "tags": [
+      "edge"
+    ],
+    "input": "12.5e3 12.e3 .5 -3 +4 1. 0x1 12.5e+3\n"
+  },
+  {
+    "name": "operator_words",
+    "tags": [
+      "valid"
+    ],
+    "input": "a == b ~= c ~== d <= e >= f < g > h & i | j ^ k ~ l\n"
+  },
+  {
+    "name": "symbol_backslash",
+    "tags": [
+      "recovery"
+    ],
+    "input": "#\"a\\b\" x\n"
+  }
+]
