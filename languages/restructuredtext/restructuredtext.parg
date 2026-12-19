@@ -2,6 +2,11 @@
 # Port of Pygments 2.20.0 RstLexer (pygments/lexers/markup.py).
 
 grammar Restructuredtext version "1.0.0" edition 2 {
+  state rst_cb_ind: string
+  state rst_ind_n3: string
+  state rst_ind_n4: string
+  state rst_over: string
+  state rst_src_ind: string
   ws = ( %x09-0D / %x1C-1F / %x85 / %p{Z} )
   word = ( %p{L} / %p{N} / "_" )
   any_non_nl = ( !( %x0A ) ANY )

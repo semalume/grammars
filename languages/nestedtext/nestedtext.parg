@@ -2,6 +2,7 @@
 # Port of Pygments 2.20.0 NestedTextLexer (pygments/lexers/configs.py).
 
 grammar Nestedtext version "1.0.0" edition 2 {
+  state nt_reset: string
   ws = ( %x09-0D / %x1C-1F / %x85 / %p{Z} )
   line_start = ( !< ANY / &< %x0A / &< %x0D )
   eol = ( &( %x0A ) / &( %x0D ) / !( ANY ) )

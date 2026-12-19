@@ -9,6 +9,9 @@
 # Luau because every state includes the ws `\s+` rule.
 
 grammar Luau version "1.0.0" edition 2 {
+  state luau_cmt_lvl: string
+  state luau_s_lvl: string
+  state luau_str_lvl: string
   ws_plain = ( %x09-0D / %x1C-1F / %x85 / %p{Z} )
   word_char = ( %p{L} / %p{N} / "_" )
   digit = %p{Nd}

@@ -6,6 +6,9 @@
 # liquid loop on a newline), and `retmode` records the state to return to
 # from a range or an embedded output expression.
 grammar Liquid version "1.0.0" edition 2 {
+  state liq: string
+  state mode: string
+  state retmode: string
   # ---- character classes ----
   ws = ( %x09 / %x0A / %x0B / %x0C / %x0D / %x20 )
   digit = ( %x30-39 )

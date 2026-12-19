@@ -24,6 +24,8 @@
 # tokenized by cloned token sets (g1n/g1r/g5/g7d/g7c).
 
 grammar Swig version "1.0.0" edition 2 {
+  state sw_reset: string
+  state sw_rs_delim: string
   ws = ( %x09-0D / %x1C-1F / %x85 / %p{Z} )
   ws_nonl = ( %x09 / %x0B-0D / %x1C-1F / %x85 / %p{Z} )
   word = ( %p{L} / %p{N} / "_" )

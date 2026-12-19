@@ -8,6 +8,7 @@
 # dollar-quoted body is emitted as String like the no-language fallback.
 
 grammar Plpgsql version "1.0.0" edition 2 {
+  state pg_dollar_delim: string
   # Python Unicode \s and \w.
   ws = ( %x09-0D / %x1C-1F / %x85 / %p{Z} )
   digit = %p{Nd}

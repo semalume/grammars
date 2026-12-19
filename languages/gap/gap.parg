@@ -15,6 +15,7 @@
 # Unicode word character), matching Python's \b/\w semantics exactly.
 
 grammar Gap version "1.0.0" edition 2 {
+  state gap_mode: string
   gap_word = ( %p{L} / %p{N} / "_" )
   gap_word_plus = ( 1*( gap_word ) )
 

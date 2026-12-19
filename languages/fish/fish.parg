@@ -5,6 +5,7 @@
 # as Text tokens to match the upstream token stream.
 
 grammar Fish version "1.0.0" edition 2 {
+  state fish_hd_delim: string
   ws = ( %x09-0D / %x1C-1F / %x85 / %p{Z} )
   word = ( %p{L} / %p{N} / "_" )
   digit = ( %x30-39 )

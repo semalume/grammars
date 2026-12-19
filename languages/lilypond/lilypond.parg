@@ -3,6 +3,7 @@
 # including the inherited SchemeLexer value state (pygments/lexers/lisp.py).
 
 grammar Lilypond version "1.0.0" edition 2 {
+  state lp_dotflag: string
   lpc_ws = ( %x09-0D / %x1C-20 / %x85 / %xA0 / %x1680 / %x2000-200A / %x2028-2029 / %x202F / %x205F / %x3000 )
   lpc_digit = %p{Nd}
   lpc_word = ( %p{L} / %p{N} / "_" )

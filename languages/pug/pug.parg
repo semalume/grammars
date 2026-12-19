@@ -6,6 +6,13 @@
 # ScalaLexer subset, bounded at each chunk's outer delimiter by PARG state
 # slots (scala_stop char, scala_no_nl mode, sc_mode iteration mode).
 grammar Pug version "1.0.0" edition 2 {
+  state line_indent: string
+  state pug_cmode: string
+  state pug_mode: string
+  state sc_mode: string
+  state scala_line: string
+  state scala_no_nl: string
+  state scala_stop: string
   space_tab = ( %x20 / %x09 )
   nl = ( %x0D %x0A / %x0A / %x0D )
   ws = ( %x09-0D / %x1C-1F / %x85 / %p{Z} )

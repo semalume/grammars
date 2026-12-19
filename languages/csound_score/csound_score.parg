@@ -12,6 +12,8 @@
 # it after each top-level item.
 
 grammar CsoundScore version "1.0.0" edition 2 {
+  state cs_delim: string
+  state cs_reset: string
   cs_wschar = ( %x20 / %x09 )
   cs_word = ( %p{L} / %p{N} / "_" )
   cs_digit = ( %p{Nd} )

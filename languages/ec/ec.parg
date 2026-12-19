@@ -2,6 +2,7 @@
 # Port of Pygments 2.20.0 ECLexer (pygments/lexers/c_like.py).
 
 grammar Ec version "1.0.0" edition 2 {
+  state ec_abort: string
   ws = ( %x09-0D / %x1C-1F / %x85 / %p{Z} )
   ws_no_nl = ( %x09 / %x0B-0D / %x1C-1F / %x85 / %p{Z} )
   word = ( %p{L} / %p{N} / "_" )

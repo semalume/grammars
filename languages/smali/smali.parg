@@ -8,6 +8,7 @@
 # (`sm_prev` = "W" when the previous character is a Unicode word character,
 # "B" otherwise; start of input is "B").
 grammar Smali version "1.0.0" edition 2 {
+  state sm_prev: string
   ws = ( %x09-0D / %x1C-1F / %x85 / %p{Z} )
   word = ( %p{L} / %p{N} / "_" )
   digit = %p{Nd}

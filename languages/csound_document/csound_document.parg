@@ -2,6 +2,13 @@
 # Port of Pygments 2.20.0 CsoundDocumentLexer (pygments/lexers/csound.py),
 # inlining its delegated CsoundOrchestraLexer, CsoundScoreLexer and HtmlLexer.
 grammar CsoundDocument version "1.0.0" edition 2 {
+  state cs_abort: string
+  state cs_bol_slot: string
+  state cs_inc_ch: string
+  state cs_lua_lvl: string
+  state cs_lua_slvl: string
+  state cs_term: string
+  state py_term: string
   ws = ( %x09-0D / %x1C-1F / %x85 / %p{Z} )
   word = ( %p{L} / %p{N} / "_" )
   digit = %p{Nd}

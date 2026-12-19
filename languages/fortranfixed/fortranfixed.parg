@@ -9,6 +9,8 @@
 # columns, matching Pygments' regex backtracking, greedy repetition,
 # \b guards and trailing \s*\b keyword whitespace semantics.
 grammar Fortranfixed version "1.0.0" edition 2 {
+  state ctx: string
+  state ffbudget: counter
   ws = ( %x09-0D / %x1C-1F / %x85 / %p{Z} )
   ws_nl_char = ( !( %x0A / %x0D ) ws )
   # Python re.IGNORECASE literal i also matches U+0130/U+0131.

@@ -23,6 +23,7 @@
 # first `\s*` alternative always succeeds.  They are therefore omitted.
 
 grammar CobolFree version "1.0.0" edition 2 {
+  state cb_prev: string
   ws = ( %x09-0D / %x1C-1F / %x85 / %p{Z} )
   word = ( %p{L} / %p{N} / "_" )
   digit = %p{Nd}
