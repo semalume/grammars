@@ -1,0 +1,136 @@
+[
+  {
+    "name": "hashbang_and_comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "#!/usr/bin/perl\n# line comment\n=pod\npod text\n=cut\nmy $x = 1; # trailing\n"
+  },
+  {
+    "name": "keywords_and_operators",
+    "tags": [
+      "valid"
+    ],
+    "input": "if ($a && $b || !$c) { print \"yes\" } elsif ($a == $b) { return 0 } else { last unless $d; }\n"
+  },
+  {
+    "name": "opwords_and_globals",
+    "tags": [
+      "valid"
+    ],
+    "input": "$a eq $b and $c ne $d or $e cmp $f; $x = $^O; $y = $!; $z = $/; $w = @ARGV;\n"
+  },
+  {
+    "name": "numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "my ($a, $b, $c, $d, $e, $f, $g) = (0x1F, 0b1010, 0755, 42, 3.14, 1e10, 1_000);\n"
+  },
+  {
+    "name": "strings_and_quotes",
+    "tags": [
+      "valid"
+    ],
+    "input": "my $s = 'single'; my $d = \"double\"; my $b = `echo hi`; my $q = q{braced {nested} ok}; my $p = qq(paren (nested) ok); my $w = qw[one two]; my $r = qr<lt>; my $x = q!arb!;\n"
+  },
+  {
+    "name": "regexes_slash_variants",
+    "tags": [
+      "valid"
+    ],
+    "input": "$s =~ s/foo/bar/g; $s =~ s!a!b!i; $s =~ s{x}{y}es; $s =~ s<a><b>g; m/abc/gi; m{foo}x; m!bar!; $s =~ /plain/i; $s =~ m/another/;\n"
+  },
+  {
+    "name": "regexes_other_delims",
+    "tags": [
+      "valid"
+    ],
+    "input": "$s =~ s@a@b@g; $s =~ s%c%d%; $s =~ s[one][two]; $s =~ s(one)(two); $s =~ s\\foo\\bar\\g; $s =~ m<angle>; $s =~ m@sym@; $s =~ m%pct%; $s =~ m\\bs\\;\n"
+  },
+  {
+    "name": "heredocs",
+    "tags": [
+      "valid"
+    ],
+    "input": "my $text = <<EOF;\nhello world\nEOF\nmy $raw = <<'END';\nraw 'text'\nEND\nmy $dq = <<\"STOP\";\nmore text\nSTOP\nprint $text;\n"
+  },
+  {
+    "name": "format_and_pod",
+    "tags": [
+      "valid"
+    ],
+    "input": "format STDOUT =\n@<<<<<<<<< @>>>>>>>>>\n$x, $y\n.\nprint \"done\";\n"
+  },
+  {
+    "name": "subs_and_package",
+    "tags": [
+      "valid"
+    ],
+    "input": "package Foo::Bar;\nuse strict;\nuse warnings;\nrequire Exporter;\nno warnings;\nsub hello {\n    my ($name) = @_;\n    return \"hi\";\n}\nsub other($$) {\n    my ($a, $b) = @_;\n    return $a + $b;\n}\n"
+  },
+  {
+    "name": "varname_and_names",
+    "tags": [
+      "valid"
+    ],
+    "input": "my ($foo, @bar, %baz) = @_;\nmy $Foo::bar = 1;\nmy $obj = Foo::Bar->new();\n$obj->method(1, 2);\nmy $x = Foo::Bar::Baz::;\nprint STDIN;\nwhile (<STDIN>) { print $_; }\n${name} = 3;\n"
+  },
+  {
+    "name": "misc_tokens",
+    "tags": [
+      "valid"
+    ],
+    "input": "BEGIN { $x = __LINE__; } END { print $x; }\nwhile ($line = <FILE>) { next if $line =~ /^#/; }\n$s =~ tr/a/b/;\n1 while $i++ < 10;\n__DATA__\n__DIE__;\n__WARN__;\nSTDERR;\n"
+  },
+  {
+    "name": "end_marker",
+    "tags": [
+      "valid"
+    ],
+    "input": "use Test::More tests => 1;\nok(1, \"one\");\n__END__\ntrailing data here\n"
+  },
+  {
+    "name": "format_state_edge",
+    "tags": [
+      "edge"
+    ],
+    "input": "format REPORT =  \nline one\n. \n# comment after pop\nmy $z = 0;\n"
+  },
+  {
+    "name": "errors_edge",
+    "tags": [
+      "recovery"
+    ],
+    "input": "my $x = ;\n$s =~ s/unterminated\n$s =~ m/broken\nqq[[\n"
+  },
+  {
+    "name": "utf8_and_crlf",
+    "tags": [
+      "utf8",
+      "crlf"
+    ],
+    "input": "my $s = \"héllo 世界\";\r\n# comment 日本\r\n"
+  },
+  {
+    "name": "regexes_backtracking",
+    "tags": [
+      "edge"
+    ],
+    "input": "$s =~ s!a\\!b!c!; $s =~ s!x\\!y\\!; $s =~ s\\\\a\\\\b\\\\g;\n"
+  },
+  {
+    "name": "pod_edges",
+    "tags": [
+      "edge"
+    ],
+    "input": "=pod\n=cut\n=pod \n=cut\n=pod\n\n=cut\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  }
+]
