@@ -1,0 +1,115 @@
+[
+  {
+    "name": "basic_embedded",
+    "tags": [
+      "valid"
+    ],
+    "input": "Hello <% if x == 1 %> world <% end %>\n"
+  },
+  {
+    "name": "root_comment_block",
+    "tags": [
+      "valid"
+    ],
+    "input": "<%# block comment %> text\n"
+  },
+  {
+    "name": "slash_comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "<% // line\n # hash\n /* block */ %>\n"
+  },
+  {
+    "name": "strings_and_escapes",
+    "tags": [
+      "valid"
+    ],
+    "input": "<% \"a\\n\\x41\\q\" %>\n"
+  },
+  {
+    "name": "string_interpolation_nested",
+    "tags": [
+      "valid"
+    ],
+    "input": "<% \"a#{ \"b#{1}\" } c\" %>\n"
+  },
+  {
+    "name": "string_reset_newline",
+    "tags": [
+      "edge"
+    ],
+    "input": "<% \"a\\\nb\" %>\n"
+  },
+  {
+    "name": "regex_and_nested",
+    "tags": [
+      "valid"
+    ],
+    "input": "<% %r{a{b}c}im %>\n"
+  },
+  {
+    "name": "regex_reset",
+    "tags": [
+      "recovery"
+    ],
+    "input": "<% %r{a{b\nc}d} %>\n"
+  },
+  {
+    "name": "numbers_and_ops",
+    "tags": [
+      "valid"
+    ],
+    "input": "<% -1e2 1.5 42 a << b >>= c &&= d ... %>\n"
+  },
+  {
+    "name": "keywords_builtins",
+    "tags": [
+      "valid"
+    ],
+    "input": "<% nil true false self class Foo extends if elsif else unless for in while until and or not lambda try catch return next last throw use switch Bar puts λ %>\n"
+  },
+  {
+    "name": "class_and_defs",
+    "tags": [
+      "valid"
+    ],
+    "input": "<% class Foo\n end\ndef self.bar=; end\ndef [] ; end %>\n"
+  },
+  {
+    "name": "variables",
+    "tags": [
+      "valid"
+    ],
+    "input": "<% @inst @@cls normal %>\n"
+  },
+  {
+    "name": "fallback_error",
+    "tags": [
+      "edge",
+      "utf8"
+    ],
+    "input": "<% a ? `b é $ %>\n"
+  },
+  {
+    "name": "eof_keyword",
+    "tags": [
+      "edge"
+    ],
+    "input": "<% nil"
+  },
+  {
+    "name": "apostrophe_eof",
+    "tags": [
+      "edge"
+    ],
+    "input": "<% a'b"
+  },
+  {
+    "name": "crlf_embedded",
+    "tags": [
+      "crlf"
+    ],
+    "input": "<% x\r\n y %>\r\n"
+  }
+]

@@ -1,0 +1,769 @@
+{
+  "kind": "semalume.corpus",
+  "schema_version": "1.0.0",
+  "language": "python_console_base_pygments",
+  "artifacts": {
+    "grammar_checksum": "sha256:48040ce85105036fa81aa1dcd447af47345cce1d016589c9906ad30b09f250c4",
+    "semantics_checksum": "sha256:46cb9ae19b8f36704d47aa38478dd9e78ebd8a0f38d72acd7a9f8ff9b229e5c2"
+  },
+  "cases": [
+    {
+      "name": "prompt_and_output",
+      "input": ">>> x = 1\n... y\n...\nresult\n",
+      "tags": [
+        "valid"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 5,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 4,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 4,
+          "line": 2,
+          "modifiers": [],
+          "offset": 10,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 5,
+          "length": 2,
+          "line": 2,
+          "modifiers": [],
+          "offset": 14,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 3,
+          "line": 3,
+          "modifiers": [],
+          "offset": 16,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 4,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 19,
+          "role": "whitespace"
+        },
+        {
+          "column": 1,
+          "length": 7,
+          "line": 4,
+          "modifiers": [],
+          "offset": 20,
+          "role": "markup.output"
+        }
+      ]
+    },
+    {
+      "name": "traceback_and_interrupt",
+      "input": "Traceback (most recent call last):\n  File \"demo.py\", line 12\nKeyboardInterrupt\n>>> ok\n",
+      "tags": [
+        "valid"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 35,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 26,
+          "line": 2,
+          "modifiers": [],
+          "offset": 35,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 17,
+          "line": 3,
+          "modifiers": [],
+          "offset": 61,
+          "role": "entity.name.class"
+        },
+        {
+          "column": 18,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 78,
+          "role": "whitespace"
+        },
+        {
+          "column": 1,
+          "length": 4,
+          "line": 4,
+          "modifiers": [],
+          "offset": 79,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 5,
+          "length": 3,
+          "line": 4,
+          "modifiers": [],
+          "offset": 83,
+          "role": "other"
+        }
+      ]
+    },
+    {
+      "name": "ctrl_c_traceback",
+      "input": "^CTraceback (most recent call last):\n  File \"a.py\", line 3\nZeroDivisionError: x\n>>> z\n",
+      "tags": [
+        "valid"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 37,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 22,
+          "line": 2,
+          "modifiers": [],
+          "offset": 37,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 21,
+          "line": 3,
+          "modifiers": [],
+          "offset": 59,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 4,
+          "line": 4,
+          "modifiers": [],
+          "offset": 80,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 5,
+          "length": 2,
+          "line": 4,
+          "modifiers": [],
+          "offset": 84,
+          "role": "other"
+        }
+      ]
+    },
+    {
+      "name": "file_line_start",
+      "input": "  File \"x.py\", line 7\n  line body\n>>> q\n",
+      "tags": [
+        "valid"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 21,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "other"
+        },
+        {
+          "column": 22,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 21,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 12,
+          "line": 2,
+          "modifiers": [],
+          "offset": 22,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 4,
+          "line": 3,
+          "modifiers": [],
+          "offset": 34,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 5,
+          "length": 2,
+          "line": 3,
+          "modifiers": [],
+          "offset": 38,
+          "role": "other"
+        }
+      ]
+    },
+    {
+      "name": "empty_prompts",
+      "input": ">>>\n...\n>>>\n",
+      "tags": [
+        "valid"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 3,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 4,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 3,
+          "role": "whitespace"
+        },
+        {
+          "column": 1,
+          "length": 4,
+          "line": 2,
+          "modifiers": [],
+          "offset": 4,
+          "role": "markup.output"
+        },
+        {
+          "column": 1,
+          "length": 3,
+          "line": 3,
+          "modifiers": [],
+          "offset": 8,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 4,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 11,
+          "role": "whitespace"
+        }
+      ]
+    },
+    {
+      "name": "continuation_stop",
+      "input": ">>> a\n... b\nnot cont\n>>> c\n",
+      "tags": [
+        "valid"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 5,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 4,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 4,
+          "line": 2,
+          "modifiers": [],
+          "offset": 6,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 5,
+          "length": 2,
+          "line": 2,
+          "modifiers": [],
+          "offset": 10,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 9,
+          "line": 3,
+          "modifiers": [],
+          "offset": 12,
+          "role": "markup.output"
+        },
+        {
+          "column": 1,
+          "length": 4,
+          "line": 4,
+          "modifiers": [],
+          "offset": 21,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 5,
+          "length": 2,
+          "line": 4,
+          "modifiers": [],
+          "offset": 25,
+          "role": "other"
+        }
+      ]
+    },
+    {
+      "name": "unterminated_prompt",
+      "input": ">>> x",
+      "tags": [
+        "edge"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "invalid"
+        },
+        {
+          "column": 2,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 1,
+          "role": "invalid"
+        },
+        {
+          "column": 3,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 2,
+          "role": "invalid"
+        },
+        {
+          "column": 4,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 3,
+          "role": "invalid"
+        },
+        {
+          "column": 5,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 4,
+          "role": "invalid"
+        }
+      ]
+    },
+    {
+      "name": "output_no_newline",
+      "input": "output without newline",
+      "tags": [
+        "recovery"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "invalid"
+        },
+        {
+          "column": 2,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 1,
+          "role": "invalid"
+        },
+        {
+          "column": 3,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 2,
+          "role": "invalid"
+        },
+        {
+          "column": 4,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 3,
+          "role": "invalid"
+        },
+        {
+          "column": 5,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 4,
+          "role": "invalid"
+        },
+        {
+          "column": 6,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 5,
+          "role": "invalid"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 6,
+          "role": "invalid"
+        },
+        {
+          "column": 8,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 7,
+          "role": "invalid"
+        },
+        {
+          "column": 9,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 8,
+          "role": "invalid"
+        },
+        {
+          "column": 10,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 9,
+          "role": "invalid"
+        },
+        {
+          "column": 11,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 10,
+          "role": "invalid"
+        },
+        {
+          "column": 12,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 11,
+          "role": "invalid"
+        },
+        {
+          "column": 13,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 12,
+          "role": "invalid"
+        },
+        {
+          "column": 14,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 13,
+          "role": "invalid"
+        },
+        {
+          "column": 15,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 14,
+          "role": "invalid"
+        },
+        {
+          "column": 16,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 15,
+          "role": "invalid"
+        },
+        {
+          "column": 17,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 16,
+          "role": "invalid"
+        },
+        {
+          "column": 18,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 17,
+          "role": "invalid"
+        },
+        {
+          "column": 19,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 18,
+          "role": "invalid"
+        },
+        {
+          "column": 20,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 19,
+          "role": "invalid"
+        },
+        {
+          "column": 21,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 20,
+          "role": "invalid"
+        },
+        {
+          "column": 22,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 21,
+          "role": "invalid"
+        }
+      ]
+    },
+    {
+      "name": "unicode_session",
+      "input": ">>> print(\"héllo\")\n✓\n",
+      "tags": [
+        "utf8"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 5,
+          "length": 16,
+          "line": 1,
+          "modifiers": [],
+          "offset": 4,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 4,
+          "line": 2,
+          "modifiers": [],
+          "offset": 20,
+          "role": "markup.output"
+        }
+      ]
+    },
+    {
+      "name": "crlf_session",
+      "input": ">>> x\r\n... y\r\n",
+      "tags": [
+        "crlf"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 5,
+          "length": 3,
+          "line": 1,
+          "modifiers": [],
+          "offset": 4,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 4,
+          "line": 2,
+          "modifiers": [],
+          "offset": 7,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 5,
+          "length": 3,
+          "line": 2,
+          "modifiers": [],
+          "offset": 11,
+          "role": "other"
+        }
+      ]
+    },
+    {
+      "name": "prompt_after_file_line",
+      "input": "  File \"a\", line 20>>> q\n",
+      "tags": [
+        "edge"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 19,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "other"
+        },
+        {
+          "column": 20,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 19,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 24,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 23,
+          "role": "other"
+        }
+      ]
+    },
+    {
+      "name": "keyboard_prefix_line",
+      "input": "Traceback (most recent call last):\nKeyboardInterruptx\n",
+      "tags": [
+        "edge"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 35,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 19,
+          "line": 2,
+          "modifiers": [],
+          "offset": 35,
+          "role": "other"
+        }
+      ]
+    },
+    {
+      "name": "traceback_tail_no_newline",
+      "input": "Traceback (most recent call last):\ntail",
+      "tags": [
+        "recovery"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 35,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "other"
+        },
+        {
+          "column": 1,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 35,
+          "role": "invalid"
+        },
+        {
+          "column": 2,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 36,
+          "role": "invalid"
+        },
+        {
+          "column": 3,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 37,
+          "role": "invalid"
+        },
+        {
+          "column": 4,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 38,
+          "role": "invalid"
+        }
+      ]
+    },
+    {
+      "name": "empty_input",
+      "input": "",
+      "tags": [
+        "valid",
+        "edge"
+      ],
+      "tokens": []
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+[
+  { "name": "prompt_and_output", "tags": ["valid"], "input": ">>> x = 1\n... y\n...\nresult\n" },
+  { "name": "traceback_and_interrupt", "tags": ["valid"], "input": "Traceback (most recent call last):\n  File \"demo.py\", line 12\nKeyboardInterrupt\n>>> ok\n" },
+  { "name": "ctrl_c_traceback", "tags": ["valid"], "input": "^CTraceback (most recent call last):\n  File \"a.py\", line 3\nZeroDivisionError: x\n>>> z\n" },
+  { "name": "file_line_start", "tags": ["valid"], "input": "  File \"x.py\", line 7\n  line body\n>>> q\n" },
+  { "name": "empty_prompts", "tags": ["valid"], "input": ">>>\n...\n>>>\n" },
+  { "name": "continuation_stop", "tags": ["valid"], "input": ">>> a\n... b\nnot cont\n>>> c\n" },
+  { "name": "unterminated_prompt", "tags": ["edge"], "input": ">>> x" },
+  { "name": "output_no_newline", "tags": ["recovery"], "input": "output without newline" },
+  { "name": "unicode_session", "tags": ["utf8"], "input": ">>> print(\"héllo\")\n✓\n" },
+  { "name": "crlf_session", "tags": ["crlf"], "input": ">>> x\r\n... y\r\n" },
+  { "name": "prompt_after_file_line", "tags": ["edge"], "input": "  File \"a\", line 20>>> q\n" },
+  { "name": "keyboard_prefix_line", "tags": ["edge"], "input": "Traceback (most recent call last):\nKeyboardInterruptx\n" },
+  { "name": "traceback_tail_no_newline", "tags": ["recovery"], "input": "Traceback (most recent call last):\ntail" },
+  { "name": "empty_input", "tags": ["valid", "edge"], "input": "" }
+]

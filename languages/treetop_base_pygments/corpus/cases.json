@@ -1,0 +1,16 @@
+[
+  { "name": "module_grammar_rules", "tags": ["valid"], "input": "module A\nmodule B\nend\nend\n" },
+  { "name": "grammar_rule_bodies", "tags": ["valid"], "input": "grammar X\nrule a\n  foo: bar (baz) ? * / & ! ~\nend\nend\n" },
+  { "name": "comments_and_require", "tags": ["valid"], "input": "require 'treetop'\n# line comment\nrequire \"x\"\n" },
+  { "name": "strings_escapes", "tags": ["valid"], "input": "grammar X\nrule a \"a\\\"b\" 'c\\'d' \"multi\nline\"\nend\nend\n" },
+  { "name": "regex_and_operators", "tags": ["valid"], "input": "grammar X\nrule a [a-z] [\\]] [:alpha:] [^\\]] ?+*/&!~ .\nend\nend\n" },
+  { "name": "label_ranges_angle", "tags": ["valid"], "input": "grammar X\nrule a 1..2 ..3 .. 12..34 <Foo>\nend\nend\n" },
+  { "name": "inline_module_ruby", "tags": ["valid"], "input": "grammar X\nrule a { { # comment } {x} y } end\nend\n" },
+  { "name": "include_namespace", "tags": ["valid"], "input": "grammar X\ninclude A::B\ninclude C\nend\n" },
+  { "name": "keyword_boundaries", "tags": ["edge"], "input": "grammar X\nrule a\nendless\nend\nend\n" },
+  { "name": "include_error", "tags": ["recovery"], "input": "grammar X\ninclude foo\nend\n" },
+  { "name": "angle_multi", "tags": ["edge"], "input": "grammar X\nrule a <X<Y>>\nend\nend\n" },
+  { "name": "unicode_names", "tags": ["utf8"], "input": "grammar X\nrule aé\nend\nend\n" },
+  { "name": "crlf_grammar", "tags": ["crlf"], "input": "grammar X\r\nrule a\r\nend\r\nend\r\n" },
+  { "name": "empty_input", "tags": ["valid", "edge"], "input": "" }
+]
