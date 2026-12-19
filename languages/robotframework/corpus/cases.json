@@ -1,0 +1,92 @@
+[
+  {
+    "name": "settings_imports",
+    "tags": ["valid"],
+    "input": "*** Settings ***\nLibrary    Collections\nResource    common.resource\nVariables    vars.py\nDocumentation    Example suite\nSuite Setup    Setup Keyword    arg1\nTest Setup    Test Setup KW\nForce Tags    tag1    tag2\nTest Timeout    10 s\n"
+  },
+  {
+    "name": "testcases_basic",
+    "tags": ["valid"],
+    "input": "*** Test Cases ***\nFirst Test\n    Log    Hello\n    ${x}    Set Variable    5\n    Should Be Equal    ${x}    5\nSecond Test\n    Given something\n    When action    arg\n    Then result\n"
+  },
+  {
+    "name": "test_settings",
+    "tags": ["valid"],
+    "input": "*** Test Cases ***\nSettings Test\n    [Documentation]    Some docs\n    [Tags]    a    b\n    [Setup]    Setup KW    arg\n    [Teardown]    Teardown KW\n    [Timeout]    1 min\n    [Unknown]    x\n    Log    done\n"
+  },
+  {
+    "name": "keywords_table",
+    "tags": ["valid"],
+    "input": "*** Keywords ***\nMy Keyword\n    [Arguments]    ${a}    ${b}=default\n    [Documentation]    docs\n    [Tags]    k1\n    [Teardown]    Teardown KW\n    [Return]    ${a}\n    Log    ${a}\n    Return From Keyword    ${a}\n"
+  },
+  {
+    "name": "variables_table",
+    "tags": ["valid"],
+    "input": "*** Variables ***\n${SCALAR}    value\n@{LIST}    a    b    c\n&{DICT}    key=value    other=two\n${EMPTY}=\nNOTVAR    bad\n${WITH_VAR}=    ${SCALAR}\n"
+  },
+  {
+    "name": "pipe_format",
+    "tags": ["valid"],
+    "input": "| *** Settings *** |\n| Library | Collections |\n| *** Test Cases *** |\n| Example |\n| | Log | hello |\n| | ${x}= | Set Variable | 1 |\n"
+  },
+  {
+    "name": "comments",
+    "tags": ["valid"],
+    "input": "*** Test Cases ***\nComment Test\n# full comment row    x\n    Log    hi    # comment tail\n    # indented comment\n"
+  },
+  {
+    "name": "continuation",
+    "tags": ["valid"],
+    "input": "*** Settings ***\nDocumentation    line one\n    ...    line two\n*** Test Cases ***\nCont Test\n    Log    first\n    ...    second\n"
+  },
+  {
+    "name": "for_loop",
+    "tags": ["valid"],
+    "input": "*** Test Cases ***\nLoop Test\n    :FOR    ${item}    IN    a    b    c\n    \\    Log    ${item}\n"
+  },
+  {
+    "name": "default_template",
+    "tags": ["valid"],
+    "input": "*** Settings ***\nTest Template    My Template\n*** Test Cases ***\nTemplated Test\n    first    second\n*** Keywords ***\nMy Template\n    [Arguments]    ${a}    ${b}\n    Log    ${a}\n"
+  },
+  {
+    "name": "explicit_template",
+    "tags": ["valid"],
+    "input": "*** Test Cases ***\nExplicit Test\n    [Template]    Some Template    arg\n    a    b\n"
+  },
+  {
+    "name": "unknown_table_and_settings",
+    "tags": ["edge"],
+    "input": "*** Unknown ***\nfoo    bar\n*** Settings ***\nUnknownSetting    x\n"
+  },
+  {
+    "name": "gherkin_and_variables",
+    "tags": ["valid"],
+    "input": "*** Test Cases ***\nGiven test title\n    Given I have ${count} items\n    And I log    ${item}\n"
+  },
+  {
+    "name": "nested_variables",
+    "tags": ["edge"],
+    "input": "*** Test Cases ***\nNested Var\n    Log    ${outer${inner}}\n    Log    ${dict}[key]\n    Log    @{list}[0]\n    Log    &{d}[k]\n    Log    %{env}\n"
+  },
+  {
+    "name": "unicode_content",
+    "tags": ["utf8"],
+    "input": "*** Test Cases ***\nUnicode Test\n    Log    café — 你好\n    Log    ${vär}\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "*** Test Cases ***\r\nCRLF Test\r\n    Log    hi\r\n"
+  },
+  {
+    "name": "empty_and_trailing_spaces",
+    "tags": ["edge"],
+    "input": "*** Test Cases ***\n\nTest One\n    Log    hi   \n"
+  },
+  {
+    "name": "for_loop_in_range",
+    "tags": ["edge"],
+    "input": "*** Test Cases ***\nRange Test\n    :FOR    ${i}    IN RANGE    3\n    \\    Log    ${i}\n"
+  }
+]
