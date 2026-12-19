@@ -44,11 +44,15 @@ compiled packages are build outputs under `../build/artifacts/`.
 - `formatting/corpus/<id>.json` — formatting corpus fixtures (document/range/on-type cases).
 - `benchmarks/` — deterministic benchmark inputs (e.g. `json-large.json`).
 - `receipts/` — stored receipts: `benchmark-json.json`, `benchmark-competitive.json`,
-  `lsp-conformance.json`, `smp-conformance.json`, `semantic-lint-conformance.json`,
-  `format-conformance.json`, `load-budget.json`, `incremental-benchmark.json`.
+  `benchmark-warm.json`, `lsp-conformance.json`, `smp-conformance.json`,
+  `semantic-lint-conformance.json`, `format-conformance.json`, `load-budget.json`,
+  `incremental-benchmark.json`.
+- `benchmarks/perf-budgets.json` — per-language warm-tokenize regression ceilings checked
+  by `tools/check_perf_budget.rb`.
 - `tools/` — inventory/analyzer/golden harness, corpus builder, validators, runtime replay,
   end-to-end Rouge HTML+CSS equivalence comparator, semantic-lint compiler + conformance suite,
-  LSP + SMP conformance suites, benchmark harness, load-budget and incremental-reparse
+  LSP + SMP conformance suites, benchmark harness (fresh-process competitive and warm
+  in-process engines), performance budget gate, load-budget and incremental-reparse
   benchmark drivers.
 
 ## Compiled packages (build outputs)
