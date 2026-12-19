@@ -1,0 +1,41 @@
+{
+  "kind": "semalume.incremental-benchmark-receipt",
+  "schema_version": "1.0.0",
+  "tool": "grammars/tools/incremental_benchmark.rb",
+  "measured_at": "2026-12-19",
+  "methodology": "median wall-clock over repeated trials on a synthetic 300-item JSON document with a single mid-document edit; full-open includes tokenize + CST shape parse; tree-sitter-json full/incremental parse on the same text and edit as the incremental baseline.",
+  "result": {
+    "language": "json",
+    "input_bytes": 21550,
+    "input_lines": 304,
+    "trials": 7,
+    "full_tokenize_ms": 61.041,
+    "full_open_ms": 157.8735,
+    "incremental_change_ms": 9.6046,
+    "incremental_cst_ms": 2.918,
+    "change_speedup_vs_full_tokenize": 6.36,
+    "change_speedup_vs_full_open": 16.44,
+    "diagnostics_miss_ms": 4.1688,
+    "diagnostics_hit_ms": 2.1736,
+    "semantic_delta_ms": 9.0314,
+    "engine_stats": {
+      "queries": 1,
+      "memo_hits": 0,
+      "memo_misses": 1,
+      "invalidations": 0,
+      "edits_applied": 1,
+      "incremental_updates": 1,
+      "memo_reuse_updates": 0,
+      "full_fallbacks": 0,
+      "expanded_windows": 0,
+      "window_verifications": 1,
+      "cst_incremental_updates": 1,
+      "cst_full_rebuilds": 0,
+      "diagnostic_memo_hits": 0
+    },
+    "tree_sitter_baseline": {
+      "full_parse_ms": 1.8498,
+      "incremental_parse_ms": 0.0764
+    }
+  }
+}
