@@ -1,0 +1,118 @@
+[
+  {
+    "name": "plain_text",
+    "tags": [
+      "valid"
+    ],
+    "input": "Hello, template world!\nSecond line with \\<escape and \\$dollar.\n"
+  },
+  {
+    "name": "template_expressions",
+    "tags": [
+      "valid"
+    ],
+    "input": "A ${x + 1} B <%= foo %> C <% bar %>\n<%= \"str\" %> ${ {a: 1} }\n"
+  },
+  {
+    "name": "extends_params",
+    "tags": [
+      "valid"
+    ],
+    "input": "<%@ extends Base %>\n<%@ params(x: int) %>\n"
+  },
+  {
+    "name": "template_comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "<%!-- block comment\nstill comment --%>\n<%\n// line\n/* block */\n%>"
+  },
+  {
+    "name": "template_strings",
+    "tags": [
+      "valid"
+    ],
+    "input": "<% \"quoted <% nested %>\" %>\n${ \"shh\" }\n<% \"a ${b} c\" %>\n"
+  },
+  {
+    "name": "code_class_methods",
+    "tags": [
+      "valid"
+    ],
+    "input": "<%\npackage com.example\nuses java.util.*\n\nclass Foo extends Bar {\n  var x: int = 1\n  property get Name(): String { return \"hi\" }\n  public static function foo(a: int): int {\n    if (a > 0) return a\n    else return -1\n  }\n}\n%>"
+  },
+  {
+    "name": "code_keywords_constants",
+    "tags": [
+      "valid"
+    ],
+    "input": "<%\nvar a = true\nvar b = false\nvar c = null\nvar d = NaN\nvar e = Infinity\nforeach (x in list) { continue; break }\ntry { throw x } catch (e) { } finally { }\nswitch (x) { case 1: default: }\nabstract override final transient implements represents readonly delegate construct enhancement interface enum\n%>"
+  },
+  {
+    "name": "code_strings_templates",
+    "tags": [
+      "valid"
+    ],
+    "input": "<%\n\"plain\"\n\"<% var x = 1 %>\"\n\"<%= foo %>\"\n\"<%@ extends Base %>\"\n\"<%@ params(x: int) %>\"\n\"<%!-- comment --%>\"\n\"${x + 1}\"\n\"a\\<b\\$c\"\n\"nested ${a {b} c}\"\n%>"
+  },
+  {
+    "name": "code_comments_decorator",
+    "tags": [
+      "valid"
+    ],
+    "input": "<%\n// line comment\n/* block\ncomment */\n@Foo.bar\n@Anno\n%>"
+  },
+  {
+    "name": "code_attributes_colon",
+    "tags": [
+      "valid"
+    ],
+    "input": "<%\na.b ?c :d #e\nobj?.field\n:label\n%>"
+  },
+  {
+    "name": "code_numbers_operators",
+    "tags": [
+      "valid"
+    ],
+    "input": "<%\n0.5f 1.25e10 3.0d 42 100\nx + y - z * w / q % r & s | t == u != v && w || q\n[] () {} <> = : ; , . ? ! ~ ^\n%><%\n'\n%>"
+  },
+  {
+    "name": "code_methods_edges",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "<%\n  foo(a)\na b(c)\na  b (\na b c(\npublic static function foo(\n%>\n<%\nclass Foo(\nuses foo.Bar(\nproperty get(\nproperty get foo(\npackage foo(\nclass Foo bar(\nclass Foo.bar baz(\n%>\n<%\nfoo[0] bar(\na.b[c] foo(\na.b foo(\n%>"
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "valid",
+      "utf8"
+    ],
+    "input": "h\u00e9llo \u2603 ${caf\u00e9}\n<%\nvar caf\u00e9 = \"h\u00e9llo \u2603\"\n// na\u00efve\n%>"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "valid",
+      "crlf"
+    ],
+    "input": "Hello\r\n<% var x = 1 %>\r\n<%!-- c --%>\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "recovery_unterminated",
+    "tags": [
+      "recovery"
+    ],
+    "input": "Hello <% var x = 1 \"unclosed\n"
+  }
+]
