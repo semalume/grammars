@@ -1,0 +1,94 @@
+[
+  {
+    "name": "function_basic",
+    "tags": [
+      "valid"
+    ],
+    "input": "function y = f(x)\n    y = x + 1;\n    return\nend\n"
+  },
+  {
+    "name": "functions_forms",
+    "tags": [
+      "valid"
+    ],
+    "input": "function f(x)\n    disp(x)\nend\nfunction [a, b] = g(x, y)\n    a = x; b = y;\nend\nfunction varargout = h(varargin)\n    varargout = {varargin};\nend\n"
+  },
+  {
+    "name": "control_flow",
+    "tags": [
+      "valid"
+    ],
+    "input": "% control flow\nif x > 0\n    disp('positive')\nelseif x < 0\n    disp('negative')\nelse\n    disp('zero')\nend\nfor i = 1:10\n    y(i) = i^2;\nend\nwhile ~isempty(x)\n    x = x(2:end);\nend\nswitch x\n    case 1\n        y = 'one';\n    otherwise\n        y = 'other';\nend\n"
+  },
+  {
+    "name": "numbers_operators",
+    "tags": [
+      "valid"
+    ],
+    "input": "a = 1.5e-3 + .5 + 1. + 42 + 1e5 + 2E+3\nb = a .* 2 ./ 3 .^ 4 .\\ 5\nc = (a == b) && (a ~= b) || ~a\nx = a <= b; y = a >= b; z = a < b; w = a > b\nd = [1, 2; 3, 4]';\ne = a' + b'';\nf = @(x) x + 1;\n"
+  },
+  {
+    "name": "strings",
+    "tags": [
+      "valid"
+    ],
+    "input": "s = \"hello \"\"quoted\"\" world\";\nt = 'single quoted';\nu = 'it''s here';\nv = \"line1\nline2\";\nw = 'unterminated\nx = 1;\n"
+  },
+  {
+    "name": "comments_blocks",
+    "tags": [
+      "valid"
+    ],
+    "input": "% line comment\nx = 1; % trailing\n%{\nblock comment\nsecond line\n%}\ny = 2;\n%{   \n  spaced opener\n%}\n"
+  },
+  {
+    "name": "properties_attrs",
+    "tags": [
+      "valid"
+    ],
+    "input": "classdef Point\n    properties (Access = public, Size = [1 2])\n        x = 0;\n        y = 0;\n    end\n    properties\n        label = 'pt';\n    end\nend\n"
+  },
+  {
+    "name": "command_form",
+    "tags": [
+      "valid"
+    ],
+    "input": "clc\nclear all\ndisp hello world\nhold on\nx = 1; y = 2;\ncd ./foo\n!ls -la\nformat long\n"
+  },
+  {
+    "name": "ellipsis_continuation",
+    "tags": [
+      "valid"
+    ],
+    "input": "x = 1 + ... this is a comment\n    2;\nvalues = [1, ...\n          2, ...\n          3];\n"
+  },
+  {
+    "name": "unicode_identifiers",
+    "tags": [
+      "utf8"
+    ],
+    "input": "\u03b1 = \u03c0 * 2;\n\u03b2 = \u03b1 + 1;\n\u03b4 = 'ok';\n"
+  },
+  {
+    "name": "crlf_input",
+    "tags": [
+      "crlf"
+    ],
+    "input": "function y = f(x)\r\n    % note\r\n    y = x + 1;\r\nend\r\n"
+  },
+  {
+    "name": "edge_errors",
+    "tags": [
+      "edge",
+      "recovery"
+    ],
+    "input": "function  \nfunction y = (x)\n'bad\n\"\"\"\n{x{1}} = 3;\n"
+  },
+  {
+    "name": "properties_edge",
+    "tags": [
+      "edge"
+    ],
+    "input": "properties (A = 1, B = x, C = 3.5)\nend\nproperties (nope\nend\nproperties\nx = [1 2 3];\nend\n"
+  }
+]
