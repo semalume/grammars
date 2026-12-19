@@ -190,6 +190,13 @@ module SmpConformance
     expect.call("cancel acknowledged", cancelled["cancelled"] == true)
     unknown = client.request("smp/nonexistent", {})
     expect.call("unknown method error", unknown.dig("error", "code") == -32601)
+    cross_uri = "file:///other.json"
+    client.request("smp/open", { "uri" => cross_uri, "text" => "{\n  \"k\": 7\n}\n", "version" => 1 })
+    cross_refs = client.request("smp/references", { "uri" => uri, "offset" => key_offset, "includeDeclaration" => true })["result"]
+    expect.call("workspace references across documents", (cross_refs["locations"] || []).any? { |loc| loc["uri"] == cross_uri })
+    cross_rename = client.request("smp/rename", { "uri" => uri, "offset" => key_offset, "newName" => "omega" })["result"]
+    rename_changes = cross_rename["changes"] || {}
+    expect.call("workspace rename across documents", rename_changes.keys.sort == [uri, cross_uri].sort && rename_changes.values.all? { |edits| edits.all? { |e| e["newText"] == "omega" } })
     missing = client.request("smp/tokens", { "uri" => "file:///missing.json" })
     expect.call("unknown document error", missing.dig("error", "code") == -32001)
 
