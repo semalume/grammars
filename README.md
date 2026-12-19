@@ -29,6 +29,11 @@ compiled packages are build outputs under `../build/artifacts/`.
   `collection.schema.json` (`semalume.collection`), `lockfile.schema.json` (`semalume.lock`),
   `registry.schema.json` (`semalume.registry`), `register.schema.json` (`semalume.register`)
   and `cache-index.schema.json` (`semalume.cache-index`).
+- `mapping/ecosystem/` — external token-taxonomy mappings (`textmate-scopes.tsv`,
+  `prism-tokens.tsv`, `lezer-tags.tsv`, `treesitter-captures.tsv`,
+  `antlr-token-roles.tsv`) onto canonical Semalume semantic roles.
+- `fixtures/ecosystem/` — importer fixtures (`textmate/scopes.txt`, `prism/tokens.txt`,
+  `lezer/tags.txt`, `treesitter/highlights.scm`, `antlr/SampleLexer.g4`).
 - `formatting/<id>.smlf` — formatting DSL sources (`semalume_formatting "<id>" { ... }`).
   `json.smlf` uses the token/pair constructs; `markdown.smlf` and `adoc.smlf` use the SML4
   block constructs (`block heading`, `block fence`, `block list`, `block table`,
@@ -145,6 +150,38 @@ startup, artifact load and output serialization; references are in-process
 warm timings, so ratios are conservative for Semalume. Installed Pygments
 and Rouge have no AsciiDoc lexer, so AsciiDoc reference speedups are recorded
 as null/skipped.
+
+## Ecosystem importers (TextMate, Prism/Lezer, tree-sitter, ANTLR)
+
+Migration converters map external grammar/token formats onto Semalume roles with
+deterministic `semalume.ecosystem-map` reports:
+
+```sh
+ruby tools/ecosystem/textmate_scopes.rb --input fixtures/ecosystem/textmate/scopes.txt --output map.json
+ruby tools/ecosystem/prism_lezer.rb --ecosystem prism --input fixtures/ecosystem/prism/tokens.txt --output map.json
+ruby tools/ecosystem/prism_lezer.rb --ecosystem lezer --input fixtures/ecosystem/lezer/tags.txt --output map.json
+ruby tools/ecosystem/treesitter_highlights.rb --input fixtures/ecosystem/treesitter/highlights.scm --output map.json
+ruby tools/ecosystem/antlr_lexer.rb --input fixtures/ecosystem/antlr/SampleLexer.g4 --out-dir /tmp/scaffold
+ruby tools/test_ecosystem_importers.rb
+```
+
+- `textmate_scopes.rb` resolves TextMate scope selectors by exact match then longest dotted
+  prefix (descendant selectors take the last component; leading `-` stripped).
+- `prism_lezer.rb` maps Prism CSS token classes (optional `token.`/`.token.` prefix, dotted
+  prefix fallback) and Lezer/highlight tags (optional `tags.` prefix, exact function-style
+  tags such as `function(variableName)`).
+- `treesitter_highlights.rb` extracts captures (and `(node ...) @capture` associations) from a
+  `highlights.scm` query, maps them through `treesitter-captures.tsv`, and reports
+  `unmapped_captures`.
+- `antlr_lexer.rb` translates simple ANTLR4 lexer grammars into a scaffold language:
+  `<id>.parg` (literals, sets/ranges, `~negation`, `.`, groups, `|`, `? * +`, non-greedy
+  `.*? <literal>` bounded scans, fragment references, `document` entry), `<id>.smls`
+  (token-name role regex table, default `other` with `unmapped_tokens`), and
+  `<id>.antlr-report.json` (hidden/skip channels, warnings, documented deviations: ANTLR
+  longest-match vs PARG ordered choice).
+- `test_ecosystem_importers.rb` runs every converter on its fixture, asserts the mapped
+  roles against the vocabulary and compiles the ANTLR scaffold PARG + semantics when
+  semalume-ruby/parsanol are available.
 
 ## Data distribution bundle and registry
 
