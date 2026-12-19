@@ -1,0 +1,35 @@
+{
+  "kind": "semalume.formatting-corpus",
+  "schema_version": "1.0.0",
+  "language": "typescript",
+  "document_cases": [
+    {
+      "name": "compact_single_statement",
+      "input": "function f(a: number) { return [1,2,3]; }\n",
+      "formatted": "function f(a: number){return[1, 2, 3]; }\n"
+    },
+    {
+      "name": "already_formatted",
+      "input": "function f(a: number){return[1, 2, 3]; }\n",
+      "formatted": "function f(a: number){return[1, 2, 3]; }\n"
+    }
+  ],
+  "range_cases": [
+    {
+      "name": "first_line_only",
+      "input": "function f(a: number) { return [1,2,3]; }\ninterface P { name: string; age: number; }\n",
+      "start": 0,
+      "end": 42,
+      "formatted": "function f(a: number) {return[1, 2, 3]; }\ninterface P { name: string; age: number; }\n"
+    }
+  ],
+  "on_type_cases": [
+    {
+      "name": "newline_on_second_line",
+      "input": "function f(a: number) { return [1,2,3]; }\ninterface P { name: string; age: number; }\n",
+      "offset": 85,
+      "typed": "\n",
+      "formatted": "function f(a: number) { return [1,2,3]; }\ninterface P {name: string; age: number; }\n"
+    }
+  ]
+}

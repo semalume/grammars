@@ -1,0 +1,35 @@
+{
+  "kind": "semalume.formatting-corpus",
+  "schema_version": "1.0.0",
+  "language": "java",
+  "document_cases": [
+    {
+      "name": "compact_single_statement",
+      "input": "class A { int x = 1; }\n",
+      "formatted": "class A{int x = 1; }\n"
+    },
+    {
+      "name": "already_formatted",
+      "input": "class A{int x = 1; }\n",
+      "formatted": "class A{int x = 1; }\n"
+    }
+  ],
+  "range_cases": [
+    {
+      "name": "first_line_only",
+      "input": "class A { int x = 1; }\nclass B { int y = 2; }\n",
+      "start": 0,
+      "end": 23,
+      "formatted": "class A {int x = 1; }\nclass B { int y = 2; }\n"
+    }
+  ],
+  "on_type_cases": [
+    {
+      "name": "newline_on_second_line",
+      "input": "class A { int x = 1; }\nclass B { int y = 2; }\n",
+      "offset": 46,
+      "typed": "\n",
+      "formatted": "class A { int x = 1; }\nclass B {int y = 2; }\n"
+    }
+  ]
+}
