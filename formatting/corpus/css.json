@@ -1,0 +1,35 @@
+{
+  "kind": "semalume.formatting-corpus",
+  "schema_version": "1.0.0",
+  "language": "css",
+  "document_cases": [
+    {
+      "name": "compact_single_statement",
+      "input": ".a { color: red; }\n",
+      "formatted": ".a{color: red; }\n"
+    },
+    {
+      "name": "already_formatted",
+      "input": ".a{color: red; }\n",
+      "formatted": ".a{color: red; }\n"
+    }
+  ],
+  "range_cases": [
+    {
+      "name": "first_line_only",
+      "input": ".a { color: red; }\n.b { margin: 0; }\n",
+      "start": 0,
+      "end": 19,
+      "formatted": ".a {color: red; }\n.b { margin: 0; }\n"
+    }
+  ],
+  "on_type_cases": [
+    {
+      "name": "newline_on_second_line",
+      "input": ".a { color: red; }\n.b { margin: 0; }\n",
+      "offset": 37,
+      "typed": "\n",
+      "formatted": ".a { color: red; }\n.b {margin: 0; }\n"
+    }
+  ]
+}

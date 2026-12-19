@@ -1,0 +1,35 @@
+{
+  "kind": "semalume.formatting-corpus",
+  "schema_version": "1.0.0",
+  "language": "php",
+  "document_cases": [
+    {
+      "name": "compact_single_statement",
+      "input": "$a = [1,2,3];\n",
+      "formatted": "$a =[1, 2, 3];\n"
+    },
+    {
+      "name": "already_formatted",
+      "input": "$a =[1, 2, 3];\n",
+      "formatted": "$a =[1, 2, 3];\n"
+    }
+  ],
+  "range_cases": [
+    {
+      "name": "first_line_only",
+      "input": "$a = [1,2,3];\n$b = [4,5,6];\n",
+      "start": 0,
+      "end": 14,
+      "formatted": "$a = [1, 2, 3];\n$b = [4,5,6];\n"
+    }
+  ],
+  "on_type_cases": [
+    {
+      "name": "newline_on_second_line",
+      "input": "$a = [1,2,3];\n$b = [4,5,6];\n",
+      "offset": 28,
+      "typed": "\n",
+      "formatted": "$a = [1,2,3];\n$b = [4, 5, 6];\n"
+    }
+  ]
+}

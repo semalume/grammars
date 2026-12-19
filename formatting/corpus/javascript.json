@@ -1,0 +1,35 @@
+{
+  "kind": "semalume.formatting-corpus",
+  "schema_version": "1.0.0",
+  "language": "javascript",
+  "document_cases": [
+    {
+      "name": "compact_single_statement",
+      "input": "const a=[1,2,3];\n",
+      "formatted": "const a =[1, 2, 3];\n"
+    },
+    {
+      "name": "already_formatted",
+      "input": "const a =[1, 2, 3];\n",
+      "formatted": "const a =[1, 2, 3];\n"
+    }
+  ],
+  "range_cases": [
+    {
+      "name": "first_line_only",
+      "input": "const a=[1,2,3];\nconst b=[4,5,6];\n",
+      "start": 0,
+      "end": 17,
+      "formatted": "const a=[1, 2, 3];\nconst b=[4,5,6];\n"
+    }
+  ],
+  "on_type_cases": [
+    {
+      "name": "newline_on_second_line",
+      "input": "const a=[1,2,3];\nconst b=[4,5,6];\n",
+      "offset": 34,
+      "typed": "\n",
+      "formatted": "const a=[1,2,3];\nconst b=[4, 5, 6];\n"
+    }
+  ]
+}
