@@ -1,0 +1,77 @@
+[
+  {
+    "name": "tags_and_output",
+    "tags": ["valid"],
+    "input": "<cfoutput>Hello #name# and #q.a#</cfoutput>\n"
+  },
+  {
+    "name": "cfscript_block",
+    "tags": ["valid"],
+    "input": "<cfscript>\nif (x == 1) return \"a\";\n</cfscript>\n"
+  },
+  {
+    "name": "cf_tags_bygroups",
+    "tags": ["valid"],
+    "input": "<cfset x = 1>\n<cfif a > b>hi</cfif>\n<cfcomponent name=\"x\">\n</cfcomponent>\n"
+  },
+  {
+    "name": "escaped_gt",
+    "tags": ["valid"],
+    "input": "<cfif a \\> b>hi</cfif>\n"
+  },
+  {
+    "name": "comments",
+    "tags": ["valid"],
+    "input": "<!-- html comment -->\n<!--- cf comment --->\n"
+  },
+  {
+    "name": "nested_and_weird_comments",
+    "tags": ["edge"],
+    "input": "<!----> ---> <!--- nested <!--- inner ---> outer ---> tail\n<!--- a --> b --->\n"
+  },
+  {
+    "name": "cfoutput_nested_tags",
+    "tags": ["valid"],
+    "input": "<cfoutput>#x#<cfif a>y</cfif>#z#</cfoutput>\n"
+  },
+  {
+    "name": "cfoutput_unmatched_hash",
+    "tags": ["edge"],
+    "input": "<cfoutput>Hello #name# and #</cfoutput>\n"
+  },
+  {
+    "name": "cfoutput_nested",
+    "tags": ["edge"],
+    "input": "<cfoutput>a<cfoutput>b#c#</cfoutput>d</cfoutput>\n"
+  },
+  {
+    "name": "cfs_statements",
+    "tags": ["valid"],
+    "input": "<cfscript>// line comment\n/* block */\nMOD x EQ y || z && w <= v ? 1 : 2\nfoo(1); bar.baz(2);\n</cfscript>\n"
+  },
+  {
+    "name": "tag_body_boundaries",
+    "tags": ["edge"],
+    "input": "<cfset x = \">\">\n</cfoutputfoo>x\n<cfscriptx>y</cfscript>\n<cfscript></cfscript>\n"
+  },
+  {
+    "name": "unterminated_and_plain",
+    "tags": ["recovery"],
+    "input": "<cfoutput\n>x</cfoutput>\n<cfif a\n<cfscript>open\n"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "<!-- コメント -->\n<cfoutput>привет #x#</cfoutput>\n<cfscript>s = \"значение\";</cfscript>\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "<cfoutput>#x#</cfoutput>\r\n<cfscript>y = 1;</cfscript>\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  }
+]
