@@ -1,0 +1,115 @@
+[
+  {
+    "name": "basic_text_expression",
+    "tags": [
+      "valid"
+    ],
+    "input": "Hello <%= name %>!\n"
+  },
+  {
+    "name": "statements_and_blocks",
+    "tags": [
+      "valid"
+    ],
+    "input": "<% if x %>yes<% else %>no<% end %>\n<% items.each do |item| %>\n<%= item %>\n<% end %>\n"
+  },
+  {
+    "name": "ruby_core",
+    "tags": [
+      "valid"
+    ],
+    "input": "<% x = 1 + 2; y = 0x1f + 0b10 + 07 + 1_000; z = \"s\"; sym = :foo; h = {a: 1} %>\n<% module Foo::Bar; end %>\n<% class Foo < Bar; end %>\n"
+  },
+  {
+    "name": "ruby_variables_and_constants",
+    "tags": [
+      "valid"
+    ],
+    "input": "<%= @user.name %> <%= @@count %> <%= $global %> <%= $! %> <%= Constant %> <%= Foo::Bar %> <%= self.class %>\n"
+  },
+  {
+    "name": "ruby_strings",
+    "tags": [
+      "valid"
+    ],
+    "input": "<%= \"a\\nb\\x41\\101 #{user} #@ivar #$g\" %> <%= 'single #{x}' %> <%= :sym %> <%= :\"interp #{y}\" %> <%= :'quoted' %> <%= `ls -l` %>\n"
+  },
+  {
+    "name": "ruby_percent_literals",
+    "tags": [
+      "valid"
+    ],
+    "input": "<%= %w[a b] %> <%= %q{x} %> <%= %Q[x #{y}] %> <%= %r{ab}i %> <%= %[abc] %>\n"
+  },
+  {
+    "name": "ruby_operators_and_punctuation",
+    "tags": [
+      "valid"
+    ],
+    "input": "<%= a == b && c || d != e %> <%= a <=> b %> <%= a <= b >= c %> <%= foo(1, [2, 3]) %> <%= foo.bar %> <%= foo.+(1) %>\n"
+  },
+  {
+    "name": "ruby_keywords_and_builtins",
+    "tags": [
+      "valid"
+    ],
+    "input": "<% defined? x %>\n<% defined?x %>\n<% const_defined? x %>\n<% puts \"hi\" %>\n<% nil? %>\n<% __FILE__ %>\n<% __LINE__ %>\n<% true and not false or nil %>\n<% chomp! %>\n<% if x then y end %>\n"
+  },
+  {
+    "name": "ruby_comments_and_end",
+    "tags": [
+      "valid"
+    ],
+    "input": "<% # line comment\n x %>\n<% =begin block\ncomment\n=end tail %>\n<% __END__ trailing stuff %>\n"
+  },
+  {
+    "name": "ruby_char_and_methods",
+    "tags": [
+      "valid"
+    ],
+    "input": "<%= ?a %> <%= ?\\n %> <%= ?( %> <%= def foo(a); a; end %>\n"
+  },
+  {
+    "name": "trim_and_escaped",
+    "tags": [
+      "valid"
+    ],
+    "input": "<%% literal %%> <%# comment %> <%- trimmed -%>\n<%= x -%>\n<%-#! /usr/bin/env ruby -%>\n"
+  },
+  {
+    "name": "line_ruby",
+    "tags": [
+      "valid"
+    ],
+    "input": "% ruby_line x = 1\n% another_line?\n"
+  },
+  {
+    "name": "state2_quirk",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "<%= x <%- y %>tail\n<%= z <%\n"
+  },
+  {
+    "name": "unclosed",
+    "tags": [
+      "recovery"
+    ],
+    "input": "<%= x"
+  },
+  {
+    "name": "utf8",
+    "tags": [
+      "utf8"
+    ],
+    "input": "h\u00e9llo <%= \"caf\u00e9\" %> <%= na\u00efve %>\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "<%= name %>\r\n<%# note %>\r\n<% if x %>\r\nyes\r\n<% end %>\r\n"
+  }
+]
