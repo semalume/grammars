@@ -1,0 +1,748 @@
+{
+  "kind": "semalume.corpus",
+  "schema_version": "1.0.0",
+  "language": "jlcon",
+  "artifacts": {
+    "grammar_checksum": "sha256:2e20f10e94d3df1196174ffd79fbc90bd40bafcb1b2685904f107ccf2b38d677",
+    "semantics_checksum": "sha256:e3e3e44c4e5f7039c0e762b8f30499261d30e323db81c076c9106a2e8812134e"
+  },
+  "cases": [
+    {
+      "name": "prompt_and_output",
+      "input": "julia> x = 1\n1\n",
+      "tags": [
+        "valid"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 6,
+          "role": "whitespace"
+        },
+        {
+          "column": 8,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 7,
+          "role": "entity.name"
+        },
+        {
+          "column": 9,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 8,
+          "role": "whitespace"
+        },
+        {
+          "column": 10,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 9,
+          "role": "operator"
+        },
+        {
+          "column": 11,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 10,
+          "role": "whitespace"
+        },
+        {
+          "column": 12,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 11,
+          "role": "number.integer"
+        },
+        {
+          "column": 13,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 12,
+          "role": "whitespace"
+        },
+        {
+          "column": 1,
+          "length": 2,
+          "line": 2,
+          "modifiers": [],
+          "offset": 13,
+          "role": "markup.output"
+        }
+      ]
+    },
+    {
+      "name": "continuation_six_spaces",
+      "input": "julia> x = 1 +\n      2\n3\n",
+      "tags": [
+        "valid"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 6,
+          "role": "whitespace"
+        },
+        {
+          "column": 8,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 7,
+          "role": "entity.name"
+        },
+        {
+          "column": 9,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 8,
+          "role": "whitespace"
+        },
+        {
+          "column": 10,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 9,
+          "role": "operator"
+        },
+        {
+          "column": 11,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 10,
+          "role": "whitespace"
+        },
+        {
+          "column": 12,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 11,
+          "role": "number.integer"
+        },
+        {
+          "column": 13,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 12,
+          "role": "whitespace"
+        },
+        {
+          "column": 14,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 13,
+          "role": "operator"
+        },
+        {
+          "column": 15,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 14,
+          "role": "whitespace"
+        },
+        {
+          "column": 1,
+          "length": 6,
+          "line": 2,
+          "modifiers": [],
+          "offset": 15,
+          "role": "whitespace"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 21,
+          "role": "number.integer"
+        },
+        {
+          "column": 8,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 22,
+          "role": "whitespace"
+        },
+        {
+          "column": 1,
+          "length": 2,
+          "line": 3,
+          "modifiers": [],
+          "offset": 23,
+          "role": "markup.output"
+        }
+      ]
+    },
+    {
+      "name": "help_at_start",
+      "input": "help?> println\nprintln(x)\n",
+      "tags": [
+        "valid"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 7,
+          "length": 9,
+          "line": 1,
+          "modifiers": [],
+          "offset": 6,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 11,
+          "line": 2,
+          "modifiers": [],
+          "offset": 15,
+          "role": "markup.output"
+        }
+      ]
+    },
+    {
+      "name": "help_after_output",
+      "input": "julia> x = 1\n1\nhelp?> sin\nsin(x)\n",
+      "tags": [
+        "valid"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 6,
+          "role": "whitespace"
+        },
+        {
+          "column": 8,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 7,
+          "role": "entity.name"
+        },
+        {
+          "column": 9,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 8,
+          "role": "whitespace"
+        },
+        {
+          "column": 10,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 9,
+          "role": "operator"
+        },
+        {
+          "column": 11,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 10,
+          "role": "whitespace"
+        },
+        {
+          "column": 12,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 11,
+          "role": "number.integer"
+        },
+        {
+          "column": 13,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 12,
+          "role": "whitespace"
+        },
+        {
+          "column": 1,
+          "length": 2,
+          "line": 2,
+          "modifiers": [],
+          "offset": 13,
+          "role": "markup.output"
+        },
+        {
+          "column": 1,
+          "length": 6,
+          "line": 3,
+          "modifiers": [],
+          "offset": 15,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 7,
+          "length": 5,
+          "line": 3,
+          "modifiers": [],
+          "offset": 21,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 7,
+          "line": 4,
+          "modifiers": [],
+          "offset": 26,
+          "role": "markup.output"
+        }
+      ]
+    },
+    {
+      "name": "error_state",
+      "input": "julia> x = 1\nERROR: UndefVarError\nmore\njulia> y = 2\n2\n",
+      "tags": [
+        "valid"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 6,
+          "role": "whitespace"
+        },
+        {
+          "column": 8,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 7,
+          "role": "entity.name"
+        },
+        {
+          "column": 9,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 8,
+          "role": "whitespace"
+        },
+        {
+          "column": 10,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 9,
+          "role": "operator"
+        },
+        {
+          "column": 11,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 10,
+          "role": "whitespace"
+        },
+        {
+          "column": 12,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 11,
+          "role": "number.integer"
+        },
+        {
+          "column": 13,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 12,
+          "role": "whitespace"
+        },
+        {
+          "column": 1,
+          "length": 21,
+          "line": 2,
+          "modifiers": [],
+          "offset": 13,
+          "role": "markup.error"
+        },
+        {
+          "column": 1,
+          "length": 5,
+          "line": 3,
+          "modifiers": [],
+          "offset": 34,
+          "role": "markup.error"
+        },
+        {
+          "column": 1,
+          "length": 6,
+          "line": 4,
+          "modifiers": [],
+          "offset": 39,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 4,
+          "modifiers": [],
+          "offset": 45,
+          "role": "whitespace"
+        },
+        {
+          "column": 8,
+          "length": 1,
+          "line": 4,
+          "modifiers": [],
+          "offset": 46,
+          "role": "entity.name"
+        },
+        {
+          "column": 9,
+          "length": 1,
+          "line": 4,
+          "modifiers": [],
+          "offset": 47,
+          "role": "whitespace"
+        },
+        {
+          "column": 10,
+          "length": 1,
+          "line": 4,
+          "modifiers": [],
+          "offset": 48,
+          "role": "operator"
+        },
+        {
+          "column": 11,
+          "length": 1,
+          "line": 4,
+          "modifiers": [],
+          "offset": 49,
+          "role": "whitespace"
+        },
+        {
+          "column": 12,
+          "length": 1,
+          "line": 4,
+          "modifiers": [],
+          "offset": 50,
+          "role": "number.integer"
+        },
+        {
+          "column": 13,
+          "length": 1,
+          "line": 4,
+          "modifiers": [],
+          "offset": 51,
+          "role": "whitespace"
+        },
+        {
+          "column": 1,
+          "length": 2,
+          "line": 5,
+          "modifiers": [],
+          "offset": 52,
+          "role": "markup.output"
+        }
+      ]
+    },
+    {
+      "name": "shell_then_prompt",
+      "input": "shell> ls\nfoo\njulia> x = 1\n1\n",
+      "tags": [
+        "valid"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 7,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 6,
+          "role": "text"
+        },
+        {
+          "column": 1,
+          "length": 4,
+          "line": 2,
+          "modifiers": [],
+          "offset": 10,
+          "role": "markup.output"
+        },
+        {
+          "column": 1,
+          "length": 6,
+          "line": 3,
+          "modifiers": [],
+          "offset": 14,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 20,
+          "role": "whitespace"
+        },
+        {
+          "column": 8,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 21,
+          "role": "entity.name"
+        },
+        {
+          "column": 9,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 22,
+          "role": "whitespace"
+        },
+        {
+          "column": 10,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 23,
+          "role": "operator"
+        },
+        {
+          "column": 11,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 24,
+          "role": "whitespace"
+        },
+        {
+          "column": 12,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 25,
+          "role": "number.integer"
+        },
+        {
+          "column": 13,
+          "length": 1,
+          "line": 3,
+          "modifiers": [],
+          "offset": 26,
+          "role": "whitespace"
+        },
+        {
+          "column": 1,
+          "length": 2,
+          "line": 4,
+          "modifiers": [],
+          "offset": 27,
+          "role": "markup.output"
+        }
+      ]
+    },
+    {
+      "name": "unicode_literal",
+      "input": "julia> s = \"héllo\"\n\"héllo\"\n",
+      "tags": [
+        "valid",
+        "utf8"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 6,
+          "role": "whitespace"
+        },
+        {
+          "column": 8,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 7,
+          "role": "entity.name"
+        },
+        {
+          "column": 9,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 8,
+          "role": "whitespace"
+        },
+        {
+          "column": 10,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 9,
+          "role": "operator"
+        },
+        {
+          "column": 11,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 10,
+          "role": "whitespace"
+        },
+        {
+          "column": 12,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 11,
+          "role": "string"
+        },
+        {
+          "column": 13,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 12,
+          "role": "string"
+        },
+        {
+          "column": 18,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 18,
+          "role": "string"
+        },
+        {
+          "column": 19,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 19,
+          "role": "whitespace"
+        },
+        {
+          "column": 1,
+          "length": 9,
+          "line": 2,
+          "modifiers": [],
+          "offset": 20,
+          "role": "markup.output"
+        }
+      ]
+    },
+    {
+      "name": "prompt_without_space",
+      "input": "julia>x\n",
+      "tags": [
+        "valid"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "markup.prompt"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 6,
+          "role": "entity.name"
+        },
+        {
+          "column": 8,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 7,
+          "role": "whitespace"
+        }
+      ]
+    }
+  ]
+}

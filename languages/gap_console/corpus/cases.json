@@ -1,0 +1,59 @@
+[
+  {
+    "name": "prompts_and_output",
+    "tags": [
+      "valid"
+    ],
+    "input": "gap> x := 1;\n2\n"
+  },
+  {
+    "name": "continuation_and_error_state",
+    "tags": [
+      "valid"
+    ],
+    "input": "brk> x\n> y\nError, bad\nmore\ngap> z := 3;\n6\n"
+  },
+  {
+    "name": "error_prefix_inside_prompt_line",
+    "tags": [
+      "valid"
+    ],
+    "input": "gap> Error, not_an_error_line\nx := 2;\n"
+  },
+  {
+    "name": "unterminated_final_line",
+    "tags": [
+      "valid"
+    ],
+    "input": "gap> x"
+  },
+  {
+    "name": "error_then_continuation_line",
+    "tags": [
+      "valid"
+    ],
+    "input": "gap> x := 1;\nError, boom\n> still_output\n"
+  },
+  {
+    "name": "empty_prompt_lines",
+    "tags": [
+      "valid"
+    ],
+    "input": "gap> \n> \n> \n\n"
+  },
+  {
+    "name": "unicode_assignment",
+    "tags": [
+      "valid",
+      "utf8"
+    ],
+    "input": "gap> s := \"héllo\";\n\"héllo\"\n"
+  },
+  {
+    "name": "prompt_after_output_continuation",
+    "tags": [
+      "valid"
+    ],
+    "input": "gap> a := 1;\n1\n> 2\n"
+  }
+]

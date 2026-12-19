@@ -1,0 +1,59 @@
+[
+  {
+    "name": "prompt_and_output",
+    "tags": [
+      "valid"
+    ],
+    "input": "julia> x = 1\n1\n"
+  },
+  {
+    "name": "continuation_six_spaces",
+    "tags": [
+      "valid"
+    ],
+    "input": "julia> x = 1 +\n      2\n3\n"
+  },
+  {
+    "name": "help_at_start",
+    "tags": [
+      "valid"
+    ],
+    "input": "help?> println\nprintln(x)\n"
+  },
+  {
+    "name": "help_after_output",
+    "tags": [
+      "valid"
+    ],
+    "input": "julia> x = 1\n1\nhelp?> sin\nsin(x)\n"
+  },
+  {
+    "name": "error_state",
+    "tags": [
+      "valid"
+    ],
+    "input": "julia> x = 1\nERROR: UndefVarError\nmore\njulia> y = 2\n2\n"
+  },
+  {
+    "name": "shell_then_prompt",
+    "tags": [
+      "valid"
+    ],
+    "input": "shell> ls\nfoo\njulia> x = 1\n1\n"
+  },
+  {
+    "name": "unicode_literal",
+    "tags": [
+      "valid",
+      "utf8"
+    ],
+    "input": "julia> s = \"héllo\"\n\"héllo\"\n"
+  },
+  {
+    "name": "prompt_without_space",
+    "tags": [
+      "valid"
+    ],
+    "input": "julia>x\n"
+  }
+]
