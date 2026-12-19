@@ -1,0 +1,151 @@
+[
+  {
+    "name": "echo_set",
+    "tags": [
+      "valid"
+    ],
+    "input": "@echo off\nset x=1\n"
+  },
+  {
+    "name": "set_forms",
+    "tags": [
+      "valid"
+    ],
+    "input": "set /p var=Prompt: \nset \"name=value\"\n"
+  },
+  {
+    "name": "set_a",
+    "tags": [
+      "valid"
+    ],
+    "input": "set /a y = x + 2 * 3\n"
+  },
+  {
+    "name": "arith_literals",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "set /a n = 0x1f + 07 - 3\n"
+  },
+  {
+    "name": "labels_goto_call",
+    "tags": [
+      "valid"
+    ],
+    "input": "goto :eof\n:label\ncall :sub arg1\n"
+  },
+  {
+    "name": "if_conditions",
+    "tags": [
+      "valid"
+    ],
+    "input": "if exist file.txt echo yes\nif defined foo echo yes\n"
+  },
+  {
+    "name": "if_num",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "if 5 equ 3 echo no\n"
+  },
+  {
+    "name": "if_compare_compound",
+    "tags": [
+      "valid"
+    ],
+    "input": "if /i \"%a%\"==\"b\" (\n  echo same\n) else (\n  echo no\n)\n"
+  },
+  {
+    "name": "for_basic",
+    "tags": [
+      "valid"
+    ],
+    "input": "for %%i in (*.txt) do echo %%i\n"
+  },
+  {
+    "name": "for_f",
+    "tags": [
+      "valid"
+    ],
+    "input": "for /f \"tokens=1,2 delims=,\" %%a in (file.csv) do echo %%a %%b\n"
+  },
+  {
+    "name": "for_l",
+    "tags": [
+      "valid"
+    ],
+    "input": "for /l %%i in (1,1,10) do echo %%i\n"
+  },
+  {
+    "name": "for_f_quoted",
+    "tags": [
+      "valid"
+    ],
+    "input": "for /f %%a in ('dir /b') do echo %%a\nfor /f %%a in (`dir /b`) do echo %%a\n"
+  },
+  {
+    "name": "redirects",
+    "tags": [
+      "valid"
+    ],
+    "input": "dir > out.txt 2>&1\n"
+  },
+  {
+    "name": "vars_escapes",
+    "tags": [
+      "valid"
+    ],
+    "input": "echo %%PATH%% !var! %%1 ^& ^!\necho %var:~0,3% %~dp0 %1\n"
+  },
+  {
+    "name": "strings",
+    "tags": [
+      "valid"
+    ],
+    "input": "echo \"hello %name%\" world\n"
+  },
+  {
+    "name": "rem_comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "rem this is a comment\n:: double colon\n  rem indented\n"
+  },
+  {
+    "name": "pipes",
+    "tags": [
+      "valid"
+    ],
+    "input": "echo hello | find \"x\" && echo ok\n"
+  },
+  {
+    "name": "compound",
+    "tags": [
+      "valid"
+    ],
+    "input": "(echo a) && (echo b)\n"
+  },
+  {
+    "name": "unicode_utf8",
+    "tags": [
+      "utf8"
+    ],
+    "input": "echo h\u00e9llo\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "@echo off\r\nset x=1\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  }
+]
