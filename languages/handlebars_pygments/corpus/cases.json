@@ -1,0 +1,82 @@
+[
+  {
+    "name": "basic_variables",
+    "tags": ["valid"],
+    "input": "hello {{name}}! {{foo.bar}} {{user/name}}\n"
+  },
+  {
+    "name": "comments",
+    "tags": ["valid"],
+    "input": "{{! simple comment }}\n{{! a }} b }} c\n{{!-- handlebars comment --}}x\n"
+  },
+  {
+    "name": "triple_and_blocks",
+    "tags": ["valid"],
+    "input": "{{{raw}}} {{#if x}}yes{{else}}no{{/if}} {{~#each items~}}\n"
+  },
+  {
+    "name": "partials",
+    "tags": ["valid"],
+    "input": "{{> partial}} {{> @partial-block}} {{#> layout}} {{/layout}}\n"
+  },
+  {
+    "name": "dynamic_partials",
+    "tags": ["valid"],
+    "input": "{{> (lookup . \"name\")}} {{> (lookup this x)}} {{> (foo)}}\n"
+  },
+  {
+    "name": "dynamic_partial_greedy",
+    "tags": ["valid", "edge"],
+    "input": "{{> (lookup foo)}} {{> (lookup foo) }}\n"
+  },
+  {
+    "name": "attributes_and_numbers",
+    "tags": ["valid"],
+    "input": "{{a=1 b=\"str\" c=2.5 d='x'}} {{a==b}} {{a=1=2}} {{x=eE+3}}\n"
+  },
+  {
+    "name": "variables_and_paths",
+    "tags": ["valid"],
+    "input": "{{foo.bar}} {{foo/bar}} {{./x}} {{../y}} {{this/z}} {{@index}} {{ value }}\n"
+  },
+  {
+    "name": "strings",
+    "tags": ["valid"],
+    "input": "{{ \"double\" }} {{ 'single' }} {{ \"a\\\"b\" }} {{ 'c\\'d' }}\n"
+  },
+  {
+    "name": "tilde_and_close",
+    "tags": ["valid", "edge"],
+    "input": "{{~x~}} {{x~}} {{~}} {{}}\n"
+  },
+  {
+    "name": "tag_errors",
+    "tags": ["valid", "edge"],
+    "input": "{{ [ }} {{=}} {{^}} {{a?}} {{!x}}\n"
+  },
+  {
+    "name": "root_braces",
+    "tags": ["valid", "edge"],
+    "input": "{ a } { {{x}} }\n"
+  },
+  {
+    "name": "multiline_comment_failure",
+    "tags": ["edge"],
+    "input": "{{!-- multi\nline --}} {{! open\n}}\n"
+  },
+  {
+    "name": "unicode",
+    "tags": ["utf8"],
+    "input": "héllo {{ naïve }} {{ \"café\" }}\n"
+  },
+  {
+    "name": "crlf",
+    "tags": ["crlf"],
+    "input": "{{#if x}}\r\n{{name}}\r\n{{/if}}\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": ["edge"],
+    "input": ""
+  }
+]
