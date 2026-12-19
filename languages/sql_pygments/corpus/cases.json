@@ -1,0 +1,155 @@
+[
+  {
+    "name": "select_basic",
+    "tags": [
+      "valid"
+    ],
+    "input": "SELECT id, COUNT(*) FROM users WHERE name = 'O''Reilly';\n"
+  },
+  {
+    "name": "create_table",
+    "tags": [
+      "valid"
+    ],
+    "input": "CREATE TABLE t (id INTEGER PRIMARY KEY, name VARCHAR(50), ts TIMESTAMP);\n"
+  },
+  {
+    "name": "keywords_case",
+    "tags": [
+      "valid"
+    ],
+    "input": "select distinct from where group by order having limit;\nSeLeCt AlL;\n"
+  },
+  {
+    "name": "keywords_underscores",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "CHARACTER_LENGTH, CHARACTER_SET_CATALOG, SAVE_POINT, COMMAND_FUNCTION_CODE, TABLE_NAME, current_user, BIT_LENGTH;\n"
+  },
+  {
+    "name": "datatypes",
+    "tags": [
+      "valid"
+    ],
+    "input": "CREATE TABLE t (a ARRAY, b BIGINT, c BINARY, d BIT, e BLOB, f BOOLEAN, g CHAR, h CHARACTER, i DATE, j DEC, k DECIMAL, l FLOAT, m INT, n INTEGER, o INTERVAL, p NUMBER, q NUMERIC, r REAL, s SERIAL, t SMALLINT, u VARCHAR, v VARYING, w INT8, x SERIAL8, y TEXT);\n"
+  },
+  {
+    "name": "comments_line",
+    "tags": [
+      "valid"
+    ],
+    "input": "-- line comment\nSELECT 1; -- trailing\n-- final without newline"
+  },
+  {
+    "name": "comments_nested",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "/* outer /* inner */ still outer */ SELECT 1; /**/ /*/ /* /*/\n"
+  },
+  {
+    "name": "comments_unclosed",
+    "tags": [
+      "recovery"
+    ],
+    "input": "/* unclosed comment\nSELECT 1;\n/* nested /* still"
+  },
+  {
+    "name": "strings_quotes",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "SELECT 'x''y', '', '''', '''', 'a'''b', \"Quoted \"\"id\"\"\", \"\";\n"
+  },
+  {
+    "name": "strings_multiline",
+    "tags": [
+      "valid"
+    ],
+    "input": "SELECT 'line1\nline2', \"dq1\ndq2\";\n"
+  },
+  {
+    "name": "unclosed_strings",
+    "tags": [
+      "recovery"
+    ],
+    "input": "SELECT 'unterminated\n\"also unterminated\n"
+  },
+  {
+    "name": "numbers_operators",
+    "tags": [
+      "valid"
+    ],
+    "input": "SELECT 42 + 1 * 2 / 3 - 4 <> 5 >= 6 <= 7 != 8 || 9 @ 10 # 11 ~ 12 ! 13 ^ 14 % 15 & 16 | 17 ` 18 ? 19;\n"
+  },
+  {
+    "name": "punctuation",
+    "tags": [
+      "valid"
+    ],
+    "input": "SELECT f(a[1], b.c);\n:x\n"
+  },
+  {
+    "name": "names_symbols",
+    "tags": [
+      "valid"
+    ],
+    "input": "SELECT foo$bar, _x1, a$b$c, t.col FROM schema.tbl;\n"
+  },
+  {
+    "name": "end_exec",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "END-EXEC; END-EXECX; end-exec; END; END-EXE;\n"
+  },
+  {
+    "name": "unicode_casefold",
+    "tags": [
+      "utf8",
+      "edge"
+    ],
+    "input": "ſelect İN ın key; END-exec; KEY;\n"
+  },
+  {
+    "name": "unicode_ident",
+    "tags": [
+      "utf8"
+    ],
+    "input": "SELECT café, '日本語 😀', \"Quoted 名\";\n"
+  },
+  {
+    "name": "errors",
+    "tags": [
+      "edge"
+    ],
+    "input": "SELECT $, {x}, \\ ;\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "SELECT 1;\r\n-- c\r\n/* a /* b */ c */\r\n"
+  },
+  {
+    "name": "whitespace_leading_temp",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": " TEMP;\nSELECT\tTEMP\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  }
+]
