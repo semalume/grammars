@@ -1,0 +1,18 @@
+[
+  { "name": "cmdlets_aliases", "tags": ["valid"], "input": "Write-Host \"Hello, $name!\" -ForegroundColor Green\nGet-ChildItem -Path C:\\Temp\nls -la\n" },
+  { "name": "keywords_operators", "tags": ["valid"], "input": "if ($x -eq 1 -and $env:PATH -ne $null) { Write-Output $x }\n" },
+  { "name": "comments_doc", "tags": ["valid"], "input": "# line comment\n<# block comment #>\n# .SYNOPSIS\n#   doc text\n" },
+  { "name": "strings", "tags": ["valid", "edge"], "input": "$s = \"hello `\"quoted`\" $world $($x + 1)\"\n$t = 'it''s fine'\n" },
+  { "name": "herestrings", "tags": ["valid"], "input": "$h = @\"\nline one $x\n\"@\n$q = @'\nraw text\n'@\n" },
+  { "name": "types_and_names", "tags": ["valid"], "input": "[System.String]$s = [int]42\n[hashtable]$h = @{ Key = 'Value' }\n" },
+  { "name": "function_decl", "tags": ["valid"], "input": "function Get-Foo { param([string]$Name) begin { return $Name } }\n" },
+  { "name": "doc_multiline_head", "tags": ["edge"], "input": "#\n# .DESCRIPTION detail\n" },
+  { "name": "word_operators", "tags": ["valid"], "input": "$a = 1 -eq 2 -or 3 -gt 4 -and 5 -le 6\n" },
+  { "name": "trailing_comment", "tags": ["valid"], "input": "# simple\n$x = 1 # trailing\n" },
+  { "name": "backtick_escapes", "tags": ["edge"], "input": "Write-Output `$x `@ `- `'\n" },
+  { "name": "unterminated_sq", "tags": ["recovery"], "input": "echo 'unterminated\n" },
+  { "name": "nested_parens", "tags": ["valid"], "input": "Write-Output ((1 + 2) * 3)\n" },
+  { "name": "unicode_utf8", "tags": ["utf8"], "input": "Write-Output \"héllo café\"\n" },
+  { "name": "crlf", "tags": ["crlf"], "input": "Write-Host \"hi\"\r\n$y = 2\r\n" },
+  { "name": "empty", "tags": ["edge"], "input": "" }
+]
