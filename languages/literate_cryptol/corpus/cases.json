@@ -1,0 +1,51 @@
+[
+  {
+    "name": "bird_module",
+    "tags": [
+      "valid"
+    ],
+    "input": "Cryptol program.\n\n> module Main where\n> import Data.List (sort, nub)\n> f xs = map (\\x -> x + 1) xs\n"
+  },
+  {
+    "name": "bird_types_builtins",
+    "tags": [
+      "valid"
+    ],
+    "input": "Description line.\n\n> type Result = { ok : Bit, val : [8] }\n> property check x = if x == True then max x else min x\n"
+  },
+  {
+    "name": "bird_comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "Intro.\n\n> // a line comment\n> x = 1 // trailing\n> /* block */\n"
+  },
+  {
+    "name": "bird_prose_only",
+    "tags": [
+      "valid"
+    ],
+    "input": "Just prose and no code.\n"
+  },
+  {
+    "name": "latex_module_block",
+    "tags": [
+      "valid"
+    ],
+    "input": "% intro\n\\begin{code}\nmodule Main where\nf x = x + 1\n\\end{code}\nTail text.\n"
+  },
+  {
+    "name": "latex_leading_backslash",
+    "tags": [
+      "valid"
+    ],
+    "input": "\\section{Cryptol}\n\\begin{code}\nx = 0b11\n\\end{code}\n"
+  },
+  {
+    "name": "latex_two_blocks",
+    "tags": [
+      "valid"
+    ],
+    "input": "% first\n\\begin{code}\na = 1\n\\end{code}\nText $x + y$ in between.\n\\begin{code}\nb = 2\n\\end{code}\n"
+  }
+]

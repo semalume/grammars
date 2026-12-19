@@ -1,0 +1,37 @@
+[
+  {
+    "name": "java_action_statements",
+    "tags": [
+      "valid"
+    ],
+    "input": "grammar Expr;\nprog returns [int v] : e=expr { $v = $e.v; } ;\nexpr returns [int v] : INT { System.out.println(\"int\"); } ;\n"
+  },
+  {
+    "name": "java_control_flow",
+    "tags": [
+      "valid"
+    ],
+    "input": "grammar G;\nr : ID { int x = 1; if (x > 0) { System.out.println(\"ok\"); } } ;\n"
+  },
+  {
+    "name": "java_strings_comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "grammar S;\nr : A { // line comment\n  String s = \"a\\\"b\";\n  /* block */\n  System.out.println(s);\n} ;\n"
+  },
+  {
+    "name": "java_annotation_action",
+    "tags": [
+      "valid"
+    ],
+    "input": "grammar C;\nr : ID { @Override public String toString() { return \"x\"; } } ;\n"
+  },
+  {
+    "name": "antlr_options_and_action",
+    "tags": [
+      "valid"
+    ],
+    "input": "lexer grammar L;\noptions { language = Java; k = *; }\nr : ID ('+' INT)* -> ^(PLUS r+);\n"
+  }
+]

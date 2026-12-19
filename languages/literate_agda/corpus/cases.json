@@ -1,0 +1,44 @@
+[
+  {
+    "name": "latex_module_block",
+    "tags": [
+      "valid"
+    ],
+    "input": "\\section{Intro}\n\\begin{code}\nmodule Foo.Bar where\nimport Data.List (sort)\nx : Set\nf : Nat -> Nat\nf n = n\n\\end{code}\nSome prose after.\n"
+  },
+  {
+    "name": "latex_comments_holes",
+    "tags": [
+      "valid"
+    ],
+    "input": "\\documentclass{article}\n\\begin{code}\n{- a {- nested -} b -}\n{! hole {! inner !} !}\n-- line comment\n\\end{code}\n"
+  },
+  {
+    "name": "latex_two_blocks",
+    "tags": [
+      "valid"
+    ],
+    "input": "Text % comment\n\\begin{code}\nx : Set₁\ny : Set\n\\end{code}\nMiddle prose with $a + b = 2$ math.\n\\begin{code}\ng : Nat -> Nat\ng n = n\n\\end{code}\n"
+  },
+  {
+    "name": "bird_lines_treated_as_latex",
+    "tags": [
+      "valid"
+    ],
+    "input": "This is prose with > not code.\n> x : Set\n% a comment\n"
+  },
+  {
+    "name": "latex_strings_numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "\\begin{code}\ns : String\ns = \"str \\\" esc \\n\"\nn : Nat\nn = 42\n\\end{code}\n"
+  },
+  {
+    "name": "latex_preamble_and_code",
+    "tags": [
+      "valid"
+    ],
+    "input": "% preamble comment\n\\begin{code}\nmodule M where\n\\end{code}\n"
+  }
+]

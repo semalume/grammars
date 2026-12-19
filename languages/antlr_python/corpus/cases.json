@@ -1,0 +1,37 @@
+[
+  {
+    "name": "python_header_function",
+    "tags": [
+      "valid"
+    ],
+    "input": "grammar Expr;\n@header {\nimport math\n\ndef helper(x):\n    return x + 1\n}\nr : INT { print(helper(1)) } ;\n"
+  },
+  {
+    "name": "python_action_control",
+    "tags": [
+      "valid"
+    ],
+    "input": "grammar G;\nr : ID { x = 1\nif x > 0:\n    print(\"ok\")\n} ;\n"
+  },
+  {
+    "name": "python_action_strings",
+    "tags": [
+      "valid"
+    ],
+    "input": "grammar S;\nr : A { # comment\n    s = \"a\\\"b\"\n    print(s)\n} ;\n"
+  },
+  {
+    "name": "python_triple_quoted_string",
+    "tags": [
+      "valid"
+    ],
+    "input": "grammar T;\nr : ID { s = \"\"\"multi\nline\"\"\"\nprint(s) } ;\n"
+  },
+  {
+    "name": "antlr_options_and_action",
+    "tags": [
+      "valid"
+    ],
+    "input": "lexer grammar L;\noptions { language = Python; k = *; }\nr : ID ('+' INT)* -> ^(PLUS r+);\n"
+  }
+]

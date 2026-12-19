@@ -1,0 +1,30 @@
+[
+  {
+    "name": "d_host_with_ragel_machine",
+    "tags": [
+      "valid"
+    ],
+    "input": "module demo;\nimport std.stdio;\nvoid main() {\n  writeln(\"hi\");\n  %%{ machine m; main := 'a'; }%%\n  return;\n}\n"
+  },
+  {
+    "name": "d_class_and_multiline_fsm",
+    "tags": [
+      "valid"
+    ],
+    "input": "/* comment */\nclass Greeter {\n  private string name;\n  this(string name) { this.name = name; }\n  string greet() { return \"Hello, \" ~ name; }\n}\n%%{ access foo; main := (\"a\" | 'b')*; }%%\n"
+  },
+  {
+    "name": "d_imports_and_inline_fsm",
+    "tags": [
+      "valid"
+    ],
+    "input": "import std.algorithm : map, filter;\nint x = 1;\n%%foo := bar;\nint y = 2;\n"
+  },
+  {
+    "name": "d_struct_and_nested_ragel",
+    "tags": [
+      "valid"
+    ],
+    "input": "struct Point { int x; int y; }\n%%{ foo { bar { baz } } }%%\nauto p = Point(1, 2);\n"
+  }
+]

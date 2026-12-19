@@ -1,0 +1,37 @@
+[
+  {
+    "name": "csharp_action_statements",
+    "tags": [
+      "valid"
+    ],
+    "input": "grammar Expr;\nprog returns [int v] : e=expr { $v = $e.v; } ;\nexpr returns [int v] : INT { Console.WriteLine(\"int\"); } ;\n"
+  },
+  {
+    "name": "csharp_declaration_and_if",
+    "tags": [
+      "valid"
+    ],
+    "input": "grammar G;\nr : ID { int x = 1; if (x > 0) { Console.WriteLine(\"ok\"); } } ;\n"
+  },
+  {
+    "name": "csharp_verbatim_string",
+    "tags": [
+      "valid"
+    ],
+    "input": "grammar S;\nr : A { string s = @\"c:\\path\"; /* block */ return s; } ;\n"
+  },
+  {
+    "name": "csharp_method_action",
+    "tags": [
+      "valid"
+    ],
+    "input": "grammar C;\nr : ID { public int Add(int a, int b) { return a + b; } } ;\n"
+  },
+  {
+    "name": "antlr_options_and_generic_action",
+    "tags": [
+      "valid"
+    ],
+    "input": "lexer grammar L;\noptions { language = CSharp2; k = *; }\nr : ID { var list = new System.Collections.Generic.List<int>(); } ;\n"
+  }
+]

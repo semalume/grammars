@@ -1,0 +1,37 @@
+[
+  {
+    "name": "css_with_define",
+    "tags": [
+      "valid"
+    ],
+    "input": "%define COLOR #fff\nbody {\n  color: %COLOR%;\n  margin: 0;\n}\n"
+  },
+  {
+    "name": "css_conditional",
+    "tags": [
+      "valid"
+    ],
+    "input": "%if defined(DEBUG) && __X__\n.a { color: red; }\n%else\n.a { color: blue; }\n%endif\n"
+  },
+  {
+    "name": "css_include_and_comment",
+    "tags": [
+      "valid"
+    ],
+    "input": "%include <base.css>\n/* comment */\n.a { color: #abc; }\n"
+  },
+  {
+    "name": "css_defines_and_rules",
+    "tags": [
+      "valid"
+    ],
+    "input": "%define WIDTH 10px\n%define HEIGHT 20px\n.box {\n  width: %WIDTH%;\n  height: %HEIGHT%;\n}\n"
+  },
+  {
+    "name": "css_operator_forms",
+    "tags": [
+      "valid"
+    ],
+    "input": "%elif defined(FOO) || __BAR__ == @BAZ@ ! (x);\nbody { color: red; }\n"
+  }
+]

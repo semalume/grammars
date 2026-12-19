@@ -1,0 +1,37 @@
+[
+  {
+    "name": "objc_action_statements",
+    "tags": [
+      "valid"
+    ],
+    "input": "grammar Expr;\nr : INT { NSLog(@\"int\"); } ;\n"
+  },
+  {
+    "name": "objc_strings_comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "grammar S;\nr : A { // line comment\n  NSString *s = @\"hi\";\n  /* block */\n  NSLog(@\"%@\", s);\n} ;\n"
+  },
+  {
+    "name": "objc_message_send",
+    "tags": [
+      "valid"
+    ],
+    "input": "grammar G;\nr : ID { if ([s length] > 0) { NSLog(@\"ok\"); } } ;\n"
+  },
+  {
+    "name": "objc_array_literal",
+    "tags": [
+      "valid"
+    ],
+    "input": "grammar C;\nr : ID { NSArray *a = @[@1, @2]; } ;\n"
+  },
+  {
+    "name": "antlr_options_and_action",
+    "tags": [
+      "valid"
+    ],
+    "input": "lexer grammar L;\noptions { language = ObjC; k = *; }\nr : ID ('+' INT)* -> ^(PLUS r+);\n"
+  }
+]

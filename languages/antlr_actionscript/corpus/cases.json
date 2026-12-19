@@ -1,0 +1,37 @@
+[
+  {
+    "name": "grammar_with_actionscript_action",
+    "tags": [
+      "valid"
+    ],
+    "input": "grammar Expr;\nprog returns [int v] : e=expr { $v = $e.v; } ;\nexpr returns [int v] : INT { trace(\"int\"); } ;\n"
+  },
+  {
+    "name": "actionscript_control_flow",
+    "tags": [
+      "valid"
+    ],
+    "input": "grammar G;\nr : ID { var x:int = 1; if (x > 0) { trace(\"ok\"); } else { trace(\"no\"); } } ;\n"
+  },
+  {
+    "name": "actionscript_strings_comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "grammar S;\nr : A { // line comment\n  var s:String = \"a\\\"b\";\n  /* block */\n  trace(s);\n} ;\n"
+  },
+  {
+    "name": "actionscript_function_action",
+    "tags": [
+      "valid"
+    ],
+    "input": "grammar C;\nr : ID { public function f(n:int):int { return n + 1; } } ;\n"
+  },
+  {
+    "name": "antlr_options_and_action",
+    "tags": [
+      "valid"
+    ],
+    "input": "lexer grammar L;\noptions { language = ActionScript; k = *; }\ntokens { ID = 'ID'; INT; }\nr : ID ('+' INT)* -> ^(PLUS r+);\n"
+  }
+]
