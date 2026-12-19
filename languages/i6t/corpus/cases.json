@@ -1,0 +1,168 @@
+[
+  {
+    "name": "template_routine",
+    "tags": [
+      "valid"
+    ],
+    "input": "Header line\n@c\n[ Main; print \"hi\"; ];\n"
+  },
+  {
+    "name": "template_object",
+    "tags": [
+      "valid"
+    ],
+    "input": "Header line\n@c\nObject room \"Hall\";\n"
+  },
+  {
+    "name": "template_constant",
+    "tags": [
+      "valid"
+    ],
+    "input": "Header line\n@c\nConstant X = 1;\n"
+  },
+  {
+    "name": "template_values",
+    "tags": [
+      "valid"
+    ],
+    "input": "Header line\n@c\n[ Main; x = $ff; y = $+1.5e3; z = $$1011; n = 42; s = 'a'; print \"a~n^b\"; ];\n"
+  },
+  {
+    "name": "nested_heading",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "Header line\n@c\n[ F; (+ \n\nVolume One\n\n +) ];\n"
+  },
+  {
+    "name": "nested_quote",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "Header line\n@c\n[ F; (+ \"Quote [x]\" +) ];\n"
+  },
+  {
+    "name": "nested_subheading",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "Header line\n@c\n[ F; (+ \n\n---- Documentation ----\n\n\tSection: Bar\n +) ];\n"
+  },
+  {
+    "name": "dictionary_word",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "Header line\n@c\n[ F; x = #n$word; ];\n"
+  },
+  {
+    "name": "assembly_labels",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "Header line\n@c\n[ F; @add sp 1 -> x; @je x y ?lbl; .lbl; ];\n"
+  },
+  {
+    "name": "whitespace_reset",
+    "tags": [
+      "edge"
+    ],
+    "input": "Header line\n@c\n[ F; x = #n$\n -).\n"
+  },
+  {
+    "name": "class_object",
+    "tags": [
+      "valid"
+    ],
+    "input": "Header\n@c\nClass Foo with bar 3, has light;\nObject -> hat \"hat\" with name 'hat' 'fedora', has wearable;\n"
+  },
+  {
+    "name": "statements",
+    "tags": [
+      "valid"
+    ],
+    "input": "Header\n@c\n[ Test x y; if (x == 1) { y = 2; } else { y = 3; }\nfor (x = 0: x < 10: x++) { print x; }\nwhile (x > 0) { x--; }\nobjectloop (x in y) print x;\nreturn; ];\n"
+  },
+  {
+    "name": "system_constants",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "Header\n@c\n#Iftrue TARGET_ZCODE;\nTop__Routine;\n#Endif;\n[ F; print (string) x; print number, (char) y; ];\n"
+  },
+  {
+    "name": "grammar_verbs",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "Header\n@c\nVerb 'take' 'get' * noun -> Take;\nExtend 'take' * noun 'from' noun -> Remove;\n"
+  },
+  {
+    "name": "line_comment",
+    "tags": [
+      "valid"
+    ],
+    "input": "Header\n@c\n! a comment\nObject x;\n"
+  },
+  {
+    "name": "block_comment",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "Header\n@c\n[ F; (+ [block comment] +) ];\n"
+  },
+  {
+    "name": "dictionary_words",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "Header\n@c\n[ Words; d = 'dictionary'; c = 'x'; e = 'a@123'; f = 'b~c'; ];\n"
+  },
+  {
+    "name": "unicode_strings",
+    "tags": [
+      "valid",
+      "utf8"
+    ],
+    "input": "Header\n@c\nObject x \"héllo ✓ 日本語\";\n"
+  },
+  {
+    "name": "array_values",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "Header\n@c\nArray arr --> [ 1; 2; 3 ];\n"
+  },
+  {
+    "name": "invalid_expression",
+    "tags": [
+      "edge"
+    ],
+    "input": "Header\n@c\n[ F; x = @ ; ];\n"
+  },
+  {
+    "name": "at_p_heading",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "Header\n@p foo\nConstant X = 1;\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "Header\r\n@c\r\n[ Main; print \"hi\"; ];\r\n"
+  }
+]

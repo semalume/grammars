@@ -1,0 +1,117 @@
+[
+  {
+    "name": "class_members",
+    "tags": [
+      "valid"
+    ],
+    "input": "class Foo { public int x; }\n"
+  },
+  {
+    "name": "namespace_using",
+    "tags": [
+      "valid"
+    ],
+    "input": "using System;\nnamespace N { }\n"
+  },
+  {
+    "name": "method_headers",
+    "tags": [
+      "valid"
+    ],
+    "input": "int Foo() { return 1; }\n"
+  },
+  {
+    "name": "method_multi",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "public Foo[] Bar(int x) { }\n  Bar()\n"
+  },
+  {
+    "name": "attributes",
+    "tags": [
+      "valid"
+    ],
+    "input": "[Attribute]\n[Test]\n"
+  },
+  {
+    "name": "strings",
+    "tags": [
+      "valid"
+    ],
+    "input": "\"hello\" @\"verbatim \"\"q\"\"\" 'a' '\\n' $\"splice $name\"\n"
+  },
+  {
+    "name": "comments",
+    "tags": [
+      "valid"
+    ],
+    "input": "// line comment\n/* block comment */\n"
+  },
+  {
+    "name": "preproc",
+    "tags": [
+      "valid"
+    ],
+    "input": "#if DEBUG\n#define X\n#endif\n"
+  },
+  {
+    "name": "keywords_types",
+    "tags": [
+      "valid"
+    ],
+    "input": "abstract extern alias global::Foo\nint x = 0xff; y = 1.5e2f; z = 0;\n"
+  },
+  {
+    "name": "splice_recursive",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "<#rec <#nested#> #>\n$<#x#>\n$\"s $x $(y+1)\"\n"
+  },
+  {
+    "name": "line_continuation",
+    "tags": [
+      "valid"
+    ],
+    "input": "int x = 1; \\\nint y = 2;\n"
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "valid",
+      "utf8"
+    ],
+    "input": "class Café { }\nnamespace Ünï { }\n"
+  },
+  {
+    "name": "operators",
+    "tags": [
+      "valid"
+    ],
+    "input": "x = a + b * (c - d) / 2;\n"
+  },
+  {
+    "name": "invalid_expr",
+    "tags": [
+      "edge"
+    ],
+    "input": "@\n`\n"
+  },
+  {
+    "name": "crlf",
+    "tags": [
+      "crlf"
+    ],
+    "input": "class Foo {\r\n  // comment\r\n}\r\n"
+  },
+  {
+    "name": "empty",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  }
+]
