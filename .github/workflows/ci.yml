@@ -5,9 +5,10 @@ name: ci
 # - The data-distribution tooling self-test runs on synthetic fixtures
 #   (the optional real-artifact smoke is skipped when build/artifacts is
 #   absent from this machine).
-# - Changed language directories are validated with tools/validate_language.rb
-#   after building their compiled artifacts from the embedded-language closure
-#   using the semalume-ruby compiler (--only languages).
+# - Changed language directories are validated with `semalume validate`
+#   (semalume-ruby LanguageValidator) after building their compiled artifacts
+#   from the embedded-language closure using the semalume-ruby compiler
+#   (--only languages).
 # - PARG grammar sources are not tracked here: they are materialized from the
 #   pinned parsanol/grammars commit recorded in mapping/parsanol-grammars.json
 #   (tools/parsanol_sync.rb --fetch-pin ... --materialize --check).
@@ -169,8 +170,7 @@ jobs:
 
           while IFS= read -r dir; do
             [ -n "$dir" ] || continue
-            ruby tools/validate_language.rb \
-              --language-dir "$dir" \
-              --vocabulary vocabulary/semalume-vocabulary.json \
+            ruby -I "$RUNNER_TEMP/semalume-ruby/lib" "$RUNNER_TEMP/semalume-ruby/exe/semalume" validate "$dir" \
+              --vocabulary "$GITHUB_WORKSPACE/vocabulary/semalume-vocabulary.json" \
               --build-dir "$ROOTS/build/artifacts/languages"
           done < "$RUNNER_TEMP/complete-dirs.txt"

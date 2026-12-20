@@ -335,9 +335,11 @@ module ParsanolGrammars
       path = File.join(root, "languages", id, "manifest.json")
       manifest = JSON.parse(File.read(path))
       source = grammar_source_for(mapping, id)
-      next if manifest["grammar_source"] == source
+      grammar_ref = manifest["artifacts"] && manifest["artifacts"]["grammar"]
+      next if manifest["grammar_source"] == source && grammar_ref && grammar_ref["source_hash"] == source["sha256"]
 
       manifest["grammar_source"] = source
+      grammar_ref["source_hash"] = source["sha256"] if grammar_ref
       File.write(path, JSON.pretty_generate(manifest) + "\n")
       changed << id
     end
@@ -373,6 +375,10 @@ module ParsanolGrammars
       expected_source = grammar_source_for(mapping, id)
       if manifest["grammar_source"] != expected_source
         errors << "#{id}: manifest grammar_source is not synchronized"
+      end
+      grammar_ref = manifest.dig("artifacts", "grammar") || {}
+      if grammar_ref["source_hash"] != expected_source["sha256"]
+        errors << "#{id}: manifest artifacts.grammar.source_hash is not synchronized"
       end
 
       rel_dest = manifest.dig("artifacts", "grammar", "path").to_s

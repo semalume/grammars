@@ -32,6 +32,8 @@ module FinalSweep
     languages_dir = File.join(root, "grammars/languages")
     vocabulary = File.join(root, "grammars/vocabulary/semalume-vocabulary.json")
     semalume_rs = File.join(root, "semalume-rs/target/release/semalume-rs")
+    semalume_ruby = File.join(root, "semalume-ruby")
+    build_dir = File.join(root, "build/artifacts/languages")
     languages = Dir.children(languages_dir).sort.select do |entry|
       File.file?(File.join(languages_dir, entry, "manifest.json"))
     end
@@ -45,8 +47,10 @@ module FinalSweep
 
     languages.each do |language|
       dir = File.join(languages_dir, language)
-      ok, stdout, stderr = run("ruby", File.join(root, "grammars/tools/validate_language.rb"),
-                               "--language-dir", dir, "--vocabulary", vocabulary)
+      ok, stdout, stderr = run("ruby", "-I", File.join(semalume_ruby, "lib"),
+                               File.join(semalume_ruby, "exe", "semalume"),
+                               "validate", dir, "--vocabulary", vocabulary,
+                               "--build-dir", build_dir)
       entry = {
         "valid" => ok,
         "valid_message" => (stdout + stderr).strip.lines.last.to_s.strip,

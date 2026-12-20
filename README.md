@@ -85,13 +85,16 @@ ruby tools/parsanol_sync.rb --fetch-pin /tmp/parsanol-grammars --materialize --c
 ```
 
 `--write-mapping` rebuilds the mapping from a local `parsanol/grammars` checkout and its
-coverage ledger; `--write-manifests` writes `grammar_source` into every language manifest;
-`--materialize` copies the active grammar sources into the gitignored
+coverage ledger; `--write-manifests` writes `grammar_source` and the manifest
+`artifacts.grammar.source_hash` into every language manifest; `--materialize` copies the
+active grammar sources into the gitignored
 `languages/<id>/<id>.parg` files after verifying their pinned sha256; `--check` verifies the
 checkout matches the pin, mapping/manifest synchronization and materialized sources;
 `--fetch-pin DIR` shallow-fetches the pinned commit from GitHub into `DIR` first (used by CI
 so grammar sources need no sibling checkout). Materialize before running `semalume build` or
-`validate_language.rb` in a fresh checkout.
+`semalume validate` in a fresh checkout. After a re-pin and `semalume build --only languages`,
+`ruby tools/update_corpus_pins.rb` refreshes the corpus `grammar_checksum` /
+`semantics_checksum` pins from the build index.
 
 Deriving a tailored lite grammar + appearance bindings from a deep grammar is implemented in
 the Rust engine (`semalume-rs tailor`, library module `semalume::tailor`):
@@ -137,7 +140,8 @@ Source directories never contain compiled JSON. `semalume build --roots .` rebui
 ## Validation and conformance tools
 
 ```sh
-ruby tools/validate_language.rb --language-dir languages/<id> --vocabulary vocabulary/semalume-vocabulary.json
+ruby -I ../semalume-ruby/lib ../semalume-ruby/exe/semalume validate languages/<id> \
+  --vocabulary vocabulary/semalume-vocabulary.json --build-dir ../build/artifacts/languages
 ruby tools/compile_semantic_lint.rb --source languages/express/express.smll \
   --output ../build/artifacts/languages/express/express.smll.json
 ruby tools/semantic_lint_conformance.rb --bin ../semalume-rs/target/release/semalume-rs
@@ -152,6 +156,16 @@ ruby tools/tailor_lite_grammar.rb --deep-grammar ../parsanol/grammars/grammars/l
   --semalume-bin ../semalume-rs/target/release/semalume-rs --artifacts-dir ../build/artifacts
 ruby tools/test_tailor_lite_grammar.rb
 ruby tools/benchmark.rb --input benchmarks/json-large.json --iterations 25 --receipt receipts/benchmark-json.json
+```
+
+Language directory validation is provided by the Semalume tooling itself, not by a separate
+validator script: `semalume validate <language-dir>` (semalume-ruby `Semalume::LanguageValidator`)
+and `semalume-rs validate --language-dir <dir> --vocabulary v` (Rust `semalume::validate`) share
+the same modes, diagnostic codes and messages, as do `semalume validate --classification C
+--grammar G` and `semalume-rs validate --classification C --grammar G` for compiled artifact
+pairs. `validate_render_e2e.rb` is the Rouge-vs-Semalume rendered-style equivalence harness, and
+`validate_manifests.rb` is the JSON-Schema validator for data-distribution manifests.
+
 
 
 ### SML4 block formatting models
