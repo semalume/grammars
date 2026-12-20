@@ -8,6 +8,9 @@ name: ci
 # - Changed language directories are validated with tools/validate_language.rb
 #   after building their compiled artifacts from the embedded-language closure
 #   using the semalume-ruby compiler (--only languages).
+# - PARG grammar sources are not tracked here: they are materialized from the
+#   pinned parsanol/grammars commit recorded in mapping/parsanol-grammars.json
+#   (tools/parsanol_sync.rb --fetch-pin ... --materialize --check).
 #
 # Language directories that are still work-in-progress (missing manifest.json,
 # <id>.parg or <id>.smls) are reported and skipped. Snapshot/conformance
@@ -43,6 +46,12 @@ jobs:
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.4"
+
+      - name: Materialize grammar sources from parsanol/grammars
+        run: ruby tools/parsanol_sync.rb --fetch-pin "$RUNNER_TEMP/parsanol-grammars" --materialize --check
+
+      - name: Validate language manifests against the manifest schema
+        run: ruby tools/validate_manifests.rb languages/*/manifest.json > /dev/null
 
       - name: Validate schema JSON and tool syntax
         run: |

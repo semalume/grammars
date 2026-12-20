@@ -42,9 +42,9 @@ module TestDataDistribution
     "build_registry.rb" => BuildRegistry,
     "validate_manifests.rb" => ValidateManifests
   }.freeze
-  REAL_ARTIFACTS = "/Users/mulgogi/src/semalume/build/artifacts"
-  REAL_GRAMMARS = "/Users/mulgogi/src/semalume/grammars"
-  REAL_THEMES = "/Users/mulgogi/src/semalume/themes"
+  REAL_ARTIFACTS = File.expand_path("../../build/artifacts", __dir__)
+  REAL_GRAMMARS = File.expand_path("..", __dir__)
+  REAL_THEMES = File.expand_path("../../themes", __dir__)
   SHA_PATTERN = /\Asha256:[0-9a-f]{64}\z/
 
   class AssertionFailed < StandardError; end

@@ -1,12 +1,16 @@
 # grammars
-Semalume code-language grammar registry: PARG grammars, Semalume semantics sources, golden
-corpora, formatting sources, and port/conformance tooling. Source trees hold DSL sources only;
+Semalume code-language grammar registry: Semalume semantics sources, golden corpora,
+formatting sources, and port/conformance tooling. PARG grammars are not tracked here — the
+canonical sources live in `parsanol/grammars` and are materialized at build time from a
+pinned commit (see "Canonical grammar sources"). Source trees hold DSL sources only;
 compiled packages are build outputs under `../build/artifacts/`.
 
 ## Layout
 
 - `languages/<id>/` — one directory per ported language:
-  - `<id>.parg` — PARG grammar DSL source (compiled in-process by Parsanol)
+  - `<id>.parg` — PARG grammar DSL source materialized at build time from the pinned
+    `parsanol/grammars` commit (gitignored; do not edit — edit the canonical grammar in
+    `parsanol/grammars` and re-pin; see "Canonical grammar sources")
   - `<id>.smls` — semantics DSL source
     (`semalume_semantics "1.0" language <id> { grammar "<id>.parg" entry "main" ... }`; embeds use
     `embed <capture> with grammar "../<nested>/<nested>.parg" entry "main"`)
@@ -16,8 +20,9 @@ compiled packages are build outputs under `../build/artifacts/`.
     `unresolved-reference`, `cycle`, `label-pattern`, `duplicate-label`, `extended-type`,
     `relation-reference`); a `catalogue` block documents implemented and planned rule codes.
   - `manifest.json` — identity, aliases, filenames, MIME types, service model, provenance
-    (Rouge MIT + Pygments BSD-2-Clause notice), DSL source references + source hashes, corpus
-    reference
+    (Rouge MIT + Pygments BSD-2-Clause notice), DSL source references + source hashes,
+    `grammar_source` pin (parsanol/grammars repository, branch, commit, path, sha256),
+    corpus reference
   - `corpus/cases.json` + `corpus/corpus.json` — byte-covering golden token streams with the
     compiled package checksum pins (`grammar_checksum`, `semantics_checksum`)
   - `corpus/semantic-cases.json` — semantic-lint fixture documents with expected rule codes
@@ -56,6 +61,56 @@ compiled packages are build outputs under `../build/artifacts/`.
   LSP + SMP conformance suites, benchmark harness (fresh-process competitive and warm
   in-process engines), performance budget gate, load-budget and incremental-reparse
   benchmark drivers.
+
+## Canonical grammar sources (parsanol/grammars SSOT)
+
+PARG grammars are not tracked in this repository. `mapping/parsanol-grammars.json`
+(`semalume.parsanol-grammars`) synchronizes the registry with `parsanol/grammars` at a
+pinned commit:
+
+- `source` — repository, branch, commit pin, deep-unit and lite-grammar counts.
+- `languages.<id>` — `tokenizer` (`lite/grammars/<id>.parg`), optional `deep`
+  (`grammars/<unit>.parg`, the canonical parser grammar from the ANTLR grammars-v4 port),
+  scored `deep_candidates`, and the `active` profile used to materialize `<id>.parg`.
+- `units.<unit>` — every compile-ok deep grammar unit and its mapped Semalume language.
+- each `languages/<id>/manifest.json` records `grammar_source` (repository, branch, commit,
+  path, sha256) copied from the mapping.
+
+```sh
+ruby tools/parsanol_sync.rb --parsanol ../parsanol/grammars --write-mapping
+ruby tools/parsanol_sync.rb --parsanol ../parsanol/grammars --write-manifests
+ruby tools/parsanol_sync.rb --parsanol ../parsanol/grammars --materialize
+ruby tools/parsanol_sync.rb --parsanol ../parsanol/grammars --check
+ruby tools/parsanol_sync.rb --fetch-pin /tmp/parsanol-grammars --materialize --check
+```
+
+`--write-mapping` rebuilds the mapping from a local `parsanol/grammars` checkout and its
+coverage ledger; `--write-manifests` writes `grammar_source` into every language manifest;
+`--materialize` copies the active grammar sources into the gitignored
+`languages/<id>/<id>.parg` files after verifying their pinned sha256; `--check` verifies the
+checkout matches the pin, mapping/manifest synchronization and materialized sources;
+`--fetch-pin DIR` shallow-fetches the pinned commit from GitHub into `DIR` first (used by CI
+so grammar sources need no sibling checkout). Materialize before running `semalume build` or
+`validate_language.rb` in a fresh checkout.
+
+Deriving a tailored lite grammar + appearance bindings from a deep grammar is implemented in
+the Rust engine (`semalume-rs tailor`, library module `semalume::tailor`):
+
+```sh
+semalume-rs tailor --language json \
+  --deep-grammar ../parsanol/grammars/grammars/json.parg \
+  --deep-corpus ../parsanol/grammars/corpora/json/corpus.json \
+  --semalume-corpus languages/json/corpus/corpus.json \
+  --lite-grammar ../build/artifacts/languages/json/json.parg.json \
+  --lite-classification ../build/artifacts/languages/json/json.smls.json \
+  --vocabulary vocabulary/semalume-vocabulary.json \
+  --out-dir /tmp/tailored/json
+```
+
+It wraps lexer token references and literal terminals in explicit captures, aligns the
+capture leaves parsed by the tailored grammar against roles from the current lite runtime
+(weighted overlap + role-chain LCA for mixed captures), and writes the tailored `.parg`,
+`.smls` bindings and `tailoring-report.json`.
 
 ## Compiled packages (build outputs)
 
@@ -230,9 +285,10 @@ ruby tools/validate_manifests.rb dist/bundle/semalume.bundle.json dist/index.jso
 ruby tools/test_data_distribution.rb
 ```
 
-`build_bundle.rb` defaults to `/Users/mulgogi/src/semalume/build/artifacts` for artifacts and
-`https://www.semalume.org/data` as the object URL base; all paths/URLs are overridable with
-flags. The tarball is deterministic (sorted files, mtime=0, uid/gid=0). The
+`build_bundle.rb` defaults to the sibling `../build/artifacts` and `../themes` directories
+(this repository for grammars) and `https://www.semalume.org/data` as the object URL base;
+all paths/URLs are overridable with flags. The tarball is deterministic (sorted files,
+mtime=0, uid/gid=0). The
 `.github/workflows/registry.yml` workflow rebuilds artifacts on push to `main` (and via
 `workflow_dispatch`), builds `dist/data/bundles/<version>/semalume.bundle.json`,
 `dist/data/bundles/<version>.tar.gz` and `dist/data/index.json`, validates them, and uploads

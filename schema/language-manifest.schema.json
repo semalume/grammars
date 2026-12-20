@@ -129,6 +129,7 @@
         "upstream_checksum": { "type": "string" },
         "upstream_class": { "type": "string", "minLength": 1 },
         "upstream_file": { "type": "string" },
+        "upstream_tag": { "type": "string" },
         "license": {
           "oneOf": [
             { "type": "string" },
@@ -150,9 +151,23 @@
       ]
     },
     "corpus": { "type": "string", "description": "Repository-relative path to the conformance corpus." },
+    "grammar_source": { "$ref": "#/$defs/externalGrammarSource" },
     "tags": { "type": "array", "items": { "type": "string" } }
   },
   "$defs": {
+    "externalGrammarSource": {
+      "type": "object",
+      "description": "Canonical grammar source location in parsanol/grammars (SSOT); the materialized .parg file is a build-time copy.",
+      "required": ["repository", "branch", "commit", "path", "sha256"],
+      "properties": {
+        "repository": { "const": "parsanol/grammars" },
+        "branch": { "type": "string", "minLength": 1 },
+        "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "path": { "type": "string", "minLength": 1 },
+        "sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+      },
+      "additionalProperties": false
+    },
     "sourceRef": {
       "type": "object",
       "required": ["path"],

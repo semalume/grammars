@@ -1,0 +1,389 @@
+# frozen_string_literal: true
+
+require "digest"
+require "fileutils"
+require "json"
+require "open3"
+
+# Shared helpers for the Semalume <-> parsanol/grammars SSOT pointer.
+module ParsanolGrammars
+  REPOSITORY = "parsanol/grammars"
+  MAPPING_PATH = "mapping/parsanol-grammars.json"
+  TARGET_SEGMENTS = %w[
+    java cpp cpp14 csharp python python3 go dart javascript typescript
+    csharpsharwell python2 js swift c rust ruby golang
+  ].freeze
+
+  # Curated primary deep grammar for languages with several candidate units.
+  # nil = no canonical deep unit yet (keep the lite tokenizer only).
+  PRIMARY_OVERRIDES = {
+    "ada" => "ada_ada2022",
+    "antlr" => "antlr_antlr4",
+    "cobol" => "cobol85_cobol85",
+    "cpp" => "cpp_cpp23",
+    "csharp" => "csharp_v15",
+    "eiffel" => "eiffel_eiffel",
+    "fortran" => "fortran_fortran90",
+    "gas" => nil,
+    "glsl" => "glsl_glsl",
+    "java" => "java_java",
+    "javascript" => "javascript_javascript",
+    "kotlin" => "kotlin_kotlin",
+    "mysql" => "sql_mysql_Oracle",
+    "objective_c" => "objc",
+    "objective_cpp" => "objc",
+    "ocl" => "ocl_ocl",
+    "protobuf" => "protobuf_protobuf3",
+    "ptx" => "asm_ptx_ptx-isa-2.1",
+    "python" => "python_python3",
+    "python2" => "python_python2",
+    "qbasic" => "basic_fullbasic",
+    "r" => "r",
+    "scala" => "scala_scala3",
+    "smalltalk" => "smalltalk",
+    "sql" => nil,
+    "swift" => "swift_swift5",
+    "systemverilog" => "verilog_systemverilog_systemverilog",
+    "turtle" => "turtle",
+    "verilog" => "verilog_verilog_verilog",
+    "vhdl" => "vhdl_vhdl",
+    "xpath" => "xpath_xpath31",
+  }.freeze
+
+  module_function
+
+  def normalize(name)
+    name.to_s.downcase.gsub(/[^a-z0-9]/, "")
+  end
+
+  def sha256_file(path)
+    "sha256:#{Digest::SHA256.hexdigest(File.binread(path))}"
+  end
+
+  def language_dirs(root)
+    Dir.children(File.join(root, "languages")).sort.select do |id|
+      File.file?(File.join(root, "languages", id, "manifest.json"))
+    end
+  end
+
+  def load_manifests(root)
+    language_dirs(root).to_h do |id|
+      [id, JSON.parse(File.read(File.join(root, "languages", id, "manifest.json")))]
+    end
+  end
+
+  def load_mapping(root)
+    path = File.join(root, MAPPING_PATH)
+    JSON.parse(File.read(path))
+  end
+
+  def git_head(parsanol_root)
+    out, status = Open3.capture2("git", "-C", parsanol_root, "rev-parse", "HEAD")
+    status.success? ? out.strip : nil
+  rescue StandardError
+    nil
+  end
+
+  def run_git(dir, *args)
+    out, status = Open3.capture2e("git", "-C", dir, *args)
+    raise "git #{args.join(' ')} failed in #{dir}: #{out.strip}" unless status.success?
+
+    out
+  end
+
+  # Fetch the pinned parsanol/grammars commit into dir (creating a shallow
+  # checkout when absent or moving an existing checkout to the pin).
+  def ensure_pinned_checkout(dir, commit, repository: REPOSITORY)
+    dir = File.expand_path(dir)
+    if File.directory?(File.join(dir, ".git"))
+      head = git_head(dir)
+      return dir if head == commit
+    else
+      FileUtils.mkdir_p(dir)
+      run_git(dir, "init", "-q")
+    end
+    remotes = run_git(dir, "remote").lines.map(&:strip)
+    unless remotes.include?("origin")
+      run_git(dir, "remote", "add", "origin", "https://github.com/#{repository}.git")
+    end
+    run_git(dir, "fetch", "--depth", "1", "origin", commit)
+    run_git(dir, "checkout", "-q", "FETCH_HEAD")
+    head = git_head(dir)
+    raise "pinned checkout #{dir} is at #{head.inspect}, expected #{commit}" unless head == commit
+
+    dir
+  end
+
+  def key_index(manifests)
+    index = Hash.new { |h, k| h[k] = [] }
+    manifests.each do |id, manifest|
+      index[normalize(id)] << [id, 3]
+      ([manifest["title"].to_s] + Array(manifest["aliases"])).each do |key|
+        norm = normalize(key)
+        index[norm] << [id, 1] unless norm.empty?
+      end
+    end
+    index
+  end
+
+  def clean_unit_name(name)
+    normalize(name.to_s.sub(/(Parser|Lexer|Grammar)\z/, ""))
+  end
+
+  def match_unit(unit, key_index)
+    idn = normalize(unit["id"])
+    segments = unit["dir"].to_s.split("/").reject(&:empty?)
+    base = normalize(segments.last)
+    segnorms = segments.map { |s| normalize(s) }
+    leaf_target = segnorms.length > 1 && TARGET_SEGMENTS.include?(base)
+    name = clean_unit_name(unit["name"])
+
+    cands = Hash.new(0)
+    add = lambda do |lang, score|
+      cands[lang] = score if score > cands[lang]
+    end
+
+    key_index[idn].each { |lang, w| add.call(lang, 120 + 5 * w) }
+    unless leaf_target
+      key_index[base].each { |lang, w| add.call(lang, 105 + 5 * w) }
+    end
+    joined = segnorms.join
+    key_index[joined].each { |lang, w| add.call(lang, 100 + 5 * w) }
+    unless name.empty?
+      key_index[name].each { |lang, w| add.call(lang, 80 + 3 * w) }
+    end
+    segnorms.each_with_index do |seg, idx|
+      next if seg.empty?
+      next if idx == segnorms.length - 1 && leaf_target
+
+      key_index[seg].each { |lang, w| add.call(lang, 55 + idx * 4 + 3 * w) }
+    end
+
+    [[idn, 75], [leaf_target ? nil : base, 80]].each do |tok, base_score|
+      next if tok.nil? || tok.length < 4
+
+      key_index.each do |key, langs|
+        next unless key.length >= 3 && tok.start_with?(key)
+
+        rem = tok[key.length..]
+        next unless rem.length <= 4 && rem.match?(/\A(v?\d+[a-z]?|[a-z]{0,3}\d+)\z/)
+
+        langs.each { |lang, w| add.call(lang, base_score + 2 * w) }
+      end
+    end
+    cands
+  end
+
+  def build_mapping(root, parsanol_root)
+    manifests = load_manifests(root)
+    index = key_index(manifests)
+    ledger_path = File.join(parsanol_root, "coverage", "ledger.json")
+    ledger = JSON.parse(File.read(ledger_path))
+    units = ledger["units"].select do |u|
+      !u["parser_rules"].nil? && u["compile_ok"] != false
+    end
+
+    by_lang = Hash.new { |h, k| h[k] = [] }
+    units.each do |unit|
+      cands = match_unit(unit, index)
+      next if cands.empty?
+
+      best = cands.values.max
+      cands.each do |lang, score|
+        next unless score == best
+
+        by_lang[lang] << [unit["id"], score, unit]
+      end
+    end
+
+    unit_path = ->(unit_id) { File.join("grammars", "#{unit_id}.parg") }
+    file_sha = lambda do |relative|
+      path = File.join(parsanol_root, relative)
+      File.file?(path) ? sha256_file(path) : nil
+    end
+
+    languages = {}
+    manifests.each_key do |id|
+      tok_rel = File.join("lite", "grammars", "#{id}.parg")
+      tok_sha = file_sha.call(tok_rel)
+      raise "missing lite grammar for #{id}: #{tok_rel}" unless tok_sha
+
+      candidate_list = by_lang[id].sort_by { |uid, score, _| [-score, uid] }
+      override = PRIMARY_OVERRIDES.key?(id) ? PRIMARY_OVERRIDES[id] : :auto
+      primary_id = if override == :auto
+                     candidate_list.empty? ? nil : candidate_list.first[0]
+                   else
+                     override
+                   end
+      if primary_id && candidate_list.none? { |uid, _, _| uid == primary_id }
+        raise "primary override #{primary_id.inspect} for #{id} is not a matched unit"
+      end
+
+      primary = if primary_id
+                  rel = unit_path.call(primary_id)
+                  {
+                    "repository" => REPOSITORY,
+                    "profile" => "parser",
+                    "unit" => primary_id,
+                    "path" => rel,
+                    "sha256" => file_sha.call(rel),
+                  }
+                end
+
+      candidates = candidate_list.map do |uid, score, unit|
+        rel = unit_path.call(uid)
+        {
+          "unit" => uid,
+          "name" => unit["name"],
+          "dir" => unit["dir"],
+          "kind" => unit["kind"],
+          "path" => rel,
+          "sha256" => file_sha.call(rel),
+          "score" => score,
+        }
+      end
+
+      languages[id] = {
+        "tokenizer" => {
+          "repository" => REPOSITORY,
+          "profile" => "tokenizer",
+          "path" => tok_rel,
+          "sha256" => tok_sha,
+        },
+        "deep" => primary,
+        "deep_candidates" => candidates,
+        "active" => "tokenizer",
+      }
+    end
+
+    commit = git_head(parsanol_root)
+    raise "cannot read parsanol/grammars HEAD" unless commit
+
+    {
+      "kind" => "semalume.parsanol-grammars",
+      "schema_version" => "1.0.0",
+      "source" => {
+        "repository" => REPOSITORY,
+        "branch" => "main",
+        "commit" => commit,
+        "units" => units.length,
+        "lite_grammars" => languages.length,
+      },
+      "languages" => languages,
+      "units" => units.each_with_object({}) do |unit, out|
+        rel = unit_path.call(unit["id"])
+        out[unit["id"]] = {
+          "name" => unit["name"],
+          "dir" => unit["dir"],
+          "kind" => unit["kind"],
+          "path" => rel,
+          "sha256" => file_sha.call(rel),
+          "semalume_language" => languages.find { |_, entry| entry["deep"] && entry["deep"]["unit"] == unit["id"] }&.first,
+        }
+      end,
+    }
+  end
+
+  def active_source(mapping, id)
+    entry = mapping["languages"][id]
+    raise "mapping has no language #{id}" unless entry
+
+    profile = entry["active"] || "tokenizer"
+    entry.fetch(profile)
+  end
+
+  def materialize(root, parsanol_root, mapping)
+    written = []
+    language_dirs(root).each do |id|
+      manifest = JSON.parse(File.read(File.join(root, "languages", id, "manifest.json")))
+      rel_dest = manifest.dig("artifacts", "grammar", "path").to_s
+      raise "invalid grammar path for #{id}: #{rel_dest.inspect}" if rel_dest.empty? || rel_dest.include?("..")
+
+      source = active_source(mapping, id)
+      src_path = File.join(parsanol_root, source["path"])
+      raise "missing grammar source #{source['path']} for #{id}" unless File.file?(src_path)
+
+      actual = sha256_file(src_path)
+      raise "sha256 mismatch for #{id} (#{source['path']}): #{actual} != #{source['sha256']}" unless actual == source["sha256"]
+
+      dest = File.join(root, "languages", id, rel_dest)
+      next if File.file?(dest) && File.binread(dest) == File.binread(src_path)
+
+      tmp = "#{dest}.tmp-#{Process.pid}"
+      File.binwrite(tmp, File.binread(src_path))
+      File.rename(tmp, dest)
+      written << id
+    end
+    written
+  end
+
+  def grammar_source_for(mapping, id)
+    entry = mapping["languages"].fetch(id)
+    active = active_source(mapping, id)
+    {
+      "repository" => REPOSITORY,
+      "branch" => mapping.dig("source", "branch"),
+      "commit" => mapping.dig("source", "commit"),
+      "path" => active["path"],
+      "sha256" => active["sha256"],
+    }
+  end
+
+  def update_manifests(root, mapping)
+    changed = []
+    language_dirs(root).each do |id|
+      path = File.join(root, "languages", id, "manifest.json")
+      manifest = JSON.parse(File.read(path))
+      source = grammar_source_for(mapping, id)
+      next if manifest["grammar_source"] == source
+
+      manifest["grammar_source"] = source
+      File.write(path, JSON.pretty_generate(manifest) + "\n")
+      changed << id
+    end
+    changed
+  end
+
+  def check(root, parsanol_root, mapping)
+    errors = []
+    head = git_head(parsanol_root)
+    pinned = mapping.dig("source", "commit")
+    errors << "parsanol checkout HEAD #{head.inspect} != mapping pin #{pinned.inspect}" unless head == pinned
+    missing = language_dirs(root) - mapping.fetch("languages").keys
+    extra = mapping.fetch("languages").keys - language_dirs(root)
+    errors << "mapping missing languages: #{missing.join(', ')}" unless missing.empty?
+    errors << "mapping extra languages: #{extra.join(', ')}" unless extra.empty?
+
+    language_dirs(root).each do |id|
+      entry = mapping["languages"][id]
+      next unless entry
+
+      used_paths = ([entry["tokenizer"]] + [entry["deep"]]).compact
+      used_paths.each do |source|
+        src = File.join(parsanol_root, source["path"])
+        if !File.file?(src)
+          errors << "#{id}: missing source #{source['path']}"
+        elsif sha256_file(src) != source["sha256"]
+          errors << "#{id}: source sha256 mismatch for #{source['path']}"
+        end
+      end
+
+      manifest_path = File.join(root, "languages", id, "manifest.json")
+      manifest = JSON.parse(File.read(manifest_path))
+      expected_source = grammar_source_for(mapping, id)
+      if manifest["grammar_source"] != expected_source
+        errors << "#{id}: manifest grammar_source is not synchronized"
+      end
+
+      rel_dest = manifest.dig("artifacts", "grammar", "path").to_s
+      dest = File.join(root, "languages", id, rel_dest)
+      if File.file?(dest)
+        expected = active_source(mapping, id)
+        errors << "#{id}: materialized #{rel_dest} sha256 mismatch" unless sha256_file(dest) == expected["sha256"]
+      else
+        errors << "#{id}: grammar source not materialized (#{rel_dest})"
+      end
+    end
+    errors
+  end
+end

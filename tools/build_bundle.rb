@@ -22,9 +22,9 @@ require_relative "lib/data_support"
 require_relative "lib/semver"
 
 module BuildBundle
-  DEFAULT_ARTIFACTS = "/Users/mulgogi/src/semalume/build/artifacts"
-  DEFAULT_GRAMMARS = "/Users/mulgogi/src/semalume/grammars"
-  DEFAULT_THEMES = "/Users/mulgogi/src/semalume/themes"
+  DEFAULT_ARTIFACTS = File.expand_path("../../build/artifacts", __dir__)
+  DEFAULT_GRAMMARS = File.expand_path("..", __dir__)
+  DEFAULT_THEMES = File.expand_path("../../themes", __dir__)
   DEFAULT_BASE_URL = "https://www.semalume.org/data"
   DEFAULT_BUNDLE_VERSION = "1.0.0"
   DEFAULT_RUNTIME_MIN = "0.1.0"

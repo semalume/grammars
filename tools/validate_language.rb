@@ -150,6 +150,27 @@ module ValidateLanguage
       end
     end
 
+    grammar_source = manifest["grammar_source"]
+    if grammar_source
+      if grammar_source["repository"] != "parsanol/grammars"
+        errors << "grammar_source.repository must be parsanol/grammars"
+      end
+      %w[branch commit path sha256].each do |field|
+        unless grammar_source[field].is_a?(String) && !grammar_source[field].empty?
+          errors << "grammar_source.#{field} missing"
+        end
+      end
+      unless grammar_source["commit"].to_s.match?(/\A[0-9a-f]{40}\z/)
+        errors << "grammar_source.commit must be a 40-char sha"
+      end
+      unless grammar_source["sha256"].to_s.match?(/\Asha256:[0-9a-f]{64}\z/)
+        errors << "grammar_source.sha256 must be a sha256 digest"
+      end
+      if source_hashes["grammar"] && grammar_source["sha256"] != source_hashes["grammar"]
+        errors << "grammar_source.sha256 does not match materialized grammar source"
+      end
+    end
+
     # Compiled packages are build outputs: build/artifacts/languages/<id>/
     build_dir ||= ENV["SEMALUME_BUILD_DIR"] || File.expand_path("../../build/artifacts/languages", __dir__)
     pkg_dir = File.join(build_dir, language)
