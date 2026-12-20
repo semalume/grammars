@@ -30,6 +30,10 @@
     "semantics": {
       "path": "ladl.smls",
       "source_hash": "sha256:25924aebc5478cdc9332fd232d6f5f8997512d0be13f807402ffd7344129af50"
+    },
+    "semantic_lint": {
+      "path": "ladl.smll",
+      "source_hash": "sha256:369cec8e71f34117371e209922ed9db1c9068c7c4f5955b4012a9c6d93b77e87"
     }
   },
   "vocabulary_version": "1.0.0",
@@ -71,6 +75,13 @@
         "capabilities": [
           "highlighting"
         ]
+      },
+      {
+        "name": "semantic_lint",
+        "version": "1.0.0",
+        "capabilities": [
+          "diagnostics"
+        ]
       }
     ]
   },
@@ -85,8 +96,8 @@
     "ported_by": "Ronald Tse",
     "ported_at": "2026-12-20",
     "deviations": [
-      "Highlight-oriented tokenizer: the LML profile syntax is tokenized into lexical roles; cross-reference resolution and instance validation are not diagnosed.",
-      "Contextual captures classify instance names, types, attribute keys and bare symbol references; the parser's instance-level semantics are not modeled.",
+      "Highlight-oriented tokenizer: the LML profile syntax is tokenized into lexical roles; MN 112 §5.11.6 validation (duplicate instance names, unresolved references) is provided by the ladl.smll semantic-lint profile.",
+      "Contextual captures classify instance names, types, attribute keys and bare symbol references; the parser's instance-level semantics are modeled by the semantic-lint selectors.",
       "Definition prose blocks are captured as one string.documentation token between the surrounding braces.",
       "The grammar is total: a single-character invalid fallback token covers text outside the profile lexical surface so malformed sources still tokenize.",
       "String literals are single tokens (quotes and escapes included) classified as string.quoted.double.",

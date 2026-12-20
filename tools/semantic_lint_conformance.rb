@@ -37,14 +37,14 @@ module SemanticLintConformance
     codes(actual) == codes(expected)
   end
 
-  def validate_artifact_static(artifact, source_text, manifest)
+  def validate_artifact_static(artifact, source_text, manifest, language)
     errors = []
     errors << "kind mismatch" unless artifact["kind"] == "semalume.semantic-lint"
     errors << "schema_version mismatch" unless artifact["schema_version"] == "1.0.0"
-    errors << "language mismatch" unless artifact["language"] == "express"
+    errors << "language mismatch" unless artifact["language"] == language
     errors << "checksum mismatch" unless artifact["checksum"] == Semalume::CanonicalJSON.checksum(artifact)
     source = artifact["source"] || {}
-    errors << "source file mismatch" unless source["file"] == "express.smll"
+    errors << "source file mismatch" unless source["file"] == "#{language}.smll"
     errors << "source hash mismatch" unless source["hash"] == sha256(source_text)
     manifest_source = manifest.dig("artifacts", "semantic_lint", "source_hash")
     errors << "manifest semantic_lint source hash is stale" unless manifest_source == sha256(source_text)
@@ -233,7 +233,8 @@ module SemanticLintConformance
       warn "FAIL: #{name}#{detail ? " — #{detail}" : ''}" unless condition
     end
 
-    source_path = File.join(options[:language_dir], "express.smll")
+    language = File.basename(options[:language_dir].chomp("/"))
+    source_path = File.join(options[:language_dir], "#{language}.smll")
     manifest_path = File.join(options[:language_dir], "manifest.json")
     cases_path = File.join(options[:language_dir], "corpus", "semantic-cases.json")
     source_text = File.read(source_path)
@@ -241,30 +242,34 @@ module SemanticLintConformance
     cases = JSON.parse(File.read(cases_path))
 
     artifact = SemanticLintCompiler.compile(source_text, source_path: source_path)
-    static_errors = validate_artifact_static(artifact, source_text, manifest)
+    static_errors = validate_artifact_static(artifact, source_text, manifest, language)
+    extension = Array(manifest["filenames"]).first.to_s.sub(/\A\*/, "")
+    extension = ".txt" if extension.empty?
     expect.call("compiled profile passes static validation", static_errors.empty?, static_errors.join("; "))
-    expect.call("fixture cases reference express profile", cases["language"] == "express" && cases["kind"] == "semalume.semantic-lint-cases")
-    expect.call("fixture cases include clean and error families", cases["cases"].any? { |c| c["name"] == "clean_document" } && cases["cases"].length >= 10)
+    expect.call("fixture cases reference #{language} profile", cases["language"] == language && cases["kind"] == "semalume.semantic-lint-cases")
+    expect.call("fixture cases include clean and error families",
+                cases["cases"].any? { |c| Array(c["tags"]).include?("clean") && Array(c["expect"]).empty? } &&
+                  cases["cases"].any? { |c| !Array(c["expect"]).empty? })
 
-    return finish(results, options) if options[:static_only] || static_errors.any?
+    return finish(results, options, language) if options[:static_only] || static_errors.any?
 
     bin = options[:bin]
     unless File.executable?(bin)
       expect.call("semalume-rs binary available", false, "#{bin} is not executable")
-      return finish(results, options)
+      return finish(results, options, language)
     end
 
     Dir.mktmpdir("semalume-lint") do |dir|
-      lint_path = File.join(dir, "express.smll.json")
+      lint_path = File.join(dir, "#{language}.smll.json")
       File.write(lint_path, Semalume::CanonicalJSON.pretty(artifact))
-      grammar = File.join(options[:build_dir], "express", "express.parg.json")
-      classification = File.join(options[:build_dir], "express", "express.smls.json")
+      grammar = File.join(options[:build_dir], language, "#{language}.parg.json")
+      classification = File.join(options[:build_dir], language, "#{language}.smls.json")
       expect.call("compiled grammar and semantics present", File.file?(grammar) && File.file?(classification), "#{grammar} / #{classification}")
-      return finish(results, options) unless File.file?(grammar) && File.file?(classification)
+      return finish(results, options, language) unless File.file?(grammar) && File.file?(classification)
 
       # --- CLI (`semalume-rs lint`) ---
       cases["cases"].each_with_index do |test_case, index|
-        input_path = File.join(dir, "case-#{index}.exp")
+        input_path = File.join(dir, "case-#{index}#{extension}")
         File.write(input_path, test_case["input"])
         stdout, stderr, status = Open3.capture3(
           bin, "lint",
@@ -291,10 +296,10 @@ module SemanticLintConformance
       lsp.request("initialize", { capabilities: { general: { positionEncodings: ["utf-16"] } } })
       lsp.notify("initialized", {})
       cases["cases"].each_with_index do |test_case, index|
-        uri = "file:///case-#{index}.exp"
+        uri = "file:///case-#{index}#{extension}"
         lsp.notify("textDocument/didOpen", {
           "textDocument" => {
-            "uri" => uri, "languageId" => "express", "version" => 1, "text" => test_case["input"],
+            "uri" => uri, "languageId" => language, "version" => 1, "text" => test_case["input"],
           }
         })
         push = lsp.wait_notification("textDocument/publishDiagnostics") do |message|
@@ -328,7 +333,7 @@ module SemanticLintConformance
       init = smp.request("smp/initialize", {})
       expect.call("smp semanticLint capability advertised", init.dig("capabilities", "semanticLint") == true)
       cases["cases"].each_with_index do |test_case, index|
-        uri = "file:///case-#{index}.exp"
+        uri = "file:///case-#{index}#{extension}"
         opened = smp.request("smp/open", { "uri" => uri, "text" => test_case["input"], "version" => 1 })
         opened_diagnostics = opened["diagnostics"] || []
         smp_shape = opened_diagnostics.all? do |diagnostic|
@@ -344,21 +349,23 @@ module SemanticLintConformance
                     fetched.inspect)
       end
       model = smp.request("smp/model", {})
-      expect.call("smp model graph reports semantic lint profile", model.dig("semanticLint", "language") == "express" && model.dig("semanticLint", "rules").to_i >= 10)
+      expect.call("smp model graph reports semantic lint profile",
+                  model.dig("semanticLint", "language") == language &&
+                    model.dig("semanticLint", "rules").to_i == artifact["rules"].length)
       smp.close
     end
 
-    finish(results, options)
+    finish(results, options, language)
   end
 
-  def finish(results, options)
+  def finish(results, options, language)
     failures = results.reject { |result| result["passed"] }
     receipt = {
       "kind" => "semalume.semantic-lint-conformance-receipt",
       "schema_version" => "1.0.0",
       "tool" => "grammars/tools/semantic_lint_conformance.rb",
-      "language" => "express",
-      "profile" => "express.smll",
+      "language" => language,
+      "profile" => "#{language}.smll",
       "checks" => results.length,
       "passed" => results.length - failures.length,
       "failures" => failures.map { |failure| failure["name"] },

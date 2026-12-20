@@ -1,0 +1,92 @@
+# LADL (MN 112) semantic-lint profile.
+#
+# Rule codes implement the MN 112 §5.11.6 label-style realization
+# validation that the LML realization expresses over the CST:
+#   - two instances have the same name;
+#   - a reference does not resolve to a declared instance or a built-in
+#     sequence.
+# Selectors address leaves of the lossless CST: `capture` matches the leaf
+# capture name, `path` is a dot-separated pattern over CST paths (`*` matches
+# one segment, `**` matches any number of segments), and `exclude_paths`
+# suppresses matches. `normalize unquoted` compares quoted and unquoted
+# spellings of a name as the same identifier (`"ClauseLabeller"` and
+# `ClauseLabeller`).
+#
+# The built-in sequences are the 34 entries of the MN 112 vocabulary
+# (kaleidl `builtins.json`, `sequences`).
+
+semalume_semantic_lint "1.0" language ladl {
+  title "LADL semantic-lint profile"
+  description "Declarative semantic checks for MN 112 LADL label-style profiles (LML realization): duplicate instance names and unresolved instance or built-in sequence references."
+
+  rule check_duplicate_instance_name {
+    severity error
+    title "Duplicate instance name"
+    message "duplicate instance name '{name}'"
+    description "Two instances in the profile declare the same name; quoted and unquoted header forms compare by their unquoted name."
+    kind duplicate-declaration
+    normalize unquoted
+    declarations {
+      selector capture name path "instance.name"
+    }
+  }
+
+  rule check_unresolved_ref {
+    severity error
+    title "Unresolved reference"
+    message "instance '{scope}': unresolved reference '{name}'"
+    description "A ref:(Name) reference does not name a declared instance or a built-in sequence."
+    kind unresolved-reference
+    normalize unquoted
+    declarations {
+      selector capture name path "instance.name"
+    }
+    references {
+      selector capture symbol path "instance.**.ref.symbol"
+    }
+    allow "AlphaLowerNumericSequence" "AlphaUpperNumericSequence" "ArabicAbjadCharacterSequence" "ArabicIndicNumericSequence" "ArabicNumericSequence" "ArmenianNumericSequence" "BengaliNumericSequence" "CJKCircledNumericSequence" "ChineseLedgerFinancialNumericSequence" "ChineseLedgerNumericSequence" "ChineseNumericSequence" "CircledNumericSequence" "CyrillicLowerCharacterSequence" "CyrillicUpperCharacterSequence" "DecimalNumericSequence" "DevanagariNumericSequence" "EthiopicNumericSequence" "ExtendedArabicNumericSequence" "GeorgianNumericSequence" "GreekLowerCharacterSequence" "GreekUpperCharacterSequence" "HangulCharacterSequence" "HebrewNumericSequence" "JapaneseNumericSequence" "KatakanaCharacterSequence" "KatakanaIrohaCharacterSequence" "KhmerNumericSequence" "KoreanNumericSequence" "LaoNumericSequence" "MyanmarNumericSequence" "ParenthesizedNumericSequence" "RomanLowerNumericSequence" "RomanUpperNumericSequence" "ThaiNumericSequence"
+    scope {
+      selector capture name path "instance.name"
+    }
+  }
+
+  rule check_unresolved_symbol {
+    severity error
+    title "Unresolved reference"
+    message "instance '{scope}': unresolved reference '{name}'"
+    description "A bare symbol reference (attribute value or array item) does not name a declared instance or a built-in sequence."
+    kind unresolved-reference
+    normalize unquoted
+    declarations {
+      selector capture name path "instance.name"
+    }
+    references {
+      selector capture symbol path "instance.**.symbol" exclude_path "instance.**.ref.symbol"
+    }
+    allow "AlphaLowerNumericSequence" "AlphaUpperNumericSequence" "ArabicAbjadCharacterSequence" "ArabicIndicNumericSequence" "ArabicNumericSequence" "ArmenianNumericSequence" "BengaliNumericSequence" "CJKCircledNumericSequence" "ChineseLedgerFinancialNumericSequence" "ChineseLedgerNumericSequence" "ChineseNumericSequence" "CircledNumericSequence" "CyrillicLowerCharacterSequence" "CyrillicUpperCharacterSequence" "DecimalNumericSequence" "DevanagariNumericSequence" "EthiopicNumericSequence" "ExtendedArabicNumericSequence" "GeorgianNumericSequence" "GreekLowerCharacterSequence" "GreekUpperCharacterSequence" "HangulCharacterSequence" "HebrewNumericSequence" "JapaneseNumericSequence" "KatakanaCharacterSequence" "KatakanaIrohaCharacterSequence" "KhmerNumericSequence" "KoreanNumericSequence" "LaoNumericSequence" "MyanmarNumericSequence" "ParenthesizedNumericSequence" "RomanLowerNumericSequence" "RomanUpperNumericSequence" "ThaiNumericSequence"
+    scope {
+      selector capture name path "instance.name"
+    }
+  }
+
+  catalogue {
+    entry check_duplicate_instance_name {
+      status implemented
+      severity error
+      title "Duplicate instance name"
+      notes "MN 112 §5.11.6: two instances have the same name."
+    }
+    entry check_unresolved_ref {
+      status implemented
+      severity error
+      title "Unresolved reference"
+      notes "MN 112 §5.11.6: a ref:(Name) reference resolves to a declared instance or a built-in sequence."
+    }
+    entry check_unresolved_symbol {
+      status implemented
+      severity error
+      title "Unresolved bare symbol reference"
+      notes "MN 112 §5.11.6: a bare symbol reference resolves to a declared instance or a built-in sequence."
+    }
+  }
+}

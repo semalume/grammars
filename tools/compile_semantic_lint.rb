@@ -15,7 +15,7 @@
 #       severity error|warning|info
 #       kind duplicate-declaration|unresolved-reference|cycle|label-pattern|duplicate-label|extended-type|relation-reference
 #       title "..." / message "..." / description "..."
-#       normalize exact|lowercase|uppercase
+#       normalize exact|lowercase|uppercase|unquoted
 #       pattern "..." / relation "..." / allow "..." ...
 #       declarations|references|nodes|edges|labels|selectors|scope {
 #         selector capture <name> path "<glob>" exclude_path "<glob>" ...
@@ -51,7 +51,7 @@ module SemanticLintCompiler
   SELECTOR_COLLECTIONS = %w[declarations references nodes edges labels selectors scope].freeze
   SCALAR_KEYS = %w[severity title message description kind normalize pattern relation allow].freeze
   SEVERITIES = %w[error warning info].freeze
-  NORMALIZATIONS = %w[exact lowercase uppercase].freeze
+  NORMALIZATIONS = %w[exact lowercase uppercase unquoted].freeze
   KINDS = %w[
     duplicate-declaration unresolved-reference cycle label-pattern
     duplicate-label extended-type relation-reference

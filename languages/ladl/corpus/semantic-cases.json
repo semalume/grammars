@@ -1,0 +1,166 @@
+{
+  "kind": "semalume.semantic-lint-cases",
+  "schema_version": "1.0.0",
+  "language": "ladl",
+  "profile": "ladl.smll",
+  "cases": [
+    {
+      "name": "clean_document",
+      "tags": [
+        "clean"
+      ],
+      "input": "// ISO/IEC label style example\ninstance ISOIEC < LabelStyle {\n  name = \"ISO/IEC\"\n  definition {\n    Worked profile.\n  }\n  labellers = [\"id:clause_labeller\"]\n  sequences = [DecimalNumericSequence, AlphaUpperNumericSequence]\n  sequence = ref:(DecimalNumericSequence)\n  condition = { type = \"element_count\" threshold = 1 sequence = ref:(DecimalNumericSequence) }\n}\ninstance ClauseLabeller < Labeller {\n  name = \"Clause\"\n  parent = ref:(DocumentContext)\n  sequence = DecimalNumericSequence\n}\ninstance DocumentContext < LabelContext {\n  name = \"Document\"\n}\ninstance \"Quoted\" {\n  isa LabelStyle\n}\nLabelStyle \"TypedQuoted\" {\n  name = \"TQ\"\n}\nBareHead {\n  isa LabelStyle\n}\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_instance_name",
+      "tags": [
+        "duplicate-declaration"
+      ],
+      "input": "instance A < LabelStyle {\n  name = \"A\"\n}\ninstance A < LabelStyle {\n  name = \"B\"\n}\n",
+      "expect": [
+        {
+          "code": "check_duplicate_instance_name",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "duplicate_quoted_instance_name",
+      "tags": [
+        "duplicate-declaration"
+      ],
+      "input": "instance A < LabelStyle {\n  name = \"A\"\n}\nLabelStyle \"A\" {\n  name = \"Other\"\n}\n",
+      "expect": [
+        {
+          "code": "check_duplicate_instance_name",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "duplicate_quoted_instances",
+      "tags": [
+        "duplicate-declaration"
+      ],
+      "input": "LabelStyle \"Same\" {\n}\nLabelStyle \"Same\" {\n}\n",
+      "expect": [
+        {
+          "code": "check_duplicate_instance_name",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "unresolved_ref",
+      "tags": [
+        "unresolved-reference"
+      ],
+      "input": "instance A < LabelStyle {\n  sequence = ref:(MissingSequence)\n}\n",
+      "expect": [
+        {
+          "code": "check_unresolved_ref",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "unresolved_bare_symbol",
+      "tags": [
+        "unresolved-reference"
+      ],
+      "input": "instance A < LabelStyle {\n  sequence = MissingSequence\n}\n",
+      "expect": [
+        {
+          "code": "check_unresolved_symbol",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "unresolved_array_symbol",
+      "tags": [
+        "unresolved-reference"
+      ],
+      "input": "instance A < LabelStyle {\n  sequences = [DecimalNumericSequence, MissingSequence]\n}\n",
+      "expect": [
+        {
+          "code": "check_unresolved_symbol",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "unresolved_nested_ref",
+      "tags": [
+        "unresolved-reference"
+      ],
+      "input": "instance A < LabelStyle {\n  condition = { sequence = ref:(MissingSequence) }\n}\n",
+      "expect": [
+        {
+          "code": "check_unresolved_ref",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "unresolved_nested_symbol",
+      "tags": [
+        "unresolved-reference"
+      ],
+      "input": "instance A < LabelStyle {\n  condition = { sequence = MissingSequence }\n}\n",
+      "expect": [
+        {
+          "code": "check_unresolved_symbol",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "builtin_sequence_references",
+      "tags": [
+        "clean"
+      ],
+      "input": "instance A < LabelStyle {\n  sequence = DecimalNumericSequence\n  sequences = [DecimalNumericSequence, AlphaUpperNumericSequence, ref:(RomanLowerNumericSequence), ref:(ChineseLedgerFinancialNumericSequence)]\n  condition = { sequence = ref:(GreekUpperCharacterSequence) }\n}\n",
+      "expect": []
+    },
+    {
+      "name": "declared_instance_references",
+      "tags": [
+        "clean"
+      ],
+      "input": "instance A < LabelStyle {\n  parent = ref:(B)\n  child = B\n  children = [B, ref:(B)]\n}\ninstance B < LabelContext {\n  name = \"B\"\n}\n",
+      "expect": []
+    },
+    {
+      "name": "quote_named_references",
+      "tags": [
+        "clean"
+      ],
+      "input": "instance A < LabelStyle {\n  parent = ref:(QuotedName)\n  child = QuotedName\n}\nLabelStyle \"QuotedName\" {\n  name = \"Quote\"\n}\n",
+      "expect": []
+    },
+    {
+      "name": "multiple_diagnostics",
+      "tags": [
+        "duplicate-declaration",
+        "unresolved-reference"
+      ],
+      "input": "instance A < LabelStyle {\n  sequence = ref:(MissingOne)\n  sequences = [MissingTwo]\n}\ninstance A < LabelStyle {\n}\n",
+      "expect": [
+        {
+          "code": "check_unresolved_ref",
+          "severity": "error"
+        },
+        {
+          "code": "check_unresolved_symbol",
+          "severity": "error"
+        },
+        {
+          "code": "check_duplicate_instance_name",
+          "severity": "error"
+        }
+      ]
+    }
+  ]
+}
