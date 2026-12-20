@@ -168,9 +168,7 @@ jobs:
             --roots "$ROOTS" \
             --vocabulary "$GITHUB_WORKSPACE/vocabulary/semalume-vocabulary.json"
 
-          while IFS= read -r dir; do
-            [ -n "$dir" ] || continue
-            ruby -I "$RUNNER_TEMP/semalume-ruby/lib" "$RUNNER_TEMP/semalume-ruby/exe/semalume" validate "$dir" \
-              --vocabulary "$GITHUB_WORKSPACE/vocabulary/semalume-vocabulary.json" \
-              --build-dir "$ROOTS/build/artifacts/languages"
-          done < "$RUNNER_TEMP/complete-dirs.txt"
+          ruby -I "$RUNNER_TEMP/semalume-ruby/lib" "$RUNNER_TEMP/semalume-ruby/exe/semalume" validate \
+            --languages-dir "$GITHUB_WORKSPACE/languages" \
+            --vocabulary "$GITHUB_WORKSPACE/vocabulary/semalume-vocabulary.json" \
+            --build-dir "$ROOTS/build/artifacts/languages"
