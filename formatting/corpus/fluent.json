@@ -1,0 +1,59 @@
+{
+  "kind": "semalume.formatting-corpus",
+  "schema_version": "1.0.0",
+  "language": "fluent",
+  "document_cases": [
+    {
+      "name": "comments_and_whitespace",
+      "input": "#comment  \n#  spaced comment\nhello = Hi   \n\n\n\nnext = Value\n",
+      "formatted": "# comment\n# spaced comment\nhello = Hi\n\nnext = Value\n"
+    },
+    {
+      "name": "indented_continuation_untouched",
+      "input": "hello = Hello\n    # not a comment\n    world\n",
+      "formatted": "hello = Hello\n    # not a comment\n    world\n"
+    },
+    {
+      "name": "empty",
+      "input": "",
+      "formatted": ""
+    },
+    {
+      "name": "already_formatted",
+      "input": "# comment\n# spaced comment\nhello = Hi\n\nnext = Value\n",
+      "formatted": "# comment\n# spaced comment\nhello = Hi\n\nnext = Value\n"
+    }
+  ],
+  "range_cases": [
+    {
+      "name": "first_comment",
+      "input": "#comment  \nhello = Hi\n",
+      "start": 0,
+      "end": 11,
+      "formatted": "# comment\nhello = Hi\n"
+    },
+    {
+      "name": "second_comment",
+      "input": "#   One  \n#   Two  \n",
+      "start": 10,
+      "end": 20,
+      "formatted": "#   One  \n# Two\n"
+    }
+  ],
+  "on_type_cases": [
+    {
+      "name": "newline_after_comment",
+      "input": "hello = Hi\n#comment  \n",
+      "offset": 22,
+      "typed": "\n",
+      "formatted": "hello = Hi\n# comment\n"
+    },
+    {
+      "name": "non_trigger_untouched",
+      "input": "hello = Hi\n#comment  \n",
+      "offset": 22,
+      "typed": "x",
+      "formatted": "hello = Hi\n#comment  \n"
+    }
+  ]
+}
