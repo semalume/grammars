@@ -1,0 +1,131 @@
+[
+  {
+    "name": "minimal_instance",
+    "tags": [
+      "valid"
+    ],
+    "input": "instance A < LabelStyle {\n  name = \"A\"\n}\n"
+  },
+  {
+    "name": "type_quoted_header",
+    "tags": [
+      "valid"
+    ],
+    "input": "LabelStyle \"ISOIECLabelStyle\" {\n  name = \"ISO/IEC Label Style\"\n}\n"
+  },
+  {
+    "name": "isa_body_statement",
+    "tags": [
+      "valid"
+    ],
+    "input": "instance \"ISOIECLabelStyle\" { isa LabelStyle;\n  name = \"ISO/IEC Label Style\"\n}\n"
+  },
+  {
+    "name": "headless_isa_header",
+    "tags": [
+      "valid"
+    ],
+    "input": "LabelStyle { isa LabelStyle; name = \"S\" }\n"
+  },
+  {
+    "name": "comments_and_blank_lines",
+    "tags": [
+      "valid"
+    ],
+    "input": "// leading comment\ninstance A < LabelContext {\n  // inner comment\n\n  parent = B // trailing comment\n}\n"
+  },
+  {
+    "name": "string_escapes",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "instance A < LabelTemplate {\n  pattern = \"\\\"{clause}\\\" %n \\\\ \\u0041\"\n}\n"
+  },
+  {
+    "name": "unicode_strings",
+    "tags": [
+      "utf8"
+    ],
+    "input": "instance A < LabelStyle {\n  definition \"中文 标签 — 😀\"\n}\n"
+  },
+  {
+    "name": "crlf_profile",
+    "tags": [
+      "crlf"
+    ],
+    "input": "instance A < LabelStyle {\r\n  name = \"A\"\r\n}\r\n"
+  },
+  {
+    "name": "definition_prose_block",
+    "tags": [
+      "valid"
+    ],
+    "input": "instance A < LabelTemplate {\n  definition {\n    Free prose with\n    * bullets and {key} tokens\n  }\n}\n"
+  },
+  {
+    "name": "inline_block_condition",
+    "tags": [
+      "valid"
+    ],
+    "input": "instance A < Labeller {\n  condition = {\n    type = \"element_count_gt\"\n    threshold = 1\n  }\n}\n"
+  },
+  {
+    "name": "arrays_and_refs",
+    "tags": [
+      "valid"
+    ],
+    "input": "instance A < Labeller {\n  sequences = [\n    ref:(DecimalNumericSequence),\n    AlphaUpperNumericSequence,\n    7,\n  ]\n}\n"
+  },
+  {
+    "name": "negative_integers",
+    "tags": [
+      "edge"
+    ],
+    "input": "instance A < NumericSequence {\n  initial_value = 100\n  increment = -1\n}\n"
+  },
+  {
+    "name": "compact_spacing",
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "instance   A\t<\tLabelStyle   {\n\tname\t=\t\"A\"\n}\n"
+  },
+  {
+    "name": "no_trailing_newline",
+    "tags": [
+      "edge"
+    ],
+    "input": "instance A < LabelStyle {\n  name = \"A\"\n}"
+  },
+  {
+    "name": "empty_document",
+    "tags": [
+      "edge"
+    ],
+    "input": ""
+  },
+  {
+    "name": "golden_cldr_plurals_profile",
+    "tags": [
+      "valid",
+      "golden"
+    ],
+    "input": "// CLDR cardinal plural categories in a label catalog, in LML (the\n// SSOT; the YAML realization derives the same instance data). The\n// catalog's reserved `_locale` entry selects Russian, and the clause\n// noun resolves through a Fluent selector — exact matches first, then\n// the CLDR cardinal category of $n, then the default arm.\n\nLabelStyle \"CldrPluralsLabelStyle\" {\n  name = \"CLDR Plurals Label Style\"\n  definition \"The CLDR cardinal plural coverage style: a Russian label catalog whose clause noun resolves one, few and many through a Fluent selector.\"\n  labellers = [\n    \"id:plural_clause_labeller\"\n  ]\n  sequences = [\n    DecimalNumericSequence\n  ]\n  templates = [\n    PluralNounTemplate\n  ]\n  contexts = [\n    DocumentContext\n  ]\n}\n\nLabelContext \"DocumentContext\" {\n  name = \"document\"\n  definition \"Top-level document context for the plural noun\"\n}\n\nNumericSequence \"DecimalNumericSequence\" {\n  format = \"decimal\"\n  definition \"The clause counter\"\n}\n\nLabelTemplate \"PluralNounTemplate\" {\n  pattern = \"{clause_noun}\"\n  direction = \"ltr\"\n  definition \"Template rendering the plural-resolved clause noun\"\n}\n\nLabeller \"PluralClauseLabeller\" {\n  id = \"plural_clause_labeller\"\n  sequence = ref:(DecimalNumericSequence)\n  context = ref:(DocumentContext)\n  type = \"clause\"\n  template = ref:(PluralNounTemplate)\n  definition \"Labeller whose noun resolves through the CLDR plural selector\"\n}\n"
+  },
+  {
+    "name": "unterminated_string",
+    "tags": [
+      "recovery"
+    ],
+    "input": "instance A < LabelStyle {\n  name = \"unterminated\n}\n"
+  },
+  {
+    "name": "unexpected_characters",
+    "tags": [
+      "recovery"
+    ],
+    "input": "instance A < LabelStyle {\n  name = @bad\n}\n"
+  }
+]
