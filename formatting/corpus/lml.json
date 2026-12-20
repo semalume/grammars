@@ -1,0 +1,47 @@
+{
+  "kind": "semalume.formatting-corpus",
+  "schema_version": "1.0.0",
+  "language": "lml",
+  "document_cases": [
+    {
+      "name": "comments_and_whitespace",
+      "input": "#comment  \n#   spaced comment\nlml \"1.0\"   \n\nclass Studio {  \n  attribute location, String    \n}\n\n\n\n# done\n",
+      "formatted": "# comment\n# spaced comment\nlml \"1.0\"\n\nclass Studio {\n  attribute location, String\n}\n\n# done\n"
+    },
+    {
+      "name": "empty",
+      "input": "",
+      "formatted": ""
+    },
+    {
+      "name": "already_formatted",
+      "input": "# comment\n# spaced comment\nlml \"1.0\"\n\nclass Studio {\n  attribute location, String\n}\n\n# done\n",
+      "formatted": "# comment\n# spaced comment\nlml \"1.0\"\n\nclass Studio {\n  attribute location, String\n}\n\n# done\n"
+    }
+  ],
+  "range_cases": [
+    {
+      "name": "first_comment",
+      "input": "#comment  \nlml \"1.0\"\n",
+      "start": 0,
+      "end": 11,
+      "formatted": "# comment\nlml \"1.0\"\n"
+    }
+  ],
+  "on_type_cases": [
+    {
+      "name": "newline_after_comment",
+      "input": "lml \"1.0\"\n#comment  \n",
+      "offset": 20,
+      "typed": "\n",
+      "formatted": "lml \"1.0\"\n# comment\n"
+    },
+    {
+      "name": "non_trigger_untouched",
+      "input": "lml \"1.0\"\n#comment  \n",
+      "offset": 20,
+      "typed": "x",
+      "formatted": "lml \"1.0\"\n#comment  \n"
+    }
+  ]
+}
