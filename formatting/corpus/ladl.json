@@ -1,0 +1,40 @@
+{
+  "kind": "semalume.formatting-corpus",
+  "schema_version": "1.0.0",
+  "language": "ladl",
+  "document_cases": [
+    {
+      "name": "compact_instance",
+      "input": "instance A < LabelStyle { name = \"A\" }\n",
+      "formatted": "instance A < LabelStyle{name = \"A\"}\n"
+    },
+    {
+      "name": "already_formatted",
+      "input": "instance A < LabelStyle{name = \"A\"}\n",
+      "formatted": "instance A < LabelStyle{name = \"A\"}\n"
+    },
+    {
+      "name": "inline_block_and_refs",
+      "input": "instance A < Labeller {\n  condition = { type = \"element_count_gt\" threshold = 1 }\n  sequences = [ref:(DecimalNumericSequence), AlphaUpperNumericSequence]\n}\n",
+      "formatted": "instance A < Labeller{\n  condition ={\n    type = \"element_count_gt\" threshold = 1\n  }sequences =[ref:(DecimalNumericSequence), AlphaUpperNumericSequence]\n}\n"
+    }
+  ],
+  "range_cases": [
+    {
+      "name": "first_line_only",
+      "input": "instance A < LabelStyle { name = \"A\" }\ninstance B < LabelStyle { name = \"B\" }\n",
+      "start": 0,
+      "end": 38,
+      "formatted": "instance A < LabelStyle {name = \"A\"}\ninstance B < LabelStyle { name = \"B\" }\n"
+    }
+  ],
+  "on_type_cases": [
+    {
+      "name": "newline_on_second_line",
+      "input": "instance A < LabelStyle { name = \"A\" }\ninstance B < LabelStyle { name = \"B\" }\n",
+      "offset": 77,
+      "typed": "\n",
+      "formatted": "instance A < LabelStyle { name = \"A\" }\ninstance B < LabelStyle {name = \"B\"}\n"
+    }
+  ]
+}

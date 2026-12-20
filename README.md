@@ -40,7 +40,9 @@ compiled packages are build outputs under `../build/artifacts/`.
   `block callout`) for block-document formatting. The brace-language models `javascript`,
   `typescript`, `css`, `java`, `c`, `cpp`, `go`, `rust` and `php` use the token/pair
   constructs (`{}`, `[]`, `()` pairs, `,`/`;` separators, `:` spacing, `.`/`,`/`;` no-space,
-  `}`/`]`/`;`/newline on-type triggers, 2-space indent).
+  `}`/`]`/`;`/newline on-type triggers, 2-space indent). `ladl.smlf` formats MN 112 (LADL)
+  label-style profiles (`{}`/`[]`/`()` pairs, `,` separators, compact `ref:(Name)`
+  references, 2-space indent).
 - `formatting/corpus/<id>.json` — formatting corpus fixtures (document/range/on-type cases).
 - `benchmarks/` — deterministic benchmark inputs (e.g. `json-large.json`).
 - `receipts/` — stored receipts: `benchmark-json.json`, `benchmark-competitive.json`,
