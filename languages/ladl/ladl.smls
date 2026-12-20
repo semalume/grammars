@@ -1,43 +1,33 @@
 semalume_semantics "1.0" language ladl {
   grammar "ladl.parg" entry "main"
-
-  # Comments
-  rule comment_line    -> scope comment.line
-
-  # Double-quoted strings
-  rule string_literal  -> scope string.quoted.double
-
-  # Integers
-  rule number_integer  -> scope number.integer
-
-  # Definition prose blocks
+  rule comment_line -> scope comment.line
   rule definition_text -> scope string.documentation
-
-  # Keywords
-  rule kw_instance     -> scope keyword.declaration
-  rule kw_isa          -> scope keyword
-  rule kw_definition   -> scope keyword.declaration
-  rule kw_ref          -> scope keyword
-
-  # Names: instance names, types, attribute keys and bare symbol references
-  rule instance_name   -> scope entity.name.label
-  rule type_name       -> scope entity.name.type
-  rule attr_key        -> scope entity.name.attribute
-  rule symbol          -> scope entity.name.constant
-
-  # Punctuation and operators
-  rule lbrace          -> scope punctuation
-  rule rbrace          -> scope punctuation
-  rule lbracket        -> scope punctuation
-  rule rbracket        -> scope punctuation
-  rule lparen          -> scope punctuation
-  rule rparen          -> scope punctuation
-  rule comma           -> scope punctuation
-  rule colon           -> scope punctuation
-  rule semicolon       -> scope punctuation
-  rule less            -> scope operator
-  rule equal           -> scope operator
-
-  # Fallback token for text outside the profile lexical surface
-  rule other_token     -> scope invalid
+  rule integer -> scope number.integer
+  rule key -> scope entity.name.attribute
+  rule lit_28_13 -> scope punctuation
+  rule lit_29_14 -> scope punctuation
+  rule lit_2c_18 -> scope punctuation
+  rule lit_2c_19 -> scope punctuation
+  rule lit_3a_12 -> scope punctuation
+  rule lit_3b_8 -> scope punctuation
+  rule lit_3c_2 -> scope operator
+  rule lit_3d_10 -> scope operator
+  rule lit_5b_17 -> scope punctuation
+  rule lit_5d_20 -> scope punctuation
+  rule lit_646566696e6974696f6e_9 -> scope keyword.declaration
+  rule lit_696e7374616e6365_1 -> scope keyword.declaration
+  rule lit_696e7374616e6365_3 -> scope keyword.declaration
+  rule lit_696e7374616e6365_4 -> scope keyword.declaration
+  rule lit_697361_7 -> scope keyword
+  rule lit_726566_11 -> scope keyword
+  rule lit_7b_15 -> scope punctuation
+  rule lit_7b_21 -> scope punctuation
+  rule lit_7b_5 -> scope punctuation
+  rule lit_7d_16 -> scope punctuation
+  rule lit_7d_22 -> scope punctuation
+  rule lit_7d_6 -> scope punctuation
+  rule name -> scope entity.name.label
+  rule string -> scope string.quoted.double
+  rule symbol -> scope entity.name.constant
+  rule type -> scope entity.name.type
 }

@@ -93,6 +93,9 @@ ruby tools/lsp_conformance.rb
 ruby tools/load_budget.rb --baseline-receipt receipts/load-budget.json  # refresh the load-budget receipt
 ruby tools/smp_conformance.rb
 ruby tools/format_conformance.rb
+ruby tools/tailor_lite_grammar.rb --deep-grammar ../parsanol/grammars/grammars/ladl.parg \
+  --semalume-bin ../semalume-rs/target/release/semalume-rs --artifacts-dir ../build/artifacts
+ruby tools/test_tailor_lite_grammar.rb
 ruby tools/benchmark.rb --input benchmarks/json-large.json --iterations 25 --receipt receipts/benchmark-json.json
 
 
