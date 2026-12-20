@@ -1,0 +1,375 @@
+[
+  {
+    "name": "empty",
+    "input": "",
+    "tags": [
+      "valid",
+      "edge"
+    ]
+  },
+  {
+    "name": "literal",
+    "input": "a",
+    "tags": [
+      "valid"
+    ]
+  },
+  {
+    "name": "hello",
+    "input": "hello",
+    "tags": [
+      "valid"
+    ]
+  },
+  {
+    "name": "whitespace-preserved",
+    "input": "\n hello\t",
+    "tags": [
+      "valid"
+    ]
+  },
+  {
+    "name": "escapes",
+    "input": "\\\\ \\{ \\| \\}",
+    "tags": [
+      "valid",
+      "edge"
+    ]
+  },
+  {
+    "name": "literal-braces",
+    "input": "a \\{ b \\} c",
+    "tags": [
+      "valid",
+      "edge"
+    ]
+  },
+  {
+    "name": "placeholder-variable",
+    "input": "hello {$place}",
+    "tags": [
+      "valid"
+    ]
+  },
+  {
+    "name": "placeholder-spaces",
+    "input": "{ $name }",
+    "tags": [
+      "valid"
+    ]
+  },
+  {
+    "name": "placeholder-quoted-literal",
+    "input": "hello {|world|}",
+    "tags": [
+      "valid"
+    ]
+  },
+  {
+    "name": "quoted-literal-escapes",
+    "input": "hello {|a\\|b \\\\ c|}",
+    "tags": [
+      "valid"
+    ]
+  },
+  {
+    "name": "two-variables",
+    "input": "{$one} and {$two}",
+    "tags": [
+      "valid"
+    ]
+  },
+  {
+    "name": "unresolved-variable",
+    "input": "{$x}",
+    "tags": [
+      "valid",
+      "edge"
+    ]
+  },
+  {
+    "name": "unresolved-annotated",
+    "input": "{$x :number}",
+    "tags": [
+      "valid",
+      "edge"
+    ]
+  },
+  {
+    "name": "number-literal-plain",
+    "input": "{0.1}",
+    "tags": [
+      "valid"
+    ]
+  },
+  {
+    "name": "number-literal-negative",
+    "input": "{-4.2}",
+    "tags": [
+      "valid"
+    ]
+  },
+  {
+    "name": "unicode-text",
+    "input": "héllo 日本語 {$name}",
+    "tags": [
+      "valid",
+      "utf8"
+    ]
+  },
+  {
+    "name": "text-around-placeables",
+    "input": "a {$a} b {|c|} d",
+    "tags": [
+      "valid"
+    ]
+  },
+  {
+    "name": "dollar-in-text",
+    "input": "price: $5",
+    "tags": [
+      "valid",
+      "edge"
+    ]
+  },
+  {
+    "name": "number-plain",
+    "input": "{4.2 :number}",
+    "tags": [
+      "valid"
+    ]
+  },
+  {
+    "name": "number-fr",
+    "input": "{4.2 :number}",
+    "tags": [
+      "valid"
+    ]
+  },
+  {
+    "name": "number-negative",
+    "input": "{-4.20 :number}",
+    "tags": [
+      "valid"
+    ]
+  },
+  {
+    "name": "number-fraction",
+    "input": "{0.42 :number}",
+    "tags": [
+      "valid"
+    ]
+  },
+  {
+    "name": "number-grouping",
+    "input": "{1234.5 :number}",
+    "tags": [
+      "valid"
+    ]
+  },
+  {
+    "name": "number-grouping-fr",
+    "input": "{1234.5 :number}",
+    "tags": [
+      "valid"
+    ]
+  },
+  {
+    "name": "number-min-fraction",
+    "input": "{1234.5 :number minimumFractionDigits=2}",
+    "tags": [
+      "valid"
+    ]
+  },
+  {
+    "name": "number-no-grouping",
+    "input": "{1234.5 :number useGrouping=false}",
+    "tags": [
+      "valid"
+    ]
+  },
+  {
+    "name": "number-max-fraction",
+    "input": "{1234.5 :number maximumFractionDigits=1}",
+    "tags": [
+      "valid"
+    ]
+  },
+  {
+    "name": "number-option-variable",
+    "input": "{12.5 :number minimumFractionDigits=$digits}",
+    "tags": [
+      "valid"
+    ]
+  },
+  {
+    "name": "number-bad-operand",
+    "input": "{|abc| :number}",
+    "tags": [
+      "valid",
+      "edge"
+    ]
+  },
+  {
+    "name": "number-exponent-fallback",
+    "input": "{|0.42e+1| :number}",
+    "tags": [
+      "valid",
+      "edge"
+    ]
+  },
+  {
+    "name": "unknown-function",
+    "input": "{4.2 :frobnicate}",
+    "tags": [
+      "valid"
+    ]
+  },
+  {
+    "name": "unknown-function-namespaced",
+    "input": "{$x :u:foo}",
+    "tags": [
+      "valid"
+    ]
+  },
+  {
+    "name": "string-function",
+    "input": "{42 :string}",
+    "tags": [
+      "valid"
+    ]
+  },
+  {
+    "name": "string-function-variable",
+    "input": "{$x :string}",
+    "tags": [
+      "valid"
+    ]
+  },
+  {
+    "name": "spellout-function",
+    "input": "{42 :spellout}",
+    "tags": [
+      "valid"
+    ]
+  },
+  {
+    "name": "spellout-function-fr",
+    "input": "{42 :spellout}",
+    "tags": [
+      "valid"
+    ]
+  },
+  {
+    "name": "ordinal-function",
+    "input": "{3 :ordinal}",
+    "tags": [
+      "valid"
+    ]
+  },
+  {
+    "name": "input",
+    "input": ".input {$x} {{value {$x}}}",
+    "tags": [
+      "valid"
+    ]
+  },
+  {
+    "name": "input-annotated",
+    "input": ".input {$x :number} {{{$x}}}",
+    "tags": [
+      "valid"
+    ]
+  },
+  {
+    "name": "input-no-spaces",
+    "input": ".input{$x}{{v {$x}}}",
+    "tags": [
+      "valid"
+    ]
+  },
+  {
+    "name": "input-multiple",
+    "input": ".input {$a}.input {$b}{{{$a}-{$b}}}",
+    "tags": [
+      "valid"
+    ]
+  },
+  {
+    "name": "local-literal",
+    "input": ".local $a = {|bar|} {{bar {$a}}}",
+    "tags": [
+      "valid"
+    ]
+  },
+  {
+    "name": "local-number",
+    "input": ".local $x = {42} {{{$x} {$x}}}",
+    "tags": [
+      "valid"
+    ]
+  },
+  {
+    "name": "local-from-input",
+    "input": ".local $a = {$input} {{a {$a}}}",
+    "tags": [
+      "valid"
+    ]
+  },
+  {
+    "name": "local-chain",
+    "input": ".local $a = {|x|} .local $b = {$a} {{{$a} {$b}}}",
+    "tags": [
+      "valid"
+    ]
+  },
+  {
+    "name": "local-shadow",
+    "input": ".local $x = {|inner|} {{{$x}}}",
+    "tags": [
+      "valid"
+    ]
+  },
+  {
+    "name": "local-unresolved",
+    "input": ".local $a = {$missing} {{x {$a}}}",
+    "tags": [
+      "valid"
+    ]
+  },
+  {
+    "name": "local-annotated",
+    "input": ".local $a = {$n :number} {{{$a}}}",
+    "tags": [
+      "valid"
+    ]
+  },
+  {
+    "name": "complex-body-placeholders",
+    "input": ".local $n = {|Ada|} {{Hello, {$n}!}}",
+    "tags": [
+      "valid"
+    ]
+  },
+  {
+    "name": "complex-body-escape",
+    "input": ".local $x = {1} {{a \\{ b {$x} c \\} d}}",
+    "tags": [
+      "valid"
+    ]
+  },
+  {
+    "name": "complex-body-number",
+    "input": ".input {$n :number} {{v: {$n}}}",
+    "tags": [
+      "valid"
+    ]
+  },
+  {
+    "name": "complex-decl-local-after-input",
+    "input": ".input {$n :number} .local $d = {$n} {{in {$d}}}",
+    "tags": [
+      "valid"
+    ]
+  }
+]
