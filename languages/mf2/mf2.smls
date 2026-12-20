@@ -1,22 +1,27 @@
 semalume_semantics "1.0" language mf2 {
   grammar "mf2.parg" entry "main"
-  rule decl_keyword   -> scope keyword.declaration
-  rule body_open      -> scope punctuation.delimiter
-  rule body_close     -> scope punctuation.delimiter
-  rule brace_open     -> scope punctuation
-  rule brace_close    -> scope punctuation
-  rule colon          -> scope punctuation
-  rule equals         -> scope punctuation
-  rule variable       -> scope entity.name.variable
-  rule decl_variable  -> scope entity.name.variable
-  rule function_name  -> scope entity.name.function
-  rule option_name    -> scope entity.name.attribute
-  rule option_word    -> scope literal
-  rule number_float   -> scope number.float
+  rule decl_variable -> scope entity.name.variable
+  rule escape -> scope string.escape
+  rule function_name -> scope entity.name.function
+  rule lit_2e696e707574_5 -> scope keyword.declaration
+  rule lit_2e6c6f63616c_9 -> scope keyword.declaration
+  rule lit_3a_3 -> scope punctuation
+  rule lit_3a_7 -> scope punctuation
+  rule lit_3d_1 -> scope punctuation
+  rule lit_3d_10 -> scope punctuation
+  rule lit_7b7b_11 -> scope punctuation.delimiter
+  rule lit_7b_2 -> scope punctuation
+  rule lit_7b_6 -> scope punctuation
+  rule lit_7d7d_12 -> scope punctuation.delimiter
+  rule lit_7d_4 -> scope punctuation
+  rule lit_7d_8 -> scope punctuation
+  rule number_float -> scope number.float
   rule number_integer -> scope number.integer
-  rule escape         -> scope string.escape
-  rule quoted_open    -> scope string.delimiter
-  rule quoted_close   -> scope string.delimiter
-  rule quoted_text    -> scope string.quoted
-  rule text_run       -> scope text
+  rule option_ident -> scope literal
+  rule option_name -> scope entity.name.attribute
+  rule quoted_close -> scope string.delimiter
+  rule quoted_open -> scope string.delimiter
+  rule quoted_text -> scope string.quoted
+  rule text -> scope text
+  rule variable -> scope entity.name.variable
 }

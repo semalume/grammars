@@ -111,7 +111,7 @@
   },
   {
     "name": "unicode-text",
-    "input": "héllo 日本語 {$name}",
+    "input": "h\u00e9llo \u65e5\u672c\u8a9e {$name}",
     "tags": [
       "valid",
       "utf8"
@@ -370,6 +370,111 @@
     "input": ".input {$n :number} .local $d = {$n} {{in {$d}}}",
     "tags": [
       "valid"
+    ]
+  },
+  {
+    "name": "grammar_test_reject_0",
+    "input": "hello {",
+    "tags": [
+      "recovery"
+    ]
+  },
+  {
+    "name": "grammar_test_reject_1",
+    "input": "{ $x",
+    "tags": [
+      "recovery"
+    ]
+  },
+  {
+    "name": "grammar_test_reject_2",
+    "input": "{ }",
+    "tags": [
+      "recovery"
+    ]
+  },
+  {
+    "name": "grammar_test_reject_3",
+    "input": "hello }",
+    "tags": [
+      "recovery"
+    ]
+  },
+  {
+    "name": "grammar_test_reject_4",
+    "input": "{ $x : }",
+    "tags": [
+      "recovery"
+    ]
+  },
+  {
+    "name": "grammar_test_reject_5",
+    "input": "{ $x :number k }",
+    "tags": [
+      "recovery"
+    ]
+  },
+  {
+    "name": "grammar_test_reject_6",
+    "input": "{ $x :number k= }",
+    "tags": [
+      "recovery"
+    ]
+  },
+  {
+    "name": "grammar_test_reject_7",
+    "input": "{|abc}",
+    "tags": [
+      "recovery"
+    ]
+  },
+  {
+    "name": "grammar_test_reject_8",
+    "input": "\\q",
+    "tags": [
+      "recovery"
+    ]
+  },
+  {
+    "name": "grammar_test_reject_9",
+    "input": ".local $x {a} {{b}}",
+    "tags": [
+      "recovery"
+    ]
+  },
+  {
+    "name": "grammar_test_reject_10",
+    "input": ".local $x = ",
+    "tags": [
+      "recovery"
+    ]
+  },
+  {
+    "name": "grammar_test_reject_11",
+    "input": ".input {|x|} {{b}}",
+    "tags": [
+      "recovery"
+    ]
+  },
+  {
+    "name": "grammar_test_reject_12",
+    "input": ".local $x = {a}",
+    "tags": [
+      "recovery"
+    ]
+  },
+  {
+    "name": "grammar_test_reject_13",
+    "input": "{{a}",
+    "tags": [
+      "recovery"
+    ]
+  },
+  {
+    "name": "grammar_test_reject_14",
+    "input": ".local $x = {a} {{b}} extra",
+    "tags": [
+      "recovery"
     ]
   }
 ]

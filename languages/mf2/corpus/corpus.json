@@ -3,8 +3,8 @@
   "schema_version": "1.0.0",
   "language": "mf2",
   "artifacts": {
-    "grammar_checksum": "sha256:0cc02657e31cbea69cfb3e109612a78f51f54c1b666bccce81f51329de3bca50",
-    "semantics_checksum": "sha256:8c6b50144759b131a3af439993503109364d38b1e638ab73744e289714be1581"
+    "grammar_checksum": "sha256:ac50d2e7b9c9afd4737bc48df1ddb1a4829bb82d560ed669ed0586ca012b7495",
+    "semantics_checksum": "sha256:e0b680e3d7415549fd2b6e67a1faa2a875e08643fa8b3987e70d8f4fc63d13d1"
   },
   "cases": [
     {
@@ -4336,6 +4336,1004 @@
           "modifiers": [],
           "offset": 46,
           "role": "punctuation.delimiter"
+        }
+      ]
+    },
+    {
+      "name": "grammar_test_reject_0",
+      "input": "hello {",
+      "tags": [
+        "recovery"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 5,
+          "line": 1,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 0,
+          "role": "invalid"
+        },
+        {
+          "column": 6,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 5,
+          "role": "text"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 1,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 6,
+          "role": "invalid"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "parse-recovery",
+          "column": 8,
+          "line": 1,
+          "message": "Parse failed at offset 7 (line 1, column 8): expected [ ], [$], [\\-], [\\x09], [\\x0a], [\\x0d], [\\x30-\\x39], [|]",
+          "offset": 7,
+          "severity": "warning",
+          "start": 7
+        }
+      ]
+    },
+    {
+      "name": "grammar_test_reject_1",
+      "input": "{ $x",
+      "tags": [
+        "recovery"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 1,
+          "line": 1,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 0,
+          "role": "invalid"
+        },
+        {
+          "column": 2,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 1,
+          "role": "text"
+        },
+        {
+          "column": 3,
+          "length": 2,
+          "line": 1,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 2,
+          "role": "invalid"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "parse-recovery",
+          "column": 5,
+          "line": 1,
+          "message": "Parse failed at offset 4 (line 1, column 5): expected ':', '}', [ ], [\\-], [\\x09], [\\x0a], [\\x0d], [\\x30-\\x39], [\\x41-\\x5a], [\\x61-\\x7a], [_]",
+          "offset": 4,
+          "severity": "warning",
+          "start": 4
+        }
+      ]
+    },
+    {
+      "name": "grammar_test_reject_2",
+      "input": "{ }",
+      "tags": [
+        "recovery"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 1,
+          "line": 1,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 0,
+          "role": "invalid"
+        },
+        {
+          "column": 2,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 1,
+          "role": "text"
+        },
+        {
+          "column": 3,
+          "length": 1,
+          "line": 1,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 2,
+          "role": "invalid"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "parse-recovery",
+          "column": 3,
+          "line": 1,
+          "message": "Parse failed at offset 2 (line 1, column 3): expected [ ], [$], [\\-], [\\x09], [\\x0a], [\\x0d], [\\x30-\\x39], [|]",
+          "offset": 2,
+          "severity": "warning",
+          "start": 2
+        }
+      ]
+    },
+    {
+      "name": "grammar_test_reject_3",
+      "input": "hello }",
+      "tags": [
+        "recovery"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 5,
+          "line": 1,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 0,
+          "role": "invalid"
+        },
+        {
+          "column": 6,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 5,
+          "role": "text"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 1,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 6,
+          "role": "invalid"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "parse-recovery",
+          "column": 7,
+          "line": 1,
+          "message": "Parse failed at offset 6 (line 1, column 7): expected '{', [\\\\], [\\x00-\\x5b], [\\x5d-\\x7a], [\\x7e-\\u{10ffff}], [|]",
+          "offset": 6,
+          "severity": "warning",
+          "start": 6
+        }
+      ]
+    },
+    {
+      "name": "grammar_test_reject_4",
+      "input": "{ $x : }",
+      "tags": [
+        "recovery"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 1,
+          "line": 1,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 0,
+          "role": "invalid"
+        },
+        {
+          "column": 2,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 1,
+          "role": "whitespace"
+        },
+        {
+          "column": 3,
+          "length": 2,
+          "line": 1,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 2,
+          "role": "invalid"
+        },
+        {
+          "column": 5,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 4,
+          "role": "whitespace"
+        },
+        {
+          "column": 6,
+          "length": 1,
+          "line": 1,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 5,
+          "role": "invalid"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 6,
+          "role": "whitespace"
+        },
+        {
+          "column": 8,
+          "length": 1,
+          "line": 1,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 7,
+          "role": "invalid"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "parse-recovery",
+          "column": 8,
+          "line": 1,
+          "message": "Parse failed at offset 7 (line 1, column 8): expected [ ], [\\x09], [\\x0a], [\\x0d], [\\x41-\\x5a], [\\x61-\\x7a], [_]",
+          "offset": 7,
+          "severity": "warning",
+          "start": 7
+        }
+      ]
+    },
+    {
+      "name": "grammar_test_reject_5",
+      "input": "{ $x :number k }",
+      "tags": [
+        "recovery"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 1,
+          "line": 1,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 0,
+          "role": "invalid"
+        },
+        {
+          "column": 2,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 1,
+          "role": "whitespace"
+        },
+        {
+          "column": 3,
+          "length": 2,
+          "line": 1,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 2,
+          "role": "invalid"
+        },
+        {
+          "column": 5,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 4,
+          "role": "whitespace"
+        },
+        {
+          "column": 6,
+          "length": 7,
+          "line": 1,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 5,
+          "role": "invalid"
+        },
+        {
+          "column": 13,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 12,
+          "role": "whitespace"
+        },
+        {
+          "column": 14,
+          "length": 1,
+          "line": 1,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 13,
+          "role": "invalid"
+        },
+        {
+          "column": 15,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 14,
+          "role": "whitespace"
+        },
+        {
+          "column": 16,
+          "length": 1,
+          "line": 1,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 15,
+          "role": "invalid"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "parse-recovery",
+          "column": 16,
+          "line": 1,
+          "message": "Parse failed at offset 15 (line 1, column 16): expected '=', [ ], [\\x09], [\\x0a], [\\x0d]",
+          "offset": 15,
+          "severity": "warning",
+          "start": 15
+        }
+      ]
+    },
+    {
+      "name": "grammar_test_reject_6",
+      "input": "{ $x :number k= }",
+      "tags": [
+        "recovery"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 1,
+          "line": 1,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 0,
+          "role": "invalid"
+        },
+        {
+          "column": 2,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 1,
+          "role": "whitespace"
+        },
+        {
+          "column": 3,
+          "length": 2,
+          "line": 1,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 2,
+          "role": "invalid"
+        },
+        {
+          "column": 5,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 4,
+          "role": "whitespace"
+        },
+        {
+          "column": 6,
+          "length": 7,
+          "line": 1,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 5,
+          "role": "invalid"
+        },
+        {
+          "column": 13,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 12,
+          "role": "whitespace"
+        },
+        {
+          "column": 14,
+          "length": 2,
+          "line": 1,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 13,
+          "role": "invalid"
+        },
+        {
+          "column": 16,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 15,
+          "role": "whitespace"
+        },
+        {
+          "column": 17,
+          "length": 1,
+          "line": 1,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 16,
+          "role": "invalid"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "parse-recovery",
+          "column": 17,
+          "line": 1,
+          "message": "Parse failed at offset 16 (line 1, column 17): expected [ ], [$], [\\-], [\\x09], [\\x0a], [\\x0d], [\\x30-\\x39], [\\x41-\\x5a], [\\x61-\\x7a], [_], [|]",
+          "offset": 16,
+          "severity": "warning",
+          "start": 16
+        }
+      ]
+    },
+    {
+      "name": "grammar_test_reject_7",
+      "input": "{|abc}",
+      "tags": [
+        "recovery"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 6,
+          "line": 1,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 0,
+          "role": "invalid"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "parse-recovery",
+          "column": 7,
+          "line": 1,
+          "message": "Parse failed at offset 6 (line 1, column 7): expected [\\\\], [\\x00-\\x5b], [\\x5d-\\x7b], [\\x7d-\\u{10ffff}], [|]",
+          "offset": 6,
+          "severity": "warning",
+          "start": 6
+        }
+      ]
+    },
+    {
+      "name": "grammar_test_reject_8",
+      "input": "\\q",
+      "tags": [
+        "recovery"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 2,
+          "line": 1,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 0,
+          "role": "invalid"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "parse-recovery",
+          "column": 2,
+          "line": 1,
+          "message": "Parse failed at offset 1 (line 1, column 2): expected [\\\\], [{], [|], [}]",
+          "offset": 1,
+          "severity": "warning",
+          "start": 1
+        }
+      ]
+    },
+    {
+      "name": "grammar_test_reject_9",
+      "input": ".local $x {a} {{b}}",
+      "tags": [
+        "recovery"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 6,
+          "line": 1,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 0,
+          "role": "invalid"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 6,
+          "role": "whitespace"
+        },
+        {
+          "column": 8,
+          "length": 2,
+          "line": 1,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 7,
+          "role": "invalid"
+        },
+        {
+          "column": 10,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 9,
+          "role": "whitespace"
+        },
+        {
+          "column": 11,
+          "length": 3,
+          "line": 1,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 10,
+          "role": "invalid"
+        },
+        {
+          "column": 14,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 13,
+          "role": "whitespace"
+        },
+        {
+          "column": 15,
+          "length": 5,
+          "line": 1,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 14,
+          "role": "invalid"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "parse-recovery",
+          "column": 11,
+          "line": 1,
+          "message": "Parse failed at offset 10 (line 1, column 11): expected '=', [ ], [\\x09], [\\x0a], [\\x0d]",
+          "offset": 10,
+          "severity": "warning",
+          "start": 10
+        }
+      ]
+    },
+    {
+      "name": "grammar_test_reject_10",
+      "input": ".local $x = ",
+      "tags": [
+        "recovery"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 6,
+          "line": 1,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 0,
+          "role": "invalid"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 6,
+          "role": "whitespace"
+        },
+        {
+          "column": 8,
+          "length": 2,
+          "line": 1,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 7,
+          "role": "invalid"
+        },
+        {
+          "column": 10,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 9,
+          "role": "whitespace"
+        },
+        {
+          "column": 11,
+          "length": 1,
+          "line": 1,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 10,
+          "role": "invalid"
+        },
+        {
+          "column": 12,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 11,
+          "role": "whitespace"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "parse-recovery",
+          "column": 13,
+          "line": 1,
+          "message": "Parse failed at offset 12 (line 1, column 13): expected '{', [ ], [\\x09], [\\x0a], [\\x0d]",
+          "offset": 12,
+          "severity": "warning",
+          "start": 12
+        }
+      ]
+    },
+    {
+      "name": "grammar_test_reject_11",
+      "input": ".input {|x|} {{b}}",
+      "tags": [
+        "recovery"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 6,
+          "line": 1,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 0,
+          "role": "invalid"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 6,
+          "role": "whitespace"
+        },
+        {
+          "column": 8,
+          "length": 5,
+          "line": 1,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 7,
+          "role": "invalid"
+        },
+        {
+          "column": 13,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 12,
+          "role": "whitespace"
+        },
+        {
+          "column": 14,
+          "length": 5,
+          "line": 1,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 13,
+          "role": "invalid"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "parse-recovery",
+          "column": 9,
+          "line": 1,
+          "message": "Parse failed at offset 8 (line 1, column 9): expected [ ], [$], [\\x09], [\\x0a], [\\x0d]",
+          "offset": 8,
+          "severity": "warning",
+          "start": 8
+        }
+      ]
+    },
+    {
+      "name": "grammar_test_reject_12",
+      "input": ".local $x = {a}",
+      "tags": [
+        "recovery"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 6,
+          "line": 1,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 0,
+          "role": "invalid"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 6,
+          "role": "whitespace"
+        },
+        {
+          "column": 8,
+          "length": 2,
+          "line": 1,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 7,
+          "role": "invalid"
+        },
+        {
+          "column": 10,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 9,
+          "role": "whitespace"
+        },
+        {
+          "column": 11,
+          "length": 1,
+          "line": 1,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 10,
+          "role": "invalid"
+        },
+        {
+          "column": 12,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 11,
+          "role": "whitespace"
+        },
+        {
+          "column": 13,
+          "length": 3,
+          "line": 1,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 12,
+          "role": "invalid"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "parse-recovery",
+          "column": 14,
+          "line": 1,
+          "message": "Parse failed at offset 13 (line 1, column 14): expected [ ], [$], [\\-], [\\x09], [\\x0a], [\\x0d], [\\x30-\\x39], [|]",
+          "offset": 13,
+          "severity": "warning",
+          "start": 13
+        }
+      ]
+    },
+    {
+      "name": "grammar_test_reject_13",
+      "input": "{{a}",
+      "tags": [
+        "recovery"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 4,
+          "line": 1,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 0,
+          "role": "invalid"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "parse-recovery",
+          "column": 4,
+          "line": 1,
+          "message": "Parse failed at offset 3 (line 1, column 4): expected '{', '}}', [\\\\], [\\x00-\\x5b], [\\x5d-\\x7a], [\\x7e-\\u{10ffff}], [|]",
+          "offset": 3,
+          "severity": "warning",
+          "start": 3
+        }
+      ]
+    },
+    {
+      "name": "grammar_test_reject_14",
+      "input": ".local $x = {a} {{b}} extra",
+      "tags": [
+        "recovery"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 6,
+          "line": 1,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 0,
+          "role": "invalid"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 6,
+          "role": "whitespace"
+        },
+        {
+          "column": 8,
+          "length": 2,
+          "line": 1,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 7,
+          "role": "invalid"
+        },
+        {
+          "column": 10,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 9,
+          "role": "whitespace"
+        },
+        {
+          "column": 11,
+          "length": 1,
+          "line": 1,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 10,
+          "role": "invalid"
+        },
+        {
+          "column": 12,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 11,
+          "role": "whitespace"
+        },
+        {
+          "column": 13,
+          "length": 3,
+          "line": 1,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 12,
+          "role": "invalid"
+        },
+        {
+          "column": 16,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 15,
+          "role": "whitespace"
+        },
+        {
+          "column": 17,
+          "length": 5,
+          "line": 1,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 16,
+          "role": "invalid"
+        },
+        {
+          "column": 22,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 21,
+          "role": "whitespace"
+        },
+        {
+          "column": 23,
+          "length": 5,
+          "line": 1,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 22,
+          "role": "invalid"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "parse-recovery",
+          "column": 14,
+          "line": 1,
+          "message": "Parse failed at offset 13 (line 1, column 14): expected [ ], [$], [\\-], [\\x09], [\\x0a], [\\x0d], [\\x30-\\x39], [|]",
+          "offset": 13,
+          "severity": "warning",
+          "start": 13
         }
       ]
     }
