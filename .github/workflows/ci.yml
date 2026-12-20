@@ -168,6 +168,15 @@ jobs:
             --roots "$ROOTS" \
             --vocabulary "$GITHUB_WORKSPACE/vocabulary/semalume-vocabulary.json"
 
+          while IFS= read -r id; do
+            [ -n "$id" ] || continue
+            source="languages/$id/$id.smll"
+            if [ -f "$source" ]; then
+              ruby tools/compile_semantic_lint.rb --source "$source" \
+                --output "$ROOTS/build/artifacts/languages/$id/$id.smll.json"
+            fi
+          done < "$RUNNER_TEMP/closure.txt"
+
           ruby -I "$RUNNER_TEMP/semalume-ruby/lib" "$RUNNER_TEMP/semalume-ruby/exe/semalume" validate \
             --languages-dir "$GITHUB_WORKSPACE/languages" \
             --vocabulary "$GITHUB_WORKSPACE/vocabulary/semalume-vocabulary.json" \
