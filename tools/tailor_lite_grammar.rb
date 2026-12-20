@@ -96,13 +96,15 @@ module TailorLiteGrammar
     drift
   end
 
-  def run_tailor(semalume_bin:, language:, deep_grammar:, vocabulary:, corpus:, out_dir:)
+  def run_tailor(semalume_bin:, language:, deep_grammar:, vocabulary:, corpus:, out_dir:,
+                 deep_corpus: nil)
     command = [semalume_bin, "tailor",
                "--language", language,
                "--deep-grammar", deep_grammar,
                "--vocabulary", vocabulary,
                "--semalume-corpus", corpus,
                "--out-dir", out_dir]
+    command += ["--deep-corpus", deep_corpus] if deep_corpus
     stdout, stderr, status = Open3.capture3(*command)
     unless status.success?
       raise "semalume-rs tailor failed (exit #{status.exitstatus}): #{stderr.strip} #{stdout.strip}"
@@ -165,6 +167,7 @@ module TailorLiteGrammar
       opts.banner = "usage: ruby tools/tailor_lite_grammar.rb --deep-grammar FILE [options]"
       opts.on("--language ID", "Language id (default: ladl)") { |value| options[:language] = value }
       opts.on("--deep-grammar FILE", "Path to the canonical deep PARG grammar") { |value| options[:deep_grammar] = value }
+      opts.on("--deep-corpus FILE", "parsanol/grammars deep corpus JSON (accept cases included as alignment inputs)") { |value| options[:deep_corpus] = value }
       opts.on("--vocabulary FILE", "Vocabulary path") { |value| options[:vocabulary] = value }
       opts.on("--semalume-bin PATH", "semalume-rs binary") { |value| options[:semalume_bin] = value }
       opts.on("--artifacts-dir DIR", "Compiled artifacts dir (enables the token-stream gate)") { |value| options[:artifacts_dir] = value }
@@ -188,7 +191,8 @@ module TailorLiteGrammar
     Dir.mktmpdir("tailor-lite-grammar") do |out_dir|
       run_tailor(semalume_bin: semalume_bin, language: language,
                  deep_grammar: File.expand_path(options[:deep_grammar]),
-                 vocabulary: options[:vocabulary], corpus: corpus_path, out_dir: out_dir)
+                 vocabulary: options[:vocabulary], corpus: corpus_path, out_dir: out_dir,
+                 deep_corpus: options[:deep_corpus] && File.expand_path(options[:deep_corpus]))
       report = JSON.parse(File.read(File.join(out_dir, "tailoring-report.json")))
 
       errors = []
@@ -197,7 +201,7 @@ module TailorLiteGrammar
       mixed_role_captures(report).each do |capture, info|
         errors << "mixed-role capture #{capture}: #{info.inspect}"
       end
-      if report["inputs"].to_i != corpus["cases"].length
+      if report["inputs"].to_i < corpus["cases"].length
         errors << "tailor read #{report['inputs']} inputs, corpus has #{corpus['cases'].length} cases"
       end
 

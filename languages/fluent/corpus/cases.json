@@ -1,11 +1,234 @@
 [
-  { "name": "messages", "tags": ["valid"], "input": "# comment\nhello = Welcome, { $name }!\n-term = value\nmsg = Hello\n    .attr = Value\n" },
-  { "name": "placeables", "tags": ["edge"], "input": "msg = { NUMBER($count, minimumFractionDigits: 2) } items\n" },
-  { "name": "empty", "tags": ["edge"], "input": "" },
-  { "name": "unicode", "tags": ["utf8"], "input": "msg = café 😀 { $x }\n" },
+  {
+    "name": "grammar_test_accept_0",
+    "tags": [
+      "valid"
+    ],
+    "input": ""
+  },
+  {
+    "name": "grammar_test_accept_1",
+    "tags": [
+      "valid"
+    ],
+    "input": "hello = Hello, { $name }!\n"
+  },
+  {
+    "name": "grammar_test_accept_2",
+    "tags": [
+      "valid"
+    ],
+    "input": "# comment\n## group\n### resource\n"
+  },
+  {
+    "name": "grammar_test_accept_3",
+    "tags": [
+      "valid"
+    ],
+    "input": "-brand = Firefox\n"
+  },
+  {
+    "name": "grammar_test_accept_4",
+    "tags": [
+      "valid"
+    ],
+    "input": "hello = Hi\n    .short = Hey\n"
+  },
+  {
+    "name": "grammar_test_accept_5",
+    "tags": [
+      "valid"
+    ],
+    "input": "msg =\n    .title = Title\n"
+  },
+  {
+    "name": "grammar_test_accept_6",
+    "tags": [
+      "valid"
+    ],
+    "input": "hello = Hello\n  { $name }!\n"
+  },
+  {
+    "name": "grammar_test_accept_7",
+    "tags": [
+      "valid"
+    ],
+    "input": "items = { $count ->\n   [one] one item\n  *[other] { $count } items\n  }\n"
+  },
+  {
+    "name": "grammar_test_accept_8",
+    "tags": [
+      "valid"
+    ],
+    "input": "hello = { NUMBER($n, minimumFractionDigits: 2) }\n"
+  },
+  {
+    "name": "grammar_test_accept_9",
+    "tags": [
+      "valid"
+    ],
+    "input": "hello = { -term(case: \"genitive\") }\n"
+  },
+  {
+    "name": "grammar_test_accept_10",
+    "tags": [
+      "valid"
+    ],
+    "input": "hello = { foo.bar }\n"
+  },
+  {
+    "name": "grammar_test_accept_11",
+    "tags": [
+      "valid"
+    ],
+    "input": "hello = { \"string \\\" escaped\" }\n"
+  },
+  {
+    "name": "grammar_test_accept_12",
+    "tags": [
+      "valid"
+    ],
+    "input": "hello = { 3.14 }\n"
+  },
+  {
+    "name": "grammar_test_accept_13",
+    "tags": [
+      "valid"
+    ],
+    "input": "hello = { PLATFORM() ->\n   *[other] other\n  }\n"
+  },
+  {
+    "name": "grammar_test_reject_14",
+    "tags": [
+      "recovery"
+    ],
+    "input": "hello world"
+  },
+  {
+    "name": "grammar_test_reject_15",
+    "tags": [
+      "recovery"
+    ],
+    "input": "hello = { $name"
+  },
+  {
+    "name": "grammar_test_reject_16",
+    "tags": [
+      "recovery"
+    ],
+    "input": "hello = { $count ->\n   [one] one\n  }\n"
+  },
+  {
+    "name": "grammar_test_reject_17",
+    "tags": [
+      "recovery"
+    ],
+    "input": "-term =\n"
+  },
+  {
+    "name": "grammar_test_reject_18",
+    "tags": [
+      "recovery"
+    ],
+    "input": "hello = "
+  },
+  {
+    "name": "corpus_accept_13",
+    "tags": [
+      "valid"
+    ],
+    "input": "multiline = This is\n    a multiline\n    value.\n"
+  },
+  {
+    "name": "corpus_accept_14",
+    "tags": [
+      "valid"
+    ],
+    "input": "multi = first line\n  { $x } and text\n  second line\n"
+  },
+  {
+    "name": "corpus_accept_15",
+    "tags": [
+      "valid"
+    ],
+    "input": "trailing-blank = Value\n\nnext = Next\n"
+  },
+  {
+    "name": "corpus_accept_17",
+    "tags": [
+      "valid"
+    ],
+    "input": "hello = { $count ->\n   *[other] value\n   [extra] late\n  }\n"
+  },
+  {
+    "name": "corpus_reject_23",
+    "tags": [
+      "recovery"
+    ],
+    "input": "escaped = \\{ literal \\}\n"
+  },
+  {
+    "name": "corpus_reject_24",
+    "tags": [
+      "recovery"
+    ],
+    "input": "hello = { 1.2.3 }\n"
+  },
+  {
+    "name": "corpus_reject_25",
+    "tags": [
+      "recovery"
+    ],
+    "input": "hello = { \"unterminated }\n"
+  },
+  {
+    "name": "messages",
+    "tags": [
+      "valid"
+    ],
+    "input": "# comment\nhello = Welcome, { $name }!\n-term = value\nmsg = Hello\n    .attr = Value\n"
+  },
+  {
+    "name": "placeables",
+    "tags": [
+      "edge"
+    ],
+    "input": "msg = { NUMBER($count, minimumFractionDigits: 2) } items\n"
+  },
+  {
+    "name": "unicode",
+    "tags": [
+      "utf8"
+    ],
+    "input": "msg = caf\u00e9 \ud83d\ude00 { $x }\n"
+  },
   {
     "name": "coverage_roles",
-    "tags": ["valid", "edge"],
-    "input": "msg = { \"*\" } { 1.5 } { \"a\\nb\" } { * }\n"
+    "tags": [
+      "valid",
+      "edge"
+    ],
+    "input": "msg = { \"*\" } { 1.5 } { \"a\\u0041b\" } { $count ->\n   *[other] { $count } items\n  }\n"
+  },
+  {
+    "name": "function_call_lowercase",
+    "tags": [
+      "valid"
+    ],
+    "input": "hello = { foo($x) }\n"
+  },
+  {
+    "name": "negative_numbers",
+    "tags": [
+      "valid"
+    ],
+    "input": "hello = { -2 } and { -3.5 }\n"
+  },
+  {
+    "name": "trailing_comma",
+    "tags": [
+      "valid"
+    ],
+    "input": "hello = { NUMBER($n,) }\n"
   }
 ]

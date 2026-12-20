@@ -75,7 +75,7 @@ pinned commit:
   `tokenizer` (materialized from the lite tier) or `tailored` (the lite grammar is a
   projection derived from the deep grammar with `semalume-rs tailor`, committed as a derived
   source `languages/<id>/<id>.parg` and checked by `tools/tailor_lite_grammar.rb`; currently
-  `ladl`).
+  `fluent`, `ladl` and `mf2`).
 - `units.<unit>` — every deep grammar unit (coverage ledger plus any `grammars/*.parg` unit
   not yet in the ledger) and its mapped Semalume language.
 - each `languages/<id>/manifest.json` records `grammar_source` (repository, branch, commit,
@@ -160,6 +160,10 @@ ruby tools/load_budget.rb --baseline-receipt receipts/load-budget.json  # refres
 ruby tools/smp_conformance.rb
 ruby tools/format_conformance.rb
 ruby tools/tailor_lite_grammar.rb --deep-grammar ../parsanol/grammars/grammars/ladl.parg \
+  --semalume-bin ../semalume-rs/target/release/semalume-rs --artifacts-dir ../build/artifacts
+ruby tools/tailor_lite_grammar.rb --language fluent \
+  --deep-grammar ../parsanol/grammars/grammars/fluent.parg \
+  --deep-corpus ../parsanol/grammars/corpora/fluent/corpus.json \
   --semalume-bin ../semalume-rs/target/release/semalume-rs --artifacts-dir ../build/artifacts
 ruby tools/test_tailor_lite_grammar.rb
 ruby tools/benchmark.rb --input benchmarks/json-large.json --iterations 25 --receipt receipts/benchmark-json.json

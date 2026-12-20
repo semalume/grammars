@@ -22,11 +22,11 @@
   "artifacts": {
     "grammar": {
       "path": "fluent.parg",
-      "source_hash": "sha256:d63ce691b87a519b93812cdf3e78b6bfa2ee6bd8dcfc8259dc7a36a23b078436"
+      "source_hash": "sha256:950a4a32153ae882d3650eb890be2c940f89fa5848cb03a1c0be65c11a2901c1"
     },
     "semantics": {
       "path": "fluent.smls",
-      "source_hash": "sha256:f49964b0f80d3742c389e855c333e7bfa300e1f252e9af36375b8aa653c70e46"
+      "source_hash": "sha256:25bc5e7abdad2bedd3fabd03253c95e61cf866ad66c0b6708fba84737dce4006"
     }
   },
   "vocabulary_version": "1.0.0",
@@ -87,7 +87,8 @@
     "ported_by": "Ronald Tse",
     "ported_at": "2026-12-16",
     "deviations": [
-      "Select-expression variant syntax ([key] value forms) is not yet modeled; corpus covers messages, terms, attributes, placeables and strings."
+      "Grammar and bindings are derived from the parsanol/grammars fluent deep grammar via semalume-rs tailor (v0.1.12); tokens(lite) == project(parse(deep)) on the golden corpus.",
+      "Select-expression variants, multiline block text, call arguments and named arguments are modeled by the deep grammar projection; the golden corpus includes the parsanol grammar tests, deep corpus cases and recovery cases."
     ]
   },
   "license": [
@@ -103,9 +104,9 @@
   "grammar_source": {
     "repository": "parsanol/grammars",
     "branch": "main",
-    "commit": "41dde8c0f213501cde2822399884a2c96d58906f",
-    "profile": "tokenizer",
-    "path": "lite/grammars/fluent.parg",
-    "sha256": "sha256:d63ce691b87a519b93812cdf3e78b6bfa2ee6bd8dcfc8259dc7a36a23b078436"
+    "commit": "a04877017e7bcbae5ee4aebd3c4d16c8e0d606d4",
+    "profile": "parser",
+    "path": "grammars/fluent.parg",
+    "sha256": "sha256:d7a5b293341ac7855606d13c617c34326f6aff54a87ace2b7bd8cad79ba0b227"
   }
 }
