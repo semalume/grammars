@@ -1,0 +1,47 @@
+{
+  "kind": "semalume.formatting-corpus",
+  "schema_version": "1.0.0",
+  "language": "sema",
+  "document_cases": [
+    {
+      "name": "comments_and_whitespace",
+      "input": "#comment  \nsemalume_semantics \"1.0\" language demo {\n  grammar \"demo.parg\" entry \"main\"   \n}\n\n\n\n# done\n",
+      "formatted": "# comment\nsemalume_semantics \"1.0\" language demo {\n  grammar \"demo.parg\" entry \"main\"\n}\n\n# done\n"
+    },
+    {
+      "name": "empty",
+      "input": "",
+      "formatted": ""
+    },
+    {
+      "name": "already_formatted",
+      "input": "# comment\nsemalume_semantics \"1.0\" language demo {\n  grammar \"demo.parg\" entry \"main\"\n}\n\n# done\n",
+      "formatted": "# comment\nsemalume_semantics \"1.0\" language demo {\n  grammar \"demo.parg\" entry \"main\"\n}\n\n# done\n"
+    }
+  ],
+  "range_cases": [
+    {
+      "name": "first_comment",
+      "input": "#comment  \nsemalume_semantics \"1.0\" language demo {\n}\n",
+      "start": 0,
+      "end": 11,
+      "formatted": "# comment\nsemalume_semantics \"1.0\" language demo {\n}\n"
+    }
+  ],
+  "on_type_cases": [
+    {
+      "name": "newline_after_comment",
+      "input": "semalume_semantics \"1.0\" language demo {\n}\n#comment  \n",
+      "offset": 54,
+      "typed": "\n",
+      "formatted": "semalume_semantics \"1.0\" language demo {\n}\n# comment\n"
+    },
+    {
+      "name": "non_trigger_untouched",
+      "input": "semalume_semantics \"1.0\" language demo {\n}\n#comment  \n",
+      "offset": 54,
+      "typed": "x",
+      "formatted": "semalume_semantics \"1.0\" language demo {\n}\n#comment  \n"
+    }
+  ]
+}

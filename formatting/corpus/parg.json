@@ -1,0 +1,47 @@
+{
+  "kind": "semalume.formatting-corpus",
+  "schema_version": "1.0.0",
+  "language": "parg",
+  "document_cases": [
+    {
+      "name": "comments_and_whitespace",
+      "input": "#comment  \n## Doc comment  \ngrammar Demo version \"1.0.0\" edition 2 {\n  digit = %x30-39   \n}\n\n\n\n# done\n",
+      "formatted": "# comment\n## Doc comment\ngrammar Demo version \"1.0.0\" edition 2 {\n  digit = %x30-39\n}\n\n# done\n"
+    },
+    {
+      "name": "empty",
+      "input": "",
+      "formatted": ""
+    },
+    {
+      "name": "already_formatted",
+      "input": "# comment\n## Doc comment\ngrammar Demo version \"1.0.0\" edition 2 {\n  digit = %x30-39\n}\n\n# done\n",
+      "formatted": "# comment\n## Doc comment\ngrammar Demo version \"1.0.0\" edition 2 {\n  digit = %x30-39\n}\n\n# done\n"
+    }
+  ],
+  "range_cases": [
+    {
+      "name": "first_comment",
+      "input": "#comment  \ngrammar Demo version \"1.0.0\" edition 2 {\n}\n",
+      "start": 0,
+      "end": 11,
+      "formatted": "# comment\ngrammar Demo version \"1.0.0\" edition 2 {\n}\n"
+    }
+  ],
+  "on_type_cases": [
+    {
+      "name": "newline_after_comment",
+      "input": "grammar Demo version \"1.0.0\" edition 2 {\n}\n#comment  \n",
+      "offset": 54,
+      "typed": "\n",
+      "formatted": "grammar Demo version \"1.0.0\" edition 2 {\n}\n# comment\n"
+    },
+    {
+      "name": "non_trigger_untouched",
+      "input": "grammar Demo version \"1.0.0\" edition 2 {\n}\n#comment  \n",
+      "offset": 54,
+      "typed": "x",
+      "formatted": "grammar Demo version \"1.0.0\" edition 2 {\n}\n#comment  \n"
+    }
+  ]
+}
