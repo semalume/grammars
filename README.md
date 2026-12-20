@@ -71,10 +71,17 @@ pinned commit:
 - `source` — repository, branch, commit pin, deep-unit and lite-grammar counts.
 - `languages.<id>` — `tokenizer` (`lite/grammars/<id>.parg`), optional `deep`
   (`grammars/<unit>.parg`, the canonical parser grammar from the ANTLR grammars-v4 port),
-  scored `deep_candidates`, and the `active` profile used to materialize `<id>.parg`.
-- `units.<unit>` — every compile-ok deep grammar unit and its mapped Semalume language.
+  scored `deep_candidates`, and the `active` profile used to materialize `<id>.parg`:
+  `tokenizer` (materialized from the lite tier) or `tailored` (the lite grammar is a
+  projection derived from the deep grammar with `semalume-rs tailor`, committed as a derived
+  source `languages/<id>/<id>.parg` and checked by `tools/tailor_lite_grammar.rb`; currently
+  `ladl`).
+- `units.<unit>` — every deep grammar unit (coverage ledger plus any `grammars/*.parg` unit
+  not yet in the ledger) and its mapped Semalume language.
 - each `languages/<id>/manifest.json` records `grammar_source` (repository, branch, commit,
-  path, sha256) copied from the mapping.
+  `profile`, path, sha256) copied from the mapping. For `profile: tokenizer` the sha256 is
+  the materialized file's hash; for `profile: parser` (tailored) it is the deep grammar's
+  hash and `artifacts.grammar.source_hash` is the derived grammar's own hash.
 
 ```sh
 ruby tools/parsanol_sync.rb --parsanol ../parsanol/grammars --write-mapping

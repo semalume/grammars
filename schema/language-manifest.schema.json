@@ -163,6 +163,10 @@
         "repository": { "const": "parsanol/grammars" },
         "branch": { "type": "string", "minLength": 1 },
         "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "profile": {
+          "enum": ["tokenizer", "parser"],
+          "description": "parser: the lite grammar is a tailored projection derived from the deep grammar (grammar_source sha256 is the deep grammar's); tokenizer: the materialized file is the upstream lite grammar."
+        },
         "path": { "type": "string", "minLength": 1 },
         "sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
       },

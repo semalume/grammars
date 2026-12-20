@@ -50,6 +50,11 @@ module ParsanolGrammars
     "xpath" => "xpath_xpath31",
   }.freeze
 
+  # Languages whose lite grammar is a tailored projection derived from the
+  # canonical deep grammar with `semalume-rs tailor` (tracked as a derived
+  # source in languages/<id>/<id>.parg; not materialized from the lite tier).
+  TAILORED_LANGUAGES = %w[ladl].freeze
+
   module_function
 
   def normalize(name)
@@ -182,6 +187,21 @@ module ParsanolGrammars
     units = ledger["units"].select do |u|
       !u["parser_rules"].nil? && u["compile_ok"] != false
     end
+    known_units = units.map { |unit| unit["id"] }
+    Dir.glob(File.join(parsanol_root, "grammars", "*.parg")).sort.each do |path|
+      unit_id = File.basename(path, ".parg")
+      next if known_units.include?(unit_id)
+
+      units << {
+        "id" => unit_id,
+        "dir" => unit_id,
+        "name" => unit_id,
+        "kind" => "combined",
+        "parser_rules" => 1,
+        "compile_ok" => true,
+      }
+      known_units << unit_id
+    end
 
     by_lang = Hash.new { |h, k| h[k] = [] }
     units.each do |unit|
@@ -252,7 +272,7 @@ module ParsanolGrammars
         },
         "deep" => primary,
         "deep_candidates" => candidates,
-        "active" => "tokenizer",
+        "active" => TAILORED_LANGUAGES.include?(id) ? "tailored" : "tokenizer",
       }
     end
 
@@ -289,12 +309,20 @@ module ParsanolGrammars
     raise "mapping has no language #{id}" unless entry
 
     profile = entry["active"] || "tokenizer"
+    profile = "deep" if profile == "tailored"
     entry.fetch(profile)
+  end
+
+  def tailored_language?(mapping, id)
+    entry = mapping["languages"][id]
+    entry && (entry["active"] || "tokenizer") == "tailored"
   end
 
   def materialize(root, parsanol_root, mapping)
     written = []
     language_dirs(root).each do |id|
+      next if tailored_language?(mapping, id)
+
       manifest = JSON.parse(File.read(File.join(root, "languages", id, "manifest.json")))
       rel_dest = manifest.dig("artifacts", "grammar", "path").to_s
       raise "invalid grammar path for #{id}: #{rel_dest.inspect}" if rel_dest.empty? || rel_dest.include?("..")
@@ -318,12 +346,12 @@ module ParsanolGrammars
   end
 
   def grammar_source_for(mapping, id)
-    entry = mapping["languages"].fetch(id)
     active = active_source(mapping, id)
     {
       "repository" => REPOSITORY,
       "branch" => mapping.dig("source", "branch"),
       "commit" => mapping.dig("source", "commit"),
+      "profile" => active["profile"],
       "path" => active["path"],
       "sha256" => active["sha256"],
     }
@@ -336,10 +364,21 @@ module ParsanolGrammars
       manifest = JSON.parse(File.read(path))
       source = grammar_source_for(mapping, id)
       grammar_ref = manifest["artifacts"] && manifest["artifacts"]["grammar"]
-      next if manifest["grammar_source"] == source && grammar_ref && grammar_ref["source_hash"] == source["sha256"]
+      if tailored_language?(mapping, id)
+        derived_path = File.join(root, "languages", id, grammar_ref && grammar_ref["path"].to_s)
+        derived_hash = File.file?(derived_path) ? sha256_file(derived_path) : nil
+        if derived_hash && grammar_ref["source_hash"] != derived_hash
+          grammar_ref["source_hash"] = derived_hash
+        end
+        next if manifest["grammar_source"] == source && grammar_ref && grammar_ref["source_hash"] == derived_hash
 
-      manifest["grammar_source"] = source
-      grammar_ref["source_hash"] = source["sha256"] if grammar_ref
+        manifest["grammar_source"] = source
+      else
+        next if manifest["grammar_source"] == source && grammar_ref && grammar_ref["source_hash"] == source["sha256"]
+
+        manifest["grammar_source"] = source
+        grammar_ref["source_hash"] = source["sha256"] if grammar_ref
+      end
       File.write(path, JSON.pretty_generate(manifest) + "\n")
       changed << id
     end
@@ -377,17 +416,24 @@ module ParsanolGrammars
         errors << "#{id}: manifest grammar_source is not synchronized"
       end
       grammar_ref = manifest.dig("artifacts", "grammar") || {}
-      if grammar_ref["source_hash"] != expected_source["sha256"]
-        errors << "#{id}: manifest artifacts.grammar.source_hash is not synchronized"
-      end
-
       rel_dest = manifest.dig("artifacts", "grammar", "path").to_s
       dest = File.join(root, "languages", id, rel_dest)
-      if File.file?(dest)
-        expected = active_source(mapping, id)
-        errors << "#{id}: materialized #{rel_dest} sha256 mismatch" unless sha256_file(dest) == expected["sha256"]
+      if tailored_language?(mapping, id)
+        if File.file?(dest)
+          errors << "#{id}: derived #{rel_dest} sha256 mismatch" unless sha256_file(dest) == grammar_ref["source_hash"]
+        else
+          errors << "#{id}: tailored grammar source missing (#{rel_dest})"
+        end
       else
-        errors << "#{id}: grammar source not materialized (#{rel_dest})"
+        if grammar_ref["source_hash"] != expected_source["sha256"]
+          errors << "#{id}: manifest artifacts.grammar.source_hash is not synchronized"
+        end
+        if File.file?(dest)
+          expected = active_source(mapping, id)
+          errors << "#{id}: materialized #{rel_dest} sha256 mismatch" unless sha256_file(dest) == expected["sha256"]
+        else
+          errors << "#{id}: grammar source not materialized (#{rel_dest})"
+        end
       end
     end
     errors
