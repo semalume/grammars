@@ -5,7 +5,10 @@ name: registry
 #
 # Assumptions:
 # - The checked-out grammars repo at the workflow SHA provides the language
-#   sources, formatting sources and vocabulary at vocabulary/semalume-vocabulary.json.
+#   manifests, semantics sources, formatting sources and vocabulary at
+#   vocabulary/semalume-vocabulary.json. PARG grammar sources are materialized
+#   from the parsanol/grammars commit pinned in mapping/parsanol-grammars.json
+#   (tools/parsanol_sync.rb --fetch-pin ... --materialize --check).
 # - semalume/themes provides the theme DSL sources under themes/.
 # - semalume-ruby provides the `semalume build` compiler CLI (run from the
 #   clone with -Ilib, same recipe as semalume-ruby's release workflow).
@@ -54,6 +57,8 @@ jobs:
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.4"
+      - name: Materialize grammar sources from parsanol/grammars
+        run: ruby tools/parsanol_sync.rb --fetch-pin "$RUNNER_TEMP/parsanol-grammars" --materialize --check
       - uses: dtolnay/rust-toolchain@stable
       - name: Self-test data distribution tools
         run: ruby tools/test_data_distribution.rb
