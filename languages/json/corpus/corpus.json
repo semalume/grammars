@@ -3,8 +3,8 @@
   "schema_version": "1.0.0",
   "language": "json",
   "artifacts": {
-    "grammar_checksum": "sha256:7ecab8208bc2750f8efac9bfa12c4d44d5e026de8861cdcc86f7b5ef71c2da6d",
-    "semantics_checksum": "sha256:0c36099ecc3cc41486774afabbae1099bd259c17c10899ceb78b154426532710"
+    "grammar_checksum": "sha256:8f94414ebc24ae244a2402e653255afed8f3f12356bb3ad62f0bf946cadef97a",
+    "semantics_checksum": "sha256:18ad9a3657323d78b79f5b40d0b52d939a9f4ea9d1f38f8fa82a6892a4e528ac"
   },
   "cases": [
     {
@@ -844,7 +844,7 @@
           "code": "parse-recovery",
           "column": 14,
           "line": 1,
-          "message": "Parse failed at offset 13 (line 1, column 14): expected '[', 'false', 'null', 'true', '{', [ ], [\"], [0], [\\-], [\\x09], [\\x0a], [\\x0d], [\\x31-\\x39]",
+          "message": "Parse failed at offset 13 (line 1, column 14): expected '[', '{', (?i:false), (?i:null), (?i:true), [ ], [\"], [0], [\\-], [\\x09], [\\x0a], [\\x0d], [\\x31-\\x39]",
           "offset": 13,
           "severity": "warning",
           "start": 13
@@ -1766,6 +1766,88 @@
           "modifiers": [],
           "offset": 26,
           "role": "whitespace"
+        }
+      ]
+    },
+    {
+      "name": "keyword_constants",
+      "input": "[true, false, null]",
+      "tags": [
+        "valid",
+        "edge"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "punctuation"
+        },
+        {
+          "column": 2,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 1,
+          "role": "keyword.constant"
+        },
+        {
+          "column": 6,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 5,
+          "role": "punctuation"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 6,
+          "role": "whitespace"
+        },
+        {
+          "column": 8,
+          "length": 5,
+          "line": 1,
+          "modifiers": [],
+          "offset": 7,
+          "role": "keyword.constant"
+        },
+        {
+          "column": 13,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 12,
+          "role": "punctuation"
+        },
+        {
+          "column": 14,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 13,
+          "role": "whitespace"
+        },
+        {
+          "column": 15,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 14,
+          "role": "keyword.constant"
+        },
+        {
+          "column": 19,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 18,
+          "role": "punctuation"
         }
       ]
     }

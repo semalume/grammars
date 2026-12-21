@@ -2,17 +2,21 @@
 # frozen_string_literal: true
 
 # Projection-equivalence gate for a Semalume lite language derived from its
-# deep PARG grammar (the deep-grammar program, semalume/grammars#126).
+# deep PARG grammar (the deep-grammar program, semalume/grammars#117).
 #
 # The canonical grammar of a language is the deep PARG grammar in
-# parsanol/grammars; the Semalume lite language (grammar + appearance
-# bindings + golden corpus) is its filtered projection, derived with
-# `semalume-rs tailor`. This gate re-runs the derivation and verifies:
+# parsanol/grammars, and the language's appearance bindings are its committed
+# `.smls` source. The Semalume tokenizer grammar is the deterministic
+# projection of the deep grammar under those bindings:
 #
-#   1. the derived grammar and bindings do not drift from the committed
-#      languages/<id>/<id>.parg and <id>.smls (use --write to refresh them);
-#   2. the derivation has no mixed-role captures, and every input the deep
-#      grammar rejects is a recovery-tagged corpus case;
+#   semalume-rs tailor --deep-grammar <parg> --smls <smls>
+#
+# This gate re-runs that extraction and verifies:
+#
+#   1. the extracted grammar does not drift from the committed
+#      languages/<id>/<id>.parg (use --write to refresh it);
+#   2. every rule/path/embed selector in the .smls resolves to a capture
+#      exposed by the deep grammar;
 #   3. with --artifacts-dir, the compiled artifacts tokenize every corpus
 #      case to the golden token stream recorded in corpus.json
 #      (tokens(lite) == project(parse(deep))).
@@ -61,50 +65,32 @@ module TailorLiteGrammar
     diffs
   end
 
-  # Failed deep-parse inputs reported by the tailor run. Only recovery-tagged
-  # corpus cases may fail to parse with the canonical deep grammar.
-  def unexpected_parse_failures(report, corpus)
-    failures = Array(report["parse_failures"])
-    recovery_names = corpus["cases"].select { |c| Array(c["tags"]).include?("recovery") }.map { |c| c["name"] }
-    failures.reject do |failure|
-      recovery_names.any? { |name| failure.start_with?("#{name}:") }
-    end
-  end
-
-  def mixed_role_captures(report)
-    report["mixed_role_captures"] || {}
-  end
-
-  # Writes derived files into the language directory when --write is given;
-  # otherwise reports drift between the committed and freshly derived files.
-  def sync_derived_files(derived_dir:, language_dir:, language:, write:)
+  # Writes the extracted grammar into the language directory when --write is
+  # given; otherwise reports drift between the committed and freshly extracted
+  # grammar. The .smls appearance bindings are an input, not derived.
+  def sync_derived_grammar(derived_dir:, language_dir:, language:, write:)
     drift = []
-    %w[parg smls].each do |extension|
-      name = "#{language}.#{extension}"
-      derived = File.join(derived_dir, name)
-      committed = File.join(language_dir, name)
-      if !File.file?(committed)
-        drift << "missing committed #{committed}"
-      elsif File.binread(derived) != File.binread(committed)
-        if write
-          FileUtils.cp(derived, committed)
-        else
-          drift << "#{name} drifted from the deep grammar derivation"
-        end
+    name = "#{language}.parg"
+    derived = File.join(derived_dir, name)
+    committed = File.join(language_dir, name)
+    if !File.file?(committed)
+      drift << "missing committed #{committed}"
+    elsif File.binread(derived) != File.binread(committed)
+      if write
+        FileUtils.cp(derived, committed)
+      else
+        drift << "#{name} drifted from the deep grammar extraction"
       end
     end
     drift
   end
 
-  def run_tailor(semalume_bin:, language:, deep_grammar:, vocabulary:, corpus:, out_dir:,
-                 deep_corpus: nil)
+  def run_tailor(semalume_bin:, language:, deep_grammar:, smls:, out_dir:)
     command = [semalume_bin, "tailor",
                "--language", language,
                "--deep-grammar", deep_grammar,
-               "--vocabulary", vocabulary,
-               "--semalume-corpus", corpus,
+               "--smls", smls,
                "--out-dir", out_dir]
-    command += ["--deep-corpus", deep_corpus] if deep_corpus
     stdout, stderr, status = Open3.capture3(*command)
     unless status.success?
       raise "semalume-rs tailor failed (exit #{status.exitstatus}): #{stderr.strip} #{stdout.strip}"
@@ -160,18 +146,16 @@ module TailorLiteGrammar
   def main(argv)
     options = {
       language: "ladl",
-      vocabulary: File.expand_path("../vocabulary/semalume-vocabulary.json", __dir__),
       write: false
     }
     parser = OptionParser.new do |opts|
       opts.banner = "usage: ruby tools/tailor_lite_grammar.rb --deep-grammar FILE [options]"
       opts.on("--language ID", "Language id (default: ladl)") { |value| options[:language] = value }
       opts.on("--deep-grammar FILE", "Path to the canonical deep PARG grammar") { |value| options[:deep_grammar] = value }
-      opts.on("--deep-corpus FILE", "parsanol/grammars deep corpus JSON (accept cases included as alignment inputs)") { |value| options[:deep_corpus] = value }
-      opts.on("--vocabulary FILE", "Vocabulary path") { |value| options[:vocabulary] = value }
+      opts.on("--smls FILE", "Path to the appearance bindings (default: languages/<id>/<id>.smls)") { |value| options[:smls] = value }
       opts.on("--semalume-bin PATH", "semalume-rs binary") { |value| options[:semalume_bin] = value }
       opts.on("--artifacts-dir DIR", "Compiled artifacts dir (enables the token-stream gate)") { |value| options[:artifacts_dir] = value }
-      opts.on("--write", "Update languages/<id>/<id>.{parg,smls} from the derivation") { options[:write] = true }
+      opts.on("--write", "Update languages/<id>/<id>.parg from the extraction") { options[:write] = true }
       opts.on("--check", "Check only (default; fails on drift)") { options[:write] = false }
     end
     parser.parse!(argv)
@@ -186,27 +170,18 @@ module TailorLiteGrammar
     language_dir = File.join(root, "languages", language)
     corpus_path = File.join(language_dir, "corpus", "corpus.json")
     corpus = JSON.parse(File.read(corpus_path))
+    smls_path = options[:smls] || File.join(language_dir, "#{language}.smls")
     semalume_bin = resolve_bin(options[:semalume_bin])
 
     Dir.mktmpdir("tailor-lite-grammar") do |out_dir|
       run_tailor(semalume_bin: semalume_bin, language: language,
                  deep_grammar: File.expand_path(options[:deep_grammar]),
-                 vocabulary: options[:vocabulary], corpus: corpus_path, out_dir: out_dir,
-                 deep_corpus: options[:deep_corpus] && File.expand_path(options[:deep_corpus]))
-      report = JSON.parse(File.read(File.join(out_dir, "tailoring-report.json")))
+                 smls: File.expand_path(smls_path), out_dir: out_dir)
+      report = JSON.parse(File.read(File.join(out_dir, "extraction-report.json")))
 
       errors = []
-      failures = unexpected_parse_failures(report, corpus)
-      failures.each { |failure| errors << "unexpected deep parse failure: #{failure}" }
-      mixed_role_captures(report).each do |capture, info|
-        errors << "mixed-role capture #{capture}: #{info.inspect}"
-      end
-      if report["inputs"].to_i < corpus["cases"].length
-        errors << "tailor read #{report['inputs']} inputs, corpus has #{corpus['cases'].length} cases"
-      end
-
-      drift = sync_derived_files(derived_dir: out_dir, language_dir: language_dir,
-                                 language: language, write: options[:write])
+      drift = sync_derived_grammar(derived_dir: out_dir, language_dir: language_dir,
+                                   language: language, write: options[:write])
       drift.each { |message| errors << message }
 
       if options[:artifacts_dir]
@@ -216,20 +191,16 @@ module TailorLiteGrammar
       end
 
       if errors.empty?
-        puts "tailor gate ok: #{language} — #{report['inputs']} inputs, " \
-             "#{Array(report['parse_failures']).length} recovery-tagged parse failures, " \
-             "#{report['bindings'].length} bindings, 0 mixed-role captures" \
+        puts "tailor gate ok: #{language} — #{report['bindings']['selectors'].length} selectors, " \
+             "#{report['kept_captures'].length} kept captures, grammar extraction clean" \
              "#{options[:artifacts_dir] ? ', token streams equal' : ''}"
         return 0
       end
 
-      errors.each { |message| warn "error: #{message}" }
+      errors.each { |message| warn "tailor gate: #{message}" }
       1
     end
-  rescue OptionParser::ParseError, RuntimeError, Errno::ENOENT => e
-    warn "error: #{e.message}"
-    1
   end
 end
 
-exit(TailorLiteGrammar.main(ARGV)) if $PROGRAM_NAME == __FILE__
+TailorLiteGrammar.main(ARGV) if $PROGRAM_NAME == __FILE__

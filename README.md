@@ -75,7 +75,7 @@ pinned commit:
   `tokenizer` (materialized from the lite tier) or `tailored` (the lite grammar is a
   projection derived from the deep grammar with `semalume-rs tailor`, committed as a derived
   source `languages/<id>/<id>.parg` and checked by `tools/tailor_lite_grammar.rb`; currently
-  `fluent`, `ladl` and `mf2`).
+  `fluent`, `json`, `ladl` and `mf2`).
 - `units.<unit>` — every deep grammar unit (coverage ledger plus any `grammars/*.parg` unit
   not yet in the ledger) and its mapped Semalume language.
 - each `languages/<id>/manifest.json` records `grammar_source` (repository, branch, commit,
@@ -103,24 +103,23 @@ so grammar sources need no sibling checkout). Materialize before running `semalu
 `ruby tools/update_corpus_pins.rb` refreshes the corpus `grammar_checksum` /
 `semantics_checksum` pins from the build index.
 
-Deriving a tailored lite grammar + appearance bindings from a deep grammar is implemented in
-the Rust engine (`semalume-rs tailor`, library module `semalume::tailor`):
+Extracting the lite tokenizer grammar from a deep grammar and appearance bindings is
+implemented in the Rust engine (`semalume-rs tailor`, library module `semalume::tailor`):
 
 ```sh
 semalume-rs tailor --language json \
   --deep-grammar ../parsanol/grammars/grammars/json.parg \
-  --deep-corpus ../parsanol/grammars/corpora/json/corpus.json \
-  --semalume-corpus languages/json/corpus/corpus.json \
-  --lite-grammar ../build/artifacts/languages/json/json.parg.json \
-  --lite-classification ../build/artifacts/languages/json/json.smls.json \
-  --vocabulary vocabulary/semalume-vocabulary.json \
-  --out-dir /tmp/tailored/json
+  --smls languages/json/json.smls \
+  --out-dir /tmp/extracted/json
 ```
 
-It wraps lexer token references and literal terminals in explicit captures, aligns the
-capture leaves parsed by the tailored grammar against roles from the current lite runtime
-(weighted overlap + role-chain LCA for mixed captures), and writes the tailored `.parg`,
-`.smls` bindings and `tailoring-report.json`.
+The deep grammar is the canonical source and exposes the complete CST; the `.smls` appearance
+bindings select which captures and capture paths become tokens and assign their roles. The
+extraction is deterministic: captures selected by `rule`, `path`, or `embed` selectors (and
+the structural capture ancestors needed to keep their paths) are preserved verbatim, while
+unselected capture wrappers are inlined; no corpus alignment, heuristics, or generated capture
+names are involved. The command writes the projected `.parg` and `extraction-report.json`;
+the `.smls` bindings are an input, not an output.
 
 ## Compiled packages (build outputs)
 
@@ -163,7 +162,6 @@ ruby tools/tailor_lite_grammar.rb --deep-grammar ../parsanol/grammars/grammars/l
   --semalume-bin ../semalume-rs/target/release/semalume-rs --artifacts-dir ../build/artifacts
 ruby tools/tailor_lite_grammar.rb --language fluent \
   --deep-grammar ../parsanol/grammars/grammars/fluent.parg \
-  --deep-corpus ../parsanol/grammars/corpora/fluent/corpus.json \
   --semalume-bin ../semalume-rs/target/release/semalume-rs --artifacts-dir ../build/artifacts
 ruby tools/test_tailor_lite_grammar.rb
 ruby tools/benchmark.rb --input benchmarks/json-large.json --iterations 25 --receipt receipts/benchmark-json.json
