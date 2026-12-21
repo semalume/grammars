@@ -29,6 +29,7 @@ module ParsanolGrammars
     "java" => "java_java",
     "javascript" => "javascript_javascript",
     "kotlin" => "kotlin_kotlin",
+    "lua" => "lua_antlr",
     "mysql" => "sql_mysql_Oracle",
     "objective_c" => "objc",
     "objective_cpp" => "objc",
@@ -53,7 +54,7 @@ module ParsanolGrammars
   # Languages whose lite grammar is a tailored projection derived from the
   # canonical deep grammar with `semalume-rs tailor` (tracked as a derived
   # source in languages/<id>/<id>.parg; not materialized from the lite tier).
-  TAILORED_LANGUAGES = %w[fluent json ladl mf2].freeze
+  TAILORED_LANGUAGES = %w[fluent go java javascript json ladl lua mf2].freeze
 
   module_function
 
@@ -206,6 +207,12 @@ module ParsanolGrammars
     by_lang = Hash.new { |h, k| h[k] = [] }
     units.each do |unit|
       cands = match_unit(unit, index)
+      if unit["id"].end_with?("_antlr")
+        stripped = unit.merge("id" => unit["id"].sub(/_antlr\z/, ""))
+        match_unit(stripped, index).each do |lang, score|
+          cands[lang] = [cands[lang], score].max
+        end
+      end
       next if cands.empty?
 
       best = cands.values.max
