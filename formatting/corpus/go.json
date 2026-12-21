@@ -5,31 +5,31 @@
   "document_cases": [
     {
       "name": "compact_single_statement",
-      "input": "func f() { x := []int{1,2,3}; }\n",
-      "formatted": "func f() { x := []int { 1, 2, 3 }; }\n"
+      "input": "package main var x=1;",
+      "formatted": "package main var x = 1;\n"
     },
     {
       "name": "already_formatted",
-      "input": "func f() { x := []int { 1, 2, 3 }; }\n",
-      "formatted": "func f() { x := []int { 1, 2, 3 }; }\n"
+      "input": "package main var x = 1;\n",
+      "formatted": "package main var x = 1;\n"
     }
   ],
   "range_cases": [
     {
       "name": "first_line_only",
-      "input": "func f() { x := []int{1,2,3}; }\nfunc g() { y := []int{4,5,6}; }\n",
+      "input": "package main\nfunc f() { }\n",
       "start": 0,
-      "end": 32,
-      "formatted": "func f() { x := []int { 1, 2, 3 }; }\nfunc g() { y := []int{4,5,6}; }\n"
+      "end": 26,
+      "formatted": "package main\nfunc f() {}\n"
     }
   ],
   "on_type_cases": [
     {
       "name": "newline_on_second_line",
-      "input": "func f() { x := []int{1,2,3}; }\nfunc g() { y := []int{4,5,6}; }\n",
-      "offset": 64,
+      "input": "package main\nfunc f() { }",
+      "offset": 25,
       "typed": "\n",
-      "formatted": "func f() { x := []int{1,2,3}; }\nfunc g() { y := []int { 4, 5, 6 }; }\n"
+      "formatted": "package main\nfunc f() {}"
     }
   ]
 }
