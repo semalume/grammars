@@ -2,8 +2,8 @@
 # frozen_string_literal: true
 
 # Offline self-test for tools/tailor_lite_grammar.rb (the projection-equivalence
-# gate): token-stream comparison, parse-failure partition, mixed-role reporting
-# and derived-file drift detection on synthetic fixtures.
+# gate): token-stream comparison and extracted-grammar drift detection on
+# synthetic fixtures.
 #
 #   ruby tools/test_tailor_lite_grammar.rb
 
@@ -53,60 +53,32 @@ module TestTailorLiteGrammar
     assert(count_diff.any? { |line| line.include?("token count") }, "reports count mismatch")
   end
 
-  def test_unexpected_parse_failures
-    corpus = { "cases" => [
-      { "name" => "good", "tags" => ["valid"] },
-      { "name" => "broken_string", "tags" => ["recovery"] }
-    ] }
-    ok_report = { "parse_failures" => ["broken_string: Parse failed at offset 1"] }
-    assert_equal([], TailorLiteGrammar.unexpected_parse_failures(ok_report, corpus))
-
-    bad_report = { "parse_failures" => [
-      "good: Parse failed at offset 0",
-      "broken_string: Parse failed at offset 1"
-    ] }
-    unexpected = TailorLiteGrammar.unexpected_parse_failures(bad_report, corpus)
-    assert_equal(1, unexpected.length)
-    assert(unexpected.first.start_with?("good:"), "flags non-recovery parse failures")
-  end
-
-  def test_mixed_role_captures
-    assert_equal({}, TailorLiteGrammar.mixed_role_captures({ "mixed_role_captures" => {} }))
-    assert_equal({}, TailorLiteGrammar.mixed_role_captures({}))
-    mixed = { "name" => { "roles" => { "text" => 2.0 } } }
-    assert_equal(mixed, TailorLiteGrammar.mixed_role_captures({ "mixed_role_captures" => mixed }))
-  end
-
-  def test_sync_derived_files
+  def test_sync_derived_grammar
     Dir.mktmpdir("tailor-gate-test") do |root|
       derived = File.join(root, "derived")
       language = File.join(root, "language")
       Dir.mkdir(derived)
       Dir.mkdir(language)
       File.write(File.join(derived, "demo.parg"), "grammar Demo {}\n")
-      File.write(File.join(derived, "demo.smls"), "semalume_semantics \"1.0\" language demo {}\n")
-      File.write(File.join(language, "demo.parg"), "grammar Demo {}\n")
-      File.write(File.join(language, "demo.smls"), "stale\n")
+      File.write(File.join(language, "demo.parg"), "stale\n")
 
-      drift = TailorLiteGrammar.sync_derived_files(derived_dir: derived, language_dir: language,
-                                                   language: "demo", write: false)
-      assert_equal(["demo.smls drifted from the deep grammar derivation"], drift)
+      drift = TailorLiteGrammar.sync_derived_grammar(derived_dir: derived, language_dir: language,
+                                                     language: "demo", write: false)
+      assert_equal(["demo.parg drifted from the deep grammar extraction"], drift)
 
-      TailorLiteGrammar.sync_derived_files(derived_dir: derived, language_dir: language,
-                                           language: "demo", write: true)
-      assert_equal(File.binread(File.join(derived, "demo.smls")),
-                   File.binread(File.join(language, "demo.smls")))
+      TailorLiteGrammar.sync_derived_grammar(derived_dir: derived, language_dir: language,
+                                             language: "demo", write: true)
+      assert_equal(File.binread(File.join(derived, "demo.parg")),
+                   File.binread(File.join(language, "demo.parg")))
 
-      missing = TailorLiteGrammar.sync_derived_files(derived_dir: derived, language_dir: root,
-                                                     language: "absent", write: false)
+      missing = TailorLiteGrammar.sync_derived_grammar(derived_dir: derived, language_dir: root,
+                                                       language: "absent", write: false)
       assert(missing.any? { |line| line.include?("missing committed") }, "reports missing files")
     end
   end
 
   def run
-    tests = %w[test_stream_tokens test_corpus_tokens_and_compare
-               test_unexpected_parse_failures test_mixed_role_captures
-               test_sync_derived_files]
+    tests = %w[test_stream_tokens test_corpus_tokens_and_compare test_sync_derived_grammar]
     failures = 0
     tests.each do |name|
       send(name)

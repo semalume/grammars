@@ -53,7 +53,7 @@ module ParsanolGrammars
   # Languages whose lite grammar is a tailored projection derived from the
   # canonical deep grammar with `semalume-rs tailor` (tracked as a derived
   # source in languages/<id>/<id>.parg; not materialized from the lite tier).
-  TAILORED_LANGUAGES = %w[fluent ladl mf2].freeze
+  TAILORED_LANGUAGES = %w[fluent json ladl mf2].freeze
 
   module_function
 

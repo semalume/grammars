@@ -1,20 +1,18 @@
 semalume_semantics "1.0" language mf2 {
   grammar "mf2.parg" entry "main"
+  rule body_close -> scope punctuation.delimiter
+  rule body_open -> scope punctuation.delimiter
+  rule colon_expression -> scope punctuation
+  rule colon_input -> scope punctuation
   rule decl_variable -> scope entity.name.variable
+  rule equals_local -> scope punctuation
+  rule equals_option -> scope punctuation
   rule escape -> scope string.escape
   rule function_name -> scope entity.name.function
-  rule lit_2e696e707574_5 -> scope keyword.declaration
-  rule lit_2e6c6f63616c_9 -> scope keyword.declaration
-  rule lit_3a_3 -> scope punctuation
-  rule lit_3a_7 -> scope punctuation
-  rule lit_3d_1 -> scope punctuation
-  rule lit_3d_10 -> scope punctuation
-  rule lit_7b7b_11 -> scope punctuation.delimiter
-  rule lit_7b_2 -> scope punctuation
-  rule lit_7b_6 -> scope punctuation
-  rule lit_7d7d_12 -> scope punctuation.delimiter
-  rule lit_7d_4 -> scope punctuation
-  rule lit_7d_8 -> scope punctuation
+  rule keyword_input -> scope keyword.declaration
+  rule keyword_local -> scope keyword.declaration
+  rule lbrace_expression -> scope punctuation
+  rule lbrace_input -> scope punctuation
   rule number_float -> scope number.float
   rule number_integer -> scope number.integer
   rule option_ident -> scope literal
@@ -22,6 +20,8 @@ semalume_semantics "1.0" language mf2 {
   rule quoted_close -> scope string.delimiter
   rule quoted_open -> scope string.delimiter
   rule quoted_text -> scope string.quoted
+  rule rbrace_expression -> scope punctuation
+  rule rbrace_input -> scope punctuation
   rule text -> scope text
   rule variable -> scope entity.name.variable
 }
