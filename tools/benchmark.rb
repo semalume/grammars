@@ -185,7 +185,7 @@ module BenchHarness
                                  options[:grammar], options[:classification], options[:input], options[:iterations].to_s)
     results["python-pyo3"] = run("python3", "-c", PYTHON_SCRIPT, options[:grammar], options[:classification],
                                  options[:input], options[:iterations].to_s,
-                                 env: { "PYTHONPATH" => "#{options[:roots]}/semalume-python" })
+                                 env: { "PYTHONPATH" => "#{options[:roots]}/semalume-py" })
     results["typescript-wasm"] = run("node", "-e", TS_SCRIPT, "#{options[:roots]}/semalume-ts",
                                      options[:grammar], options[:classification], options[:input], options[:iterations].to_s)
     results["rouge"] = run("ruby", "-e", ROUGE_SCRIPT, options[:rouge_tag], options[:input], options[:iterations].to_s)
