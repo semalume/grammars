@@ -145,7 +145,7 @@ module ReplayRuntimes
       build_dir: File.expand_path("../../build/artifacts/languages", __dir__),
       semalume_rs: File.expand_path("../../semalume-rs/target/debug/semalume-rs", __dir__),
       ruby_root: File.expand_path("../../semalume-ruby", __dir__),
-      python_root: File.expand_path("../../semalume-python", __dir__),
+      python_root: File.expand_path("../../semalume-py", __dir__),
       ts_root: File.expand_path("../../semalume-ts", __dir__),
       receipt: nil,
     }

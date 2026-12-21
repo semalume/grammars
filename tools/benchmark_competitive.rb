@@ -838,7 +838,7 @@ module CompetitiveBenchmark
       artifacts_dir: artifacts_dir,
       semalume_rs: File.join(workspace_root, "semalume-rs", "target", "release", "semalume-rs"),
       ruby_root: File.join(workspace_root, "semalume-ruby"),
-      python_root: File.join(workspace_root, "semalume-python"),
+      python_root: File.join(workspace_root, "semalume-py"),
       ts_root: File.join(workspace_root, "semalume-ts"),
       grammars_root: grammars_root,
       workspace_root: workspace_root,
@@ -868,7 +868,7 @@ module CompetitiveBenchmark
       end
       parser.on("--semalume-rs PATH", "semalume-rs binary") { |value| options[:semalume_rs] = File.expand_path(value) }
       parser.on("--ruby-root DIR", "semalume-ruby root") { |value| options[:ruby_root] = File.expand_path(value) }
-      parser.on("--python-root DIR", "semalume-python root") { |value| options[:python_root] = File.expand_path(value) }
+      parser.on("--python-root DIR", "semalume-py root") { |value| options[:python_root] = File.expand_path(value) }
       parser.on("--ts-root DIR", "semalume-ts root") { |value| options[:ts_root] = File.expand_path(value) }
       parser.on("--quiet", "Suppress progress output") { options[:verbose] = false }
       parser.on("--[no-]verbose", "Verbose progress output") { |value| options[:verbose] = value }
