@@ -3,8 +3,8 @@
   "schema_version": "1.0.0",
   "language": "bnf",
   "artifacts": {
-    "grammar_checksum": "sha256:8d6ecf846d0d420178fed536f4adf0d805398351e2b195c7eed68c2f184fd9f5",
-    "semantics_checksum": "sha256:c850d2472de9bf824a0be36576a611805bd55151e8ead984f03827ea25e32ffc"
+    "grammar_checksum": "sha256:086922cad4e4ba34dea12ab3bb02508c1315eed3653cc1223ae6781abe9181c1",
+    "semantics_checksum": "sha256:4e13635ca24f928728b840120127d8b8ce69607bac19a578f93850ff14f2efef"
   },
   "cases": [
     {
@@ -28,7 +28,7 @@
           "line": 1,
           "modifiers": [],
           "offset": 1,
-          "role": "entity.name.class"
+          "role": "unparsed"
         },
         {
           "column": 6,
@@ -76,7 +76,7 @@
           "line": 1,
           "modifiers": [],
           "offset": 12,
-          "role": "entity.name.class"
+          "role": "unparsed"
         },
         {
           "column": 17,
@@ -88,10 +88,26 @@
         },
         {
           "column": 18,
-          "length": 3,
+          "length": 1,
           "line": 1,
           "modifiers": [],
           "offset": 17,
+          "role": "text"
+        },
+        {
+          "column": 19,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 18,
+          "role": "operator"
+        },
+        {
+          "column": 20,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 19,
           "role": "text"
         },
         {
@@ -108,7 +124,7 @@
           "line": 1,
           "modifiers": [],
           "offset": 21,
-          "role": "entity.name.class"
+          "role": "unparsed"
         },
         {
           "column": 28,
@@ -137,27 +153,13 @@
       "tokens": [
         {
           "column": 1,
-          "length": 1,
+          "length": 3,
           "line": 1,
-          "modifiers": [],
+          "modifiers": [
+            "recovered"
+          ],
           "offset": 0,
-          "role": "text"
-        },
-        {
-          "column": 2,
-          "length": 1,
-          "line": 1,
-          "modifiers": [],
-          "offset": 1,
-          "role": "text"
-        },
-        {
-          "column": 3,
-          "length": 1,
-          "line": 1,
-          "modifiers": [],
-          "offset": 2,
-          "role": "text"
+          "role": "invalid"
         },
         {
           "column": 4,
@@ -171,9 +173,11 @@
           "column": 5,
           "length": 1,
           "line": 1,
-          "modifiers": [],
+          "modifiers": [
+            "recovered"
+          ],
           "offset": 4,
-          "role": "entity.name.class"
+          "role": "invalid"
         },
         {
           "column": 6,
@@ -189,7 +193,18 @@
           "line": 1,
           "modifiers": [],
           "offset": 6,
-          "role": "text"
+          "role": "whitespace"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "parse-recovery",
+          "column": 2,
+          "line": 1,
+          "message": "Parse failed at offset 1 (line 1, column 2): expected '-', '_', [\\x30-\\x39], [\\x41-\\x5a], [\\x61-\\x7a]",
+          "offset": 1,
+          "severity": "warning",
+          "start": 1
         }
       ]
     },
@@ -206,15 +221,35 @@
           "line": 1,
           "modifiers": [],
           "offset": 0,
-          "role": "text"
+          "role": "punctuation"
         },
         {
           "column": 2,
-          "length": 3,
+          "length": 1,
+          "line": 1,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 1,
+          "role": "invalid"
+        },
+        {
+          "column": 3,
+          "length": 1,
           "line": 1,
           "modifiers": [],
-          "offset": 1,
-          "role": "text"
+          "offset": 2,
+          "role": "whitespace"
+        },
+        {
+          "column": 1,
+          "length": 1,
+          "line": 2,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 3,
+          "role": "invalid"
         },
         {
           "column": 2,
@@ -222,7 +257,7 @@
           "line": 2,
           "modifiers": [],
           "offset": 4,
-          "role": "text"
+          "role": "punctuation"
         },
         {
           "column": 3,
@@ -230,7 +265,18 @@
           "line": 2,
           "modifiers": [],
           "offset": 5,
-          "role": "text"
+          "role": "whitespace"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "parse-recovery",
+          "column": 1,
+          "line": 3,
+          "message": "Parse failed at offset 6 (line 3, column 1): expected '-->', ':', '::=', '→', [\\x0a], [\\x0d]",
+          "offset": 6,
+          "severity": "warning",
+          "start": 6
         }
       ]
     },
@@ -255,7 +301,7 @@
           "line": 1,
           "modifiers": [],
           "offset": 0,
-          "role": "text"
+          "role": "punctuation"
         },
         {
           "column": 2,
@@ -263,7 +309,7 @@
           "line": 1,
           "modifiers": [],
           "offset": 1,
-          "role": "text"
+          "role": "unparsed"
         },
         {
           "column": 3,
@@ -271,7 +317,7 @@
           "line": 1,
           "modifiers": [],
           "offset": 3,
-          "role": "text"
+          "role": "punctuation"
         },
         {
           "column": 4,
@@ -291,10 +337,26 @@
         },
         {
           "column": 8,
-          "length": 4,
+          "length": 1,
           "line": 1,
           "modifiers": [],
           "offset": 8,
+          "role": "text"
+        },
+        {
+          "column": 9,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 9,
+          "role": "unparsed"
+        },
+        {
+          "column": 10,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 11,
           "role": "text"
         }
       ]
@@ -320,7 +382,7 @@
           "line": 1,
           "modifiers": [],
           "offset": 1,
-          "role": "entity.name.class"
+          "role": "unparsed"
         },
         {
           "column": 3,
@@ -348,10 +410,26 @@
         },
         {
           "column": 8,
-          "length": 4,
+          "length": 1,
           "line": 1,
           "modifiers": [],
           "offset": 7,
+          "role": "text"
+        },
+        {
+          "column": 9,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 8,
+          "role": "unparsed"
+        },
+        {
+          "column": 10,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 9,
           "role": "text"
         }
       ]

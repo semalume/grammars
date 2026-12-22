@@ -1,0 +1,19 @@
+# Semalume tokenizer grammar extracted from a deep PARG grammar.
+# Generated deterministically by semalume-rs tailor from the deep grammar and .smls
+# appearance bindings -- edit the deep grammar or bindings, not this file.
+grammar lisp version "1.0.0" edition 2 {
+  skip = trivia
+  trivia = 1*( WS )
+  lisp_ = ( [ trivia ] 1*( ( [ trivia ] !( ( [ trivia ] !( ( %x00-D7FF / %xE000-10FFFF ) ) ) ) s_expression ) ) [ trivia ] !( ( %x00-D7FF / %xE000-10FFFF ) ) )
+  s_expression = ( ( [ trivia ] ATOMIC_SYMBOL ) / ( [ trivia ] lparen s_expression dot s_expression rparen ) / ( [ trivia ] list ) )
+  list = ( [ trivia ] lparen 1*( ( [ trivia ] !( rparen ) s_expression ) ) rparen )
+  atomic ATOMIC_SYMBOL = ( ( LETTER [ ATOM_PART ] ) ) as ATOMIC_SYMBOL
+  atomic ATOM_PART = ( ( LETTER / NUMBER ) ATOM_PART )
+  atomic LETTER = %x61-7A
+  atomic NUMBER = %x31-39
+  atomic WS = ( 1*( ( %x09-0A / %x0D / %x20 ) ) ) as WS
+  atomic lparen = ( "(" ) as lparen
+  atomic rparen = ( ")" ) as rparen
+  atomic dot = ( "." ) as dot
+  entry main: lisp_
+}

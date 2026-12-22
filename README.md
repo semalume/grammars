@@ -75,7 +75,7 @@ pinned commit:
   `tokenizer` (materialized from the lite tier) or `tailored` (the lite grammar is a
   projection derived from the deep grammar with `semalume-rs tailor`, committed as a derived
   source `languages/<id>/<id>.parg` and checked by `tools/tailor_lite_grammar.rb`; currently
-  `fluent`, `go`, `java`, `javascript`, `json`, `ladl`, `lua` and `mf2`).
+  `abnf`, `antlr`, `bibtex`, `bicep`, `blueprint`, `bnf`, `brainfuck`, `bsl`, `capnp`, `clojure`, `cmake`, `common_lisp`, `dot`, `ebnf`, `fluent`, `go`, `html`, `http`, `java`, `javascript`, `json`, `json5`, `kql`, `ladl`, `limbo`, `lua`, `make`, `matlab`, `mf2`, `miniscript`, `postscript`, `prolog`, `promql`, `properties`, `r`, `redcode`, `rego`, `restructuredtext`, `sieve`, `smalltalk`, `snobol`, `spice`, `supercollider`, `tcl`, `terraform`, `thrift`, `tnt` and `zone`).
 - `units.<unit>` — every deep grammar unit (coverage ledger plus any `grammars/*.parg` unit
   not yet in the ledger) and its mapped Semalume language.
 - each `languages/<id>/manifest.json` records `grammar_source` (repository, branch, commit,

@@ -1,18 +1,25 @@
 semalume_semantics "1.0" language sieve {
   grammar "sieve.parg" entry "main"
-  rule spacing               -> scope text
-  rule comment_line          -> scope comment.line
-  rule comment_block         -> scope comment.block
-  rule punctuation           -> scope punctuation
-  rule control_word          -> scope keyword
-  rule test_word             -> scope entity.name.variable
-  rule action_word           -> scope entity.name.function
-  rule tag_word              -> scope operator
-  rule other_id              -> scope entity.name.other
-  rule quote_open            -> scope string.quoted.double
-  rule quote_close           -> scope string.quoted.double
-  rule string_text           -> scope string.quoted.double
-  rule string_escape         -> scope string.escape
-  rule string_interpolation  -> scope string.interpolation
-  rule number                -> scope number.integer
+  rule ALPHA -> scope text
+  rule DIGIT -> scope number.integer
+  rule IDENTIFIER -> scope entity.name
+  rule LINECOMMENT -> scope comment.line
+  rule NUMBER -> scope number.integer
+  rule OCTETNOTCRLF -> scope text
+  rule OCTETNOTPERIOD -> scope text
+  rule OCTETNOTQSPECIAL -> scope text
+  rule QUANTIFIER -> scope keyword
+  rule QUOTEDSTRING -> scope string
+  rule TAG -> scope entity.name.label
+  rule WS -> scope text
+  rule comma -> scope punctuation
+  rule dot -> scope punctuation
+  rule lbrace -> scope punctuation
+  rule lbracket -> scope punctuation
+  rule lit_t_e_x_t_colon -> scope keyword
+  rule lparen -> scope punctuation
+  rule rbrace -> scope punctuation
+  rule rbracket -> scope punctuation
+  rule rparen -> scope punctuation
+  rule semicolon -> scope punctuation
 }

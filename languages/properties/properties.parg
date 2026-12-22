@@ -1,0 +1,22 @@
+# Semalume tokenizer grammar extracted from a deep PARG grammar.
+# Generated deterministically by semalume-rs tailor from the deep grammar and .smls
+# appearance bindings -- edit the deep grammar or bindings, not this file.
+grammar PropertiesParser version "1.0.0" edition 2 {
+  propertiesFile = ( *( row ) !( ( %x00-D7FF / %xE000-10FFFF ) ) )
+  row = ( comment / line / 1*( NEWLINE ) )
+  line = ( key [ ( DELIMITER [ key ] ) ] eol )
+  key = 1*( CHARACTER )
+  eol = ( 1*( NEWLINE ) / !( ( %x00-D7FF / %xE000-10FFFF ) ) )
+  comment = ( COMMENT eol )
+  atomic COMMENT = ( ( ( %x21 / %x23 ) *( ( %x00-09 / %x0B-0C / %x0E-D7FF / %xE000-10FFFF ) ) ) ) as COMMENT
+  atomic NEWLINE = ( 1*( ( %x0A / %x0D ) ) ) as NEWLINE
+  atomic DELIMITER = ( ( %x3A / %x3D ) ) as DELIMITER
+  atomic SLASH = "\\"
+  atomic CHARACTER = ( ( %x00-09 / %x0B-0C / %x0E-20 / %x22 / %x24-39 / %x3B-3C / %x3E-D7FF / %xE000-10FFFF ) ) as CHARACTER
+  atomic SLASH_DELIMITER = ( %x00-09 / %x0B-0C / %x0E-D7FF / %xE000-10FFFF )
+  atomic SLASH_JOINT = ( [ "\r" ] "\n" )
+  atomic VALUE_TERM = ( [ "\r" ] "\n" )
+  atomic VALUE_SLASH = "\\"
+  atomic VALUE_CHARACTER = ( %x00-09 / %x0B-0C / %x0E-D7FF / %xE000-10FFFF )
+  entry main: propertiesFile
+}

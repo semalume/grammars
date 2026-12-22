@@ -1,39 +1,25 @@
 semalume_semantics "1.0" language html {
   grammar "html.parg" entry "main"
-  rule html_text            -> scope text
-  rule html_entity          -> scope entity.name.entity
-  rule html_doctype         -> scope comment.preprocessor
-  rule html_cdata           -> scope comment.preprocessor
-  rule html_comment         -> scope comment
-  rule html_pi              -> scope comment.preprocessor
-  rule html_error           -> scope invalid
-
-  rule open_mark            -> scope entity.name.tag
-  rule tag_name_tok         -> scope entity.name.tag
-  rule tag_end              -> scope entity.name.tag
-  rule tag_start_ws         -> scope text
-  rule tag_ws               -> scope text
-  rule tag_invalid          -> scope invalid
-  rule attr_name            -> scope entity.name.attribute
-  rule attr_name_bare       -> scope entity.name.attribute
-  rule attr_value_dq        -> scope string
-  rule attr_value_sq        -> scope string
-  rule attr_value_unquoted  -> scope string
-  rule close_open           -> scope entity.name.tag
-  rule close_name_tok       -> scope entity.name.tag
-  rule close_end_tag        -> scope entity.name.tag
-  rule close_ws_tok         -> scope text
-  rule close_junk_pre       -> scope invalid
-  rule close_junk_post      -> scope invalid
-  rule script_open_tag      -> scope entity.name.tag
-  rule style_open_tag       -> scope entity.name.tag
-  rule script_close_tag     -> scope entity.name.tag
-  rule style_close_tag      -> scope entity.name.tag
-
-
-
-  # Embedded-language declarations: script/style bodies parse with the nested
-  # Javascript/CSS grammars; outer wrapper tags stay HTML tokens.
-  embed script_body with grammar "../javascript/javascript.parg" entry "main"
-  embed style_body with grammar "../css/css.parg" entry "main"
+  rule ATTRIBUTE -> scope entity.name.attribute
+  rule ATTVALUE_VALUE -> scope string
+  rule CDATA -> scope string.other
+  rule DTD -> scope comment.preprocessor
+  rule HTML_COMMENT -> scope comment.block
+  rule HTML_CONDITIONAL_COMMENT -> scope comment.block
+  rule HTML_TEXT -> scope text
+  rule SCRIPTLET -> scope comment.preprocessor
+  rule SCRIPT_BODY -> scope string.other
+  rule SCRIPT_OPEN -> scope entity.name.tag
+  rule SCRIPT_SHORT_BODY -> scope string.other
+  rule SEA_WS -> scope text
+  rule STYLE_BODY -> scope string.other
+  rule STYLE_OPEN -> scope entity.name.tag
+  rule STYLE_SHORT_BODY -> scope string.other
+  rule TAG_CLOSE -> scope punctuation
+  rule TAG_EQUALS -> scope operator
+  rule TAG_NAME -> scope entity.name.tag
+  rule TAG_OPEN -> scope punctuation
+  rule TAG_SLASH -> scope punctuation
+  rule TAG_SLASH_CLOSE -> scope punctuation
+  rule XML -> scope comment.preprocessor
 }

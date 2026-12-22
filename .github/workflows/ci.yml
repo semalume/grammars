@@ -181,3 +181,71 @@ jobs:
             --languages-dir "$GITHUB_WORKSPACE/languages" \
             --vocabulary "$GITHUB_WORKSPACE/vocabulary/semalume-vocabulary.json" \
             --build-dir "$ROOTS/build/artifacts/languages"
+
+  projection-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Materialize grammar sources from parsanol/grammars
+        run: ruby tools/parsanol_sync.rb --fetch-pin "$RUNNER_TEMP/parsanol-grammars" --materialize --check
+
+      - name: Build semalume-rs
+        run: |
+          set -euo pipefail
+          git clone --depth 1 https://github.com/semalume/semalume-rs.git "$RUNNER_TEMP/semalume-rs"
+          cargo build --release --manifest-path "$RUNNER_TEMP/semalume-rs/Cargo.toml"
+
+      - name: Select tailored languages (grammar_source profile parser)
+        id: tailored
+        run: |
+          set -euo pipefail
+          : > "$RUNNER_TEMP/tailored.txt"
+          for manifest in languages/*/manifest.json; do
+            if ruby -rjson -e 'exit(JSON.parse(File.read(ARGV[0])).dig("grammar_source", "profile") == "parser" ? 0 : 1)' "$manifest"; then
+              dirname "$manifest" | xargs basename >> "$RUNNER_TEMP/tailored.txt"
+            fi
+          done
+          sort -o "$RUNNER_TEMP/tailored.txt" "$RUNNER_TEMP/tailored.txt"
+          cat "$RUNNER_TEMP/tailored.txt"
+          echo "count=$(wc -l < "$RUNNER_TEMP/tailored.txt" | tr -d ' ')" >> "$GITHUB_OUTPUT"
+
+      - name: Build artifacts for tailored languages
+        if: steps.tailored.outputs.count != '0'
+        run: |
+          set -euo pipefail
+          ROOTS="$RUNNER_TEMP/semalume-roots"
+          mkdir -p "$ROOTS/grammars/languages"
+          while IFS= read -r id; do
+            [ -n "$id" ] || continue
+            ln -s "$GITHUB_WORKSPACE/languages/$id" "$ROOTS/grammars/languages/$id"
+          done < "$RUNNER_TEMP/tailored.txt"
+
+          git clone --depth 1 https://github.com/semalume/semalume-ruby.git "$RUNNER_TEMP/semalume-ruby"
+          gem install parsanol --no-document
+          ruby -I "$RUNNER_TEMP/semalume-ruby/lib" "$RUNNER_TEMP/semalume-ruby/exe/semalume" build \
+            --only languages \
+            --roots "$ROOTS" \
+            --vocabulary "$GITHUB_WORKSPACE/vocabulary/semalume-vocabulary.json"
+
+      - name: Projection-equivalence gate
+        if: steps.tailored.outputs.count != '0'
+        run: |
+          set -euo pipefail
+          ROOTS="$RUNNER_TEMP/semalume-roots"
+          while IFS= read -r id; do
+            [ -n "$id" ] || continue
+            deep_path=$(ruby -rjson -e 'puts JSON.parse(File.read(ARGV[0])).dig("grammar_source", "path")' "languages/$id/manifest.json")
+            ruby tools/tailor_lite_grammar.rb \
+              --language "$id" \
+              --deep-grammar "$RUNNER_TEMP/parsanol-grammars/$deep_path" \
+              --semalume-bin "$RUNNER_TEMP/semalume-rs/target/release/semalume-rs" \
+              --artifacts-dir "$ROOTS/build/artifacts" \
+              --check
+          done < "$RUNNER_TEMP/tailored.txt"

@@ -1,0 +1,43 @@
+# Semalume tokenizer grammar extracted from a deep PARG grammar.
+# Generated deterministically by semalume-rs tailor from the deep grammar and .smls
+# appearance bindings -- edit the deep grammar or bindings, not this file.
+grammar spice version "1.0.0" edition 2 {
+  skip = trivia
+  trivia = 1*( WS )
+  netlist = ( [ trivia ] *( ( [ trivia ] EOL ) ) [ ( [ trivia ] title EOL ) ] *( ( [ trivia ] line 1*( ( [ trivia ] EOL ) ) ) ) [ ( [ trivia ] line ) ] [ trivia ] !( ( %x00-D7FF / %xE000-10FFFF ) ) )
+  title = ( [ trivia ] TITLE )
+  line = ( ( [ trivia ] component ) / ( [ trivia ] directive ) / ( [ trivia ] continuation ) / ( [ trivia ] comment ) )
+  component = ( [ trivia ] NAME 1*( ( [ trivia ] argument ) ) [ ( [ trivia ] inlineComment ) ] )
+  directive = ( [ trivia ] DIRECTIVE *( ( [ trivia ] argument ) ) [ ( [ trivia ] inlineComment ) ] )
+  continuation = ( [ trivia ] plus 1*( ( [ trivia ] argument ) ) [ ( [ trivia ] inlineComment ) ] )
+  comment = ( [ trivia ] star *( ( [ trivia ] ( !( EOL ) ( %x00-D7FF / %xE000-10FFFF ) ) ) ) )
+  inlineComment = ( [ trivia ] semicolon *( ( [ trivia ] ( !( EOL ) ( %x00-D7FF / %xE000-10FFFF ) ) ) ) )
+  argument = ( ( [ trivia ] signedNumber ) / ( [ trivia ] NAME [ ( [ trivia ] equals expression ) ] ) / ( [ trivia ] NAME lparen [ ( [ trivia ] arguments ) ] rparen ) / ( [ trivia ] lbrace expression rbrace ) / ( [ trivia ] STRING ) )
+  arguments = ( [ trivia ] argument *( ( [ trivia ] [ ( [ trivia ] comma ) ] argument ) ) )
+  expression = ( [ trivia ] product *( ( [ trivia ] ( plus / minus ) product ) ) )
+  product = ( [ trivia ] power *( ( [ trivia ] ( star / slash ) power ) ) )
+  power = ( [ trivia ] unary [ ( [ trivia ] caret power ) ] )
+  unary = ( ( [ trivia ] ( plus / minus ) unary ) / ( [ trivia ] NUMBER ) / ( [ trivia ] NAME [ ( [ trivia ] lparen expression *( ( [ trivia ] !( rparen ) comma expression ) ) rparen ) ] ) / ( [ trivia ] lparen expression rparen ) / ( [ trivia ] lbrace expression rbrace ) )
+  signedNumber = ( [ trivia ] [ ( [ trivia ] ( plus / minus ) ) ] NUMBER )
+  atomic TITLE = ( ( ( %x5F / %x61-7A ) *( ( %x2D / %x30-39 / %x5F / %x61-7A ) ) %i".cir" 1*( ( %x09 / %x20 ) ) *( ( %x00-09 / %x0B-0C / %x0E-D7FF / %xE000-10FFFF ) ) ) ) as TITLE
+  atomic DIRECTIVE = ( ( %i"." %x61-7A *( ( %x30-39 / %x5F / %x61-7A ) ) ) ) as DIRECTIVE
+  atomic NUMBER = ( ( ( ( 1*( %x30-39 ) [ ( %i"." *( %x30-39 ) ) ] ) / ( %i"." 1*( %x30-39 ) ) ) [ ( %i"e" [ ( %x2B / %x2D ) ] 1*( %x30-39 ) ) ] *( %x61-7A ) ) ) as NUMBER
+  atomic NAME = ( ( ( %x5F / %x61-7A ) *( ( %x2D-3A / %x5F / %x61-7A ) ) ) ) as NAME
+  atomic STRING = ( ( ( %i"\"" *( ( ( %i"\\" ( %x00-D7FF / %xE000-10FFFF ) ) / ( %x00-09 / %x0B-0C / %x0E-21 / %x23-5B / %x5D-D7FF / %xE000-10FFFF ) ) ) %i"\"" ) / ( %i"'" *( ( ( %i"\\" ( %x00-D7FF / %xE000-10FFFF ) ) / ( %x00-09 / %x0B-0C / %x0E-26 / %x28-5B / %x5D-D7FF / %xE000-10FFFF ) ) ) %i"'" ) ) ) as STRING
+  atomic EOL = ( ( [ %i"\r" ] %i"\n" ) ) as EOL
+  atomic WS = ( 1*( ( %x09 / %x20 ) ) ) as WS
+  atomic OTHER = ( %x00-D7FF / %xE000-10FFFF )
+  atomic lparen = ( %i"(" ) as lparen
+  atomic rparen = ( %i")" ) as rparen
+  atomic star = ( %i"*" ) as star
+  atomic plus = ( %i"+" ) as plus
+  atomic comma = ( %i"," ) as comma
+  atomic minus = ( %i"-" ) as minus
+  atomic slash = ( %i"/" ) as slash
+  atomic semicolon = ( %i";" ) as semicolon
+  atomic equals = ( %i"=" ) as equals
+  atomic caret = ( %i"^" ) as caret
+  atomic lbrace = ( %i"{" ) as lbrace
+  atomic rbrace = ( %i"}" ) as rbrace
+  entry main: netlist
+}

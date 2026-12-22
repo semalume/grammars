@@ -3,8 +3,8 @@
   "schema_version": "1.0.0",
   "language": "snobol",
   "artifacts": {
-    "grammar_checksum": "sha256:79c4899cfbd51800a75979fc2e01acb01c8d32d150e1fb35dcd009254b6d3bca",
-    "semantics_checksum": "sha256:14ed85a97dd03485942d633b451423987602d55298fb6076156bedf70fe57131"
+    "grammar_checksum": "sha256:3f58999f257299416aadd1915ef84c118b3ec388220b13e84f958b13da7228d1",
+    "semantics_checksum": "sha256:e0d12c0fc2d8a6a5ac96f5957505502e4f94a3e85e1fc750a0b1084d980dfbbf"
   },
   "cases": [
     {
@@ -16,11 +16,19 @@
       "tokens": [
         {
           "column": 1,
-          "length": 10,
+          "length": 9,
           "line": 1,
           "modifiers": [],
           "offset": 0,
-          "role": "comment"
+          "role": "comment.line"
+        },
+        {
+          "column": 10,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 9,
+          "role": "text"
         },
         {
           "column": 1,
@@ -28,7 +36,7 @@
           "line": 2,
           "modifiers": [],
           "offset": 10,
-          "role": "entity.name.label"
+          "role": "string"
         },
         {
           "column": 6,
@@ -36,7 +44,7 @@
           "line": 2,
           "modifiers": [],
           "offset": 15,
-          "role": "text"
+          "role": "whitespace"
         },
         {
           "column": 7,
@@ -44,7 +52,7 @@
           "line": 2,
           "modifiers": [],
           "offset": 16,
-          "role": "entity.name"
+          "role": "string"
         },
         {
           "column": 8,
@@ -52,15 +60,17 @@
           "line": 2,
           "modifiers": [],
           "offset": 17,
-          "role": "text"
+          "role": "whitespace"
         },
         {
           "column": 9,
           "length": 1,
           "line": 2,
-          "modifiers": [],
+          "modifiers": [
+            "recovered"
+          ],
           "offset": 18,
-          "role": "operator"
+          "role": "invalid"
         },
         {
           "column": 10,
@@ -68,7 +78,7 @@
           "line": 2,
           "modifiers": [],
           "offset": 19,
-          "role": "text"
+          "role": "whitespace"
         },
         {
           "column": 11,
@@ -84,15 +94,17 @@
           "line": 2,
           "modifiers": [],
           "offset": 25,
-          "role": "text"
+          "role": "whitespace"
         },
         {
           "column": 17,
           "length": 1,
           "line": 2,
-          "modifiers": [],
+          "modifiers": [
+            "recovered"
+          ],
           "offset": 26,
-          "role": "punctuation"
+          "role": "invalid"
         },
         {
           "column": 18,
@@ -100,7 +112,7 @@
           "line": 2,
           "modifiers": [],
           "offset": 27,
-          "role": "keyword"
+          "role": "string"
         },
         {
           "column": 19,
@@ -116,7 +128,7 @@
           "line": 2,
           "modifiers": [],
           "offset": 29,
-          "role": "entity.name.label"
+          "role": "string"
         },
         {
           "column": 22,
@@ -132,7 +144,7 @@
           "line": 2,
           "modifiers": [],
           "offset": 32,
-          "role": "text"
+          "role": "whitespace"
         },
         {
           "column": 24,
@@ -140,7 +152,7 @@
           "line": 2,
           "modifiers": [],
           "offset": 33,
-          "role": "keyword"
+          "role": "string"
         },
         {
           "column": 25,
@@ -156,7 +168,7 @@
           "line": 2,
           "modifiers": [],
           "offset": 35,
-          "role": "entity.name.label"
+          "role": "string"
         },
         {
           "column": 29,
@@ -180,7 +192,7 @@
           "line": 3,
           "modifiers": [],
           "offset": 40,
-          "role": "entity.name.label"
+          "role": "string"
         },
         {
           "column": 3,
@@ -189,6 +201,17 @@
           "modifiers": [],
           "offset": 42,
           "role": "text"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "parse-recovery",
+          "column": 24,
+          "line": 2,
+          "message": "Parse failed at offset 33 (line 2, column 24): expected '\t', ' ', [\\x0a], [\\x0d]",
+          "offset": 33,
+          "severity": "warning",
+          "start": 33
         }
       ]
     },
@@ -201,19 +224,51 @@
       "tokens": [
         {
           "column": 1,
-          "length": 10,
+          "length": 1,
           "line": 1,
           "modifiers": [],
           "offset": 0,
-          "role": "comment"
+          "role": "operator"
+        },
+        {
+          "column": 2,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 1,
+          "role": "whitespace"
+        },
+        {
+          "column": 3,
+          "length": 7,
+          "line": 1,
+          "modifiers": [],
+          "offset": 2,
+          "role": "string"
+        },
+        {
+          "column": 10,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 9,
+          "role": "text"
         },
         {
           "column": 1,
-          "length": 2,
+          "length": 1,
           "line": 2,
           "modifiers": [],
           "offset": 10,
-          "role": "punctuation"
+          "role": "operator"
+        },
+        {
+          "column": 2,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 11,
+          "role": "whitespace"
         },
         {
           "column": 3,
@@ -221,7 +276,7 @@
           "line": 2,
           "modifiers": [],
           "offset": 12,
-          "role": "entity.name"
+          "role": "string"
         },
         {
           "column": 4,
@@ -229,15 +284,17 @@
           "line": 2,
           "modifiers": [],
           "offset": 13,
-          "role": "text"
+          "role": "whitespace"
         },
         {
           "column": 5,
           "length": 1,
           "line": 2,
-          "modifiers": [],
+          "modifiers": [
+            "recovered"
+          ],
           "offset": 14,
-          "role": "operator"
+          "role": "invalid"
         },
         {
           "column": 6,
@@ -245,7 +302,7 @@
           "line": 2,
           "modifiers": [],
           "offset": 15,
-          "role": "text"
+          "role": "whitespace"
         },
         {
           "column": 7,
@@ -261,7 +318,7 @@
           "line": 2,
           "modifiers": [],
           "offset": 17,
-          "role": "text"
+          "role": "whitespace"
         },
         {
           "column": 9,
@@ -277,7 +334,7 @@
           "line": 2,
           "modifiers": [],
           "offset": 19,
-          "role": "text"
+          "role": "whitespace"
         },
         {
           "column": 11,
@@ -295,6 +352,17 @@
           "offset": 21,
           "role": "text"
         }
+      ],
+      "diagnostics": [
+        {
+          "code": "parse-recovery",
+          "column": 1,
+          "line": 1,
+          "message": "Parse failed at offset 0 (line 1, column 1): expected '\t', ' ', '&', '*', ':', 'END', [\\x0a], [\\x0d], [\\x41-\\x5a], [\\x61-\\x7a]",
+          "offset": 0,
+          "severity": "warning",
+          "start": 0
+        }
       ]
     },
     {
@@ -306,19 +374,80 @@
       "tokens": [
         {
           "column": 1,
-          "length": 4,
+          "length": 3,
           "line": 1,
           "modifiers": [],
           "offset": 0,
-          "role": "entity.name.label"
+          "role": "keyword"
+        },
+        {
+          "column": 4,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 3,
+          "role": "text"
         },
         {
           "column": 1,
-          "length": 19,
+          "length": 8,
           "line": 2,
           "modifiers": [],
           "offset": 4,
-          "role": "string.heredoc"
+          "role": "string"
+        },
+        {
+          "column": 9,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 12,
+          "role": "whitespace"
+        },
+        {
+          "column": 10,
+          "length": 4,
+          "line": 2,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 13,
+          "role": "invalid"
+        },
+        {
+          "column": 14,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 17,
+          "role": "whitespace"
+        },
+        {
+          "column": 15,
+          "length": 4,
+          "line": 2,
+          "modifiers": [],
+          "offset": 18,
+          "role": "string"
+        },
+        {
+          "column": 19,
+          "length": 1,
+          "line": 2,
+          "modifiers": [],
+          "offset": 22,
+          "role": "text"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "parse-recovery",
+          "column": 15,
+          "line": 2,
+          "message": "Parse failed at offset 18 (line 2, column 15): expected '\t', ' ', ':', '=', '[', [\\x0a], [\\x0d], string literal",
+          "offset": 18,
+          "severity": "warning",
+          "start": 18
         }
       ]
     },
@@ -335,7 +464,7 @@
           "line": 1,
           "modifiers": [],
           "offset": 0,
-          "role": "text"
+          "role": "whitespace"
         },
         {
           "column": 3,
@@ -343,7 +472,7 @@
           "line": 1,
           "modifiers": [],
           "offset": 2,
-          "role": "entity.name.builtin"
+          "role": "string"
         },
         {
           "column": 7,
@@ -359,7 +488,7 @@
           "line": 1,
           "modifiers": [],
           "offset": 7,
-          "role": "entity.name.builtin"
+          "role": "string"
         },
         {
           "column": 13,
@@ -375,23 +504,33 @@
           "line": 1,
           "modifiers": [],
           "offset": 13,
-          "role": "text"
+          "role": "whitespace"
         },
         {
           "column": 15,
-          "length": 1,
+          "length": 2,
           "line": 1,
           "modifiers": [],
           "offset": 14,
           "role": "number.integer"
         },
         {
-          "column": 16,
-          "length": 3,
+          "column": 17,
+          "length": 1,
+          "line": 1,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 16,
+          "role": "invalid"
+        },
+        {
+          "column": 18,
+          "length": 1,
           "line": 1,
           "modifiers": [],
-          "offset": 15,
-          "role": "number.float"
+          "offset": 17,
+          "role": "number.integer"
         },
         {
           "column": 19,
@@ -400,6 +539,17 @@
           "modifiers": [],
           "offset": 18,
           "role": "text"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "parse-recovery",
+          "column": 7,
+          "line": 1,
+          "message": "Parse failed at offset 6 (line 1, column 7): expected '\t', ' ', '&', [\\x30-\\x39], [\\x41-\\x5a], [\\x61-\\x7a]",
+          "offset": 6,
+          "severity": "warning",
+          "start": 6
         }
       ]
     },
@@ -414,9 +564,11 @@
           "column": 1,
           "length": 6,
           "line": 1,
-          "modifiers": [],
+          "modifiers": [
+            "recovered"
+          ],
           "offset": 0,
-          "role": "entity.name.label"
+          "role": "invalid"
         },
         {
           "column": 7,
@@ -424,7 +576,7 @@
           "line": 1,
           "modifiers": [],
           "offset": 6,
-          "role": "text"
+          "role": "whitespace"
         },
         {
           "column": 8,
@@ -432,7 +584,7 @@
           "line": 1,
           "modifiers": [],
           "offset": 7,
-          "role": "entity.name"
+          "role": "string"
         },
         {
           "column": 9,
@@ -440,7 +592,7 @@
           "line": 1,
           "modifiers": [],
           "offset": 8,
-          "role": "text"
+          "role": "whitespace"
         },
         {
           "column": 10,
@@ -476,11 +628,21 @@
         },
         {
           "column": 1,
-          "length": 2,
+          "length": 1,
           "line": 2,
           "modifiers": [],
           "offset": 13,
-          "role": "entity.name.label"
+          "role": "string"
+        },
+        {
+          "column": 2,
+          "length": 1,
+          "line": 2,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 14,
+          "role": "invalid"
         },
         {
           "column": 3,
@@ -488,7 +650,7 @@
           "line": 2,
           "modifiers": [],
           "offset": 15,
-          "role": "text"
+          "role": "whitespace"
         },
         {
           "column": 4,
@@ -496,7 +658,7 @@
           "line": 2,
           "modifiers": [],
           "offset": 16,
-          "role": "entity.name"
+          "role": "string"
         },
         {
           "column": 5,
@@ -504,15 +666,17 @@
           "line": 2,
           "modifiers": [],
           "offset": 17,
-          "role": "text"
+          "role": "whitespace"
         },
         {
           "column": 6,
           "length": 1,
           "line": 2,
-          "modifiers": [],
+          "modifiers": [
+            "recovered"
+          ],
           "offset": 18,
-          "role": "operator"
+          "role": "invalid"
         },
         {
           "column": 7,
@@ -520,7 +684,7 @@
           "line": 2,
           "modifiers": [],
           "offset": 19,
-          "role": "text"
+          "role": "whitespace"
         },
         {
           "column": 8,
@@ -542,9 +706,11 @@
           "column": 1,
           "length": 1,
           "line": 3,
-          "modifiers": [],
+          "modifiers": [
+            "recovered"
+          ],
           "offset": 22,
-          "role": "entity.name.label"
+          "role": "invalid"
         },
         {
           "column": 2,
@@ -553,6 +719,17 @@
           "modifiers": [],
           "offset": 23,
           "role": "text"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "parse-recovery",
+          "column": 1,
+          "line": 1,
+          "message": "Parse failed at offset 0 (line 1, column 1): expected '\t', ' ', '&', '*', ':', 'END', [\\x0a], [\\x0d], [\\x41-\\x5a], [\\x61-\\x7a]",
+          "offset": 0,
+          "severity": "warning",
+          "start": 0
         }
       ]
     },
@@ -569,7 +746,7 @@
           "line": 1,
           "modifiers": [],
           "offset": 0,
-          "role": "text"
+          "role": "whitespace"
         },
         {
           "column": 2,
@@ -577,7 +754,7 @@
           "line": 1,
           "modifiers": [],
           "offset": 1,
-          "role": "entity.name"
+          "role": "unparsed"
         },
         {
           "column": 4,
@@ -585,7 +762,7 @@
           "line": 1,
           "modifiers": [],
           "offset": 3,
-          "role": "text"
+          "role": "whitespace"
         },
         {
           "column": 5,
@@ -593,7 +770,7 @@
           "line": 1,
           "modifiers": [],
           "offset": 4,
-          "role": "entity.name"
+          "role": "string"
         },
         {
           "column": 6,
@@ -601,7 +778,7 @@
           "line": 1,
           "modifiers": [],
           "offset": 5,
-          "role": "text"
+          "role": "whitespace"
         },
         {
           "column": 7,
@@ -650,7 +827,7 @@
           "line": 1,
           "modifiers": [],
           "offset": 0,
-          "role": "entity.name.label"
+          "role": "string"
         },
         {
           "column": 2,
@@ -658,7 +835,7 @@
           "line": 1,
           "modifiers": [],
           "offset": 1,
-          "role": "text"
+          "role": "whitespace"
         },
         {
           "column": 3,
@@ -682,7 +859,7 @@
           "line": 2,
           "modifiers": [],
           "offset": 6,
-          "role": "entity.name.label"
+          "role": "string"
         },
         {
           "column": 2,
@@ -690,23 +867,33 @@
           "line": 2,
           "modifiers": [],
           "offset": 7,
-          "role": "text"
+          "role": "whitespace"
         },
         {
           "column": 3,
-          "length": 1,
+          "length": 2,
           "line": 2,
           "modifiers": [],
           "offset": 8,
           "role": "number.integer"
         },
         {
-          "column": 4,
-          "length": 3,
+          "column": 5,
+          "length": 1,
+          "line": 2,
+          "modifiers": [
+            "recovered"
+          ],
+          "offset": 10,
+          "role": "invalid"
+        },
+        {
+          "column": 6,
+          "length": 1,
           "line": 2,
           "modifiers": [],
-          "offset": 9,
-          "role": "number.float"
+          "offset": 11,
+          "role": "number.integer"
         },
         {
           "column": 7,
@@ -722,7 +909,7 @@
           "line": 3,
           "modifiers": [],
           "offset": 13,
-          "role": "entity.name.label"
+          "role": "string"
         },
         {
           "column": 2,
@@ -730,7 +917,7 @@
           "line": 3,
           "modifiers": [],
           "offset": 14,
-          "role": "text"
+          "role": "whitespace"
         },
         {
           "column": 3,
@@ -748,6 +935,17 @@
           "offset": 16,
           "role": "text"
         }
+      ],
+      "diagnostics": [
+        {
+          "code": "parse-recovery",
+          "column": 3,
+          "line": 1,
+          "message": "Parse failed at offset 2 (line 1, column 3): expected '\t', ' ', '&', [\\x41-\\x5a], [\\x61-\\x7a]",
+          "offset": 2,
+          "severity": "warning",
+          "start": 2
+        }
       ]
     },
     {
@@ -763,7 +961,7 @@
           "line": 1,
           "modifiers": [],
           "offset": 0,
-          "role": "entity.name.label"
+          "role": "string"
         },
         {
           "column": 2,
@@ -771,23 +969,26 @@
           "line": 1,
           "modifiers": [],
           "offset": 1,
-          "role": "text"
+          "role": "whitespace"
         },
         {
           "column": 3,
-          "length": 2,
+          "length": 3,
           "line": 1,
           "modifiers": [],
           "offset": 2,
           "role": "number.integer"
-        },
+        }
+      ],
+      "diagnostics": [
         {
-          "column": 5,
-          "length": 1,
+          "code": "parse-recovery",
+          "column": 3,
           "line": 1,
-          "modifiers": [],
-          "offset": 4,
-          "role": "number.float"
+          "message": "Parse failed at offset 2 (line 1, column 3): expected '\t', ' ', '&', [\\x41-\\x5a], [\\x61-\\x7a]",
+          "offset": 2,
+          "severity": "warning",
+          "start": 2
         }
       ]
     },
@@ -804,7 +1005,7 @@
           "line": 1,
           "modifiers": [],
           "offset": 0,
-          "role": "entity.name.label"
+          "role": "string"
         },
         {
           "column": 2,
@@ -812,7 +1013,7 @@
           "line": 1,
           "modifiers": [],
           "offset": 1,
-          "role": "text"
+          "role": "whitespace"
         },
         {
           "column": 3,
@@ -828,7 +1029,7 @@
           "line": 1,
           "modifiers": [],
           "offset": 10,
-          "role": "text"
+          "role": "whitespace"
         },
         {
           "column": 12,
@@ -846,6 +1047,17 @@
           "offset": 19,
           "role": "text"
         }
+      ],
+      "diagnostics": [
+        {
+          "code": "parse-recovery",
+          "column": 3,
+          "line": 1,
+          "message": "Parse failed at offset 2 (line 1, column 3): expected '\t', ' ', '&', [\\x41-\\x5a], [\\x61-\\x7a]",
+          "offset": 2,
+          "severity": "warning",
+          "start": 2
+        }
       ]
     },
     {
@@ -861,7 +1073,7 @@
           "line": 1,
           "modifiers": [],
           "offset": 0,
-          "role": "entity.name.label"
+          "role": "string"
         },
         {
           "column": 2,
@@ -869,15 +1081,17 @@
           "line": 1,
           "modifiers": [],
           "offset": 1,
-          "role": "text"
+          "role": "whitespace"
         },
         {
           "column": 3,
           "length": 1,
           "line": 1,
-          "modifiers": [],
+          "modifiers": [
+            "recovered"
+          ],
           "offset": 2,
-          "role": "operator"
+          "role": "invalid"
         },
         {
           "column": 4,
@@ -885,7 +1099,7 @@
           "line": 1,
           "modifiers": [],
           "offset": 3,
-          "role": "text"
+          "role": "whitespace"
         },
         {
           "column": 5,
@@ -893,7 +1107,7 @@
           "line": 1,
           "modifiers": [],
           "offset": 4,
-          "role": "entity.name"
+          "role": "string"
         },
         {
           "column": 6,
@@ -902,6 +1116,17 @@
           "modifiers": [],
           "offset": 5,
           "role": "text"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "parse-recovery",
+          "column": 3,
+          "line": 1,
+          "message": "Parse failed at offset 2 (line 1, column 3): expected '\t', ' ', '&', [\\x41-\\x5a], [\\x61-\\x7a]",
+          "offset": 2,
+          "severity": "warning",
+          "start": 2
         }
       ]
     },
@@ -918,7 +1143,7 @@
           "line": 1,
           "modifiers": [],
           "offset": 0,
-          "role": "entity.name.label"
+          "role": "string"
         },
         {
           "column": 2,
@@ -926,7 +1151,7 @@
           "line": 1,
           "modifiers": [],
           "offset": 1,
-          "role": "text"
+          "role": "whitespace"
         },
         {
           "column": 3,
@@ -966,7 +1191,7 @@
           "line": 1,
           "modifiers": [],
           "offset": 6,
-          "role": "text"
+          "role": "whitespace"
         },
         {
           "column": 8,
@@ -980,9 +1205,11 @@
           "column": 9,
           "length": 1,
           "line": 1,
-          "modifiers": [],
+          "modifiers": [
+            "recovered"
+          ],
           "offset": 8,
-          "role": "punctuation"
+          "role": "invalid"
         },
         {
           "column": 10,
@@ -990,7 +1217,7 @@
           "line": 1,
           "modifiers": [],
           "offset": 9,
-          "role": "text"
+          "role": "whitespace"
         },
         {
           "column": 11,
@@ -1004,9 +1231,11 @@
           "column": 12,
           "length": 1,
           "line": 1,
-          "modifiers": [],
+          "modifiers": [
+            "recovered"
+          ],
           "offset": 11,
-          "role": "punctuation"
+          "role": "invalid"
         },
         {
           "column": 13,
@@ -1020,9 +1249,11 @@
           "column": 14,
           "length": 1,
           "line": 1,
-          "modifiers": [],
+          "modifiers": [
+            "recovered"
+          ],
           "offset": 13,
-          "role": "punctuation"
+          "role": "invalid"
         },
         {
           "column": 15,
@@ -1039,6 +1270,17 @@
           "modifiers": [],
           "offset": 15,
           "role": "text"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "parse-recovery",
+          "column": 3,
+          "line": 1,
+          "message": "Parse failed at offset 2 (line 1, column 3): expected '\t', ' ', '&', [\\x41-\\x5a], [\\x61-\\x7a]",
+          "offset": 2,
+          "severity": "warning",
+          "start": 2
         }
       ]
     },
@@ -1055,7 +1297,7 @@
           "line": 1,
           "modifiers": [],
           "offset": 0,
-          "role": "entity.name.label"
+          "role": "string"
         },
         {
           "column": 2,
@@ -1063,39 +1305,25 @@
           "line": 1,
           "modifiers": [],
           "offset": 1,
-          "role": "text"
+          "role": "whitespace"
         },
         {
           "column": 3,
           "length": 1,
           "line": 1,
-          "modifiers": [],
+          "modifiers": [
+            "recovered"
+          ],
           "offset": 2,
-          "role": "punctuation"
+          "role": "invalid"
         },
         {
           "column": 4,
-          "length": 1,
+          "length": 3,
           "line": 1,
           "modifiers": [],
           "offset": 3,
-          "role": "keyword"
-        },
-        {
-          "column": 5,
-          "length": 1,
-          "line": 1,
-          "modifiers": [],
-          "offset": 4,
-          "role": "invalid"
-        },
-        {
-          "column": 6,
-          "length": 1,
-          "line": 1,
-          "modifiers": [],
-          "offset": 5,
-          "role": "invalid"
+          "role": "string"
         },
         {
           "column": 7,
@@ -1111,7 +1339,7 @@
           "line": 2,
           "modifiers": [],
           "offset": 7,
-          "role": "entity.name.label"
+          "role": "string"
         },
         {
           "column": 2,
@@ -1119,15 +1347,17 @@
           "line": 2,
           "modifiers": [],
           "offset": 8,
-          "role": "text"
+          "role": "whitespace"
         },
         {
           "column": 3,
           "length": 1,
           "line": 2,
-          "modifiers": [],
+          "modifiers": [
+            "recovered"
+          ],
           "offset": 9,
-          "role": "punctuation"
+          "role": "invalid"
         },
         {
           "column": 4,
@@ -1135,7 +1365,7 @@
           "line": 2,
           "modifiers": [],
           "offset": 10,
-          "role": "keyword"
+          "role": "string"
         },
         {
           "column": 5,
@@ -1151,7 +1381,7 @@
           "line": 2,
           "modifiers": [],
           "offset": 12,
-          "role": "entity.name.label"
+          "role": "string"
         },
         {
           "column": 8,
@@ -1167,13 +1397,15 @@
           "line": 2,
           "modifiers": [],
           "offset": 15,
-          "role": "text"
+          "role": "whitespace"
         },
         {
           "column": 10,
           "length": 1,
           "line": 2,
-          "modifiers": [],
+          "modifiers": [
+            "recovered"
+          ],
           "offset": 16,
           "role": "invalid"
         },
@@ -1183,7 +1415,7 @@
           "line": 2,
           "modifiers": [],
           "offset": 17,
-          "role": "text"
+          "role": "whitespace"
         },
         {
           "column": 12,
@@ -1191,7 +1423,7 @@
           "line": 2,
           "modifiers": [],
           "offset": 18,
-          "role": "invalid"
+          "role": "string"
         },
         {
           "column": 13,
@@ -1200,6 +1432,17 @@
           "modifiers": [],
           "offset": 19,
           "role": "text"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "parse-recovery",
+          "column": 3,
+          "line": 1,
+          "message": "Parse failed at offset 2 (line 1, column 3): expected '\t', ' ', '&', [\\x41-\\x5a], [\\x61-\\x7a]",
+          "offset": 2,
+          "severity": "warning",
+          "start": 2
         }
       ]
     },
@@ -1212,27 +1455,11 @@
       "tokens": [
         {
           "column": 1,
-          "length": 1,
+          "length": 3,
           "line": 1,
           "modifiers": [],
           "offset": 0,
-          "role": "invalid"
-        },
-        {
-          "column": 2,
-          "length": 1,
-          "line": 1,
-          "modifiers": [],
-          "offset": 1,
-          "role": "invalid"
-        },
-        {
-          "column": 3,
-          "length": 1,
-          "line": 1,
-          "modifiers": [],
-          "offset": 2,
-          "role": "invalid"
+          "role": "number.integer"
         },
         {
           "column": 4,
@@ -1241,6 +1468,17 @@
           "modifiers": [],
           "offset": 3,
           "role": "text"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "parse-recovery",
+          "column": 1,
+          "line": 1,
+          "message": "Parse failed at offset 0 (line 1, column 1): expected '\t', ' ', '&', '*', ':', 'END', [\\x0a], [\\x0d], [\\x41-\\x5a], [\\x61-\\x7a]",
+          "offset": 0,
+          "severity": "warning",
+          "start": 0
         }
       ]
     },
@@ -1257,7 +1495,7 @@
           "line": 1,
           "modifiers": [],
           "offset": 0,
-          "role": "entity.name.label"
+          "role": "string"
         },
         {
           "column": 2,
@@ -1265,22 +1503,16 @@
           "line": 1,
           "modifiers": [],
           "offset": 1,
-          "role": "text"
+          "role": "whitespace"
         },
         {
           "column": 3,
-          "length": 1,
+          "length": 2,
           "line": 1,
-          "modifiers": [],
+          "modifiers": [
+            "recovered"
+          ],
           "offset": 2,
-          "role": "invalid"
-        },
-        {
-          "column": 4,
-          "length": 1,
-          "line": 1,
-          "modifiers": [],
-          "offset": 3,
           "role": "invalid"
         },
         {
@@ -1290,6 +1522,17 @@
           "modifiers": [],
           "offset": 4,
           "role": "text"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "parse-recovery",
+          "column": 3,
+          "line": 1,
+          "message": "Parse failed at offset 2 (line 1, column 3): expected '\t', ' ', '&', [\\x41-\\x5a], [\\x61-\\x7a]",
+          "offset": 2,
+          "severity": "warning",
+          "start": 2
         }
       ]
     },
@@ -1302,27 +1545,27 @@
       "tokens": [
         {
           "column": 1,
-          "length": 4,
+          "length": 3,
           "line": 1,
           "modifiers": [],
           "offset": 0,
-          "role": "entity.name.label"
+          "role": "keyword"
+        },
+        {
+          "column": 4,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 3,
+          "role": "text"
         },
         {
           "column": 1,
-          "length": 1,
+          "length": 2,
           "line": 2,
           "modifiers": [],
           "offset": 4,
-          "role": "invalid"
-        },
-        {
-          "column": 2,
-          "length": 1,
-          "line": 2,
-          "modifiers": [],
-          "offset": 5,
-          "role": "invalid"
+          "role": "string"
         },
         {
           "column": 3,
@@ -1330,63 +1573,15 @@
           "line": 2,
           "modifiers": [],
           "offset": 6,
-          "role": "invalid"
+          "role": "whitespace"
         },
         {
           "column": 4,
-          "length": 1,
+          "length": 7,
           "line": 2,
           "modifiers": [],
           "offset": 7,
-          "role": "invalid"
-        },
-        {
-          "column": 5,
-          "length": 1,
-          "line": 2,
-          "modifiers": [],
-          "offset": 8,
-          "role": "invalid"
-        },
-        {
-          "column": 6,
-          "length": 1,
-          "line": 2,
-          "modifiers": [],
-          "offset": 9,
-          "role": "invalid"
-        },
-        {
-          "column": 7,
-          "length": 1,
-          "line": 2,
-          "modifiers": [],
-          "offset": 10,
-          "role": "invalid"
-        },
-        {
-          "column": 8,
-          "length": 1,
-          "line": 2,
-          "modifiers": [],
-          "offset": 11,
-          "role": "invalid"
-        },
-        {
-          "column": 9,
-          "length": 1,
-          "line": 2,
-          "modifiers": [],
-          "offset": 12,
-          "role": "invalid"
-        },
-        {
-          "column": 10,
-          "length": 1,
-          "line": 2,
-          "modifiers": [],
-          "offset": 13,
-          "role": "invalid"
+          "role": "string"
         },
         {
           "column": 11,
@@ -1394,23 +1589,15 @@
           "line": 2,
           "modifiers": [],
           "offset": 14,
-          "role": "invalid"
+          "role": "whitespace"
         },
         {
           "column": 12,
-          "length": 1,
+          "length": 2,
           "line": 2,
           "modifiers": [],
           "offset": 15,
-          "role": "invalid"
-        },
-        {
-          "column": 13,
-          "length": 1,
-          "line": 2,
-          "modifiers": [],
-          "offset": 16,
-          "role": "invalid"
+          "role": "string"
         },
         {
           "column": 14,
@@ -1418,31 +1605,26 @@
           "line": 2,
           "modifiers": [],
           "offset": 17,
-          "role": "invalid"
+          "role": "whitespace"
         },
         {
           "column": 15,
-          "length": 1,
+          "length": 3,
           "line": 2,
           "modifiers": [],
           "offset": 18,
-          "role": "invalid"
-        },
+          "role": "string"
+        }
+      ],
+      "diagnostics": [
         {
-          "column": 16,
-          "length": 1,
+          "code": "parse-recovery",
+          "column": 12,
           "line": 2,
-          "modifiers": [],
-          "offset": 19,
-          "role": "invalid"
-        },
-        {
-          "column": 17,
-          "length": 1,
-          "line": 2,
-          "modifiers": [],
-          "offset": 20,
-          "role": "invalid"
+          "message": "Parse failed at offset 15 (line 2, column 12): expected '\t', ' ', ':', '=', '[', [\\x0a], [\\x0d], string literal",
+          "offset": 15,
+          "severity": "warning",
+          "start": 15
         }
       ]
     },
@@ -1459,7 +1641,7 @@
           "line": 1,
           "modifiers": [],
           "offset": 0,
-          "role": "entity.name.label"
+          "role": "string"
         },
         {
           "column": 2,
@@ -1467,13 +1649,15 @@
           "line": 1,
           "modifiers": [],
           "offset": 1,
-          "role": "text"
+          "role": "whitespace"
         },
         {
           "column": 3,
           "length": 2,
           "line": 1,
-          "modifiers": [],
+          "modifiers": [
+            "recovered"
+          ],
           "offset": 2,
           "role": "invalid"
         },
@@ -1483,7 +1667,7 @@
           "line": 1,
           "modifiers": [],
           "offset": 4,
-          "role": "text"
+          "role": "whitespace"
         },
         {
           "column": 5,
@@ -1491,7 +1675,7 @@
           "line": 1,
           "modifiers": [],
           "offset": 5,
-          "role": "entity.name.builtin"
+          "role": "string"
         },
         {
           "column": 7,
@@ -1500,6 +1684,17 @@
           "modifiers": [],
           "offset": 7,
           "role": "text"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "parse-recovery",
+          "column": 3,
+          "line": 1,
+          "message": "Parse failed at offset 2 (line 1, column 3): expected '\t', ' ', '&', [\\x41-\\x5a], [\\x61-\\x7a]",
+          "offset": 2,
+          "severity": "warning",
+          "start": 2
         }
       ]
     },
@@ -1516,7 +1711,7 @@
           "line": 1,
           "modifiers": [],
           "offset": 0,
-          "role": "entity.name.label"
+          "role": "string"
         },
         {
           "column": 2,
@@ -1524,7 +1719,7 @@
           "line": 1,
           "modifiers": [],
           "offset": 1,
-          "role": "text"
+          "role": "whitespace"
         },
         {
           "column": 3,
@@ -1542,6 +1737,17 @@
           "offset": 3,
           "role": "text"
         }
+      ],
+      "diagnostics": [
+        {
+          "code": "parse-recovery",
+          "column": 3,
+          "line": 1,
+          "message": "Parse failed at offset 2 (line 1, column 3): expected '\t', ' ', '&', [\\x41-\\x5a], [\\x61-\\x7a]",
+          "offset": 2,
+          "severity": "warning",
+          "start": 2
+        }
       ]
     },
     {
@@ -1550,7 +1756,18 @@
       "tags": [
         "edge"
       ],
-      "tokens": []
+      "tokens": [],
+      "diagnostics": [
+        {
+          "code": "parse-recovery",
+          "column": 1,
+          "line": 1,
+          "message": "Parse failed at offset 0 (line 1, column 1): expected '\t', ' ', [\\ue000-\\u{10ffff}], [\\x00-\\ud7ff]",
+          "offset": 0,
+          "severity": "warning",
+          "start": 0
+        }
+      ]
     }
   ]
 }
