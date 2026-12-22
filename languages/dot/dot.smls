@@ -4,7 +4,6 @@ semalume_semantics "1.0" language dot {
   rule DIGRAPH -> scope keyword
   rule EDGE -> scope keyword
   rule GRAPH -> scope keyword
-  rule HTML_STRING -> scope string
   rule ID -> scope entity.name
   rule LINE_COMMENT -> scope comment.line
   rule NODE -> scope keyword
@@ -24,4 +23,6 @@ semalume_semantics "1.0" language dot {
   rule rbrace -> scope punctuation
   rule rbracket -> scope punctuation
   rule semicolon -> scope punctuation
+
+  embed HTML_STRING with grammar "../html/html.parg" entry "main"
 }
