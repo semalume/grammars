@@ -374,12 +374,12 @@ module ParsanolGrammars
       if tailored_language?(mapping, id)
         derived_path = File.join(root, "languages", id, grammar_ref && grammar_ref["path"].to_s)
         derived_hash = File.file?(derived_path) ? sha256_file(derived_path) : nil
-        if derived_hash && grammar_ref["source_hash"] != derived_hash
-          grammar_ref["source_hash"] = derived_hash
-        end
-        next if manifest["grammar_source"] == source && grammar_ref && grammar_ref["source_hash"] == derived_hash
+        source_changed = manifest["grammar_source"] != source
+        hash_changed = !derived_hash.nil? && grammar_ref && grammar_ref["source_hash"] != derived_hash
+        next unless source_changed || hash_changed
 
-        manifest["grammar_source"] = source
+        grammar_ref["source_hash"] = derived_hash if hash_changed
+        manifest["grammar_source"] = source if source_changed
       else
         next if manifest["grammar_source"] == source && grammar_ref && grammar_ref["source_hash"] == source["sha256"]
 
