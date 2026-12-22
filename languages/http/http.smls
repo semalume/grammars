@@ -1,20 +1,36 @@
 semalume_semantics "1.0" language http {
   grammar "http.parg" entry "main"
-  rule method      -> scope entity.name.function
-  rule target      -> scope entity.name.namespace
-  rule protocol    -> scope keyword
-  rule slash       -> scope operator
-  rule version     -> scope number
-  rule space1      -> scope text
-  rule space2      -> scope text
-  rule space3      -> scope text
-  rule line_end    -> scope text
-  rule header_name -> scope entity.name.attribute
-  rule colon       -> scope punctuation
-  rule header_value -> scope string
-
-  # Body content is delegated: application/json bodies to JSON, all other
-  # bodies to the Rouge default PlainText lexer.
-  embed body_json with grammar "../json/json.parg" entry "main"
-  embed body_plain with grammar "../plaintext/plaintext.parg" entry "main"
+  rule ALPHA -> scope text
+  rule AMPERSAND -> scope operator
+  rule AT -> scope punctuation
+  rule BACK_QUOTE -> scope punctuation
+  rule CARET -> scope operator
+  rule COLON -> scope punctuation
+  rule CRLF -> scope text
+  rule DIGIT -> scope number.integer
+  rule DOLLAR_SIGN -> scope punctuation
+  rule DOT -> scope punctuation
+  rule EQUALS -> scope operator
+  rule EXCLAMATION_MARK -> scope operator
+  rule HASHTAG -> scope punctuation
+  rule HEX_LETTER -> scope text
+  rule HTAB -> scope text
+  rule LCOLUMN -> scope punctuation
+  rule MINUS -> scope operator
+  rule OBS_TEXT -> scope text
+  rule PERCENT -> scope operator
+  rule PERIOD -> scope punctuation
+  rule PLUS -> scope operator
+  rule QUESTION_MARK -> scope punctuation
+  rule RCOLUMN -> scope punctuation
+  rule SEMICOLON -> scope punctuation
+  rule SLASH -> scope operator
+  rule SP -> scope text
+  rule SQUOTE -> scope punctuation
+  rule STAR -> scope operator
+  rule TILDE -> scope operator
+  rule UNDERSCORE -> scope punctuation
+  rule VBAR -> scope operator
+  rule VCHAR -> scope text
+  rule keyword_HTTP -> scope keyword
 }

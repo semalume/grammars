@@ -1,0 +1,52 @@
+# Semalume tokenizer grammar extracted from a deep PARG grammar.
+# Generated deterministically by semalume-rs tailor from the deep grammar and .smls
+# appearance bindings -- edit the deep grammar or bindings, not this file.
+grammar redcode version "1.0.0" edition 2 {
+  skip = trivia
+  trivia = 1*( WS )
+  file_ = ( [ trivia ] 1*( ( [ trivia ] !( ( [ trivia ] !( ( %x00-D7FF / %xE000-10FFFF ) ) ) ) line ) ) [ trivia ] !( ( %x00-D7FF / %xE000-10FFFF ) ) )
+  line = ( [ trivia ] ( comment / instruction ) EOL )
+  instruction = ( [ trivia ] opcode [ ( [ trivia ] dot modifier ) ] [ ( [ trivia ] mmode ) ] number [ ( [ trivia ] comma [ ( [ trivia ] mmode ) ] number ) ] [ ( [ trivia ] comment ) ] )
+  opcode = ( ( [ trivia ] DAT ) / ( [ trivia ] MOV ) / ( [ trivia ] ADD ) / ( [ trivia ] SUB ) / ( [ trivia ] MUL ) / ( [ trivia ] DIV ) / ( [ trivia ] MOD ) / ( [ trivia ] JMP ) / ( [ trivia ] JMZ ) / ( [ trivia ] JMN ) / ( [ trivia ] DJN ) / ( [ trivia ] CMP ) / ( [ trivia ] SLT ) / ( [ trivia ] SPL ) / ( [ trivia ] ORG ) / ( [ trivia ] DJZ ) )
+  modifier = ( ( [ trivia ] AB ) / ( [ trivia ] BA ) / ( [ trivia ] A ) / ( [ trivia ] B ) / ( [ trivia ] F ) / ( [ trivia ] X ) / ( [ trivia ] I ) )
+  mmode = ( ( [ trivia ] hash ) / ( [ trivia ] dollar ) / ( [ trivia ] at ) / ( [ trivia ] lt ) / ( [ trivia ] gt ) )
+  number = ( [ trivia ] [ ( [ trivia ] ( plus / minus ) ) ] NUMBER )
+  comment = ( [ trivia ] COMMENT )
+  atomic A = ( "A" ) as A
+  atomic B = ( "B" ) as B
+  atomic AB = ( "AB" ) as AB
+  atomic BA = ( "BA" ) as BA
+  atomic F = ( "F" ) as F
+  atomic X = ( "X" ) as X
+  atomic I = ( "I" ) as I
+  atomic DAT = ( "DAT" ) as DAT
+  atomic MOV = ( "MOV" ) as MOV
+  atomic ADD = ( "ADD" ) as ADD
+  atomic SUB = ( "SUB" ) as SUB
+  atomic MUL = ( "MUL" ) as MUL
+  atomic DIV = ( "DIV" ) as DIV
+  atomic MOD = ( "MOD" ) as MOD
+  atomic JMP = ( "JMP" ) as JMP
+  atomic JMZ = ( "JMZ" ) as JMZ
+  atomic JMN = ( "JMN" ) as JMN
+  atomic DJN = ( "DJN" ) as DJN
+  atomic CMP = ( "CMP" ) as CMP
+  atomic SLT = ( "SLT" ) as SLT
+  atomic DJZ = ( "DJZ" ) as DJZ
+  atomic SPL = ( "SPL" ) as SPL
+  atomic ORG = ( "ORG" ) as ORG
+  atomic NUMBER = ( 1*( %x30-39 ) ) as NUMBER
+  atomic COMMENT = ( ( ";" *( ( %x00-09 / %x0B-0C / %x0E-D7FF / %xE000-10FFFF ) ) ) ) as COMMENT
+  atomic EOL = ( 1*( ( %x0A / %x0D ) ) ) as EOL
+  atomic WS = ( ( %x09 / %x20 ) ) as WS
+  atomic hash = ( "#" ) as hash
+  atomic dollar = ( "$" ) as dollar
+  atomic plus = ( "+" ) as plus
+  atomic comma = ( "," ) as comma
+  atomic minus = ( "-" ) as minus
+  atomic dot = ( "." ) as dot
+  atomic lt = ( "<" ) as lt
+  atomic gt = ( ">" ) as gt
+  atomic at = ( "@" ) as at
+  entry main: file_
+}

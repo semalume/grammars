@@ -1,0 +1,65 @@
+# Semalume tokenizer grammar extracted from a deep PARG grammar.
+# Generated deterministically by semalume-rs tailor from the deep grammar and .smls
+# appearance bindings -- edit the deep grammar or bindings, not this file.
+grammar http version "1.0.0" edition 2 {
+  http_message = ( start_line *( ( header_field CRLF ) ) !( ( %x00-D7FF / %xE000-10FFFF ) ) )
+  start_line = request_line
+  request_line = ( method SP request_target SP http_version CRLF )
+  method = token
+  request_target = origin_form
+  origin_form = ( absolute_path [ ( QUESTION_MARK query ) ] )
+  absolute_path = 1*( ( SLASH segment ) )
+  segment = *( pchar )
+  query = *( ( pchar / SLASH / QUESTION_MARK ) )
+  http_version = ( keyword_HTTP SLASH DIGIT DOT DIGIT )
+  header_field = ( field_name COLON ows field_value ows )
+  field_name = token
+  token = 1*( tchar )
+  tchar = ( EXCLAMATION_MARK / DOLLAR_SIGN / HASHTAG / PERCENT / AMPERSAND / SQUOTE / STAR / PLUS / MINUS / DOT / CARET / UNDERSCORE / BACK_QUOTE / VBAR / TILDE / DIGIT / HEX_LETTER / ALPHA )
+  field_value = *( ( field_content / obs_fold ) )
+  field_content = ( field_vchar *( ( 1*( ( SP / HTAB ) ) field_vchar ) ) )
+  ows = *( ( SP / HTAB ) )
+  field_vchar = ( vchar / obs_text )
+  obs_text = OBS_TEXT
+  obs_fold = ( CRLF 1*( ( SP / HTAB ) ) )
+  pchar = ( unreserved / pct_encoded / sub_delims / hexdig / COLON / AT )
+  pct_encoded = ( PERCENT hexdig hexdig )
+  hexdig = ( DIGIT / HEX_LETTER )
+  unreserved = ( ALPHA / DIGIT / MINUS / DOT / UNDERSCORE / TILDE )
+  sub_delims = ( EXCLAMATION_MARK / DOLLAR_SIGN / AMPERSAND / SQUOTE / LCOLUMN / RCOLUMN / STAR / PLUS / PERIOD / SEMICOLON / EQUALS )
+  vchar = ( LCOLUMN / RCOLUMN / SEMICOLON / EQUALS / PERIOD / MINUS / DOT / UNDERSCORE / TILDE / QUESTION_MARK / SLASH / EXCLAMATION_MARK / COLON / AT / DOLLAR_SIGN / HASHTAG / AMPERSAND / PERCENT / SQUOTE / STAR / PLUS / CARET / BACK_QUOTE / VBAR / HEX_LETTER / ALPHA / DIGIT / VCHAR )
+  atomic LCOLUMN = ( "(" ) as LCOLUMN
+  atomic RCOLUMN = ( ")" ) as RCOLUMN
+  atomic SEMICOLON = ( ";" ) as SEMICOLON
+  atomic EQUALS = ( "=" ) as EQUALS
+  atomic PERIOD = ( "," ) as PERIOD
+  atomic MINUS = ( "-" ) as MINUS
+  atomic DOT = ( "." ) as DOT
+  atomic UNDERSCORE = ( "_" ) as UNDERSCORE
+  atomic TILDE = ( "~" ) as TILDE
+  atomic QUESTION_MARK = ( "?" ) as QUESTION_MARK
+  atomic SLASH = ( "/" ) as SLASH
+  atomic EXCLAMATION_MARK = ( "!" ) as EXCLAMATION_MARK
+  atomic COLON = ( ":" ) as COLON
+  atomic AT = ( "@" ) as AT
+  atomic DOLLAR_SIGN = ( "$" ) as DOLLAR_SIGN
+  atomic HASHTAG = ( "#" ) as HASHTAG
+  atomic AMPERSAND = ( "&" ) as AMPERSAND
+  atomic PERCENT = ( "%" ) as PERCENT
+  atomic SQUOTE = ( "'" ) as SQUOTE
+  atomic STAR = ( "*" ) as STAR
+  atomic PLUS = ( "+" ) as PLUS
+  atomic CARET = ( "^" ) as CARET
+  atomic BACK_QUOTE = ( "`" ) as BACK_QUOTE
+  atomic VBAR = ( "|" ) as VBAR
+  atomic DIGIT = ( %x30-39 ) as DIGIT
+  atomic HEX_LETTER = ( %x41-46 ) as HEX_LETTER
+  atomic ALPHA = ( ( %x41-5A / %x61-7A ) ) as ALPHA
+  atomic VCHAR = ( %x21-7E ) as VCHAR
+  atomic OBS_TEXT = ( %x80-FF ) as OBS_TEXT
+  atomic SP = ( " " ) as SP
+  atomic HTAB = ( "\t" ) as HTAB
+  atomic CRLF = ( ( "\r\n" / "\n" ) ) as CRLF
+  atomic keyword_HTTP = ( "HTTP" ) as keyword_HTTP
+  entry main: http_message
+}

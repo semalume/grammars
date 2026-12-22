@@ -1,0 +1,20 @@
+# Semalume tokenizer grammar extracted from a deep PARG grammar.
+# Generated deterministically by semalume-rs tailor from the deep grammar and .smls
+# appearance bindings -- edit the deep grammar or bindings, not this file.
+grammar brainfuck version "1.0.0" edition 2 {
+  skip = trivia
+  trivia = 1*( ( !( ( GT / LT / PLUS / MINUS / DOT / COMMA / LPAREN / RPAREN ) ) WS ) )
+  file_ = ( [ trivia ] *( ( [ trivia ] !( ( [ trivia ] !( ( %x00-D7FF / %xE000-10FFFF ) ) ) ) statement ) ) [ trivia ] !( ( %x00-D7FF / %xE000-10FFFF ) ) )
+  statement = ( ( [ trivia ] opcode ) / ( [ trivia ] LPAREN *( ( [ trivia ] !( RPAREN ) statement ) ) RPAREN ) )
+  opcode = ( ( [ trivia ] GT ) / ( [ trivia ] LT ) / ( [ trivia ] PLUS ) / ( [ trivia ] MINUS ) / ( [ trivia ] DOT ) / ( [ trivia ] COMMA ) )
+  atomic GT = ( ">" ) as GT
+  atomic LT = ( "<" ) as LT
+  atomic PLUS = ( "+" ) as PLUS
+  atomic MINUS = ( "-" ) as MINUS
+  atomic DOT = ( "." ) as DOT
+  atomic COMMA = ( "," ) as COMMA
+  atomic LPAREN = ( "[" ) as LPAREN
+  atomic RPAREN = ( "]" ) as RPAREN
+  atomic WS = ( ( %x00-D7FF / %xE000-10FFFF ) ) as WS
+  entry main: file_
+}

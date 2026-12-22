@@ -1,16 +1,33 @@
 semalume_semantics "1.0" language rego {
   grammar "rego.parg" entry "main"
-  rule spacing         -> scope text
-  rule comment_line    -> scope comment.line
-  rule punctuation     -> scope punctuation
-  rule string_double   -> scope string.quoted.double
-  rule float_num       -> scope number.float
-  rule number          -> scope number
-  rule unicode_escape  -> scope number.hex
-  rule char_escape     -> scope string.escape
-  rule operator        -> scope operator
-  rule operator_punct  -> scope operator
-  rule keyword_constant -> scope keyword.constant
-  rule operator_word   -> scope operator.word
-  rule ident           -> scope entity.name
+  rule Ampersand -> scope operator
+  rule ArithOperator -> scope operator
+  rule As -> scope keyword
+  rule Bool -> scope keyword.constant
+  rule Colon -> scope punctuation
+  rule Comma -> scope punctuation
+  rule Default -> scope keyword
+  rule Dot -> scope punctuation
+  rule Else -> scope keyword
+  rule EqOper -> scope operator
+  rule FactorOperator -> scope operator
+  rule Import -> scope keyword
+  rule LCBrace -> scope punctuation
+  rule LParan -> scope punctuation
+  rule LSBrace -> scope punctuation
+  rule Mid -> scope operator
+  rule Name -> scope entity.name
+  rule Not -> scope keyword
+  rule Null -> scope keyword.constant
+  rule Package -> scope keyword
+  rule RCBrace -> scope punctuation
+  rule RParan -> scope punctuation
+  rule RSBrace -> scope punctuation
+  rule RelationOperator -> scope operator
+  rule Semicolon -> scope punctuation
+  rule Set -> scope keyword
+  rule String -> scope string
+  rule UnsignedNumber -> scope number
+  rule WindowsLineEnd -> scope text
+  rule With -> scope keyword
 }

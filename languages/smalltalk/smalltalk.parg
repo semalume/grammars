@@ -1,0 +1,86 @@
+# Semalume tokenizer grammar extracted from a deep PARG grammar.
+# Generated deterministically by semalume-rs tailor from the deep grammar and .smls
+# appearance bindings -- edit the deep grammar or bindings, not this file.
+grammar Smalltalk version "1.0.0" edition 2 {
+  script = ( sequence !( ( %x00-D7FF / %xE000-10FFFF ) ) )
+  sequence = ( ( temps [ ws ] [ statements ] ) / ( [ ws ] statements ) )
+  ws = 1*( ( SEPARATOR / COMMENT ) )
+  temps = ( PIPE 1*( ( [ ws ] IDENTIFIER ) ) [ ws ] PIPE )
+  statements = ( ( answer [ ws ] ) / ( expressions [ ws ] PERIOD [ ws ] answer ) / ( expressions [ PERIOD ] [ ws ] ) )
+  answer = ( CARROT [ ws ] expression [ ws ] [ PERIOD ] )
+  expression = ( assignment / cascade / keywordSend / binarySend / primitive )
+  expressions = ( expression *( expressionList ) )
+  expressionList = ( PERIOD [ ws ] expression )
+  cascade = ( ( keywordSend / binarySend ) 1*( ( [ ws ] SEMI_COLON [ ws ] message ) ) )
+  message = ( binaryMessage / unaryMessage / keywordMessage )
+  assignment = ( variable [ ws ] ASSIGNMENT [ ws ] expression )
+  variable = IDENTIFIER
+  binarySend = ( unarySend [ binaryTail ] )
+  unarySend = ( operand [ ws ] [ unaryTail ] )
+  keywordSend = ( binarySend keywordMessage )
+  keywordMessage = ( [ ws ] 1*( ( keywordPair [ ws ] ) ) )
+  keywordPair = ( KEYWORD [ ws ] binarySend [ ws ] )
+  operand = ( literal / reference / subexpression )
+  subexpression = ( OPEN_PAREN [ ws ] expression [ ws ] CLOSE_PAREN )
+  literal = ( runtimeLiteral / parsetimeLiteral )
+  runtimeLiteral = ( dynamicDictionary / dynamicArray / block )
+  block = ( BLOCK_START [ blockParamList ] [ ws ] [ sequence ] BLOCK_END )
+  blockParamList = 1*( ( [ ws ] BLOCK_PARAM ) )
+  dynamicDictionary = ( DYNDICT_START [ ws ] [ expressions ] [ ws ] DYNARR_END )
+  dynamicArray = ( DYNARR_START [ ws ] [ expressions ] [ ws ] DYNARR_END )
+  parsetimeLiteral = ( pseudoVariable / number / charConstant / literalArray / string / symbol )
+  number = ( numberExp / hex_ / stFloat / stInteger )
+  numberExp = ( ( stFloat / stInteger ) ( EXP !( ( %x30-39 / %x41-5A / %x5F / %x61-7A ) ) ) stInteger )
+  charConstant = CHARACTER_CONSTANT
+  hex_ = ( [ MINUS ] HEX 1*( HEXDIGIT ) )
+  stInteger = ( [ MINUS ] 1*( DIGIT ) )
+  stFloat = ( [ MINUS ] 1*( DIGIT ) PERIOD 1*( DIGIT ) )
+  pseudoVariable = RESERVED_WORD
+  string = STRING
+  symbol = ( HASH bareSymbol )
+  primitive = ( LT [ ws ] KEYWORD [ ws ] 1*( DIGIT ) [ ws ] GT )
+  bareSymbol = ( ( IDENTIFIER / BINARY_SELECTOR ) / 1*( KEYWORD ) / string )
+  literalArray = ( LITARR_START literalArrayRest )
+  literalArrayRest = ( [ ws ] *( ( ( parsetimeLiteral / bareLiteralArray / bareSymbol ) [ ws ] ) ) CLOSE_PAREN )
+  bareLiteralArray = ( OPEN_PAREN literalArrayRest )
+  unaryTail = ( unaryMessage [ ws ] [ unaryTail ] [ ws ] )
+  unaryMessage = ( [ ws ] unarySelector )
+  unarySelector = IDENTIFIER
+  keywords = 1*( KEYWORD )
+  reference = variable
+  binaryTail = ( binaryMessage [ binaryTail ] )
+  binaryMessage = ( [ ws ] BINARY_SELECTOR [ ws ] ( unarySend / operand ) )
+  atomic SEPARATOR = ( ( %x09-0A / %x0D / %x20 ) ) as SEPARATOR
+  atomic STRING = ( ( "'" *?( ( %x00-D7FF / %xE000-10FFFF ) ) "'" ) ) as STRING
+  atomic COMMENT = ( ( "\"" *?( ( %x00-D7FF / %xE000-10FFFF ) ) "\"" ) ) as COMMENT
+  atomic BLOCK_START = ( "[" ) as BLOCK_START
+  atomic BLOCK_END = ( "]" ) as BLOCK_END
+  atomic CLOSE_PAREN = ( ")" ) as CLOSE_PAREN
+  atomic OPEN_PAREN = ( "(" ) as OPEN_PAREN
+  atomic PIPE = ( "|" ) as PIPE
+  atomic PERIOD = ( "." ) as PERIOD
+  atomic SEMI_COLON = ( ";" ) as SEMI_COLON
+  atomic BINARY_SELECTOR = ( 1*( ( "\\" / "+" / "*" / "/" / "=" / ">" / "<" / "," / "@" / "%" / "~" / PIPE / "&" / "-" / "?" ) ) ) as BINARY_SELECTOR
+  atomic LT = ( "<" ) as LT
+  atomic GT = ( ">" ) as GT
+  atomic MINUS = ( "-" ) as MINUS
+  atomic RESERVED_WORD = ( ( "nil" / "true" / "false" / "self" / "super" ) ) as RESERVED_WORD
+  atomic IDENTIFIER = ( ( !( ( "e" !( ( %x30-39 / %x41-5A / %x5F / %x61-7A ) ) ) ) 1*( ( %x41-5A / %x61-7A ) ) *( ( %x30-39 / %x41-5A / %x5F / %x61-7A ) ) ) ) as IDENTIFIER
+  atomic CARROT = ( "^" ) as CARROT
+  atomic COLON = ( ":" ) as COLON
+  atomic ASSIGNMENT = ( ":=" ) as ASSIGNMENT
+  atomic HASH = ( "#" ) as HASH
+  atomic DOLLAR = ( "$" ) as DOLLAR
+  atomic EXP = ( "e" ) as EXP
+  atomic HEX = ( "16r" ) as HEX
+  atomic LITARR_START = ( "#(" ) as LITARR_START
+  atomic DYNDICT_START = ( "#{" ) as DYNDICT_START
+  atomic DYNARR_END = ( "}" ) as DYNARR_END
+  atomic DYNARR_START = ( "{" ) as DYNARR_START
+  atomic DIGIT = ( %x30-39 ) as DIGIT
+  atomic HEXDIGIT = ( %x30-39 / %x41-46 / %x61-66 )
+  atomic KEYWORD = ( ( IDENTIFIER COLON ) ) as KEYWORD
+  atomic BLOCK_PARAM = ( ( COLON IDENTIFIER ) ) as BLOCK_PARAM
+  atomic CHARACTER_CONSTANT = ( ( DOLLAR ( HEXDIGIT / DOLLAR ) ) ) as CHARACTER_CONSTANT
+  entry main: script
+}

@@ -1,33 +1,47 @@
 semalume_semantics "1.0" language matlab {
   grammar "matlab.parg" entry "main"
-
-  rule spacing                -> scope text
-  rule comment_multiline      -> scope comment.block
-  rule comment_line           -> scope comment.line
-  rule ellipsis_kw            -> scope keyword
-  rule ellipsis_text          -> scope comment
-  rule bang_keyword           -> scope keyword
-  rule keyword                -> scope keyword
-  rule builtin                -> scope entity.name.builtin
-  rule name_ident             -> scope entity.name
-  rule punctuation            -> scope punctuation
-  rule operator               -> scope operator
-  rule float_decimal          -> scope number.float
-  rule float_exp              -> scope number.float
-  rule integer_long           -> scope number.integer.long
-  rule integer                -> scope number.integer
-  rule string_single_open     -> scope string.quoted.single
-  rule string_single_text     -> scope string.quoted.single
-  rule string_single_escape   -> scope string.escape
-  rule string_single_close    -> scope string.quoted.single
-  rule string_double_open     -> scope string.quoted.double
-  rule string_double_text     -> scope string.quoted.double
-  rule string_double_escape   -> scope string.escape
-  rule string_double_close    -> scope string.quoted.double
-  rule single_quote_operator  -> scope operator
-  rule error_char             -> scope invalid
-
-  # Bang-command content is delegated to the embedded Shell language;
-  # the "!" marker remains a MATLAB keyword token.
-  embed bang_body with grammar "../shell/shell.parg" entry "main"
+  rule ARRAYDIV -> scope operator
+  rule ARRAYMUL -> scope operator
+  rule ARRAYPOW -> scope operator
+  rule ARRAYRDIV -> scope operator
+  rule BREAK -> scope keyword
+  rule CLEAR -> scope keyword
+  rule CONSTANT -> scope number
+  rule CR -> scope text
+  rule ELSE -> scope keyword
+  rule ELSEIF -> scope keyword
+  rule END -> scope keyword
+  rule EQ_OP -> scope operator
+  rule FOR -> scope keyword
+  rule GE_OP -> scope operator
+  rule GLOBAL -> scope keyword
+  rule IDENTIFIER -> scope entity.name
+  rule IF -> scope keyword
+  rule LE_OP -> scope operator
+  rule NCTRANSPOSE -> scope operator
+  rule NE_OP -> scope operator
+  rule RETURN -> scope keyword
+  rule STRING_LITERAL -> scope string
+  rule TRANSPOSE -> scope operator
+  rule WHILE -> scope keyword
+  rule WS -> scope text
+  rule amp -> scope operator
+  rule backslash -> scope operator
+  rule caret -> scope operator
+  rule colon -> scope punctuation
+  rule comma -> scope punctuation
+  rule equals -> scope operator
+  rule gt -> scope operator
+  rule lbracket -> scope punctuation
+  rule lparen -> scope punctuation
+  rule lt -> scope operator
+  rule minus -> scope operator
+  rule pipe -> scope operator
+  rule plus -> scope operator
+  rule rbracket -> scope punctuation
+  rule rparen -> scope punctuation
+  rule semicolon -> scope punctuation
+  rule slash -> scope operator
+  rule star -> scope operator
+  rule tilde -> scope operator
 }

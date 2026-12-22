@@ -1,0 +1,58 @@
+# Semalume tokenizer grammar extracted from a deep PARG grammar.
+# Generated deterministically by semalume-rs tailor from the deep grammar and .smls
+# appearance bindings -- edit the deep grammar or bindings, not this file.
+grammar BibTeXParser version "1.0.0" edition 2 {
+  skip = trivia
+  trivia = 1*( ( WS / LINE_COMMENT ) )
+  bibTex = ( [ trivia ] *( ( [ trivia ] !( ( [ trivia ] !( ( %x00-D7FF / %xE000-10FFFF ) ) ) ) entry_r ) ) [ trivia ] !( ( %x00-D7FF / %xE000-10FFFF ) ) )
+  entry_r = ( ( [ trivia ] article ) / ( [ trivia ] book ) / ( [ trivia ] booklet ) / ( [ trivia ] inbook ) / ( [ trivia ] incollection ) / ( [ trivia ] inproceedings ) / ( [ trivia ] proceedings ) / ( [ trivia ] manual ) / ( [ trivia ] mastersthesis ) / ( [ trivia ] phdthesis ) / ( [ trivia ] misc ) / ( [ trivia ] techreport ) / ( [ trivia ] unpublished ) )
+  field = ( [ trivia ] key EQ value COMMA )
+  key = ( [ trivia ] IDENTIFIER )
+  value = ( ( [ trivia ] INTEGER_LITERAL ) / ( [ trivia ] STRING_LITERAL ) )
+  article = ( [ trivia ] ARTICLE LBRACE IDENTIFIER COMMA 1*( ( [ trivia ] !( RBRACE ) field ) ) RBRACE )
+  book = ( [ trivia ] BOOK LBRACE IDENTIFIER COMMA 1*( ( [ trivia ] !( RBRACE ) field ) ) RBRACE )
+  booklet = ( [ trivia ] BOOKLET LBRACE IDENTIFIER COMMA 1*( ( [ trivia ] !( RBRACE ) field ) ) RBRACE )
+  inbook = ( [ trivia ] INBOOK LBRACE IDENTIFIER COMMA 1*( ( [ trivia ] !( RBRACE ) field ) ) RBRACE )
+  incollection = ( [ trivia ] INCOLLECTION LBRACE IDENTIFIER COMMA 1*( ( [ trivia ] !( RBRACE ) field ) ) RBRACE )
+  inproceedings = ( [ trivia ] INPROCEEDINGS LBRACE IDENTIFIER COMMA 1*( ( [ trivia ] !( RBRACE ) field ) ) RBRACE )
+  proceedings = ( [ trivia ] PROCEEDINGS LBRACE IDENTIFIER COMMA 1*( ( [ trivia ] !( RBRACE ) field ) ) RBRACE )
+  manual = ( [ trivia ] MANUAL LBRACE IDENTIFIER COMMA 1*( ( [ trivia ] !( RBRACE ) field ) ) RBRACE )
+  mastersthesis = ( [ trivia ] MASTERTHESIS LBRACE IDENTIFIER COMMA 1*( ( [ trivia ] !( RBRACE ) field ) ) RBRACE )
+  phdthesis = ( [ trivia ] PHDTHESIS LBRACE IDENTIFIER COMMA 1*( ( [ trivia ] !( RBRACE ) field ) ) RBRACE )
+  misc = ( [ trivia ] MISC LBRACE IDENTIFIER COMMA 1*( ( [ trivia ] !( RBRACE ) field ) ) RBRACE )
+  techreport = ( [ trivia ] TECHREPORT LBRACE IDENTIFIER COMMA 1*( ( [ trivia ] !( RBRACE ) field ) ) RBRACE )
+  unpublished = ( [ trivia ] UNPUBLISHED LBRACE IDENTIFIER COMMA 1*( ( [ trivia ] !( RBRACE ) field ) ) RBRACE )
+  atomic ARTICLE = ( ( AT %i"article" ) ) as ARTICLE
+  atomic BOOK = ( ( AT %i"book" ) ) as BOOK
+  atomic BOOKLET = ( ( AT %i"booklet" ) ) as BOOKLET
+  atomic INBOOK = ( ( AT %i"inbook" ) ) as INBOOK
+  atomic INCOLLECTION = ( ( AT %i"incollection" ) ) as INCOLLECTION
+  atomic INPROCEEDINGS = ( ( AT %i"inproceedings" ) ) as INPROCEEDINGS
+  atomic PROCEEDINGS = ( ( AT %i"proceedings" ) ) as PROCEEDINGS
+  atomic MANUAL = ( ( AT %i"manual" ) ) as MANUAL
+  atomic MASTERTHESIS = ( ( AT %i"masterthesis" ) ) as MASTERTHESIS
+  atomic PHDTHESIS = ( ( AT %i"phdthesis" ) ) as PHDTHESIS
+  atomic MISC = ( ( AT %i"misc" ) ) as MISC
+  atomic TECHREPORT = ( ( AT %i"techreport" ) ) as TECHREPORT
+  atomic UNPUBLISHED = ( ( AT %i"unpublished" ) ) as UNPUBLISHED
+  atomic IDENTIFIER = ( ( ( %x41-5A / %x5F / %x61-7A ) *( ( %x2D / %x30-39 / %x41-5A / %x5F / %x61-7A ) ) ) ) as IDENTIFIER
+  atomic EQ = ( %i"=" ) as EQ
+  atomic COMMA = ( %i"," ) as COMMA
+  atomic DQUOTE = ( %i"\"" ) as DQUOTE
+  atomic LPAREN = %i"("
+  atomic RPAREN = %i")"
+  atomic LBRACE = ( %i"{" ) as LBRACE
+  atomic RBRACE = ( %i"}" ) as RBRACE
+  atomic AT = ( %i"@" ) as AT
+  atomic STRING_LITERAL = ( ( ( LBRACE *( ( ESC / BRACE_ENCLOSED_SAFECODEPOINT ) ) RBRACE ) / ( DQUOTE *( ( ESC / QUOTE_ENCLOSED_SAFECODEPOINT ) ) DQUOTE ) ) ) as STRING_LITERAL
+  atomic INTEGER_LITERAL = ( ( [ ( LBRACE / DQUOTE ) ] INTEGER [ ( RBRACE / DQUOTE ) ] ) ) as INTEGER_LITERAL
+  atomic ESC = ( %i"\\" ( ( %x22 / %x2F / %x5C / %x62 / %x66 / %x6E / %x72 / %x74 ) / UNICODE ) )
+  atomic UNICODE = ( %i"u" HEX HEX HEX HEX )
+  atomic INTEGER = ( %i"0" / ( %x31-39 *( %x30-39 ) ) )
+  atomic HEX = ( %x30-39 / %x41-46 / %x61-66 )
+  atomic QUOTE_ENCLOSED_SAFECODEPOINT = ( %x20-21 / %x23-5B / %x5D-D7FF / %xE000-10FFFF )
+  atomic BRACE_ENCLOSED_SAFECODEPOINT = ( %x20-5B / %x5D-D7FF / %xE000-10FFFF )
+  atomic WS = ( 1*( ( %x09-0A / %x0C-0D / %x20 ) ) ) as WS
+  atomic LINE_COMMENT = ( ( %i"%" *( ( %x00-09 / %x0B-0C / %x0E-D7FF / %xE000-10FFFF ) ) ) ) as LINE_COMMENT
+  entry main: bibTex
+}

@@ -1,0 +1,51 @@
+# Semalume tokenizer grammar extracted from a deep PARG grammar.
+# Generated deterministically by semalume-rs tailor from the deep grammar and .smls
+# appearance bindings -- edit the deep grammar or bindings, not this file.
+grammar DOT version "1.0.0" edition 2 {
+  skip = trivia
+  trivia = 1*( ( COMMENT / LINE_COMMENT / PREPROC / WS ) )
+  graph = ( [ trivia ] [ ( [ trivia ] STRICT ) ] ( GRAPH / DIGRAPH ) [ ( [ trivia ] id_ ) ] lbrace stmt_list rbrace [ trivia ] !( ( %x00-D7FF / %xE000-10FFFF ) ) )
+  stmt_list = ( [ trivia ] *( ( [ trivia ] stmt [ ( [ trivia ] semicolon ) ] ) ) )
+  stmt = ( ( [ trivia ] node_stmt ) / ( [ trivia ] edge_stmt ) / ( [ trivia ] attr_stmt ) / ( [ trivia ] id_ equals id_ ) / ( [ trivia ] subgraph ) )
+  attr_stmt = ( [ trivia ] ( GRAPH / NODE / EDGE ) attr_list )
+  attr_list = ( [ trivia ] 1*( ( [ trivia ] lbracket [ ( [ trivia ] a_list ) ] rbracket ) ) )
+  a_list = ( [ trivia ] 1*( ( [ trivia ] id_ [ ( [ trivia ] equals id_ ) ] [ ( [ trivia ] ( semicolon / comma ) ) ] ) ) )
+  edge_stmt = ( [ trivia ] ( node_id / subgraph ) edgeRHS [ ( [ trivia ] attr_list ) ] )
+  edgeRHS = ( [ trivia ] 1*( ( [ trivia ] edgeop ( node_id / subgraph ) ) ) )
+  edgeop = ( ( [ trivia ] minus_gt ) / ( [ trivia ] minus_minus ) )
+  node_stmt = ( [ trivia ] node_id [ ( [ trivia ] attr_list ) ] )
+  node_id = ( [ trivia ] id_ [ ( [ trivia ] port ) ] )
+  port = ( [ trivia ] colon id_ [ ( [ trivia ] colon id_ ) ] )
+  subgraph = ( [ trivia ] [ ( [ trivia ] SUBGRAPH [ ( [ trivia ] id_ ) ] ) ] lbrace stmt_list rbrace )
+  id_ = ( ( [ trivia ] ID ) / ( [ trivia ] STRING ) / ( [ trivia ] HTML_STRING ) / ( [ trivia ] NUMBER ) )
+  atomic STRICT = ( %i"strict" ) as STRICT
+  atomic GRAPH = ( %i"graph" ) as GRAPH
+  atomic DIGRAPH = ( %i"digraph" ) as DIGRAPH
+  atomic NODE = ( %i"node" ) as NODE
+  atomic EDGE = ( %i"edge" ) as EDGE
+  atomic SUBGRAPH = ( %i"subgraph" ) as SUBGRAPH
+  atomic NUMBER = ( ( [ %i"-" ] ( ( %i"." 1*( DIGIT ) ) / ( 1*( DIGIT ) [ ( %i"." *( DIGIT ) ) ] ) ) ) ) as NUMBER
+  atomic DIGIT = %x30-39
+  atomic STRING = ( ( %i"\"" *( Char ) %i"\"" ) ) as STRING
+  atomic Char = ( ( %x00-21 / %x23-5B / %x5D-D7FF / %xE000-10FFFF ) / ESC )
+  atomic ESC = ( %i"\\" ( %x00-D7FF / %xE000-10FFFF ) )
+  atomic ID = ( ( !( ( ( %i"subgraph" / %i"digraph" / %i"strict" / %i"graph" / %i"edge" / %i"node" ) !( ( LETTER / DIGIT ) ) ) ) LETTER *( ( LETTER / DIGIT ) ) ) ) as ID
+  atomic LETTER = ( %x5F / %x61-7A )
+  atomic HTML_STRING = ( ( %i"<" *( ( TAG / ( %x00-3B / %x3D / %x3F-D7FF / %xE000-10FFFF ) ) ) %i">" ) ) as HTML_STRING
+  atomic TAG = ( %i"<" *?( ( %x00-D7FF / %xE000-10FFFF ) ) %i">" )
+  atomic COMMENT = ( ( %i"/*" *?( ( %x00-D7FF / %xE000-10FFFF ) ) %i"*/" ) ) as COMMENT
+  atomic LINE_COMMENT = ( ( %i"//" *?( ( %x00-D7FF / %xE000-10FFFF ) ) [ %i"\r" ] %i"\n" ) ) as LINE_COMMENT
+  atomic PREPROC = ( ( %i"#" *( ( %x00-09 / %x0B-0C / %x0E-D7FF / %xE000-10FFFF ) ) ) ) as PREPROC
+  atomic WS = ( 1*( ( %x09-0A / %x0D / %x20 ) ) ) as WS
+  atomic comma = ( %i"," ) as comma
+  atomic minus_minus = ( %i"--" ) as minus_minus
+  atomic minus_gt = ( %i"->" ) as minus_gt
+  atomic colon = ( %i":" ) as colon
+  atomic semicolon = ( %i";" ) as semicolon
+  atomic equals = ( %i"=" ) as equals
+  atomic lbracket = ( %i"[" ) as lbracket
+  atomic rbracket = ( %i"]" ) as rbracket
+  atomic lbrace = ( %i"{" ) as lbrace
+  atomic rbrace = ( %i"}" ) as rbrace
+  entry main: graph
+}

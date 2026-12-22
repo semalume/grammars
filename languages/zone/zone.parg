@@ -1,0 +1,32 @@
+# Semalume tokenizer grammar extracted from a deep PARG grammar.
+# Generated deterministically by semalume-rs tailor from the deep grammar and .smls
+# appearance bindings -- edit the deep grammar or bindings, not this file.
+grammar zone version "1.0.0" edition 2 {
+  skip = trivia
+  trivia = 1*( COMMENT )
+  zonefile = ( [ trivia ] *( ( [ trivia ] [ ( [ trivia ] entry_r ) ] EOL ) ) [ ( [ trivia ] entry_r ) ] [ trivia ] !( ( %x00-D7FF / %xE000-10FFFF ) ) )
+  entry_r = ( ( [ trivia ] [ ( [ trivia ] HWS ) ] directive [ ( [ trivia ] HWS ) ] ) / ( [ trivia ] record [ ( [ trivia ] HWS ) ] ) / ( [ trivia ] HWS ) )
+  directive = ( ( [ trivia ] ORIGIN HWS name ) / ( [ trivia ] INCLUDE HWS ( name / STRING ) [ ( [ trivia ] HWS name ) ] ) / ( [ trivia ] DEFAULT_TTL HWS TTL ) )
+  record = ( ( [ trivia ] name HWS rr ) / ( [ trivia ] HWS rr ) )
+  rr = ( [ trivia ] [ ( [ trivia ] ( ( TTL HWS [ ( [ trivia ] CLASS HWS ) ] ) / ( CLASS HWS [ ( [ trivia ] TTL HWS ) ] ) ) ) ] record_type HWS record_data )
+  record_type = ( ( [ trivia ] RECORD_TYPE ) / ( [ trivia ] GENERIC_TYPE ) )
+  record_data = ( [ trivia ] field *( ( [ trivia ] HWS field ) ) )
+  field = ( ( [ trivia ] name ) / ( [ trivia ] STRING ) / ( [ trivia ] group ) )
+  group = ( [ trivia ] lparen *( ( [ trivia ] !( rparen ) ( name / STRING / HWS / EOL ) ) ) rparen )
+  name = ( ( [ trivia ] WORD ) / ( [ trivia ] TTL ) / ( [ trivia ] CLASS ) / ( [ trivia ] RECORD_TYPE ) / ( [ trivia ] GENERIC_TYPE ) )
+  atomic ORIGIN = ( %i"$ORIGIN" ) as ORIGIN
+  atomic INCLUDE = ( %i"$INCLUDE" ) as INCLUDE
+  atomic DEFAULT_TTL = ( %i"$TTL" ) as DEFAULT_TTL
+  atomic CLASS = ( ( %i"IN" / %i"CH" / %i"HS" ) ) as CLASS
+  atomic RECORD_TYPE = ( ( %i"NSEC3PARAM" / %i"DNSKEY" / %i"CNAME" / %i"DNAME" / %i"NAPTR" / %i"HINFO" / %i"RRSIG" / %i"NSEC3" / %i"SSHFP" / %i"HTTPS" / %i"AAAA" / %i"NSEC" / %i"TLSA" / %i"SVCB" / %i"SOA" / %i"PTR" / %i"TXT" / %i"SRV" / %i"CAA" / %i"LOC" / %i"NS" / %i"MX" / %i"RP" / %i"DS" / %i"A" ) ) as RECORD_TYPE
+  atomic GENERIC_TYPE = ( ( %i"TYPE" 1*( %x30-39 ) ) ) as GENERIC_TYPE
+  atomic TTL = ( 1*( ( 1*( %x30-39 ) [ ( %x64 / %x68 / %x6D / %x73 / %x77 ) ] ) ) ) as TTL
+  atomic STRING = ( ( %i"\"" *( ( ( %i"\\" ( %x00-09 / %x0B-0C / %x0E-D7FF / %xE000-10FFFF ) ) / ( %x00-09 / %x0B-0C / %x0E-21 / %x23-5B / %x5D-D7FF / %xE000-10FFFF ) ) ) %i"\"" ) ) as STRING
+  atomic WORD = ( 1*( ( ( %i"\\" ( %x00-09 / %x0B-0C / %x0E-D7FF / %xE000-10FFFF ) ) / ( %x00-08 / %x0B-0C / %x0E-1F / %x21 / %x23 / %x25-27 / %x2A-3A / %x3C-5B / %x5D-D7FF / %xE000-10FFFF ) ) ) ) as WORD
+  atomic COMMENT = ( ( %i";" *( ( %x00-09 / %x0B-0C / %x0E-D7FF / %xE000-10FFFF ) ) ) ) as COMMENT
+  atomic HWS = ( 1*( ( %x09 / %x20 ) ) ) as HWS
+  atomic EOL = ( ( [ %i"\r" ] %i"\n" ) ) as EOL
+  atomic lparen = ( %i"(" ) as lparen
+  atomic rparen = ( %i")" ) as rparen
+  entry main: zonefile
+}

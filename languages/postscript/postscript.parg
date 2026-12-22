@@ -1,0 +1,32 @@
+# Semalume tokenizer grammar extracted from a deep PARG grammar.
+# Generated deterministically by semalume-rs tailor from the deep grammar and .smls
+# appearance bindings -- edit the deep grammar or bindings, not this file.
+grammar PostScriptParser version "1.0.0" edition 2 {
+  skip = trivia
+  trivia = 1*( ( COMMENT / WS ) )
+  program = ( [ trivia ] *( ( [ trivia ] !( ( [ trivia ] !( ( %x00-D7FF / %xE000-10FFFF ) ) ) ) object ) ) [ trivia ] !( ( %x00-D7FF / %xE000-10FFFF ) ) )
+  object = ( ( [ trivia ] INTEGER ) / ( [ trivia ] REAL ) / ( [ trivia ] RADIX ) / ( [ trivia ] STRING ) / ( [ trivia ] HEXSTRING ) / ( [ trivia ] BASE85STRING ) / ( [ trivia ] LITERAL_NAME ) / ( [ trivia ] IMMEDIATE_NAME ) / ( [ trivia ] EXECUTABLE_NAME ) / ( [ trivia ] procedure ) / ( [ trivia ] array ) )
+  procedure = ( [ trivia ] LBRACE *( ( [ trivia ] !( RBRACE ) object ) ) RBRACE )
+  array = ( [ trivia ] LBRACKET *( ( [ trivia ] !( RBRACKET ) object ) ) RBRACKET )
+  atomic LBRACE = ( "{" ) as LBRACE
+  atomic RBRACE = ( "}" ) as RBRACE
+  atomic LBRACKET = ( "[" ) as LBRACKET
+  atomic RBRACKET = ( "]" ) as RBRACKET
+  atomic REAL = ( ( ( [ SIGN ] ( ( 1*( DIGIT ) "." *( DIGIT ) ) / ( "." 1*( DIGIT ) ) ) [ ( ( %x45 / %x65 ) [ SIGN ] 1*( DIGIT ) ) ] ) / ( [ SIGN ] 1*( DIGIT ) ( %x45 / %x65 ) [ SIGN ] 1*( DIGIT ) ) ) ) as REAL
+  atomic INTEGER = ( ( [ SIGN ] 1*( DIGIT ) ) ) as INTEGER
+  atomic RADIX = ( ( 1*( DIGIT ) "#" 1*( ( %x30-39 / %x41-5A / %x61-7A ) ) ) ) as RADIX
+  atomic SIGN = ( %x2B / %x2D )
+  atomic DIGIT = %x30-39
+  atomic STRING = ( ( "(" *( ( ESC_SEQ / STRING / ( %x00-27 / %x2A-5B / %x5D-D7FF / %xE000-10FFFF ) ) ) ")" ) ) as STRING
+  atomic ESC_SEQ = ( "\\" ( ( %x28-29 / %x5C / %x62 / %x66 / %x6E / %x72 / %x74 ) / ( %x30-37 [ %x30-37 ] [ %x30-37 ] ) / "\r\n" / "\r" / "\n" ) )
+  atomic HEXSTRING = ( ( "<" *( ( HEXD / ( %x09-0A / %x0C-0D / %x20 ) ) ) ">" ) ) as HEXSTRING
+  atomic HEXD = ( %x30-39 / %x41-46 / %x61-66 )
+  atomic BASE85STRING = ( ( "<~" *?( ( %x00-D7FF / %xE000-10FFFF ) ) "~>" ) ) as BASE85STRING
+  atomic IMMEDIATE_NAME = ( ( "//" *( REGULAR_CHAR ) ) ) as IMMEDIATE_NAME
+  atomic LITERAL_NAME = ( ( "/" *( REGULAR_CHAR ) ) ) as LITERAL_NAME
+  atomic EXECUTABLE_NAME = ( 1*( REGULAR_CHAR ) ) as EXECUTABLE_NAME
+  atomic REGULAR_CHAR = ( %x01-08 / %x0B / %x0E-1F / %x21-24 / %x26-27 / %x2A-2E / %x30-3B / %x3D / %x3F-5A / %x5C / %x5E-7A / %x7C / %x7E-D7FF / %xE000-10FFFF )
+  atomic COMMENT = ( ( "%" *( ( %x00-09 / %x0B-0C / %x0E-D7FF / %xE000-10FFFF ) ) ) ) as COMMENT
+  atomic WS = ( 1*( ( %x00 / %x09-0A / %x0C-0D / %x20 ) ) ) as WS
+  entry main: program
+}
