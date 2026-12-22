@@ -4,7 +4,7 @@
 grammar spice version "1.0.0" edition 2 {
   skip = trivia
   trivia = 1*( WS )
-  netlist = ( [ trivia ] *( ( [ trivia ] EOL ) ) [ ( [ trivia ] title EOL ) ] *( ( [ trivia ] line 1*( ( [ trivia ] EOL ) ) ) ) [ ( [ trivia ] line ) ] [ trivia ] !( ( %x00-D7FF / %xE000-10FFFF ) ) )
+  netlist = ( [ trivia ] *( ( [ trivia ] EOL ) ) [ ( [ trivia ] title [ trivia ] EOL ) ] *( ( [ trivia ] line [ trivia ] 1*( ( [ trivia ] EOL ) ) ) ) [ ( [ trivia ] line ) ] [ trivia ] !( ( %x00-D7FF / %xE000-10FFFF ) ) )
   title = ( [ trivia ] TITLE )
   line = ( ( [ trivia ] component ) / ( [ trivia ] directive ) / ( [ trivia ] continuation ) / ( [ trivia ] comment ) )
   component = ( [ trivia ] NAME 1*( ( [ trivia ] argument ) ) [ ( [ trivia ] inlineComment ) ] )
@@ -12,12 +12,12 @@ grammar spice version "1.0.0" edition 2 {
   continuation = ( [ trivia ] plus 1*( ( [ trivia ] argument ) ) [ ( [ trivia ] inlineComment ) ] )
   comment = ( [ trivia ] star *( ( [ trivia ] ( !( EOL ) ( %x00-D7FF / %xE000-10FFFF ) ) ) ) )
   inlineComment = ( [ trivia ] semicolon *( ( [ trivia ] ( !( EOL ) ( %x00-D7FF / %xE000-10FFFF ) ) ) ) )
-  argument = ( ( [ trivia ] signedNumber ) / ( [ trivia ] NAME [ ( [ trivia ] equals expression ) ] ) / ( [ trivia ] NAME lparen [ ( [ trivia ] arguments ) ] rparen ) / ( [ trivia ] lbrace expression rbrace ) / ( [ trivia ] STRING ) )
-  arguments = ( [ trivia ] argument *( ( [ trivia ] [ ( [ trivia ] comma ) ] argument ) ) )
-  expression = ( [ trivia ] product *( ( [ trivia ] ( plus / minus ) product ) ) )
-  product = ( [ trivia ] power *( ( [ trivia ] ( star / slash ) power ) ) )
-  power = ( [ trivia ] unary [ ( [ trivia ] caret power ) ] )
-  unary = ( ( [ trivia ] ( plus / minus ) unary ) / ( [ trivia ] NUMBER ) / ( [ trivia ] NAME [ ( [ trivia ] lparen expression *( ( [ trivia ] !( rparen ) comma expression ) ) rparen ) ] ) / ( [ trivia ] lparen expression rparen ) / ( [ trivia ] lbrace expression rbrace ) )
+  argument = ( ( [ trivia ] signedNumber ) / ( [ trivia ] NAME lparen [ ( [ trivia ] arguments ) ] rparen ) / ( [ trivia ] NAME [ ( [ trivia ] equals [ trivia ] expression ) ] ) / ( [ trivia ] lbrace expression rbrace ) / ( [ trivia ] STRING ) )
+  arguments = ( [ trivia ] argument *( ( [ trivia ] [ ( [ trivia ] comma ) ] [ trivia ] argument ) ) )
+  expression = ( [ trivia ] product *( ( [ trivia ] ( plus / minus ) [ trivia ] product ) ) )
+  product = ( [ trivia ] power *( ( [ trivia ] ( star / slash ) [ trivia ] power ) ) )
+  power = ( [ trivia ] unary [ ( [ trivia ] caret [ trivia ] power ) ] )
+  unary = ( ( [ trivia ] ( plus / minus ) unary ) / ( [ trivia ] NUMBER ) / ( [ trivia ] NAME [ ( [ trivia ] lparen [ trivia ] expression [ trivia ] *( ( [ trivia ] comma [ trivia ] expression ) ) [ trivia ] rparen ) ] ) / ( [ trivia ] lparen expression rparen ) / ( [ trivia ] lbrace expression rbrace ) )
   signedNumber = ( [ trivia ] [ ( [ trivia ] ( plus / minus ) ) ] NUMBER )
   atomic TITLE = ( ( ( %x5F / %x61-7A ) *( ( %x2D / %x30-39 / %x5F / %x61-7A ) ) %i".cir" 1*( ( %x09 / %x20 ) ) *( ( %x00-09 / %x0B-0C / %x0E-D7FF / %xE000-10FFFF ) ) ) ) as TITLE
   atomic DIRECTIVE = ( ( %i"." %x61-7A *( ( %x30-39 / %x5F / %x61-7A ) ) ) ) as DIRECTIVE
@@ -39,5 +39,6 @@ grammar spice version "1.0.0" edition 2 {
   atomic caret = ( %i"^" ) as caret
   atomic lbrace = ( %i"{" ) as lbrace
   atomic rbrace = ( %i"}" ) as rbrace
-  entry main: netlist
+  __antlr_start = ( netlist *( ( %x00-D7FF / %xE000-10FFFF ) ) )
+  entry main: __antlr_start
 }
