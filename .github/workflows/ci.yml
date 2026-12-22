@@ -222,10 +222,31 @@ jobs:
           set -euo pipefail
           ROOTS="$RUNNER_TEMP/semalume-roots"
           mkdir -p "$ROOTS/grammars/languages"
+          # Tailored grammars may embed sibling languages; include their
+          # transitive embed closure so semalume build can resolve nested
+          # grammars.
+          ruby -e '
+            tailored = File.readlines(ARGV[0]).map(&:strip).reject(&:empty?)
+            deps = Hash.new { |hash, key| hash[key] = [] }
+            Dir.glob("languages/*/*.smls").each do |path|
+              id = File.basename(File.dirname(path))
+              deps[id] = File.read(path).scan(/embed\s+\S+\s+with\s+grammar\s+"\.\.\/([^\/"]+)\//).flatten
+            end
+            seen = {}
+            queue = tailored.dup
+            until queue.empty?
+              id = queue.pop
+              next if seen[id]
+              seen[id] = true
+              deps[id].each { |dep| queue << dep unless seen[dep] }
+            end
+            puts((tailored + (seen.keys - tailored)).uniq.join("\n"))
+          ' "$RUNNER_TEMP/tailored.txt" > "$RUNNER_TEMP/build-languages.txt"
           while IFS= read -r id; do
             [ -n "$id" ] || continue
+            [ -d "languages/$id" ] || { echo "missing language $id" >&2; exit 1; }
             ln -s "$GITHUB_WORKSPACE/languages/$id" "$ROOTS/grammars/languages/$id"
-          done < "$RUNNER_TEMP/tailored.txt"
+          done < "$RUNNER_TEMP/build-languages.txt"
 
           git clone --depth 1 https://github.com/semalume/semalume-ruby.git "$RUNNER_TEMP/semalume-ruby"
           gem install parsanol --no-document
