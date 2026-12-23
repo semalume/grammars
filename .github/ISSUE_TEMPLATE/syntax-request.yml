@@ -1,0 +1,33 @@
+name: Syntax request
+description: Request a missing language or construct in the Semalume grammar registry
+title: "[syntax] "
+body:
+  - type: input
+    id: language
+    attributes:
+      label: Language or construct
+      placeholder: e.g. Kotlin, Terraform HCL, Rust macro_rules
+    validations:
+      required: true
+  - type: textarea
+    id: snippet
+    attributes:
+      label: Example snippet
+      description: Paste a small input that shows the construct.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected highlighting / roles
+      description: What semantic roles, modifiers, or structure should the construct produce?
+  - type: input
+    id: reference
+    attributes:
+      label: Reference lexer or grammar (optional)
+      placeholder: Link to Pygments, Rouge, ANTLR, tree-sitter, or a specification
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional context
