@@ -1,0 +1,43 @@
+{
+  "kind": "semalume.format-result-conformance",
+  "schema_version": "1.0.0",
+  "profile": {
+    "result_fields": [
+      "kind",
+      "schema_version",
+      "language",
+      "mode",
+      "edits",
+      "formatted"
+    ],
+    "edit_fields": [
+      "start",
+      "end",
+      "newText"
+    ],
+    "kind": "semalume.format-edits",
+    "modes": [
+      "full",
+      "range",
+      "on-type"
+    ]
+  },
+  "vectors": [
+    {
+      "name": "json_full",
+      "language": "json",
+      "input": "{\"a\":1}",
+      "mode": "full",
+      "formatted": "{\"a\": 1}\n",
+      "edit_count": 1
+    },
+    {
+      "name": "json_idempotent",
+      "language": "json",
+      "input": "{\"a\": 1}\n",
+      "mode": "full",
+      "formatted": "{\"a\": 1}\n",
+      "edit_count": 0
+    }
+  ]
+}
