@@ -2,15 +2,26 @@
 Semalume code-language grammar registry: Semalume semantics sources, golden corpora,
 formatting sources, and port/conformance tooling. PARG grammars are not tracked here — the
 canonical sources live in `parsanol/grammars` and are materialized at build time from a
-pinned commit (see "Canonical grammar sources"). Source trees hold DSL sources only;
+pinned commit (see "Canonical grammar sources"). The single exception is the tailored lite
+grammars: for languages whose manifest declares `grammar_source.profile: "parser"`, the
+committed `languages/<id>/<id>.parg` is a deterministic projection of the deep grammar under
+the `.smls` appearance bindings (see "Extracting the lite tokenizer grammar from a deep
+grammar"); do not hand-edit it — change the deep grammar or the bindings and re-run
+`semalume-rs tailor`. Source trees hold DSL sources only;
 compiled packages are build outputs under `../build/artifacts/`.
 
 ## Layout
 
 - `languages/<id>/` — one directory per ported language:
-  - `<id>.parg` — PARG grammar DSL source materialized at build time from the pinned
-    `parsanol/grammars` commit (gitignored; do not edit — edit the canonical grammar in
-    `parsanol/grammars` and re-pin; see "Canonical grammar sources")
+  - `<id>.parg` — PARG grammar DSL source. Two cases:
+    - `tokenizer` profile (default): materialized at build time from the pinned
+      `parsanol/grammars` commit (gitignored; do not edit — edit the canonical grammar in
+      `parsanol/grammars` and re-pin; see "Canonical grammar sources").
+    - `parser` profile (tailored): committed derived source — the deterministic projection of
+      the deep grammar under the `.smls` appearance bindings, gated by
+      `tools/tailor_lite_grammar.rb` (do not hand-edit — edit the deep grammar or the
+      bindings and re-run `semalume-rs tailor`; see "Extracting the lite tokenizer grammar
+      from a deep grammar").
   - `<id>.smls` — semantics DSL source
     (`semalume_semantics "1.0" language <id> { grammar "<id>.parg" entry "main" ... }`; embeds use
     `embed <capture> with grammar "../<nested>/<nested>.parg" entry "main"`)
