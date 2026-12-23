@@ -51,8 +51,8 @@ jobs:
       - name: Materialize grammar sources from parsanol/grammars
         run: ruby tools/parsanol_sync.rb --fetch-pin "$RUNNER_TEMP/parsanol-grammars" --materialize --check
 
-      - name: Validate language manifests against the manifest schema
-        run: ruby tools/validate_manifests.rb languages/*/manifest.json > /dev/null
+      - name: Validate language manifests and grammar mapping against their schemas
+        run: ruby tools/validate_manifests.rb languages/*/manifest.json mapping/parsanol-grammars.json > /dev/null
 
       - name: Validate schema JSON and tool syntax
         run: |

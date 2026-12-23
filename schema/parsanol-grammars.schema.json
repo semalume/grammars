@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://semalume.org/schema/parsanol-grammars-1.0.0.json",
+  "title": "Semalume parsanol/grammars mapping",
+  "description": "Registry mapping between Semalume languages and the canonical deep/lite PARG grammar units in parsanol/grammars at a pinned commit, including deterministic match rationales.",
+  "type": "object",
+  "required": ["kind", "schema_version", "source", "languages", "units"],
+  "properties": {
+    "kind": { "const": "semalume.parsanol-grammars" },
+    "schema_version": { "const": "1.0.0" },
+    "source": {
+      "type": "object",
+      "required": ["repository", "branch", "commit", "units", "lite_grammars"],
+      "properties": {
+        "repository": { "const": "parsanol/grammars" },
+        "branch": { "type": "string", "minLength": 1 },
+        "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "units": { "type": "integer", "minimum": 0 },
+        "lite_grammars": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "languages": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["tokenizer", "active"],
+        "properties": {
+          "tokenizer": { "$ref": "#/$defs/tokenizerSource" },
+          "deep": {
+            "oneOf": [{ "$ref": "#/$defs/deepSource" }, { "type": "null" }]
+          },
+          "deep_candidates": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/deepCandidate" }
+          },
+          "active": {
+            "enum": ["tokenizer", "parser"],
+            "description": "tokenizer: materialize the upstream lite grammar; parser: the committed languages/<id>/<id>.parg is the deterministic projection of the deep grammar under the .smls bindings."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "units": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["name", "dir", "kind", "path", "sha256"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "dir": { "type": "string", "minLength": 1 },
+          "kind": { "type": "string", "minLength": 1 },
+          "path": { "type": "string", "minLength": 1 },
+          "sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+          "semalume_language": { "type": ["string", "null"] }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "$defs": {
+    "tokenizerSource": {
+      "type": "object",
+      "required": ["repository", "profile", "path", "sha256"],
+      "properties": {
+        "repository": { "const": "parsanol/grammars" },
+        "profile": { "const": "tokenizer" },
+        "path": { "type": "string", "minLength": 1 },
+        "sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+      },
+      "additionalProperties": false
+    },
+    "deepSource": {
+      "type": "object",
+      "required": ["repository", "profile", "unit", "path", "sha256", "rationale"],
+      "properties": {
+        "repository": { "const": "parsanol/grammars" },
+        "profile": { "const": "parser" },
+        "unit": { "type": "string", "minLength": 1 },
+        "path": { "type": "string", "minLength": 1 },
+        "sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+        "rationale": {
+          "type": "string",
+          "pattern": "^(primary_override|best_match):.+$",
+          "description": "Deterministic reason the unit is the primary deep grammar: a curated override or the top-scoring match."
+        }
+      },
+      "additionalProperties": false
+    },
+    "deepCandidate": {
+      "type": "object",
+      "required": ["unit", "name", "dir", "kind", "path", "sha256", "score", "matched_by"],
+      "properties": {
+        "unit": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "dir": { "type": "string", "minLength": 1 },
+        "kind": { "type": "string", "minLength": 1 },
+        "path": { "type": "string", "minLength": 1 },
+        "sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+        "score": { "type": "integer", "minimum": 0 },
+        "matched_by": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Deterministic match rule that produced the score (e.g. id_exact:go_go, dir_leaf:go, name_clean:GoParser)."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
