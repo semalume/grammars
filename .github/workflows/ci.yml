@@ -147,7 +147,7 @@ jobs:
 
           # Transitive embed/delegate/literate closure of the changed
           # languages (fail-closed shared helper).
-          ruby -Itools/lib -rlanguage_closure -e 'puts LanguageClosure.source_closure(".", File.readlines(ARGV[0]).map { |path| File.basename(path) }.reject(&:empty?))' "$RUNNER_TEMP/complete-dirs.txt" > "$RUNNER_TEMP/closure.txt"
+          ruby -Itools/lib -rlanguage_closure -e 'puts LanguageClosure.source_closure(".", File.readlines(ARGV[0]).map { |path| File.basename(path.strip) }.reject(&:empty?))' "$RUNNER_TEMP/complete-dirs.txt" > "$RUNNER_TEMP/closure.txt"
 
           while IFS= read -r id; do
             [ -n "$id" ] || continue
