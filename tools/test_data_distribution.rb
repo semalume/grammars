@@ -244,7 +244,9 @@ module TestDataDistribution
           "upstream" => "rouge", "upstream_version" => "5.1.0",
           "upstream_class" => "Fixture::Theme", "license" => ["MIT"]
         },
-        "palette" => [{ "name" => "bg", "value" => "#ffffff" }]
+        "palette" => [{ "name" => "bg", "value" => "#ffffff" }],
+        "base" => { "foreground" => "#000000", "background" => "#ffffff" },
+        "selectors" => []
       }
       artifact = Semalume::CanonicalJSON.with_checksum(artifact)
       File.write(File.join(themes_dir, "#{id}.smlt.json"), Semalume::CanonicalJSON.pretty(artifact))
@@ -646,9 +648,11 @@ module TestDataDistribution
     assert_equal expected_outer[:source_hash], outer["source_hash"]
     assert_equal ["core", "inner"], outer["embedded"]
     entries.each do |entry|
-      %w[files urls file_sha256 provenance license].each do |key|
+      %w[files urls provenance license].each do |key|
         refute entry.key?(key), "lock entry #{entry["kind"]} #{entry["id"]} should not carry #{key}"
       end
+      assert entry["file_sha256"].is_a?(Hash) && !entry["file_sha256"].empty?,
+             "lock entry #{entry["kind"]} #{entry["id"]} pins file_sha256"
     end
     assert_equal fixture[:expected][:languages]["json"][:semantics_checksum],
                  entries.find { |entry| entry["kind"] == "language" && entry["id"] == "json" }["checksum"]

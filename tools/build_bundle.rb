@@ -108,8 +108,8 @@ module BuildBundle
         File.file?(File.join(dir, name))
       end
       if missing.any?
-        warn "warning: skipping incomplete language artifact #{id} (#{missing.join(", ")} missing)"
-        next
+        raise "incomplete language artifact #{id}: #{missing.join(", ")} missing " \
+              "(fail closed: a partial registry must not be published)"
       end
       complete_dirs << dir
     end
@@ -212,14 +212,27 @@ module BuildBundle
   def build_theme_entries(artifacts_dir, themes_dir, out_dir, base_url)
     Dir.glob(File.join(artifacts_dir, "themes", "*.smlt.json")).sort.map do |path|
       artifact = Semalume::DataSupport.load_json(path, what: "theme #{File.basename(path)}")
-      id = artifact["id"] || File.basename(path, ".smlt.json")
-      version = artifact["version"] || "1.0.0"
+      id = artifact["id"]
+      expected_id = File.basename(path, ".smlt.json")
+      unless artifact["kind"] == "semalume.theme" && artifact["schema_version"] == "1.0.0"
+        raise "#{path}: not a semalume.theme 1.0.0 artifact (kind=#{artifact['kind'].inspect}, schema_version=#{artifact['schema_version'].inspect})"
+      end
+      raise "#{path}: theme id #{id.inspect} does not match file name #{expected_id.inspect}" unless id == expected_id
+      raise "#{path}: theme base must be an object" unless artifact["base"].is_a?(Hash)
+      raise "#{path}: theme selectors must be an array" unless artifact["selectors"].is_a?(Array)
+
+      version = artifact["version"]
       unless Semalume::Semver.valid?(version)
         raise "#{path}: invalid theme version #{version.inspect}"
       end
 
-      checksum = normalize_sha256(artifact["checksum"]) ||
-                 Semalume::CanonicalJSON.checksum(artifact)
+      declared = normalize_sha256(artifact["checksum"])
+      raise "#{path}: missing theme checksum" if declared.nil?
+
+      recomputed = Semalume::CanonicalJSON.checksum(artifact)
+      raise "#{path}: theme checksum mismatch (declared #{declared}, recomputed #{recomputed})" unless declared == recomputed
+
+      checksum = recomputed
       relative_path = "themes/#{File.basename(path)}"
       dest = File.join(out_dir, relative_path)
       copy_file(path, dest)

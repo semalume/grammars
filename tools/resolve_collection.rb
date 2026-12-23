@@ -150,6 +150,9 @@ module ResolveCollection
       "schema_version" => ref["schema_version"] || SCHEMA_VERSION,
       "checksum" => ref["checksum"]
     }
+    if ref["file_sha256"].is_a?(Hash) && !ref["file_sha256"].empty?
+      entry["file_sha256"] = ref["file_sha256"].sort.to_h
+    end
     return entry unless ref["kind"] == "language"
 
     %w[grammar_checksum source_hash].each do |field|
@@ -172,6 +175,11 @@ module ResolveCollection
     if locked_collection["id"] != collection["id"] || locked_collection["version"] != collection["version"]
       mismatches << "collection mismatch: locked #{locked_collection["id"]}@#{locked_collection["version"]}, " \
                     "resolved #{collection["id"]}@#{collection["version"]}"
+    end
+    %w[bundle_version vocabulary_version].each do |field|
+      next if lock[field] == resolved[field]
+
+      mismatches << "#{field} mismatch: locked #{lock[field].inspect}, resolved #{resolved[field].inspect}"
     end
 
     locked_entries = {}
@@ -203,6 +211,10 @@ module ResolveCollection
         next if locked[field] == actual[field]
 
         mismatches << "#{field} mismatch: #{label}: locked #{locked[field].inspect}, resolved #{actual[field].inspect}"
+      end
+      if locked["file_sha256"] != actual["file_sha256"]
+        mismatches << "file_sha256 mismatch: #{label}: locked #{locked["file_sha256"].inspect}, " \
+                      "resolved #{actual["file_sha256"].inspect}"
       end
       if locked["embedded"] != actual["embedded"]
         mismatches << "embedded mismatch: #{label}: locked #{locked["embedded"].inspect}, resolved #{actual["embedded"].inspect}"
