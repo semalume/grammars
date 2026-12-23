@@ -54,6 +54,9 @@ jobs:
       - name: Validate language manifests against the manifest schema
         run: ruby tools/validate_manifests.rb languages/*/manifest.json > /dev/null
 
+      - name: Validate corpora (schema, cases.json sync, token streams)
+        run: ruby tools/validate_corpora.rb
+
       - name: Validate schema JSON and tool syntax
         run: |
           ruby -rjson -e 'Dir["schema/*.json"].sort.each { |f| JSON.parse(File.read(f)) }; JSON.parse(File.read("vocabulary/semalume-vocabulary.json")); puts "schema + vocabulary JSON valid"'
