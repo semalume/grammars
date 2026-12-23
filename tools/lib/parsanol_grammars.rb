@@ -185,8 +185,13 @@ module ParsanolGrammars
     index = key_index(manifests)
     ledger_path = File.join(parsanol_root, "coverage", "ledger.json")
     ledger = JSON.parse(File.read(ledger_path))
+    unit_path = ->(unit_id) { File.join("grammars", "#{unit_id}.parg") }
     units = ledger["units"].select do |u|
-      !u["parser_rules"].nil? && u["compile_ok"] != false
+      # Ledger-only rows without a grammar file (retired units such as the
+      # script templates) have no pinned source to materialize or tailor, so
+      # the mapping lists only real grammar files.
+      !u["parser_rules"].nil? && u["compile_ok"] != false &&
+        File.file?(File.join(parsanol_root, unit_path.call(u["id"])))
     end
     known_units = units.map { |unit| unit["id"] }
     Dir.glob(File.join(parsanol_root, "grammars", "*.parg")).sort.each do |path|
@@ -223,7 +228,6 @@ module ParsanolGrammars
       end
     end
 
-    unit_path = ->(unit_id) { File.join("grammars", "#{unit_id}.parg") }
     file_sha = lambda do |relative|
       path = File.join(parsanol_root, relative)
       File.file?(path) ? sha256_file(path) : nil
@@ -441,6 +445,31 @@ module ParsanolGrammars
         else
           errors << "#{id}: grammar source not materialized (#{rel_dest})"
         end
+      end
+
+      unless entry["tokenizer"].is_a?(Hash) && entry["tokenizer"]["sha256"].to_s.start_with?("sha256:")
+        errors << "#{id}: mapping has no pinned tokenizer source"
+      end
+      if tailored_language?(mapping, id) && entry["deep"].nil?
+        errors << "#{id}: tailored language has no deep grammar in the mapping"
+      end
+      Array(entry["deep_candidates"]).each do |candidate|
+        errors << "#{id}: deep candidate #{candidate['unit']} has no pinned sha256" unless candidate["sha256"].to_s.start_with?("sha256:")
+        errors << "#{id}: deep candidate #{candidate['unit']} has no path" if candidate["path"].to_s.empty?
+      end
+    end
+
+    mapping.fetch("units").each do |unit_id, unit|
+      errors << "unit #{unit_id}: mapping has no pinned sha256" unless unit["sha256"].to_s.start_with?("sha256:")
+      rel = unit["path"].to_s
+      errors << "unit #{unit_id}: mapping has no path" if rel.empty?
+      next if rel.empty? || !unit["sha256"].to_s.start_with?("sha256:")
+
+      src = File.join(parsanol_root, rel)
+      if !File.file?(src)
+        errors << "unit #{unit_id}: missing grammar file #{rel}"
+      elsif sha256_file(src) != unit["sha256"]
+        errors << "unit #{unit_id}: source sha256 mismatch for #{rel}"
       end
     end
     errors
