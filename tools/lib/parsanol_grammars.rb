@@ -66,6 +66,16 @@ module ParsanolGrammars
     "sha256:#{Digest::SHA256.hexdigest(File.binread(path))}"
   end
 
+  # Case-sensitive file test: File.file? follows the platform's case
+  # sensitivity, so a mapping path with the wrong casing passes on macOS and
+  # fails on Linux CI. Compare against the directory listing instead.
+  def exact_file?(path)
+    dir = File.dirname(path)
+    return false unless File.directory?(dir)
+
+    Dir.children(dir).include?(File.basename(path))
+  end
+
   def language_dirs(root)
     Dir.children(File.join(root, "languages")).sort.select do |id|
       File.file?(File.join(root, "languages", id, "manifest.json"))
@@ -185,8 +195,22 @@ module ParsanolGrammars
     index = key_index(manifests)
     ledger_path = File.join(parsanol_root, "coverage", "ledger.json")
     ledger = JSON.parse(File.read(ledger_path))
+    # Ledger unit ids and file names differ in case (csharp_v6_csharp vs
+    # csharp_v6_CSharp.parg); map ids to the actual file name so the mapping
+    # references real paths on case-sensitive filesystems.
+    grammar_files = Dir.children(File.join(parsanol_root, "grammars"))
+                       .select { |name| name.end_with?(".parg") }
+                       .group_by { |name| File.basename(name, ".parg").downcase }
+    unit_path = lambda do |unit_id|
+      name = grammar_files[unit_id.downcase].to_a.first
+      File.join("grammars", name || "#{unit_id}.parg")
+    end
     units = ledger["units"].select do |u|
-      !u["parser_rules"].nil? && u["compile_ok"] != false
+      # Ledger-only rows without a grammar file (retired units such as the
+      # script templates) have no pinned source to materialize or tailor, so
+      # the mapping lists only real grammar files.
+      !u["parser_rules"].nil? && u["compile_ok"] != false &&
+        exact_file?(File.join(parsanol_root, unit_path.call(u["id"])))
     end
     known_units = units.map { |unit| unit["id"] }
     Dir.glob(File.join(parsanol_root, "grammars", "*.parg")).sort.each do |path|
@@ -223,7 +247,6 @@ module ParsanolGrammars
       end
     end
 
-    unit_path = ->(unit_id) { File.join("grammars", "#{unit_id}.parg") }
     file_sha = lambda do |relative|
       path = File.join(parsanol_root, relative)
       File.file?(path) ? sha256_file(path) : nil
@@ -279,7 +302,7 @@ module ParsanolGrammars
         },
         "deep" => primary,
         "deep_candidates" => candidates,
-        "active" => TAILORED_LANGUAGES.include?(id) ? "tailored" : "tokenizer",
+        "active" => TAILORED_LANGUAGES.include?(id) ? "parser" : "tokenizer",
       }
     end
 
@@ -316,13 +339,13 @@ module ParsanolGrammars
     raise "mapping has no language #{id}" unless entry
 
     profile = entry["active"] || "tokenizer"
-    profile = "deep" if profile == "tailored"
+    profile = "deep" if profile == "parser"
     entry.fetch(profile)
   end
 
   def tailored_language?(mapping, id)
     entry = mapping["languages"][id]
-    entry && (entry["active"] || "tokenizer") == "tailored"
+    entry && (entry["active"] || "tokenizer") == "parser"
   end
 
   def materialize(root, parsanol_root, mapping)
@@ -409,7 +432,7 @@ module ParsanolGrammars
       used_paths = ([entry["tokenizer"]] + [entry["deep"]]).compact
       used_paths.each do |source|
         src = File.join(parsanol_root, source["path"])
-        if !File.file?(src)
+        if !exact_file?(src)
           errors << "#{id}: missing source #{source['path']}"
         elsif sha256_file(src) != source["sha256"]
           errors << "#{id}: source sha256 mismatch for #{source['path']}"
@@ -441,6 +464,31 @@ module ParsanolGrammars
         else
           errors << "#{id}: grammar source not materialized (#{rel_dest})"
         end
+      end
+
+      unless entry["tokenizer"].is_a?(Hash) && entry["tokenizer"]["sha256"].to_s.start_with?("sha256:")
+        errors << "#{id}: mapping has no pinned tokenizer source"
+      end
+      if tailored_language?(mapping, id) && entry["deep"].nil?
+        errors << "#{id}: tailored language has no deep grammar in the mapping"
+      end
+      Array(entry["deep_candidates"]).each do |candidate|
+        errors << "#{id}: deep candidate #{candidate['unit']} has no pinned sha256" unless candidate["sha256"].to_s.start_with?("sha256:")
+        errors << "#{id}: deep candidate #{candidate['unit']} has no path" if candidate["path"].to_s.empty?
+      end
+    end
+
+    mapping.fetch("units").each do |unit_id, unit|
+      errors << "unit #{unit_id}: mapping has no pinned sha256" unless unit["sha256"].to_s.start_with?("sha256:")
+      rel = unit["path"].to_s
+      errors << "unit #{unit_id}: mapping has no path" if rel.empty?
+      next if rel.empty? || !unit["sha256"].to_s.start_with?("sha256:")
+
+      src = File.join(parsanol_root, rel)
+      if !exact_file?(src)
+        errors << "unit #{unit_id}: missing grammar file #{rel}"
+      elsif sha256_file(src) != unit["sha256"]
+        errors << "unit #{unit_id}: source sha256 mismatch for #{rel}"
       end
     end
     errors

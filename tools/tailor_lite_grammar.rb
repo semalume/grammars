@@ -27,6 +27,7 @@
 #     --semalume-bin ../semalume-rs/target/release/semalume-rs \
 #     --artifacts-dir ../build/artifacts [--language ladl] [--check] [--write]
 
+require "digest"
 require "fileutils"
 require "json"
 require "open3"
@@ -143,6 +144,83 @@ module TailorLiteGrammar
     "semalume-rs"
   end
 
+  EMBED_DECLARATION = /\Aembed\s+(\S+)\s+with\s+grammar\s+"\.\.\/([^\/"]+)\/[^"]*"/
+
+  def embed_declarations(smls_source)
+    smls_source.each_line.filter_map do |line|
+      text = line.split("#").first.to_s.strip
+      match = text.match(EMBED_DECLARATION)
+      match && { capture: match[1], language: match[2] }
+    end
+  end
+
+  def bin_version(semalume_bin)
+    out, _status = Open3.capture2(semalume_bin, "version")
+    out.strip.sub(/\Asemalume-rs\s+/, "")
+  end
+
+  # Canonical digest over the stable semantic parts of the extraction report
+  # (hashes + selector/capture sets, not the report's machine-local paths), so
+  # any selector, embed, capture or source change shows up as manifest drift
+  # that must be reviewed (see schema/language-manifest.schema.json).
+  def report_digest(report:, embed_count:)
+    payload = {
+      "bindings_sha256" => report.dig("bindings", "sha256"),
+      "deep_grammar_sha256" => report.dig("deep_grammar", "sha256"),
+      "derived_grammar_sha256" => report.dig("grammar", "sha256"),
+      "embed_count" => embed_count,
+      "kept_captures" => report["kept_captures"],
+      "selector_count" => report.dig("bindings", "selectors").length,
+      "selected_captures" => report["selected_captures"],
+      "selectors" => report.dig("bindings", "selectors")
+    }
+    "sha256:#{Digest::SHA256.hexdigest(JSON.generate(payload))}"
+  end
+
+  def projection_provenance(report:, embed_count:, tool_version:)
+    {
+      "tool" => "semalume-rs tailor",
+      "tool_version" => tool_version,
+      "deep_grammar_sha256" => report.dig("deep_grammar", "sha256"),
+      "bindings_sha256" => report.dig("bindings", "sha256"),
+      "derived_grammar_sha256" => report.dig("grammar", "sha256"),
+      "selector_count" => report.dig("bindings", "selectors").length,
+      "embed_count" => embed_count,
+      "report_digest" => report_digest(report: report, embed_count: embed_count)
+    }
+  end
+
+  # Gated fields: tool_version is provenance-only and must not churn the gate.
+  PROJECTION_FIELDS = %w[deep_grammar_sha256 bindings_sha256 derived_grammar_sha256
+                         selector_count embed_count report_digest].freeze
+
+  def sync_projection_provenance(language_dir:, provenance:, write:)
+    path = File.join(language_dir, "manifest.json")
+    manifest = JSON.parse(File.read(path))
+    current = manifest["projection"]
+    if current && PROJECTION_FIELDS.all? { |field| current[field] == provenance[field] }
+      return []
+    end
+    if write
+      manifest["projection"] = provenance
+      File.write(path, JSON.pretty_generate(manifest) + "\n")
+      return []
+    end
+
+    ["manifest projection provenance drifted — review the selector/embed change, " \
+     "then re-run with --write (rerun tailor and update manifest.projection)"]
+  end
+
+  def verify_embed_closure(root:, smls_source:)
+    embed_declarations(smls_source).filter_map do |embed|
+      id = embed[:language]
+      smls = File.join(root, "languages", id, "#{id}.smls")
+      next if File.file?(smls)
+
+      "embed #{embed[:capture]} -> #{id}: missing languages/#{id}/#{id}.smls"
+    end
+  end
+
   def main(argv)
     options = {
       language: "ladl",
@@ -178,11 +256,20 @@ module TailorLiteGrammar
                  deep_grammar: File.expand_path(options[:deep_grammar]),
                  smls: File.expand_path(smls_path), out_dir: out_dir)
       report = JSON.parse(File.read(File.join(out_dir, "extraction-report.json")))
+      smls_source = File.read(smls_path)
+      embed_count = embed_declarations(smls_source).length
 
       errors = []
       drift = sync_derived_grammar(derived_dir: out_dir, language_dir: language_dir,
                                    language: language, write: options[:write])
       drift.each { |message| errors << message }
+      errors.concat(verify_embed_closure(root: root, smls_source: smls_source))
+      errors.concat(sync_projection_provenance(
+                      language_dir: language_dir,
+                      provenance: projection_provenance(report: report, embed_count: embed_count,
+                                                        tool_version: bin_version(semalume_bin)),
+                      write: options[:write]
+                    ))
 
       if options[:artifacts_dir]
         errors.concat(verify_corpus_tokens(semalume_bin: semalume_bin,
@@ -192,7 +279,8 @@ module TailorLiteGrammar
 
       if errors.empty?
         puts "tailor gate ok: #{language} — #{report['bindings']['selectors'].length} selectors, " \
-             "#{report['kept_captures'].length} kept captures, grammar extraction clean" \
+             "#{embed_count} embeds, #{report['kept_captures'].length} kept captures, " \
+             "grammar extraction clean, projection provenance recorded" \
              "#{options[:artifacts_dir] ? ', token streams equal' : ''}"
         return 0
       end
