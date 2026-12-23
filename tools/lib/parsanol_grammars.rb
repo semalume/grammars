@@ -66,6 +66,16 @@ module ParsanolGrammars
     "sha256:#{Digest::SHA256.hexdigest(File.binread(path))}"
   end
 
+  # Case-sensitive file test: File.file? follows the platform's case
+  # sensitivity, so a mapping path with the wrong casing passes on macOS and
+  # fails on Linux CI. Compare against the directory listing instead.
+  def exact_file?(path)
+    dir = File.dirname(path)
+    return false unless File.directory?(dir)
+
+    Dir.children(dir).include?(File.basename(path))
+  end
+
   def language_dirs(root)
     Dir.children(File.join(root, "languages")).sort.select do |id|
       File.file?(File.join(root, "languages", id, "manifest.json"))
@@ -185,13 +195,22 @@ module ParsanolGrammars
     index = key_index(manifests)
     ledger_path = File.join(parsanol_root, "coverage", "ledger.json")
     ledger = JSON.parse(File.read(ledger_path))
-    unit_path = ->(unit_id) { File.join("grammars", "#{unit_id}.parg") }
+    # Ledger unit ids and file names differ in case (csharp_v6_csharp vs
+    # csharp_v6_CSharp.parg); map ids to the actual file name so the mapping
+    # references real paths on case-sensitive filesystems.
+    grammar_files = Dir.children(File.join(parsanol_root, "grammars"))
+                       .select { |name| name.end_with?(".parg") }
+                       .group_by { |name| File.basename(name, ".parg").downcase }
+    unit_path = lambda do |unit_id|
+      name = grammar_files[unit_id.downcase].to_a.first
+      File.join("grammars", name || "#{unit_id}.parg")
+    end
     units = ledger["units"].select do |u|
       # Ledger-only rows without a grammar file (retired units such as the
       # script templates) have no pinned source to materialize or tailor, so
       # the mapping lists only real grammar files.
       !u["parser_rules"].nil? && u["compile_ok"] != false &&
-        File.file?(File.join(parsanol_root, unit_path.call(u["id"])))
+        exact_file?(File.join(parsanol_root, unit_path.call(u["id"])))
     end
     known_units = units.map { |unit| unit["id"] }
     Dir.glob(File.join(parsanol_root, "grammars", "*.parg")).sort.each do |path|
@@ -413,7 +432,7 @@ module ParsanolGrammars
       used_paths = ([entry["tokenizer"]] + [entry["deep"]]).compact
       used_paths.each do |source|
         src = File.join(parsanol_root, source["path"])
-        if !File.file?(src)
+        if !exact_file?(src)
           errors << "#{id}: missing source #{source['path']}"
         elsif sha256_file(src) != source["sha256"]
           errors << "#{id}: source sha256 mismatch for #{source['path']}"
@@ -466,7 +485,7 @@ module ParsanolGrammars
       next if rel.empty? || !unit["sha256"].to_s.start_with?("sha256:")
 
       src = File.join(parsanol_root, rel)
-      if !File.file?(src)
+      if !exact_file?(src)
         errors << "unit #{unit_id}: missing grammar file #{rel}"
       elsif sha256_file(src) != unit["sha256"]
         errors << "unit #{unit_id}: source sha256 mismatch for #{rel}"
