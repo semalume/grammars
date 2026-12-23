@@ -94,5 +94,40 @@
       "recovery"
     ],
     "input": "var x = 1 ~ 2 ? 3 $ 4 # 5\nvar y = 'ab'\n"
+  },
+  {
+    "name": "parsanol_golang_0",
+    "tags": ["valid"],
+    "input": "package samples\n\nfunc BodylessFunction()\n"
+  },
+  {
+    "name": "parsanol_golang_1",
+    "tags": ["valid"],
+    "input": "package main;\n\nimport \"fmt\"\n\nfunc main() { ;\n\tch <- 1 }\n"
+  },
+  {
+    "name": "parsanol_golang_2",
+    "tags": ["valid"],
+    "input": "package A\n\nconst (\n\t/*A*/ T = 1 << 0\n\t/*B*/ Ta = 1 << 1\n)\n"
+  },
+  {
+    "name": "parsanol_golang_3",
+    "tags": ["valid"],
+    "input": "package mypkg\n\nimport \"path/to/theirpkg\"\n\ntype Container[T any] = theirpkg.Container[T]\n"
+  },
+  {
+    "name": "parsanol_golang_4",
+    "tags": ["recovery"],
+    "input": "package main\n\nfunc main() {\n\ti := 10\n  *p\n}\n"
+  },
+  {
+    "name": "parsanol_golang_5",
+    "tags": ["recovery"],
+    "input": "package main\nfunc fun() {\nmake([]*ast.Rule, 1)\n}\n"
+  },
+  {
+    "name": "parsanol_golang_6",
+    "tags": ["recovery"],
+    "input": "package samples\n\nimport (\"fmt\"; \"time\")\n\nfunc PrintNow() {\n\tfmt.Println(time.Now())\n}\n"
   }
 ]

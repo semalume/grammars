@@ -30,7 +30,8 @@
           "input": { "type": "string" },
           "tags": {
             "type": "array",
-            "items": { "enum": ["valid", "edge", "recovery", "utf8", "crlf", "embedded"] }
+            "description": "Lowercase kebab-case tags. Canonical tags: valid, edge, recovery, utf8, crlf, embedded, unicode, empty, error; corpora may add language-specific tags (e.g. comments, template, prompt, mixed).",
+            "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" }
           },
           "diagnostics": { "type": "array", "items": { "type": "object" } },
           "tokens": {

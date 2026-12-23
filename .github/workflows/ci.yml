@@ -54,6 +54,9 @@ jobs:
       - name: Validate language manifests and grammar mapping against their schemas
         run: ruby tools/validate_manifests.rb languages/*/manifest.json mapping/parsanol-grammars.json > /dev/null
 
+      - name: Validate corpora (schema, cases.json sync, token streams)
+        run: ruby tools/validate_corpora.rb
+
       - name: Validate schema JSON and tool syntax
         run: |
           ruby -rjson -e 'Dir["schema/*.json"].sort.each { |f| JSON.parse(File.read(f)) }; JSON.parse(File.read("vocabulary/semalume-vocabulary.json")); puts "schema + vocabulary JSON valid"'
@@ -144,7 +147,7 @@ jobs:
 
           # Transitive embed/delegate/literate closure of the changed
           # languages (fail-closed shared helper).
-          ruby -Itools/lib -rlanguage_closure -e 'puts LanguageClosure.source_closure(".", File.readlines(ARGV[0]).map { |path| File.basename(path) }.reject(&:empty?))' "$RUNNER_TEMP/complete-dirs.txt" > "$RUNNER_TEMP/closure.txt"
+          ruby -Itools/lib -rlanguage_closure -e 'puts LanguageClosure.source_closure(".", File.readlines(ARGV[0]).map { |path| File.basename(path.strip) }.reject(&:empty?))' "$RUNNER_TEMP/complete-dirs.txt" > "$RUNNER_TEMP/closure.txt"
 
           while IFS= read -r id; do
             [ -n "$id" ] || continue
