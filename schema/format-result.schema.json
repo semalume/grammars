@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://semalume.org/schema/format-result.schema.json",
+  "title": "Semalume format result",
+  "type": "object",
+  "required": [
+    "kind",
+    "schema_version",
+    "language",
+    "mode",
+    "edits",
+    "formatted"
+  ],
+  "properties": {
+    "kind": {
+      "const": "semalume.format-edits"
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string"
+    },
+    "mode": {
+      "enum": [
+        "full",
+        "range",
+        "on-type"
+      ]
+    },
+    "edits": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/edit"
+      }
+    },
+    "formatted": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "edit": {
+      "type": "object",
+      "required": [
+        "start",
+        "end",
+        "newText"
+      ],
+      "properties": {
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "newText": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

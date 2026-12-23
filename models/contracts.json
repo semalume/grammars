@@ -24,7 +24,70 @@
         "full",
         "range",
         "on-type"
-      ]
+      ],
+      "schema": {
+        "type": "object",
+        "required": [
+          "kind",
+          "schema_version",
+          "language",
+          "mode",
+          "edits",
+          "formatted"
+        ],
+        "properties": {
+          "kind": {
+            "const": "semalume.format-edits"
+          },
+          "schema_version": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "mode": {
+            "enum": [
+              "full",
+              "range",
+              "on-type"
+            ]
+          },
+          "edits": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/edit"
+            }
+          },
+          "formatted": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "$defs": {
+          "edit": {
+            "type": "object",
+            "required": [
+              "start",
+              "end",
+              "newText"
+            ],
+            "properties": {
+              "start": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "end": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "newText": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
     },
     "engine_error": {
       "fixture": "conformance/engine-errors.json",
@@ -63,7 +126,58 @@
         "version_constraint",
         "lock_mismatch",
         "invalid_canonical"
-      ]
+      ],
+      "schema": {
+        "type": "object",
+        "required": [
+          "schema_version",
+          "code",
+          "message",
+          "details"
+        ],
+        "properties": {
+          "schema_version": {
+            "const": "1.0.0"
+          },
+          "code": {
+            "enum": [
+              "io",
+              "json",
+              "artifact_kind",
+              "unsupported_schema",
+              "checksum_mismatch",
+              "grammar_pairing",
+              "unknown_entry",
+              "unknown_language",
+              "missing_field",
+              "parse_failed",
+              "invalid_theme",
+              "invalid_lint",
+              "invalid_delegate",
+              "unknown_document",
+              "invalid_edit",
+              "unsupported_encoding",
+              "artifact_not_installed",
+              "blob_checksum_mismatch",
+              "artifact_checksum_mismatch",
+              "invalid_manifest",
+              "unsupported_manifest_schema",
+              "runtime_incompatible",
+              "vocabulary_version_mismatch",
+              "version_constraint",
+              "lock_mismatch",
+              "invalid_canonical"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": false
+      }
     }
   }
 }
