@@ -279,7 +279,7 @@ module ParsanolGrammars
         },
         "deep" => primary,
         "deep_candidates" => candidates,
-        "active" => TAILORED_LANGUAGES.include?(id) ? "tailored" : "tokenizer",
+        "active" => TAILORED_LANGUAGES.include?(id) ? "parser" : "tokenizer",
       }
     end
 
@@ -316,13 +316,13 @@ module ParsanolGrammars
     raise "mapping has no language #{id}" unless entry
 
     profile = entry["active"] || "tokenizer"
-    profile = "deep" if profile == "tailored"
+    profile = "deep" if profile == "parser"
     entry.fetch(profile)
   end
 
   def tailored_language?(mapping, id)
     entry = mapping["languages"][id]
-    entry && (entry["active"] || "tokenizer") == "tailored"
+    entry && (entry["active"] || "tokenizer") == "parser"
   end
 
   def materialize(root, parsanol_root, mapping)

@@ -83,7 +83,7 @@ pinned commit:
 - `languages.<id>` — `tokenizer` (`lite/grammars/<id>.parg`), optional `deep`
   (`grammars/<unit>.parg`, the canonical parser grammar from the ANTLR grammars-v4 port),
   scored `deep_candidates`, and the `active` profile used to materialize `<id>.parg`:
-  `tokenizer` (materialized from the lite tier) or `tailored` (the lite grammar is a
+  `tokenizer` (materialized from the lite tier) or `parser` (the lite grammar is a
   projection derived from the deep grammar with `semalume-rs tailor`, committed as a derived
   source `languages/<id>/<id>.parg` and checked by `tools/tailor_lite_grammar.rb`; currently
   `abnf`, `antlr`, `bibtex`, `bicep`, `blueprint`, `bnf`, `brainfuck`, `bsl`, `capnp`, `clojure`, `cmake`, `common_lisp`, `dot`, `ebnf`, `fluent`, `go`, `html`, `http`, `java`, `javascript`, `json`, `json5`, `kql`, `ladl`, `limbo`, `lua`, `make`, `matlab`, `mf2`, `miniscript`, `postscript`, `prolog`, `promql`, `properties`, `r`, `redcode`, `rego`, `restructuredtext`, `sieve`, `smalltalk`, `snobol`, `spice`, `supercollider`, `tcl`, `terraform`, `thrift`, `tnt` and `zone`).
@@ -92,7 +92,13 @@ pinned commit:
 - each `languages/<id>/manifest.json` records `grammar_source` (repository, branch, commit,
   `profile`, path, sha256) copied from the mapping. For `profile: tokenizer` the sha256 is
   the materialized file's hash; for `profile: parser` (tailored) it is the deep grammar's
-  hash and `artifacts.grammar.source_hash` is the derived grammar's own hash.
+  hash and `artifacts.grammar.source_hash` is the derived grammar's own hash. Parser-profile
+  manifests also record a schema-validated `projection` block — the tailor tool + version,
+  deep grammar/bindings/derived grammar sha256s, selector and embed counts, and a canonical
+  `report_digest` over the extraction report's selector/capture sets — verified by
+  `tools/tailor_lite_grammar.rb` on every run, so any selector, embed or capture change
+  surfaces as manifest drift that must be reviewed (re-run the tool with `--write` after
+  review).
 
 ```sh
 ruby tools/parsanol_sync.rb --parsanol ../parsanol/grammars --write-mapping
@@ -131,6 +137,19 @@ the structural capture ancestors needed to keep their paths) are preserved verba
 unselected capture wrappers are inlined; no corpus alignment, heuristics, or generated capture
 names are involved. The command writes the projected `.parg` and `extraction-report.json`;
 the `.smls` bindings are an input, not an output.
+
+`tools/tailor_lite_grammar.rb` gates the projection on every change:
+
+1. the committed `languages/<id>/<id>.parg` does not drift from a fresh extraction
+   (`--write` refreshes it);
+2. every `rule`/`path`/`embed` selector resolves to a capture the deep grammar exposes, and
+   every `embed` declaration resolves to a sibling language with a `.smls` (fail-closed
+   embed/delegate closure — the regression class that silently dropped html/dot embeds);
+3. the manifest `projection` block (deep/bindings/derived sha256, selector and embed counts,
+   canonical `report_digest`) matches the fresh extraction report, so a selector, embed or
+   capture change cannot land without a reviewed manifest diff;
+4. with `--artifacts-dir`, the compiled artifacts tokenize every corpus case to the golden
+   token stream recorded in `corpus.json`.
 
 ## Compiled packages (build outputs)
 

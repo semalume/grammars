@@ -152,9 +152,35 @@
     },
     "corpus": { "type": "string", "description": "Repository-relative path to the conformance corpus." },
     "grammar_source": { "$ref": "#/$defs/externalGrammarSource" },
+    "projection": { "$ref": "#/$defs/projectionProvenance" },
     "tags": { "type": "array", "items": { "type": "string" } }
   },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "grammar_source": { "properties": { "profile": { "const": "parser" } } } }
+      },
+      "then": { "required": ["projection"] }
+    }
+  ],
   "$defs": {
+    "projectionProvenance": {
+      "type": "object",
+      "description": "Provenance of the deterministic lite extraction for parser-profile grammars, verified by tools/tailor_lite_grammar.rb against a fresh semalume-rs tailor run. report_digest = sha256 of the canonical JSON payload {bindings_sha256, deep_grammar_sha256, derived_grammar_sha256, embed_count, kept_captures, selector_count, selected_captures, selectors}.",
+      "required": ["deep_grammar_sha256", "bindings_sha256", "derived_grammar_sha256",
+                   "selector_count", "embed_count", "report_digest"],
+      "properties": {
+        "tool": { "const": "semalume-rs tailor" },
+        "tool_version": { "type": "string", "minLength": 1 },
+        "deep_grammar_sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+        "bindings_sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+        "derived_grammar_sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+        "selector_count": { "type": "integer", "minimum": 1 },
+        "embed_count": { "type": "integer", "minimum": 0 },
+        "report_digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+      },
+      "additionalProperties": false
+    },
     "externalGrammarSource": {
       "type": "object",
       "description": "Canonical grammar source location in parsanol/grammars (SSOT); the materialized .parg file is a build-time copy.",
