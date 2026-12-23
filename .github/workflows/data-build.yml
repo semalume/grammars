@@ -90,37 +90,28 @@ jobs:
     outputs:
       checksum: ${{ steps.manifest.outputs.checksum }}
     steps:
-      - name: Check out grammar registry
-        uses: actions/checkout@v4
-        with:
-          repository: semalume/grammars
-          ref: ${{ inputs.grammars_ref || 'main' }}
-          path: sources/grammars
-          fetch-depth: 1
-
-      - name: Check out themes
-        uses: actions/checkout@v4
-        with:
-          repository: semalume/themes
-          ref: ${{ inputs.themes_ref }}
-          path: sources/themes
-          fetch-depth: 1
-
-      - name: Check out compiler
-        uses: actions/checkout@v4
-        with:
-          repository: semalume/semalume-ruby
-          ref: ${{ inputs.ruby_ref }}
-          path: sources/semalume-ruby
-          fetch-depth: 1
-
-      - name: Check out engine provenance
-        uses: actions/checkout@v4
-        with:
-          repository: semalume/semalume-rs
-          ref: ${{ inputs.rs_ref }}
-          path: sources/semalume-rs
-          fetch-depth: 1
+      - name: Check out sources
+        env:
+          GRAMMARS_REF: ${{ inputs.grammars_ref || 'main' }}
+          THEMES_REF: ${{ inputs.themes_ref }}
+          RUBY_REF: ${{ inputs.ruby_ref }}
+          RS_REF: ${{ inputs.rs_ref }}
+        run: |
+          set -euo pipefail
+          checkout() {
+            repo="$1"
+            ref="$2"
+            dir="$3"
+            mkdir -p "$dir"
+            git -C "$dir" init -q
+            git -C "$dir" remote add origin "https://github.com/$repo.git"
+            git -C "$dir" fetch --depth 1 origin "$ref"
+            git -C "$dir" checkout -q FETCH_HEAD
+          }
+          checkout semalume/grammars "$GRAMMARS_REF" sources/grammars
+          checkout semalume/themes "$THEMES_REF" sources/themes
+          checkout semalume/semalume-ruby "$RUBY_REF" sources/semalume-ruby
+          checkout semalume/semalume-rs "$RS_REF" sources/semalume-rs
 
       - uses: ruby/setup-ruby@v1
         with:
