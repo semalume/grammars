@@ -154,28 +154,34 @@ module ParsanolGrammars
     leaf_target = segnorms.length > 1 && TARGET_SEGMENTS.include?(base)
     name = clean_unit_name(unit["name"])
 
-    cands = Hash.new(0)
-    add = lambda do |lang, score|
-      cands[lang] = score if score > cands[lang]
+    cands = {}
+    add = lambda do |lang, score, reason|
+      current = cands[lang]
+      cands[lang] = [score, reason] if current.nil? || score > current[0]
     end
 
-    key_index[idn].each { |lang, w| add.call(lang, 120 + 5 * w) }
+    key_index[idn].each { |lang, w| add.call(lang, 120 + 5 * w, "id_exact:#{unit['id']}") }
     unless leaf_target
-      key_index[base].each { |lang, w| add.call(lang, 105 + 5 * w) }
+      key_index[base].each { |lang, w| add.call(lang, 105 + 5 * w, "dir_leaf:#{segments.last}") }
     end
     joined = segnorms.join
-    key_index[joined].each { |lang, w| add.call(lang, 100 + 5 * w) }
+    key_index[joined].each do |lang, w|
+      add.call(lang, 100 + 5 * w, "dir_joined:#{segments.join('/')}")
+    end
     unless name.empty?
-      key_index[name].each { |lang, w| add.call(lang, 80 + 3 * w) }
+      key_index[name].each { |lang, w| add.call(lang, 80 + 3 * w, "name_clean:#{unit['name']}") }
     end
     segnorms.each_with_index do |seg, idx|
       next if seg.empty?
       next if idx == segnorms.length - 1 && leaf_target
 
-      key_index[seg].each { |lang, w| add.call(lang, 55 + idx * 4 + 3 * w) }
+      key_index[seg].each do |lang, w|
+        add.call(lang, 55 + idx * 4 + 3 * w, "dir_segment:#{segments[idx]}")
+      end
     end
 
-    [[idn, 75], [leaf_target ? nil : base, 80]].each do |tok, base_score|
+    [[idn, 75, "id_prefix:#{unit['id']}"],
+     [leaf_target ? nil : base, 80, "leaf_prefix:#{segments.last}"]].each do |tok, base_score, reason|
       next if tok.nil? || tok.length < 4
 
       key_index.each do |key, langs|
@@ -184,7 +190,7 @@ module ParsanolGrammars
         rem = tok[key.length..]
         next unless rem.length <= 4 && rem.match?(/\A(v?\d+[a-z]?|[a-z]{0,3}\d+)\z/)
 
-        langs.each { |lang, w| add.call(lang, base_score + 2 * w) }
+        langs.each { |lang, w| add.call(lang, base_score + 2 * w, reason) }
       end
     end
     cands
@@ -233,17 +239,18 @@ module ParsanolGrammars
       cands = match_unit(unit, index)
       if unit["id"].end_with?("_antlr")
         stripped = unit.merge("id" => unit["id"].sub(/_antlr\z/, ""))
-        match_unit(stripped, index).each do |lang, score|
-          cands[lang] = [cands[lang], score].max
+        match_unit(stripped, index).each do |lang, (score, reason)|
+          current = cands[lang]
+          cands[lang] = [score, reason] if current.nil? || score > current[0]
         end
       end
       next if cands.empty?
 
-      best = cands.values.max
-      cands.each do |lang, score|
+      best = cands.values.map(&:first).max
+      cands.each do |lang, (score, reason)|
         next unless score == best
 
-        by_lang[lang] << [unit["id"], score, unit]
+        by_lang[lang] << [unit["id"], score, unit, reason]
       end
     end
 
@@ -258,29 +265,36 @@ module ParsanolGrammars
       tok_sha = file_sha.call(tok_rel)
       raise "missing lite grammar for #{id}: #{tok_rel}" unless tok_sha
 
-      candidate_list = by_lang[id].sort_by { |uid, score, _| [-score, uid] }
+      candidate_list = by_lang[id].sort_by { |uid, score, _unit, _reason| [-score, uid] }
       override = PRIMARY_OVERRIDES.key?(id) ? PRIMARY_OVERRIDES[id] : :auto
       primary_id = if override == :auto
                      candidate_list.empty? ? nil : candidate_list.first[0]
                    else
                      override
                    end
-      if primary_id && candidate_list.none? { |uid, _, _| uid == primary_id }
+      if primary_id && candidate_list.none? { |uid, _, _, _| uid == primary_id }
         raise "primary override #{primary_id.inspect} for #{id} is not a matched unit"
       end
 
       primary = if primary_id
                   rel = unit_path.call(primary_id)
+                  match = candidate_list.find { |uid, _, _, _| uid == primary_id }
+                  rationale = if override != :auto
+                                "primary_override:#{PRIMARY_OVERRIDES[id]}"
+                              else
+                                "best_match:#{match && match[3]}"
+                              end
                   {
                     "repository" => REPOSITORY,
                     "profile" => "parser",
                     "unit" => primary_id,
                     "path" => rel,
                     "sha256" => file_sha.call(rel),
+                    "rationale" => rationale,
                   }
                 end
 
-      candidates = candidate_list.map do |uid, score, unit|
+      candidates = candidate_list.map do |uid, score, unit, reason|
         rel = unit_path.call(uid)
         {
           "unit" => uid,
@@ -290,6 +304,7 @@ module ParsanolGrammars
           "path" => rel,
           "sha256" => file_sha.call(rel),
           "score" => score,
+          "matched_by" => reason,
         }
       end
 

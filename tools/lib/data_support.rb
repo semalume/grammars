@@ -22,7 +22,9 @@ module Semalume
       "semalume.language" => "language-manifest.schema.json",
       "semalume.semantics" => "semantics-package.schema.json",
       "semalume.corpus" => "corpus.schema.json",
-      "semalume.formatting" => "formatting-model.schema.json"
+      "semalume.formatting" => "formatting-model.schema.json",
+      "semalume.semantic-lint" => "semantic-lint.schema.json",
+      "semalume.parsanol-grammars" => "parsanol-grammars.schema.json"
     }.freeze
 
     module_function
