@@ -1,0 +1,69 @@
+{
+  "kind": "semalume.contracts",
+  "schema_version": "1.0.0",
+  "description": "Canonical model-field contract definitions shared by every Semalume runtime; generated/checked fixtures under conformance/ must stay in sync (tools/contracts_sync.rb --check).",
+  "contracts": {
+    "format_result": {
+      "fixture": "conformance/format-result.json",
+      "fixture_kind": "semalume.format-result-conformance",
+      "kind_value": "semalume.format-edits",
+      "result_fields": [
+        "kind",
+        "schema_version",
+        "language",
+        "mode",
+        "edits",
+        "formatted"
+      ],
+      "edit_fields": [
+        "start",
+        "end",
+        "newText"
+      ],
+      "modes": [
+        "full",
+        "range",
+        "on-type"
+      ]
+    },
+    "engine_error": {
+      "fixture": "conformance/engine-errors.json",
+      "fixture_kind": "semalume.engine-error-conformance",
+      "schema_version": "1.0.0",
+      "payload_fields": [
+        "schema_version",
+        "code",
+        "message",
+        "details"
+      ],
+      "codes": [
+        "io",
+        "json",
+        "artifact_kind",
+        "unsupported_schema",
+        "checksum_mismatch",
+        "grammar_pairing",
+        "unknown_entry",
+        "unknown_language",
+        "missing_field",
+        "parse_failed",
+        "invalid_theme",
+        "invalid_lint",
+        "invalid_delegate",
+        "unknown_document",
+        "invalid_edit",
+        "unsupported_encoding",
+        "artifact_not_installed",
+        "blob_checksum_mismatch",
+        "artifact_checksum_mismatch",
+        "invalid_manifest",
+        "unsupported_manifest_schema",
+        "runtime_incompatible",
+        "vocabulary_version_mismatch",
+        "version_constraint",
+        "lock_mismatch",
+        "invalid_canonical"
+      ]
+    }
+  }
+}

@@ -70,6 +70,9 @@ jobs:
       - name: Data distribution self-test
         run: ruby tools/test_data_distribution.rb
 
+      - name: Verify contract metamodel against conformance fixtures
+        run: ruby tools/contracts_sync.rb --check
+
       - name: Language closure self-test
         run: ruby tools/test_language_closure.rb
 
