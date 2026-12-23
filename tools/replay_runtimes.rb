@@ -11,6 +11,8 @@ require "open3"
 require "optparse"
 require "tempfile"
 
+require_relative "lib/language_closure"
+
 module ReplayRuntimes
   RUBY_SCRIPT = <<~'RB'
     require "json"
@@ -76,46 +78,27 @@ module ReplayRuntimes
     stdout
   end
 
-  # Language ids this compiled semantics package depends on for tokenization:
-  # embedded languages plus delegate/literate composition references.
-  def dependency_language_ids(artifact)
-    ids = Array(artifact["embedded"]).filter_map { |embed| embed.is_a?(Hash) ? embed["language"] : nil }
-    delegate = artifact["delegate"]
-    if delegate.is_a?(Hash)
-      refs = case delegate["kind"]
-             when "delegating" then [delegate["root"], delegate["language"]]
-             when "literate" then [delegate["base"], delegate["tex"]]
-             else []
-             end
-      refs.each do |ref|
-        ids << ref["language"] if ref.is_a?(Hash) && ref["language"].is_a?(String)
-      end
-    end
-    ids.reject { |id| id.nil? || id.empty? }
-  end
-
   # Dependency closure of embedded/delegate languages for a compiled semantics
-  # package: [{ "language" => ..., "grammar" => path, "classification" => path }]
-  def embedded_closure(build_dir, language, visited = {})
-    return [] if visited[language]
+  # package: [{ "language" => ..., "grammar" => path, "classification" => path }].
+  # Fail-closed: a dependency without compiled artifacts is a hard error.
+  def embedded_closure(build_dir, language)
+    loader = lambda do |id|
+      classification_path = File.join(build_dir, id, "#{id}.smls.json")
+      grammar_path = File.join(build_dir, id, "#{id}.parg.json")
+      raise "missing compiled artifacts for #{id}: #{grammar_path}, #{classification_path}" unless
+        File.file?(classification_path) && File.file?(grammar_path)
 
-    visited[language] = true
-    classification_path = File.join(build_dir, language, "#{language}.smls.json")
-    return [] unless File.file?(classification_path)
-
-    artifact = JSON.parse(File.read(classification_path))
-    out = []
-    dependency_language_ids(artifact).each do |nested|
-      next if nested.nil? || nested.empty? || visited[nested]
-
-      nested_grammar = File.join(build_dir, nested, "#{nested}.parg.json")
-      nested_classification = File.join(build_dir, nested, "#{nested}.smls.json")
-      next unless File.file?(nested_grammar) && File.file?(nested_classification)
-
-      out << { "language" => nested, "grammar" => nested_grammar, "classification" => nested_classification }
-      out.concat(embedded_closure(build_dir, nested, visited))
+      [JSON.parse(File.read(classification_path)), grammar_path, classification_path]
     end
-    out
+    LanguageClosure.compiled_closure(language, lambda do |id|
+      dep_artifact, _grammar, _classification = loader.call(id)
+      dep_artifact
+    end).filter_map do |id|
+      next if id == language
+
+      _artifact, grammar, classification = loader.call(id)
+      { "language" => id, "grammar" => grammar, "classification" => classification }
+    end
   end
 
   def tokens_for(runtime, options, grammar, classification, input_path, embedded_path = nil)
