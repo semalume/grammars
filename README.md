@@ -45,11 +45,13 @@ compiled packages are build outputs under `../build/artifacts/`.
   `collection.schema.json` (`semalume.collection`), `lockfile.schema.json` (`semalume.lock`),
   `registry.schema.json` (`semalume.registry`), `register.schema.json` (`semalume.register`)
   and `cache-index.schema.json` (`semalume.cache-index`).
-- `models/contracts.json` — canonical field contract definitions for shared runtime
-  payloads (format result/edit fields, engine-error payload/codes) and
-  `conformance/{format-result,engine-errors}.json`; `tools/contracts_sync.rb --check`
-  gates fixture-profile drift against the model in CI, and the Rust/Python/TypeScript/Ruby
-  runtime tests exercise the same fixtures.
+- `models/contracts.json` — canonical field contract definitions (with JSON Schema
+  field specs) for shared runtime payloads (format result/edit fields, engine-error
+  payload/codes); `tools/contracts_sync.rb --write` generates
+  `schema/format-result.schema.json` and `schema/engine-error.schema.json` and refreshes
+  `conformance/{format-result,engine-errors}.json`, while `--check` gates schema and
+  fixture-profile drift against the model in CI. The Rust/Python/TypeScript/Ruby runtime
+  tests exercise the same fixtures.
 - `mapping/ecosystem/` — external token-taxonomy mappings (`textmate-scopes.tsv`,
   `prism-tokens.tsv`, `lezer-tags.tsv`, `treesitter-captures.tsv`,
   `antlr-token-roles.tsv`) onto canonical Semalume semantic roles.
