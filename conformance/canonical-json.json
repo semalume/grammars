@@ -1,0 +1,94 @@
+{
+  "kind": "semalume.canonical-json-conformance",
+  "schema_version": "1.0.0",
+  "profile": {
+    "key_order": "unicode_code_point_ascending",
+    "number_domain": "integers_in_safe_range",
+    "max_safe_integer": 9007199254740991,
+    "min_safe_integer": -9007199254740991,
+    "floats": "rejected",
+    "strings": "valid Unicode scalar values; raw UTF-8 with minimal JSON escapes (\\b, \\f, \\n, \\r, \\t, \\\" and \\\\; other C0 controls as \\u00xx lowercase); lone surrogates rejected",
+    "whitespace": "none",
+    "checksum": "sha256:<hex> over canonical bytes with the caller-listed top-level fields excluded"
+  },
+  "vectors": [
+    {
+      "name": "simple_object",
+      "input_json": "{\"b\":1,\"a\":[true,null,\"x\"]}",
+      "canonical": "{\"a\":[true,null,\"x\"],\"b\":1}"
+    },
+    {
+      "name": "astral_key_order",
+      "input_json": "{\"😀\":1,\"～\":2,\"a\":3}",
+      "canonical": "{\"a\":3,\"～\":2,\"😀\":1}"
+    },
+    {
+      "name": "control_escaping",
+      "input_json": "\"\\u0001\\b\\f\\n\\r\\t\\\"\\\\\"",
+      "canonical": "\"\\u0001\\b\\f\\n\\r\\t\\\"\\\\\""
+    },
+    {
+      "name": "utf8_raw",
+      "input_json": "\"é😀\"",
+      "canonical": "\"é😀\""
+    },
+    {
+      "name": "nested_order",
+      "input_json": "{\"z\":{\"b\":2,\"a\":1},\"y\":[{\"d\":4,\"c\":3}]}",
+      "canonical": "{\"y\":[{\"c\":3,\"d\":4}],\"z\":{\"a\":1,\"b\":2}}"
+    },
+    {
+      "name": "safe_integer_max",
+      "input_json": "9007199254740991",
+      "canonical": "9007199254740991"
+    },
+    {
+      "name": "safe_integer_min",
+      "input_json": "-9007199254740991",
+      "canonical": "-9007199254740991"
+    }
+  ],
+  "checksum_vectors": [
+    {
+      "name": "checksum_excludes_fields",
+      "input_json": "{\"b\":1,\"a\":2,\"checksum\":\"sha256:stale\"}",
+      "excluded": [
+        "checksum"
+      ],
+      "canonical": "{\"a\":2,\"b\":1}",
+      "checksum": "sha256:d3626ac30a87e6f7a6428233b3c68299976865fa5508e4267c5415c76af7a772"
+    },
+    {
+      "name": "checksum_excludes_byte_checksum",
+      "input_json": "{\"b\":1,\"a\":2,\"checksum\":\"sha256:stale\",\"byte_checksum\":\"sha256:other\"}",
+      "excluded": [
+        "checksum",
+        "byte_checksum"
+      ],
+      "canonical": "{\"a\":2,\"b\":1}",
+      "checksum": "sha256:d3626ac30a87e6f7a6428233b3c68299976865fa5508e4267c5415c76af7a772"
+    }
+  ],
+  "error_vectors": [
+    {
+      "name": "float_rejected",
+      "input_json": "1.5"
+    },
+    {
+      "name": "exponent_float_rejected",
+      "input_json": "1e50"
+    },
+    {
+      "name": "unsafe_integer_positive",
+      "input_json": "9007199254740992"
+    },
+    {
+      "name": "unsafe_integer_negative",
+      "input_json": "-9007199254740992"
+    },
+    {
+      "name": "lone_surrogate_rejected",
+      "input_json": "\"\\ud800\""
+    }
+  ]
+}
