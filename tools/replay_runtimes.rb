@@ -14,45 +14,90 @@ require "tempfile"
 require_relative "lib/language_closure"
 
 module ReplayRuntimes
+  # Batch workers: each runtime process is started once per language and
+  # reads newline-delimited JSON requests {"input": "..."} from stdin,
+  # writing one canonical token-stream JSON line per request.
   RUBY_SCRIPT = <<~'RB'
     require "json"
     require "semalume"
-    emb = ARGV[3] ? JSON.parse(File.read(ARGV[3])).map do |e|
+    emb_path = ARGV[2]
+    emb = emb_path && !emb_path.empty? ? JSON.parse(File.read(emb_path)).map do |e|
       { "language" => e["language"], "grammar_json" => File.read(e["grammar"]),
         "classification_json" => File.read(e["classification"]) }
     end : []
     rt = Semalume::Runtime.new(grammar_json: File.read(ARGV[0]),
                                classification_json: File.read(ARGV[1]),
                                embedded: emb)
-    print rt.tokenize(File.read(ARGV[2])).canonical_json
+    $stdin.each_line do |line|
+      request = JSON.parse(line)
+      print rt.tokenize(request.fetch("input")).canonical_json, "\n"
+      $stdout.flush
+    end
   RB
   PYTHON_SCRIPT = <<~'PY'
     import json, sys
     import semalume_py
     g = open(sys.argv[1]).read(); c = open(sys.argv[2]).read()
     embedded = None
-    if len(sys.argv) > 4 and sys.argv[4]:
+    if len(sys.argv) > 3 and sys.argv[3]:
         embedded = json.dumps([
             {"language": e["language"], "grammar_json": open(e["grammar"]).read(),
              "classification_json": open(e["classification"]).read()}
-            for e in json.load(open(sys.argv[4]))
+            for e in json.load(open(sys.argv[3]))
         ])
     rt = semalume_py.Runtime(g, c, None, embedded)
-    print(rt.tokenize(open(sys.argv[3], newline="").read()).canonical_json, end="")
+    for line in sys.stdin:
+        request = json.loads(line)
+        sys.stdout.write(rt.tokenize(request["input"]).canonical_json + "\n")
+        sys.stdout.flush()
   PY
   TS_SCRIPT = <<~'JS'
     const fs = require("fs");
+    const readline = require("readline");
     const { Runtime } = require(process.argv[1] + "/index.js");
     const g = fs.readFileSync(process.argv[2], "utf8");
     const c = fs.readFileSync(process.argv[3], "utf8");
-    const embedded = process.argv[4] ? JSON.parse(fs.readFileSync(process.argv[4], "utf8")).map((e) => ({
+    const embeddedPath = process.argv[4];
+    const embedded = embeddedPath ? JSON.parse(fs.readFileSync(embeddedPath, "utf8")).map((e) => ({
       language: e.language,
       grammarJson: fs.readFileSync(e.grammar, "utf8"),
       classificationJson: fs.readFileSync(e.classification, "utf8"),
     })) : [];
     const rt = new Runtime(g, c, undefined, embedded);
-    process.stdout.write(rt.tokenize(fs.readFileSync(process.argv[5], "utf8")).canonicalJson);
+    const rl = readline.createInterface({ input: process.stdin });
+    rl.on("line", (line) => {
+      const request = JSON.parse(line);
+      process.stdout.write(rt.tokenize(request.input).canonicalJson + "\n");
+    });
   JS
+
+  # One long-lived child per batch-capable runtime (Ruby/Python/TS) per
+  # language, avoiding a process spawn per corpus case.
+  class RuntimeSession
+    def initialize(command, env = {}, label: nil)
+      @label = label || command.first
+      @stdin, @stdout, @stderr, @wait = Open3.popen3(env, *command)
+      @stderr_thread = Thread.new { @stderr.read }
+    end
+
+    def tokenize(input)
+      @stdin.puts(JSON.generate({ "input" => input }))
+      @stdin.flush
+      line = @stdout.gets
+      return JSON.parse(line) if line
+
+      status = @wait.value
+      detail = @stderr_thread.value.to_s.strip.lines.last.to_s.strip
+      raise "#{@label} runtime exited (#{status.exitstatus}): #{detail}"
+    end
+
+    def close
+      @stdin.close unless @stdin.closed?
+      @stdout.close unless @stdout.closed?
+      @stderr_thread.join(2)
+      @wait.value
+    end
+  end
 
   module_function
 
@@ -101,25 +146,31 @@ module ReplayRuntimes
     end
   end
 
-  def tokens_for(runtime, options, grammar, classification, input_path, embedded_path = nil)
-    case runtime
-    when :rust
+  def rust_tokens(options, grammar, classification, input)
+    Tempfile.create(["semalume-replay", ".txt"]) do |file|
+      file.binmode
+      file.write(input)
+      file.flush
       JSON.parse(run([options[:semalume_rs], "tokenize", "--grammar", grammar,
-                      "--classification", classification, "--input", input_path]))
-    when :ruby
-      args = ["ruby", "-I#{options[:ruby_root]}/lib", "-e", RUBY_SCRIPT, grammar, classification, input_path]
-      args << embedded_path if embedded_path
-      JSON.parse(run(args))
-    when :python
-      args = ["python3", "-c", PYTHON_SCRIPT, grammar, classification, input_path]
-      args << embedded_path if embedded_path
-      JSON.parse(run(args, { "PYTHONPATH" => options[:python_root] }))
-    when :typescript
-      args = ["node", "-e", TS_SCRIPT, options[:ts_root], grammar, classification]
-      args << (embedded_path || "")
-      args << input_path
-      JSON.parse(run(args))
+                      "--classification", classification, "--input", file.path]))
     end
+  end
+
+  def open_sessions(options, grammar, classification, embedded_path)
+    {
+      ruby: RuntimeSession.new(
+        ["ruby", "-I#{options[:ruby_root]}/lib", "-e", RUBY_SCRIPT, grammar, classification,
+         embedded_path || ""], {}, label: "ruby"
+      ),
+      python: RuntimeSession.new(
+        ["python3", "-u", "-c", PYTHON_SCRIPT, grammar, classification, embedded_path || ""],
+        { "PYTHONPATH" => options[:python_root] }, label: "python"
+      ),
+      typescript: RuntimeSession.new(
+        ["node", "-e", TS_SCRIPT, options[:ts_root], grammar, classification, embedded_path || ""],
+        {}, label: "typescript"
+      ),
+    }
   end
 
   def main(argv)
@@ -167,32 +218,42 @@ module ReplayRuntimes
       language_receipt = { "cases" => {}, "embedded" => embedded.map { |entry| entry["language"] } }
       receipt["languages"][language] = language_receipt
 
-      corpus["cases"].each do |test_case|
-        expected = canonical_json(test_case["tokens"])
-        actual_by_runtime = {}
-        runtimes.each do |runtime|
-          Tempfile.create(["semalume-replay", ".txt"]) do |file|
-            file.binmode
-            file.write(test_case["input"])
-            file.flush
-            parsed = tokens_for(runtime, options, grammar, classification, file.path,
-                                embedded_file&.path)
-            actual_by_runtime[runtime] = canonical_json(parsed["tokens"])
+      sessions = open_sessions(options, grammar, classification, embedded_file&.path)
+      begin
+        corpus["cases"].each do |test_case|
+          expected = canonical_json(test_case["tokens"])
+          actual_by_runtime = {}
+          runtimes.each do |runtime|
+            begin
+              parsed = if runtime == :rust
+                         rust_tokens(options, grammar, classification, test_case["input"])
+                       else
+                         sessions.fetch(runtime).tokenize(test_case["input"])
+                       end
+              actual_by_runtime[runtime] = canonical_json(parsed["tokens"])
+            rescue StandardError => e
+              failures << "#{language}/#{test_case['name']}/#{runtime}: #{e.message.lines.first&.strip}"
+              actual_by_runtime[runtime] = "ERROR: #{e.message}"
+            end
           end
-        rescue StandardError => e
-          failures << "#{language}/#{test_case['name']}/#{runtime}: #{e.message.lines.first&.strip}"
-          actual_by_runtime[runtime] = "ERROR: #{e.message}"
+          differing = actual_by_runtime.reject { |_runtime, value| value == expected }
+          language_receipt["cases"][test_case["name"]] = {
+            "match" => differing.empty?,
+            "mismatched_runtimes" => differing.keys,
+          }
+          differing.each do |runtime, value|
+            failures << "#{language}/#{test_case['name']}/#{runtime}: token stream diverges (#{value[0, 120]})"
+          end
         end
-        differing = actual_by_runtime.reject { |_runtime, value| value == expected }
-        language_receipt["cases"][test_case["name"]] = {
-          "match" => differing.empty?,
-          "mismatched_runtimes" => differing.keys,
-        }
-        differing.each do |runtime, value|
-          failures << "#{language}/#{test_case['name']}/#{runtime}: token stream diverges (#{value[0, 120]})"
+      ensure
+        sessions.each_value do |session|
+          session.close
+        rescue StandardError
+          nil
         end
+        embedded_file&.unlink
       end
-      embedded_file&.unlink
+      language_receipt["ok"] = language_receipt["cases"].values.all? { |entry| entry["match"] }
     end
 
     if options[:receipt]

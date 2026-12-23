@@ -7,6 +7,7 @@
 require "json"
 require "open3"
 require "optparse"
+require "tempfile"
 
 module FinalSweep
   module_function
@@ -47,6 +48,7 @@ module FinalSweep
       "totals" => { "languages" => 0, "valid" => 0, "replay_ok" => 0, "replay_skipped" => 0, "failed" => 0 },
     }
 
+    replay_languages = []
     languages.each do |language|
       dir = File.join(languages_dir, language)
       result = Semalume::LanguageValidator.new(dir, vocabulary_path: vocabulary, build_dir: build_dir).validate
@@ -61,20 +63,42 @@ module FinalSweep
       if options[:replay]
         corpus = File.join(dir, "corpus", "corpus.json")
         if File.file?(corpus)
-          rok, rout, rerr = run("ruby", File.join(root, "grammars/tools/replay_runtimes.rb"),
-                                "--language", language, "--semalume-rs", semalume_rs)
-          entry["replay_ok"] = rok
-          entry["replay_message"] = (rout + rerr).strip.lines.last.to_s.strip
-          receipt["totals"]["replay_ok"] += 1 if rok
+          replay_languages << language
         else
           entry["replay_ok"] = nil
           receipt["totals"]["replay_skipped"] += 1
         end
       end
 
-      receipt["totals"]["failed"] += 1 unless ok
       receipt["languages"][language] = entry
-      puts "#{language}: valid=#{ok}#{options[:replay] ? " replay=#{entry["replay_ok"]}" : ""}"
+    end
+
+    if options[:replay] && !replay_languages.empty?
+      Tempfile.create(["semalume-replay-receipt", ".json"]) do |file|
+        _rok, rout, rerr = run("ruby", File.join(root, "grammars/tools/replay_runtimes.rb"),
+                               "--language", replay_languages.join(","),
+                               "--semalume-rs", semalume_rs, "--receipt", file.path)
+        replay_receipt = File.size?(file.path) ? JSON.parse(File.read(file.path)) : {}
+        replay_languages.each do |language|
+          entry = receipt["languages"][language]
+          result = replay_receipt.dig("languages", language) || {}
+          entry["replay_ok"] = result["ok"] == true
+          entry["replay_message"] = if entry["replay_ok"]
+                                      "all runtimes matched"
+                                    else
+                                      (rout + rerr).strip.lines.last.to_s.strip
+                                    end
+          receipt["totals"]["replay_ok"] += 1 if entry["replay_ok"]
+        end
+      end
+    end
+
+    receipt["totals"]["failed"] = receipt["languages"].count do |_language, entry|
+      !entry["valid"] || entry["replay_ok"] == false
+    end
+    languages.each do |language|
+      entry = receipt["languages"][language]
+      puts "#{language}: valid=#{entry['valid']}#{options[:replay] ? " replay=#{entry['replay_ok']}" : ""}"
     end
 
     if options[:receipt]
