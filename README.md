@@ -341,9 +341,51 @@ ruby tools/test_data_distribution.rb
 `build_bundle.rb` defaults to the sibling `../build/artifacts` and `../themes` directories
 (this repository for grammars) and `https://www.semalume.org/data` as the object URL base;
 all paths/URLs are overridable with flags. The tarball is deterministic (sorted files,
-mtime=0, uid/gid=0). The
-`.github/workflows/registry.yml` workflow rebuilds artifacts on push to `main` (and via
-`workflow_dispatch`), builds `dist/data/bundles/<version>/semalume.bundle.json`,
-`dist/data/bundles/<version>.tar.gz` and `dist/data/index.json`, validates them, and uploads
-`dist/data` as the `semalume-data` workflow artifact. Local build outputs go to `dist/`
-(gitignored).
+mtime=0, uid/gid=0). Local build outputs go to `dist/` (gitignored).
+
+### Canonical data build (single compiler pass)
+
+`.github/workflows/data-build.yml` is the reusable canonical data-build pipeline. It compiles
+the full registry once (semalume-ruby compiler, pinned parsanol, grammar/themes sources
+pinned to explicit commits), builds the bundle + registry index from that single compilation,
+and emits one `semalume-data` artifact:
+
+```
+semalume-data/
+  manifest.json   semalume.data-build: source commits, tool versions,
+                  per-file sha256/bytes, tree digests and manifest checksum
+  SHA256SUMS      sha256sum -c compatible checksums for every payload file
+  artifacts/...   compiled artifacts packaged into the Ruby gem
+  registry/...    bundles/<version>/... + bundles/<version>.tar.gz + index.json
+```
+
+`tools/data_manifest.rb` builds and verifies the manifest:
+
+```sh
+ruby tools/data_manifest.rb create --root canonical/semalume-data \
+  --out canonical/semalume-data/manifest.json \
+  --bundle-version 1.0.0 --registry-version 1.0.0 \
+  --source grammars=semalume/grammars@<sha> \
+  --tool compiler=<version> --tool parsanol=1.8.20.7
+ruby tools/data_manifest.rb verify --root canonical/semalume-data
+```
+
+With `attest: true` the manifest is signed with a GitHub artifact attestation (Sigstore).
+Consumers verify the artifact before use:
+
+```sh
+(cd semalume-data && sha256sum -c SHA256SUMS)
+gh attestation verify semalume-data/manifest.json --repo semalume/grammars
+```
+
+Consumers of the same workflow/artifact:
+
+- `registry.yml` (push to `main` / `workflow_dispatch`) calls `data-build.yml` with
+  `attest: true`, then dispatches the site snapshot refresh with the run id.
+- `semalume-ruby` `gem-build.yml` calls `data-build.yml` and installs `artifacts/` via
+  `.github/scripts/install-data-artifact.sh` (manifest checksum + SHA256SUMS verified) for the
+  platform/source gem builds and release.
+- `semalume-ruby` `ci.yml` calls `data-build.yml`; the runtime job runs the Catalog/data specs
+  against the downloaded canonical `artifacts/`.
+- `semalume.github.io` `refresh-data.yml` verifies `SHA256SUMS` + attestation, then refreshes
+  `public/data/` + `src/data/data-distribution.json` from `registry/`.

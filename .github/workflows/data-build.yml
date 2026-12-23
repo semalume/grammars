@@ -1,0 +1,232 @@
+---
+name: Canonical data build
+
+# Single canonical compiler/data build pipeline. Compiles the full language
+# registry once and emits one checksummed artifact tree (`semalume-data`)
+# consumed by the Ruby gem build/release, the site data snapshot refresh and
+# the data contract tests:
+#
+#   semalume-data/
+#     manifest.json   semalume.data-build metadata + checksums (canonical JSON)
+#     SHA256SUMS      sha256sum -c compatible checksums of every payload file
+#     artifacts/...   compiled artifacts packaged into the Ruby gem
+#     registry/...    bundle manifest, tarball and registry index for the site
+#
+# The manifest binds all source commits, tool versions and every file digest.
+# With `attest: true` the manifest is also signed with a GitHub artifact
+# attestation (Sigstore), verifiable with
+#   gh attestation verify manifest.json --repo semalume/grammars
+
+on:
+  workflow_call:
+    inputs:
+      grammars_ref:
+        description: "Grammar registry commit/ref (default main)"
+        required: false
+        type: string
+        default: ""
+      ruby_ref:
+        description: "semalume-ruby commit/ref used as the compiler (default main)"
+        required: false
+        type: string
+        default: "main"
+      themes_ref:
+        description: "semalume-themes commit/ref (default main)"
+        required: false
+        type: string
+        default: "main"
+      rs_ref:
+        description: "semalume-rs commit/ref recorded in provenance (default main)"
+        required: false
+        type: string
+        default: "main"
+      bundle_version:
+        description: "Bundle version (x.y.z)"
+        required: false
+        type: string
+        default: "1.0.0"
+      registry_version:
+        description: "Registry version (x.y.z)"
+        required: false
+        type: string
+        default: "1.0.0"
+      runtime_min:
+        description: "Minimum compatible runtime version (inclusive)"
+        required: false
+        type: string
+        default: "0.1.0"
+      runtime_max:
+        description: "Maximum compatible runtime version (exclusive)"
+        required: false
+        type: string
+        default: "1.0.0"
+      attest:
+        description: "Create a signed GitHub artifact attestation for the manifest"
+        required: false
+        type: boolean
+        default: false
+    outputs:
+      artifact_name:
+        description: "Name of the canonical data artifact"
+        value: semalume-data
+      checksum:
+        description: "Canonical manifest checksum (sha256:...)"
+        value: ${{ jobs.build.outputs.checksum }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build canonical data
+    runs-on: ubuntu-22.04
+    env:
+      BUNDLE_VERSION: ${{ inputs.bundle_version }}
+      REGISTRY_VERSION: ${{ inputs.registry_version }}
+      RUNTIME_MIN: ${{ inputs.runtime_min }}
+      RUNTIME_MAX: ${{ inputs.runtime_max }}
+      DATA_BASE_URL: https://www.semalume.org/data
+      PARSANOL_VERSION: 1.8.20.7
+    outputs:
+      checksum: ${{ steps.manifest.outputs.checksum }}
+    steps:
+      - name: Check out sources
+        env:
+          GRAMMARS_REF: ${{ inputs.grammars_ref || 'main' }}
+          THEMES_REF: ${{ inputs.themes_ref }}
+          RUBY_REF: ${{ inputs.ruby_ref }}
+          RS_REF: ${{ inputs.rs_ref }}
+        run: |
+          set -euo pipefail
+          checkout() {
+            repo="$1"
+            ref="$2"
+            dir="$3"
+            mkdir -p "$dir"
+            git -C "$dir" init -q
+            git -C "$dir" remote add origin "https://github.com/$repo.git"
+            git -C "$dir" fetch --depth 1 origin "$ref"
+            git -C "$dir" checkout -q FETCH_HEAD
+          }
+          checkout semalume/grammars "$GRAMMARS_REF" sources/grammars
+          checkout semalume/themes "$THEMES_REF" sources/themes
+          checkout semalume/semalume-ruby "$RUBY_REF" sources/semalume-ruby
+          checkout semalume/semalume-rs "$RS_REF" sources/semalume-rs
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "4.0"
+
+      - name: Install pinned parsanol
+        run: gem install parsanol --no-document -v "$PARSANOL_VERSION"
+
+      - name: Materialize grammar sources from parsanol/grammars
+        working-directory: sources/grammars
+        run: |
+          ruby tools/parsanol_sync.rb \
+            --root "$GITHUB_WORKSPACE/sources/grammars" \
+            --fetch-pin "$RUNNER_TEMP/parsanol-grammars" --materialize --check
+
+      - name: Self-test data distribution tools
+        working-directory: sources/grammars
+        run: ruby tools/test_data_distribution.rb
+
+      - name: Compile artifacts
+        run: |
+          set -euo pipefail
+          ROOTS="$RUNNER_TEMP/semalume-roots"
+          mkdir -p "$ROOTS"
+          ln -s "$GITHUB_WORKSPACE/sources/grammars" "$ROOTS/grammars"
+          ln -s "$GITHUB_WORKSPACE/sources/themes" "$ROOTS/themes"
+          ruby -I "$GITHUB_WORKSPACE/sources/semalume-ruby/lib" \
+            "$GITHUB_WORKSPACE/sources/semalume-ruby/exe/semalume" build \
+            --roots "$ROOTS" --jobs 4 \
+            --vocabulary "$GITHUB_WORKSPACE/sources/grammars/vocabulary/semalume-vocabulary.json"
+
+      - name: Build bundle and registry index
+        working-directory: sources/grammars
+        run: |
+          set -euo pipefail
+          ARTIFACTS="$RUNNER_TEMP/semalume-roots/build/artifacts"
+          DATA="$GITHUB_WORKSPACE/canonical/semalume-data"
+          BUNDLE_DIR="$DATA/registry/bundles/$BUNDLE_VERSION"
+          TARBALL="$DATA/registry/bundles/$BUNDLE_VERSION.tar.gz"
+          mkdir -p "$BUNDLE_DIR"
+          cp -R "$ARTIFACTS" "$DATA/artifacts"
+          ruby tools/build_bundle.rb \
+            --artifacts "$ARTIFACTS" \
+            --grammars-dir "$GITHUB_WORKSPACE/sources/grammars" \
+            --themes-dir "$GITHUB_WORKSPACE/sources/themes" \
+            --out "$BUNDLE_DIR" \
+            --bundle-version "$BUNDLE_VERSION" \
+            --runtime-min "$RUNTIME_MIN" \
+            --runtime-max "$RUNTIME_MAX" \
+            --base-url "$DATA_BASE_URL" \
+            --tarball "$TARBALL"
+          ruby tools/build_registry.rb \
+            --bundle-dir "$BUNDLE_DIR" \
+            --tarball "$TARBALL" \
+            --out "$DATA/registry/index.json" \
+            --registry-version "$REGISTRY_VERSION" \
+            --base-url "$DATA_BASE_URL"
+          ruby tools/validate_manifests.rb \
+            "$BUNDLE_DIR/semalume.bundle.json" \
+            "$DATA/registry/index.json"
+
+      - name: Write canonical manifest and checksums
+        id: manifest
+        working-directory: sources/grammars
+        run: |
+          set -euo pipefail
+          DATA="$GITHUB_WORKSPACE/canonical/semalume-data"
+          GRAMMARS_COMMIT=$(git -C "$GITHUB_WORKSPACE/sources/grammars" rev-parse HEAD)
+          THEMES_COMMIT=$(git -C "$GITHUB_WORKSPACE/sources/themes" rev-parse HEAD)
+          RUBY_COMMIT=$(git -C "$GITHUB_WORKSPACE/sources/semalume-ruby" rev-parse HEAD)
+          RS_COMMIT=$(git -C "$GITHUB_WORKSPACE/sources/semalume-rs" rev-parse HEAD)
+          COMPILER_VERSION=$(ruby -I "$GITHUB_WORKSPACE/sources/semalume-ruby/lib" \
+            -e 'require "semalume/version"; print Semalume::VERSION')
+          ruby tools/data_manifest.rb create \
+            --root "$DATA" \
+            --out "$DATA/manifest.json" \
+            --bundle-version "$BUNDLE_VERSION" \
+            --registry-version "$REGISTRY_VERSION" \
+            --source "grammars=semalume/grammars@$GRAMMARS_COMMIT" \
+            --source "themes=semalume/themes@$THEMES_COMMIT" \
+            --source "semalume-ruby=semalume/semalume-ruby@$RUBY_COMMIT" \
+            --source "semalume-rs=semalume/semalume-rs@$RS_COMMIT" \
+            --tool "compiler=$COMPILER_VERSION" \
+            --tool "parsanol=$PARSANOL_VERSION"
+          ruby tools/data_manifest.rb verify --root "$DATA"
+          CHECKSUM=$(ruby -rjson -e 'print JSON.parse(File.read(ARGV[0]))["checksum"]' "$DATA/manifest.json")
+          echo "checksum=$CHECKSUM" >> "$GITHUB_OUTPUT"
+
+      - name: Upload canonical data artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: semalume-data
+          path: canonical/semalume-data/
+          if-no-files-found: error
+
+  attest:
+    name: Sign canonical data manifest
+    if: ${{ inputs.attest }}
+    needs: build
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - name: Download canonical data artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: semalume-data
+          path: semalume-data
+
+      - name: Verify checksums before signing
+        run: (cd semalume-data && sha256sum -c SHA256SUMS)
+
+      - name: Attest manifest provenance
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: semalume-data/manifest.json

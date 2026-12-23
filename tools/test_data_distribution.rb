@@ -33,6 +33,7 @@ require_relative "build_bundle"
 require_relative "resolve_collection"
 require_relative "build_registry"
 require_relative "validate_manifests"
+require_relative "data_manifest"
 
 module TestDataDistribution
   TOOLS_DIR = __dir__
@@ -40,7 +41,8 @@ module TestDataDistribution
     "build_bundle.rb" => BuildBundle,
     "resolve_collection.rb" => ResolveCollection,
     "build_registry.rb" => BuildRegistry,
-    "validate_manifests.rb" => ValidateManifests
+    "validate_manifests.rb" => ValidateManifests,
+    "data_manifest.rb" => DataManifest
   }.freeze
   REAL_ARTIFACTS = File.expand_path("../../build/artifacts", __dir__)
   REAL_GRAMMARS = File.expand_path("..", __dir__)
@@ -965,6 +967,66 @@ module TestDataDistribution
     assert_includes stderr, "no tarball for bundle_version 1.0.0"
   end
 
+  def test_data_manifest(tmp)
+    root = File.join(tmp, "canonical-data")
+    FileUtils.mkdir_p(File.join(root, "artifacts", "languages", "json"))
+    FileUtils.mkdir_p(File.join(root, "registry", "bundles", "1.0.0"))
+    File.write(File.join(root, "artifacts", "languages", "json", "json.package.json"), '{"id":"json"}\n')
+    File.write(File.join(root, "registry", "index.json"), '{"kind":"semalume.registry"}\n')
+
+    stdout, _stderr, code = run_tool(
+      "data_manifest.rb", "create", "--root", root,
+      "--bundle-version", "1.0.0", "--registry-version", "1.0.0",
+      "--source", "grammars=semalume/grammars@abc123",
+      "--tool", "compiler=0.1.4", "--tool", "parsanol=1.8.20.7"
+    )
+    assert_equal 0, code
+    assert_includes stdout, "wrote"
+    manifest_path = File.join(root, "manifest.json")
+    manifest = load_json(manifest_path)
+    assert_equal "semalume.data-build", manifest["kind"]
+    assert_equal "sha256:abc123", "sha256:#{manifest.dig("sources", "grammars", "commit")}"
+    assert_equal 1, manifest.dig("trees", "artifacts", "files")
+    assert_equal 1, manifest.dig("trees", "registry", "files")
+    assert_equal 2, manifest["files"].length
+    assert manifest["checksum"].start_with?("sha256:")
+    sums = File.read(File.join(root, "SHA256SUMS"))
+    assert_equal 2, sums.lines.length
+    assert sums.lines.all? { |line| line.match?(/\A[0-9a-f]{64}  \S/) }
+
+    first_bytes = File.binread(manifest_path)
+    run_tool!("data_manifest.rb", "create", "--root", root,
+              "--bundle-version", "1.0.0", "--registry-version", "1.0.0",
+              "--source", "grammars=semalume/grammars@abc123",
+              "--tool", "compiler=0.1.4", "--tool", "parsanol=1.8.20.7")
+    assert_equal first_bytes, File.binread(manifest_path), "manifest build is deterministic"
+
+    stdout, _stderr, code = run_tool("data_manifest.rb", "verify", "--root", root)
+    assert_equal 0, code
+    assert_includes stdout, "verified"
+
+    target = File.join(root, "registry", "index.json")
+    original = File.binread(target)
+    File.write(target, '{"kind":"tampered"}\n')
+    _stdout, stderr, code = run_tool("data_manifest.rb", "verify", "--root", root)
+    assert_equal 1, code
+    assert_includes stderr, "registry/index.json"
+    File.write(target, original)
+    assert_equal 0, run_tool("data_manifest.rb", "verify", "--root", root).last
+
+    extra = File.join(root, "artifacts", "unexpected.txt")
+    File.write(extra, "extra")
+    _stdout, stderr, code = run_tool("data_manifest.rb", "verify", "--root", root)
+    assert_equal 1, code
+    assert_includes stderr, "unexpected payload file"
+    FileUtils.rm_f(extra)
+
+    File.write(File.join(root, "SHA256SUMS"), "tampered\n")
+    _stdout, stderr, code = run_tool("data_manifest.rb", "verify", "--root", root)
+    assert_equal 1, code
+    assert_includes stderr, "SHA256SUMS"
+  end
+
   def test_local_artifacts_smoke(tmp)
     languages_dir = File.join(REAL_ARTIFACTS, "languages")
     json_dir = File.join(languages_dir, "json")
@@ -1054,6 +1116,9 @@ module TestDataDistribution
       end
       failures += 1 unless test("build_registry: aggregation, ordering, validation") do
         test_registry_build(fixture, tmp)
+      end
+      failures += 1 unless test("data_manifest: canonical artifact checksums and verification") do
+        test_data_manifest(tmp)
       end
       local_result = nil
       failures += 1 unless test("local build artifacts smoke (if present)") do
