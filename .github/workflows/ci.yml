@@ -51,6 +51,9 @@ jobs:
       - name: Materialize grammar sources from parsanol/grammars
         run: ruby tools/parsanol_sync.rb --fetch-pin "$RUNNER_TEMP/parsanol-grammars" --materialize --check
 
+      - name: Verify the ordered tailoring wave ledger
+        run: ruby tools/tailoring_wave.rb --parsanol "$RUNNER_TEMP/parsanol-grammars" --check
+
       - name: Validate language manifests and grammar mapping against their schemas
         run: ruby tools/validate_manifests.rb languages/*/manifest.json mapping/parsanol-grammars.json > /dev/null
 

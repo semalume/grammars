@@ -120,6 +120,20 @@ so grammar sources need no sibling checkout). Materialize before running `semalu
 `ruby tools/update_corpus_pins.rb` refreshes the corpus `grammar_checksum` /
 `semantics_checksum` pins from the build index.
 
+`mapping/tailoring-wave.json` orders the next tailoring wave (deep-grammar languages still on
+the tokenizer profile) from the pinned deep-grammar coverage ledger, with fidelity-gap causes
+(`ordered-choice-partial`, `ordered-choice`, `oracle-unavailable`, converter residue) first
+and small parser tiers before large ones. Regenerate/verify it with:
+
+```sh
+ruby tools/tailoring_wave.rb --fetch-pin /tmp/parsanol-grammars --write
+ruby tools/tailoring_wave.rb --parsanol /tmp/parsanol-grammars --check
+```
+
+CI verifies the committed wave against the pinned ledger; each language tailored from the
+wave still has to pass the `projection-gate` via `tools/tailor_lite_grammar.rb --check`.
+
+
 Extracting the lite tokenizer grammar from a deep grammar and appearance bindings is
 implemented in the Rust engine (`semalume-rs tailor`, library module `semalume::tailor`):
 
