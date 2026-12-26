@@ -1,0 +1,62 @@
+{
+  "kind": "semalume.formatting-corpus",
+  "schema_version": "1.0.0",
+  "language": "ruby",
+  "document_cases": [
+    {
+      "name": "compact_single_statement",
+      "input": "x=[1,2,3]\n",
+      "formatted": "x = [1, 2, 3]\n"
+    },
+    {
+      "name": "compact_hash",
+      "input": "h={a:1,b:2}\n",
+      "formatted": "h = { a: 1, b: 2 }\n"
+    },
+    {
+      "name": "inline_def",
+      "input": "def f(x); x+1; end\n",
+      "formatted": "def f(x); x + 1; end\n"
+    },
+    {
+      "name": "interpolation_preserved",
+      "input": "puts \"a#{b}c\", 1 + 2\n",
+      "formatted": "puts \"a#{b}c\", 1 + 2\n"
+    },
+    {
+      "name": "already_formatted",
+      "input": "h = { a: 1, b: 2 }\n",
+      "formatted": "h = { a: 1, b: 2 }\n"
+    },
+    {
+      "name": "malformed_unbalanced_untouched",
+      "input": "x = [1, 2\n",
+      "formatted": "x = [1, 2\n"
+    }
+  ],
+  "range_cases": [
+    {
+      "name": "first_line_only",
+      "input": "x=[1,2,3]\ny=[4,5,6]\n",
+      "start": 0,
+      "end": 10,
+      "formatted": "x=[1, 2, 3]\ny=[4,5,6]\n"
+    }
+  ],
+  "on_type_cases": [
+    {
+      "name": "newline_on_second_line",
+      "input": "x=[1,2,3]\ny=[4,5,6]\n",
+      "offset": 19,
+      "typed": "\n",
+      "formatted": "x=[1,2,3]\ny=[4, 5, 6]\n"
+    },
+    {
+      "name": "non_trigger_untouched",
+      "input": "x=[1,2,3]\ny=[4,5,6]\n",
+      "offset": 19,
+      "typed": "x",
+      "formatted": "x=[1,2,3]\ny=[4,5,6]\n"
+    }
+  ]
+}

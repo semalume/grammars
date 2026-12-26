@@ -1,0 +1,62 @@
+{
+  "kind": "semalume.formatting-corpus",
+  "schema_version": "1.0.0",
+  "language": "python",
+  "document_cases": [
+    {
+      "name": "compact_single_statement",
+      "input": "x=[1,2,3]\n",
+      "formatted": "x = [1, 2, 3]\n"
+    },
+    {
+      "name": "compact_call",
+      "input": "print( \"hi\" , 1+2 )\n",
+      "formatted": "print(\"hi\", 1 + 2)\n"
+    },
+    {
+      "name": "compact_dict",
+      "input": "d={\"a\":1,\"b\":[2,3]}\n",
+      "formatted": "d = {\"a\": 1, \"b\": [2, 3]}\n"
+    },
+    {
+      "name": "one_line_def",
+      "input": "def f(x): return x+1\n",
+      "formatted": "def f(x): return x + 1\n"
+    },
+    {
+      "name": "already_formatted",
+      "input": "d = {\"a\": 1, \"b\": [2, 3]}\n",
+      "formatted": "d = {\"a\": 1, \"b\": [2, 3]}\n"
+    },
+    {
+      "name": "malformed_unbalanced_untouched",
+      "input": "x = [1, 2\n",
+      "formatted": "x = [1, 2\n"
+    }
+  ],
+  "range_cases": [
+    {
+      "name": "first_line_only",
+      "input": "x=[1,2,3]\ny=[4,5,6]\n",
+      "start": 0,
+      "end": 10,
+      "formatted": "x=[1, 2, 3]\ny=[4,5,6]\n"
+    }
+  ],
+  "on_type_cases": [
+    {
+      "name": "newline_on_second_line",
+      "input": "x=[1,2,3]\ny=[4,5,6]\n",
+      "offset": 19,
+      "typed": "\n",
+      "formatted": "x=[1,2,3]\ny=[4, 5, 6]\n"
+    },
+    {
+      "name": "non_trigger_untouched",
+      "input": "x=[1,2,3]\ny=[4,5,6]\n",
+      "offset": 19,
+      "typed": "x",
+      "formatted": "x=[1,2,3]\ny=[4,5,6]\n"
+    }
+  ]
+}
