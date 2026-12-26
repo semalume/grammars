@@ -1,0 +1,2409 @@
+{
+  "kind": "semalume.tailoring-wave-verification",
+  "schema_version": "1.0.0",
+  "tool": "grammars/tools/tailoring_wave_verify.rb",
+  "source": {
+    "wave": "mapping/tailoring-wave.json",
+    "wave_sha256": "sha256:8e8bce0f794b87215a40843393f95e8dae3a6fe0e6930f0b1810196dc85d4568",
+    "repository": "parsanol/grammars",
+    "commit": "a6cd89c326335b30045091d3bdf0d47a5e50d162",
+    "ledger_units": 556
+  },
+  "policy": {
+    "statuses": [
+      "resolved",
+      "blocked"
+    ],
+    "blocker_codes": [
+      "bindings-missing",
+      "selector-unresolved",
+      "stateful-deep-grammar",
+      "bindings-malformed",
+      "bindings-no-selectors",
+      "projection-does-not-compile",
+      "embed-unresolved",
+      "tailor-failed"
+    ],
+    "ordered_as_scheduled": true,
+    "gate": "tools/tailor_lite_grammar.rb --check"
+  },
+  "counts": {
+    "candidates": 87,
+    "resolved": 1,
+    "blocked": 86,
+    "by_status": {
+      "resolved": 1,
+      "blocked": 86
+    },
+    "by_blocker": {
+      "selector-unresolved": 85,
+      "stateful-deep-grammar": 1
+    },
+    "by_scheduled_cause": {
+      "converter-dropped": 3,
+      "converter-dropped-partial": 6,
+      "none": 44,
+      "oracle-unavailable": 11,
+      "ordered-choice": 3,
+      "ordered-choice-partial": 19,
+      "parg-only-accepts": 1
+    }
+  },
+  "candidates": [
+    {
+      "language": "apl",
+      "unit": "apl",
+      "path": "grammars/apl.parg",
+      "tier": "A",
+      "parser_rules": 21,
+      "fidelity_gap_cause": "ordered-choice-partial",
+      "fidelity_gap": "oracle-only 2",
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/apl.parg",
+        "sha256": "sha256:a7c5f3ddd89af184fb40eb1e4db0c18b0d4813b10b737af107f24b545b7b7f0e"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "apl_ws",
+        "capture": "apl_ws"
+      },
+      "bindings": {
+        "path": "languages/apl/apl.smls",
+        "sha256": "sha256:1210d8356fe82b78068fdd6216d7a3b98996a1d1c46d22ad051868d0f4ddb716",
+        "selectors": 17,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "alloy",
+      "unit": "alloy",
+      "path": "grammars/alloy.parg",
+      "tier": "A",
+      "parser_rules": 29,
+      "fidelity_gap_cause": "ordered-choice-partial",
+      "fidelity_gap": "oracle-only 1",
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/alloy.parg",
+        "sha256": "sha256:fa0e181e12a66183a9ee37433779133d507ad2f3463ae6adb4887cdd0276d990"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "al_name",
+        "capture": "al_name"
+      },
+      "bindings": {
+        "path": "languages/alloy/alloy.smls",
+        "sha256": "sha256:16d001790dbfc7341ce234549af3711e6e521f3a812ec4829af593ce726ea043",
+        "selectors": 29,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "lean",
+      "unit": "lean",
+      "path": "grammars/lean.parg",
+      "tier": "A",
+      "parser_rules": 41,
+      "fidelity_gap_cause": "ordered-choice-partial",
+      "fidelity_gap": "oracle-only 3",
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/lean.parg",
+        "sha256": "sha256:3452c1572fde783bd80a9a3e6a4d61ab41a1be8e5fed88e1db4fc6f699acb70d"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "comment_doc",
+        "capture": "comment_doc"
+      },
+      "bindings": {
+        "path": "languages/lean/lean.smls",
+        "sha256": "sha256:cbedff4a27d98ad363313bf3c517998d163247f08c5698de3027314affe84d01",
+        "selectors": 19,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "teal",
+      "unit": "teal",
+      "path": "grammars/teal.parg",
+      "tier": "A",
+      "parser_rules": 48,
+      "fidelity_gap_cause": "ordered-choice-partial",
+      "fidelity_gap": "oracle-only 2",
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/teal.parg",
+        "sha256": "sha256:25d0c48764057f8be27c9f2e1050c9dbaecd7e661e95b710fa4b27785abad7f5"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "teal_ws",
+        "capture": "teal_ws"
+      },
+      "bindings": {
+        "path": "languages/teal/teal.smls",
+        "sha256": "sha256:336305fc7b32b220356f5040442960c1968373deed6f565fd5cc7f3810c908fc",
+        "selectors": 25,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "koka",
+      "unit": "koka",
+      "path": "grammars/koka.parg",
+      "tier": "B",
+      "parser_rules": 54,
+      "fidelity_gap_cause": "ordered-choice-partial",
+      "fidelity_gap": "oracle-only 1",
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/koka.parg",
+        "sha256": "sha256:4d92b3bf07edebf539308cbd7e8a10cf15e629a58c65c588da45e3754e4738bc"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "koka_preproc_ws_tok",
+        "capture": "koka_preproc_ws_tok"
+      },
+      "bindings": {
+        "path": "languages/koka/koka.smls",
+        "sha256": "sha256:5f15e22db427911d9ee80c9ebd09d346a77e246c67ba68b08e3fce028fc371aa",
+        "selectors": 91,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "sparql",
+      "unit": "sparql",
+      "path": "grammars/sparql.parg",
+      "tier": "B",
+      "parser_rules": 69,
+      "fidelity_gap_cause": "ordered-choice-partial",
+      "fidelity_gap": "oracle-only 5",
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/sparql.parg",
+        "sha256": "sha256:249399decff814a77c5923c067c087ace2d572b445aa5bec65b98678df6872ce"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "spacing",
+        "capture": "spacing"
+      },
+      "bindings": {
+        "path": "languages/sparql/sparql.smls",
+        "sha256": "sha256:5a0937680e8cd3f57aee8a240af8ad2376d3fd76ff86aef3719befe959197327",
+        "selectors": 35,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "wren",
+      "unit": "wren",
+      "path": "grammars/wren.parg",
+      "tier": "B",
+      "parser_rules": 70,
+      "fidelity_gap_cause": "ordered-choice-partial",
+      "fidelity_gap": "oracle-only 6",
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/wren.parg",
+        "sha256": "sha256:e6503c08b5a26c6263a48c180c5f47ac1e6907237bfb39911c1a7d47b6a99adb"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "wren_text_ws",
+        "capture": "wren_text_ws"
+      },
+      "bindings": {
+        "path": "languages/wren/wren.smls",
+        "sha256": "sha256:a47df8efa6f6027859706689e00b938ccace4e5bc5d6ac45823b1bae816afc14",
+        "selectors": 26,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "clean",
+      "unit": "clean",
+      "path": "grammars/clean.parg",
+      "tier": "B",
+      "parser_rules": 77,
+      "fidelity_gap_cause": "ordered-choice-partial",
+      "fidelity_gap": "oracle-only 3",
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/clean.parg",
+        "sha256": "sha256:5d157134b42a1ddeb6d20c24f82433e1680ce2a3375c5190480b3c6613c9727f"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "spacing",
+        "capture": "spacing"
+      },
+      "bindings": {
+        "path": "languages/clean/clean.smls",
+        "sha256": "sha256:3b4ce54b7a2195b8a84ce5839fb199ca2bdea8a1fb0cfb135660654c2c8385e3",
+        "selectors": 50,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "modelica",
+      "unit": "modelica",
+      "path": "grammars/modelica.parg",
+      "tier": "B",
+      "parser_rules": 78,
+      "fidelity_gap_cause": "ordered-choice-partial",
+      "fidelity_gap": "oracle-only 2",
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/modelica.parg",
+        "sha256": "sha256:d0cb88ecb2319cf99b48c1a4bd3436b5880290bb6d1094550a8c1f2cedb912ff"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "mh_attr_eq",
+        "capture": "mh_attr_eq"
+      },
+      "bindings": {
+        "path": "languages/modelica/modelica.smls",
+        "sha256": "sha256:bf08ce804429afb5f0a38e4f8eac3f26a3431a7c0d674f6af25bd36d280b87e0",
+        "selectors": 77,
+        "embeds": 6
+      }
+    },
+    {
+      "language": "dylan",
+      "unit": "dylan",
+      "path": "grammars/dylan.parg",
+      "tier": "B",
+      "parser_rules": 79,
+      "fidelity_gap_cause": "ordered-choice-partial",
+      "fidelity_gap": "oracle-only 6",
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/dylan.parg",
+        "sha256": "sha256:44a8c87f1c46e407d493ed5b692ba872a167cb62df10d68236b6a6b086861e6f"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "char_lit",
+        "capture": "char_lit"
+      },
+      "bindings": {
+        "path": "languages/dylan/dylan.smls",
+        "sha256": "sha256:995477e75b84da6c82cdffd4dfa6c6b270527c00e18d4cb2ca6e82c7193e9c1b",
+        "selectors": 32,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "croc",
+      "unit": "croc",
+      "path": "grammars/croc.parg",
+      "tier": "B",
+      "parser_rules": 82,
+      "fidelity_gap_cause": "ordered-choice-partial",
+      "fidelity_gap": "oracle-only 4",
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/croc.parg",
+        "sha256": "sha256:c5044774120788cf99dfb1515afc7340dc468cad1fc7d3460a08f860d8ce2ec9"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "cr_nl",
+        "capture": "cr_nl"
+      },
+      "bindings": {
+        "path": "languages/croc/croc.smls",
+        "sha256": "sha256:efc0a22ac54ef77a329670c1f6eed3076d9173bbe3ed70d2494da8ef3df66491",
+        "selectors": 22,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "cypher",
+      "unit": "cypher",
+      "path": "grammars/cypher.parg",
+      "tier": "B",
+      "parser_rules": 94,
+      "fidelity_gap_cause": "ordered-choice-partial",
+      "fidelity_gap": "oracle-only 2",
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/cypher.parg",
+        "sha256": "sha256:08553b3b2f8fb62f76cb8d5148533c049726d875d08ab206a2760cff90534a5d"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "spacing",
+        "capture": "spacing"
+      },
+      "bindings": {
+        "path": "languages/cypher/cypher.smls",
+        "sha256": "sha256:604ab3429eff772b653818dee1f5410d32e7d053be13a298fc2fc314be62a1f8",
+        "selectors": 28,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "odin",
+      "unit": "odin",
+      "path": "grammars/odin.parg",
+      "tier": "B",
+      "parser_rules": 97,
+      "fidelity_gap_cause": "ordered-choice-partial",
+      "fidelity_gap": "oracle-only 1",
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/odin.parg",
+        "sha256": "sha256:03e204b42920a6a1d8a109fd4aa62e484d9f2cfd794408f6bf9e56d5ca6acd42"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "od_ws",
+        "capture": "od_ws"
+      },
+      "bindings": {
+        "path": "languages/odin/odin.smls",
+        "sha256": "sha256:a8424d57ddd54c11407956494b63b654487bbacc3bf624f390224e91a4a1cbf4",
+        "selectors": 41,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "pascal",
+      "unit": "pascal",
+      "path": "grammars/pascal.parg",
+      "tier": "B",
+      "parser_rules": 97,
+      "fidelity_gap_cause": "ordered-choice-partial",
+      "fidelity_gap": "oracle-only 10",
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/pascal.parg",
+        "sha256": "sha256:4bdb86cb282644e8f84dd25ca8c311283142b72922a2e1cd357717bbd9725740"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "spacing",
+        "capture": "spacing"
+      },
+      "bindings": {
+        "path": "languages/pascal/pascal.smls",
+        "sha256": "sha256:fecfccbc37f0d41490a069735cc5ac4d5a02a63bfc818af7528abdd76442c857",
+        "selectors": 12,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "nasm",
+      "unit": "asm_nasm",
+      "path": "grammars/asm_nasm.parg",
+      "tier": "B",
+      "parser_rules": 105,
+      "fidelity_gap_cause": "ordered-choice-partial",
+      "fidelity_gap": "oracle-only 5",
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/asm_nasm.parg",
+        "sha256": "sha256:15d347d5ad81a6066b7516c0bbf3782d3739204c3bf1a2cb2da17d5cb8d57d95"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "preproc_start",
+        "capture": "preproc_start"
+      },
+      "bindings": {
+        "path": "languages/nasm/nasm.smls",
+        "sha256": "sha256:dbb76c2f3d13b07146dc59f6820030ca32e5a80c3beffd85382f545bced94ce9",
+        "selectors": 33,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "erlang",
+      "unit": "erlang",
+      "path": "grammars/erlang.parg",
+      "tier": "B",
+      "parser_rules": 122,
+      "fidelity_gap_cause": "ordered-choice-partial",
+      "fidelity_gap": "oracle-only 2",
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/erlang.parg",
+        "sha256": "sha256:24dd24a0a8ddaee7cf3103fba3c32d6cfd195d3c8b7379f9d8212c69fdc55f3d"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "spacing",
+        "capture": "spacing"
+      },
+      "bindings": {
+        "path": "languages/erlang/erlang.smls",
+        "sha256": "sha256:3d7f65bffc00f96df9e39e61fe445242bb2817b8dc9e3fe1b45ed75ffa800a41",
+        "selectors": 38,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "fan",
+      "unit": "fantom",
+      "path": "grammars/fantom.parg",
+      "tier": "B",
+      "parser_rules": 139,
+      "fidelity_gap_cause": "ordered-choice-partial",
+      "fidelity_gap": "oracle-only 4",
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/fantom.parg",
+        "sha256": "sha256:cbf9b51bd05e3680ed84fd2b4a519bb405da8e2b9fee902945208e76f48c8d29"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "f_arrow_punct",
+        "capture": "f_arrow_punct"
+      },
+      "bindings": {
+        "path": "languages/fan/fan.smls",
+        "sha256": "sha256:57f2dd2e13f8c3178fe6c6a001fc415b4ac2a7a602de7792a4bf5246246cec7a",
+        "selectors": 101,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "idl",
+      "unit": "idl",
+      "path": "grammars/idl.parg",
+      "tier": "B",
+      "parser_rules": 161,
+      "fidelity_gap_cause": "ordered-choice-partial",
+      "fidelity_gap": "oracle-only 1",
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/idl.parg",
+        "sha256": "sha256:3789d3464f3fc76ba98dec5642aaa47b42899523995d08c18e42f4cdf7d49da6"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "il_comment_ws",
+        "capture": "il_comment_ws"
+      },
+      "bindings": {
+        "path": "languages/idl/idl.smls",
+        "sha256": "sha256:5f94cb2123344095b9612d7e6f8a75021c50d918bed0a13ffc8174748a5d445b",
+        "selectors": 17,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "tsql",
+      "unit": "sql_tsql",
+      "path": "grammars/sql_tsql.parg",
+      "tier": "D",
+      "parser_rules": 609,
+      "fidelity_gap_cause": "ordered-choice-partial",
+      "fidelity_gap": "oracle-only 16",
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/sql_tsql.parg",
+        "sha256": "sha256:1b8dc0af03d51410b570dde708946c1f5c38641ec6f63a423f1b3ee26b580980"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "tsql_ws",
+        "capture": "tsql_ws"
+      },
+      "bindings": {
+        "path": "languages/tsql/tsql.smls",
+        "sha256": "sha256:8fcb09249626c6f1828e9f83652763909535144c1531587c69ca09b01274f4f4",
+        "selectors": 27,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "moocode",
+      "unit": "moo",
+      "path": "grammars/moo.parg",
+      "tier": "A",
+      "parser_rules": 49,
+      "fidelity_gap_cause": "ordered-choice",
+      "fidelity_gap": "no converter-dropped feature; PEG ordered choice / token precedence vs ANTLR adaptive prediction",
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/moo.parg",
+        "sha256": "sha256:2abdccb8de515ecdabe7afb5fe8ebb1614b95206059217895368cab8472c460a"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "mo_number_zero",
+        "capture": "mo_number_zero"
+      },
+      "bindings": {
+        "path": "languages/moocode/moocode.smls",
+        "sha256": "sha256:ac8e5b77acc2c6e1c4d22a10801f1963bdf951b7b9ad32a54766c39b8dab6077",
+        "selectors": 15,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "codeql",
+      "unit": "codeql",
+      "path": "grammars/codeql.parg",
+      "tier": "B",
+      "parser_rules": 101,
+      "fidelity_gap_cause": "ordered-choice",
+      "fidelity_gap": "no converter-dropped feature; PEG ordered choice / token precedence vs ANTLR adaptive prediction",
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/codeql.parg",
+        "sha256": "sha256:eb77b758337738562ee8900af1e4a1253734d930c461622438b15e7191c75913"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "cq_ws",
+        "capture": "cq_ws"
+      },
+      "bindings": {
+        "path": "languages/codeql/codeql.smls",
+        "sha256": "sha256:833d3c13fba51cb0326b45a75407c72f8b712ec79a31c0c0ac386895646c55db",
+        "selectors": 17,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "ptx",
+      "unit": "asm_ptx_ptx-isa-2.1",
+      "path": "grammars/asm_ptx_ptx-isa-2.1.parg",
+      "tier": "C",
+      "parser_rules": 370,
+      "fidelity_gap_cause": "ordered-choice",
+      "fidelity_gap": "no converter-dropped feature; PEG ordered choice / token precedence vs ANTLR adaptive prediction",
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/asm_ptx_ptx-isa-2.1.parg",
+        "sha256": "sha256:8c5ca3dd70f6b61f74c9b76f62a05ef52915c1a573f41b6622866e2d96a3e552"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "ptx_ws",
+        "capture": "ptx_ws"
+      },
+      "bindings": {
+        "path": "languages/ptx/ptx.smls",
+        "sha256": "sha256:08e48cac4bc737223595fc01ce152e88b0b82ca4058a0aa6af9752abd2b3cd99",
+        "selectors": 15,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "awk",
+      "unit": "awk",
+      "path": "grammars/awk.parg",
+      "tier": "A",
+      "parser_rules": 41,
+      "fidelity_gap_cause": "oracle-unavailable",
+      "fidelity_gap": "runtime: NameError: name 'this' is not defined; dropped: actions",
+      "oracle_available": false,
+      "deep_grammar": {
+        "path": "grammars/awk.parg",
+        "sha256": "sha256:4bb62e2239247977f1090c2723283e19ce0c351c2e21d0600b7fde1bacc085a7"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "spacing",
+        "capture": "spacing"
+      },
+      "bindings": {
+        "path": "languages/awk/awk.smls",
+        "sha256": "sha256:310263414346c4108d939a4b48efbfe88c27886915329c3549635d9dc31126b9",
+        "selectors": 35,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "gdscript",
+      "unit": "gdscript",
+      "path": "grammars/gdscript.parg",
+      "tier": "A",
+      "parser_rules": 44,
+      "fidelity_gap_cause": "oracle-unavailable",
+      "fidelity_gap": "import: ModuleNotFoundError: No module named 'GDScriptLexerBase'; dropped: actions",
+      "oracle_available": false,
+      "deep_grammar": {
+        "path": "grammars/gdscript.parg",
+        "sha256": "sha256:225938efdadb8dcc1c38b924f5d6ff26e3b78649a53eec9f027a0d987d3278bd"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "newline_token",
+        "capture": "newline_token"
+      },
+      "bindings": {
+        "path": "languages/gdscript/gdscript.smls",
+        "sha256": "sha256:6e2785550c89f886bc7f47d28c8af1201d12f354fce620da2a42b693a05923f0",
+        "selectors": 60,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "xpath",
+      "unit": "xpath_xpath31",
+      "path": "grammars/xpath_xpath31.parg",
+      "tier": "B",
+      "parser_rules": 113,
+      "fidelity_gap_cause": "oracle-unavailable",
+      "fidelity_gap": "import: ModuleNotFoundError: No module named 'XPath31ParserBase'; dropped: predicates",
+      "oracle_available": false,
+      "deep_grammar": {
+        "path": "grammars/xpath_xpath31.parg",
+        "sha256": "sha256:354364f5f8d1920d527ef0b5e7b4d9f6fb2f06dc54d582c6e89813a1125c9c64"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "ws_tok",
+        "capture": "ws_tok"
+      },
+      "bindings": {
+        "path": "languages/xpath/xpath.smls",
+        "sha256": "sha256:d51a7c44b2dfaec738720ec51cf1ff1ca8ad593dc1a2ccaba9ccde31d4535437",
+        "selectors": 72,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "c",
+      "unit": "c",
+      "path": "grammars/c.parg",
+      "tier": "B",
+      "parser_rules": 117,
+      "fidelity_gap_cause": "oracle-unavailable",
+      "fidelity_gap": "import: SyntaxError: invalid syntax (CParser.py, line 2252); dropped: predicates, actions",
+      "oracle_available": false,
+      "deep_grammar": {
+        "path": "grammars/c.parg",
+        "sha256": "sha256:6ef4023b3b21eaacb7eb7a2772235cd97dc9b425c6899f3d2bddf189bd23197c"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "block_comment",
+        "capture": "block_comment"
+      },
+      "bindings": {
+        "path": "languages/c/c.smls",
+        "sha256": "sha256:a876cdddd993f91e581df165b001eb6113a06afbd3ca503663900f4b23f35cbf",
+        "selectors": 60,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "typescript",
+      "unit": "javascript_typescript",
+      "path": "grammars/javascript_typescript.parg",
+      "tier": "B",
+      "parser_rules": 158,
+      "fidelity_gap_cause": "oracle-unavailable",
+      "fidelity_gap": "import: ModuleNotFoundError: No module named 'TypeScriptParserBase'; dropped: predicates, actions, lexer-modes, lexer-commands",
+      "oracle_available": false,
+      "deep_grammar": {
+        "path": "grammars/javascript_typescript.parg",
+        "sha256": "sha256:e81ae4982a1491524443ba4ba7defabd6470af9ca6c1b225647aac70799fd9a8"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "at_punct",
+        "capture": "at_punct"
+      },
+      "bindings": {
+        "path": "languages/typescript/typescript.smls",
+        "sha256": "sha256:cb0c8c19e9ca439e208e56072dc62f96a4ed443e522acb4096edc63480a83d75",
+        "selectors": 83,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "scala",
+      "unit": "scala_scala3",
+      "path": "grammars/scala_scala3.parg",
+      "tier": "B",
+      "parser_rules": 163,
+      "fidelity_gap_cause": "oracle-unavailable",
+      "fidelity_gap": "import: ModuleNotFoundError: No module named 'Scala3ParserBase'; dropped: predicates",
+      "oracle_available": false,
+      "deep_grammar": {
+        "path": "grammars/scala_scala3.parg",
+        "sha256": "sha256:8cc0caddf370e16df9b5bf83582d33199730889b56208cea403c42b76d843e56"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "access_newlines",
+        "capture": "access_newlines"
+      },
+      "bindings": {
+        "path": "languages/scala/scala.smls",
+        "sha256": "sha256:eb51a21ab7e37f0bd5829a5b9e1b81892d0b07456bb4c60aca8e5de4950fac9e",
+        "selectors": 74,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "eiffel",
+      "unit": "eiffel_eiffel",
+      "path": "grammars/eiffel_eiffel.parg",
+      "tier": "B",
+      "parser_rules": 186,
+      "fidelity_gap_cause": "oracle-unavailable",
+      "fidelity_gap": "import: ModuleNotFoundError: No module named 'EiffelParserBase'; dropped: predicates, actions",
+      "oracle_available": false,
+      "deep_grammar": {
+        "path": "grammars/eiffel_eiffel.parg",
+        "sha256": "sha256:e2e207f993988b798a5188170d61978149e96a048e81f4eed71277b666742ad9"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "spacing",
+        "capture": "spacing"
+      },
+      "bindings": {
+        "path": "languages/eiffel/eiffel.smls",
+        "sha256": "sha256:60dbea581b90f70d9e254c37eb65489869d29ba76248239aec8a8608f6879fd2",
+        "selectors": 22,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "dart",
+      "unit": "dart2",
+      "path": "grammars/dart2.parg",
+      "tier": "C",
+      "parser_rules": 207,
+      "fidelity_gap_cause": "oracle-unavailable",
+      "fidelity_gap": "runtime: NameError: name 'this' is not defined; dropped: actions",
+      "oracle_available": false,
+      "deep_grammar": {
+        "path": "grammars/dart2.parg",
+        "sha256": "sha256:819fdb3574e5d291d1a70f97a8e99654d866c9cb31289c3d18686744a437b1b0"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "attribute_name",
+        "capture": "attribute_name"
+      },
+      "bindings": {
+        "path": "languages/dart/dart.smls",
+        "sha256": "sha256:0dc29313c2c6ef2fd7935bdd7438c9e16917cc0466bdcd6dfbabb9905ae196f3",
+        "selectors": 58,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "haskell",
+      "unit": "haskell",
+      "path": "grammars/haskell.parg",
+      "tier": "C",
+      "parser_rules": 256,
+      "fidelity_gap_cause": "oracle-unavailable",
+      "fidelity_gap": "import: ModuleNotFoundError: No module named 'HaskellBaseLexer'; dropped: actions",
+      "oracle_available": false,
+      "deep_grammar": {
+        "path": "grammars/haskell.parg",
+        "sha256": "sha256:7309ad675def4af85748fef9c2f675eaa4779d758f13750168ad869a6cd6bbe6"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "block_open",
+        "capture": "block_open"
+      },
+      "bindings": {
+        "path": "languages/haskell/haskell.smls",
+        "sha256": "sha256:ceec9fe2791b07e5c504e4cd2dae91dc051f22fe53b2acc1242e1deb397e55f0",
+        "selectors": 76,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "ada",
+      "unit": "ada_ada2022",
+      "path": "grammars/ada_ada2022.parg",
+      "tier": "C",
+      "parser_rules": 335,
+      "fidelity_gap_cause": "oracle-unavailable",
+      "fidelity_gap": "runtime: NameError: name 'this' is not defined; dropped: predicates, actions, lexer-modes, lexer-commands",
+      "oracle_available": false,
+      "deep_grammar": {
+        "path": "grammars/ada_ada2022.parg",
+        "sha256": "sha256:648540036996c1bedf3cf9c9ce7040ba951dac9782ce269eeda20183f15d4103"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "spacing",
+        "capture": "spacing"
+      },
+      "bindings": {
+        "path": "languages/ada/ada.smls",
+        "sha256": "sha256:2133564290820791e5a000b21d8958869ffd0b2695fc400c63ea7c15976a449c",
+        "selectors": 46,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "postgresql",
+      "unit": "sql_postgresql",
+      "path": "grammars/sql_postgresql.parg",
+      "tier": "D",
+      "parser_rules": 721,
+      "fidelity_gap_cause": "oracle-unavailable",
+      "fidelity_gap": "runtime: NameError: name 'this' is not defined; dropped: predicates, actions, lexer-modes, lexer-commands",
+      "oracle_available": false,
+      "deep_grammar": {
+        "path": "grammars/sql_postgresql.parg",
+        "sha256": "sha256:dd9acdf0d2b67d9d75c7a21a675efdd5890bd3f6bfea53e0c19667b6d7bc0401"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "pg_ws",
+        "capture": "pg_ws"
+      },
+      "bindings": {
+        "path": "languages/postgresql/postgresql.smls",
+        "sha256": "sha256:1f3c25cc6b5aa36f376964ce2f4f085ff8a9e8912ca9c5407e051faf94f7dd3f",
+        "selectors": 39,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "gherkin",
+      "unit": "gherkin",
+      "path": "grammars/gherkin.parg",
+      "tier": "A",
+      "parser_rules": 9,
+      "fidelity_gap_cause": "converter-dropped-partial",
+      "fidelity_gap": "oracle-only 18; dropped: lexer-modes, lexer-commands",
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/gherkin.parg",
+        "sha256": "sha256:f824bd1fabd06d9378030ca320c7bf6594459a28644531b6d354c8c7b42ee4c3"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "gherkin_comment",
+        "capture": "gherkin_comment"
+      },
+      "bindings": {
+        "path": "languages/gherkin/gherkin.smls",
+        "sha256": "sha256:6ba5cf9c519abdbc4034caf8f77ba920cc221f408047b5f0a221bd05933a0711",
+        "selectors": 41,
+        "embeds": 16
+      }
+    },
+    {
+      "language": "toml",
+      "unit": "toml",
+      "path": "grammars/toml.parg",
+      "tier": "A",
+      "parser_rules": 25,
+      "fidelity_gap_cause": "converter-dropped-partial",
+      "fidelity_gap": "oracle-only 2; dropped: lexer-modes, lexer-commands",
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/toml.parg",
+        "sha256": "sha256:469dcbad6193660910963eef44857e7c206080eea83ad649e2cd436ea134791e"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "spacing",
+        "capture": "spacing"
+      },
+      "bindings": {
+        "path": "languages/toml/toml.smls",
+        "sha256": "sha256:9b1a4e2892d0739ee74a75b2a7a85036f15ea22b00693540fd0501a6b19b03d4",
+        "selectors": 46,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "ruby",
+      "unit": "ruby",
+      "path": "grammars/ruby.parg",
+      "tier": "B",
+      "parser_rules": 75,
+      "fidelity_gap_cause": "converter-dropped-partial",
+      "fidelity_gap": "oracle-only 5; dropped: lexer-modes, lexer-commands",
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/ruby.parg",
+        "sha256": "sha256:211f1f37032c158147a3ef0de7eb9f85d4e2d07df557df65cea440a1c84dfb0e"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "spacing_inline_tok",
+        "capture": "spacing_inline_tok"
+      },
+      "bindings": {
+        "path": "languages/ruby/ruby.smls",
+        "sha256": "sha256:dc395f829fd72237254b8234bd48501980e8e08b30181431689a1670352a696c",
+        "selectors": 97,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "solidity",
+      "unit": "solidity",
+      "path": "grammars/solidity.parg",
+      "tier": "B",
+      "parser_rules": 94,
+      "fidelity_gap_cause": "converter-dropped-partial",
+      "fidelity_gap": "oracle-only 1; dropped: lexer-modes, lexer-commands",
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/solidity.parg",
+        "sha256": "sha256:5c2ecf4a224a5b22e8fb32653c6e6d77521b09143df937037edfabc245aa3708"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "sd_ws_plus",
+        "capture": "sd_ws_plus"
+      },
+      "bindings": {
+        "path": "languages/solidity/solidity.smls",
+        "sha256": "sha256:be16b8cbe23f9c5ffed899de6c8a9e9f050c3627dcb323e35b86e2042aa4b8c1",
+        "selectors": 27,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "rexx",
+      "unit": "rexx",
+      "path": "grammars/rexx.parg",
+      "tier": "B",
+      "parser_rules": 102,
+      "fidelity_gap_cause": "converter-dropped-partial",
+      "fidelity_gap": "oracle-only 1; dropped: predicates",
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/rexx.parg",
+        "sha256": "sha256:33aa3fa9819cce9127a210015db470cb4e16be038ee76bc65f9b7b0355f19cc0"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "rexx_ws",
+        "capture": "rexx_ws"
+      },
+      "bindings": {
+        "path": "languages/rexx/rexx.smls",
+        "sha256": "sha256:97b87b80a9d10a0defe26db09090a38fc16a6d75dc2d99260b9bbbf69c055313",
+        "selectors": 31,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "kotlin",
+      "unit": "kotlin_kotlin",
+      "path": "grammars/kotlin_kotlin.parg",
+      "tier": "B",
+      "parser_rules": 172,
+      "fidelity_gap_cause": "converter-dropped-partial",
+      "fidelity_gap": "oracle-only 11; dropped: lexer-modes, lexer-commands",
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/kotlin_kotlin.parg",
+        "sha256": "sha256:c5959359c65d84c121f5142d055e16ebc7cd5c7f30d7dc8c1b7871b82e225241"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "at_decorator",
+        "capture": "at_decorator"
+      },
+      "bindings": {
+        "path": "languages/kotlin/kotlin.smls",
+        "sha256": "sha256:edd73c074bc9c41a227d2f7bcd4482d31bdb2c459e70744e09ffa47ea8d88274",
+        "selectors": 50,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "yara",
+      "unit": "yara",
+      "path": "grammars/yara.parg",
+      "tier": "A",
+      "parser_rules": 33,
+      "fidelity_gap_cause": "converter-dropped",
+      "fidelity_gap": "dropped: lexer-modes, lexer-commands",
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/yara.parg",
+        "sha256": "sha256:e51cd864ae2d4982d626d2c1dfa9b85e5b1e644177cd26e53d441607352e3879"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "yr_ws",
+        "capture": "yr_ws"
+      },
+      "bindings": {
+        "path": "languages/yara/yara.smls",
+        "sha256": "sha256:1676fbb8637275de8e739f02e8ec234fae3e1f73203a85d5efccdcb6ed6c03f9",
+        "selectors": 19,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "verilog",
+      "unit": "verilog_verilog_verilog",
+      "path": "grammars/verilog_verilog_verilog.parg",
+      "tier": "C",
+      "parser_rules": 382,
+      "fidelity_gap_cause": "converter-dropped",
+      "fidelity_gap": "dropped: lexer-modes, lexer-commands",
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/verilog_verilog_verilog.parg",
+        "sha256": "sha256:af15d03497729dbe34990f80fc449f5812bbc9b42af72e3426348dcf8f142c9b"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "spacing_inline",
+        "capture": "spacing_inline"
+      },
+      "bindings": {
+        "path": "languages/verilog/verilog.smls",
+        "sha256": "sha256:544ba0fae3e47c91a2024e5428e3d21153dc67d1a8743d572737c4b9a110feab",
+        "selectors": 33,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "qbasic",
+      "unit": "basic_fullbasic",
+      "path": "grammars/basic_fullbasic.parg",
+      "tier": "C",
+      "parser_rules": 433,
+      "fidelity_gap_cause": "converter-dropped",
+      "fidelity_gap": "dropped: lexer-modes, lexer-commands",
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/basic_fullbasic.parg",
+        "sha256": "sha256:07cf4a63616e74ec07b0275aa43dbefaf92bbfb93188b90e17996b4b6e0e86f3"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "qb_text_nl",
+        "capture": "qb_text_nl"
+      },
+      "bindings": {
+        "path": "languages/qbasic/qbasic.smls",
+        "sha256": "sha256:6076a94ca8f7a4069b5cd29202bbc29b98592ad4ae836c58e37edce4a0657670",
+        "selectors": 53,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "css",
+      "unit": "css3",
+      "path": "grammars/css3.parg",
+      "tier": "B",
+      "parser_rules": 79,
+      "fidelity_gap_cause": "parg-only-accepts",
+      "fidelity_gap": "PARG accepts 1 ANTLR-rejected example(s)",
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/css3.parg",
+        "sha256": "sha256:950cefe0fe355caed934db3d649e1614002791cda781331f361f0f56be552e8a"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "at_body_error_token_tok",
+        "capture": "at_body_error_token_tok"
+      },
+      "bindings": {
+        "path": "languages/css/css.smls",
+        "sha256": "sha256:33a00f57216dad7e562c90d4a79babf7b664fa64f56a913d2bd70732a46338d4",
+        "selectors": 42,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "xml",
+      "unit": "xml",
+      "path": "grammars/xml.parg",
+      "tier": "A",
+      "parser_rules": 8,
+      "fidelity_gap_cause": "none",
+      "fidelity_gap": null,
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/xml.parg",
+        "sha256": "sha256:78e200581d341c2c961ec926c7a313c1edcbd3c793590d2bcb49e3a5d9157926"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "text_run",
+        "capture": "text_run"
+      },
+      "bindings": {
+        "path": "languages/xml/xml.smls",
+        "sha256": "sha256:d39676b6f02ce464ca4ec094e70a271725aeb58480b5271bd152782055f7b556",
+        "selectors": 14,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "html",
+      "unit": "html",
+      "path": "grammars/html.parg",
+      "tier": "A",
+      "parser_rules": 11,
+      "fidelity_gap_cause": "none",
+      "fidelity_gap": null,
+      "oracle_available": false,
+      "deep_grammar": {
+        "path": "grammars/html.parg",
+        "sha256": "sha256:9a586d3a54b02d7ef22f511973aebaae888119c0423f333415c88df4632d8c1e"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "html_text",
+        "capture": "html_text"
+      },
+      "bindings": {
+        "path": "languages/html/html.smls",
+        "sha256": "sha256:e64fdb31de2e71f1355044b68b6b756c8156cd4f0071fe954eaf271bae61db05",
+        "selectors": 30,
+        "embeds": 2
+      }
+    },
+    {
+      "language": "snowball",
+      "unit": "esolang_snowball",
+      "path": "grammars/esolang_snowball.parg",
+      "tier": "A",
+      "parser_rules": 16,
+      "fidelity_gap_cause": "none",
+      "fidelity_gap": null,
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/esolang_snowball.parg",
+        "sha256": "sha256:fc4a81f608922dccf1df18e2f3e95a35c0a26cbbf93d0ac97cd6396fd806ab42"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "sb_ws",
+        "capture": "sb_ws"
+      },
+      "bindings": {
+        "path": "languages/snowball/snowball.smls",
+        "sha256": "sha256:7b889d1e2ed5d2cd61e0326e2efca00398fb0978eb046c9b4dd7f270641aab79",
+        "selectors": 33,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "sgf",
+      "unit": "sgf",
+      "path": "grammars/sgf.parg",
+      "tier": "A",
+      "parser_rules": 17,
+      "fidelity_gap_cause": "none",
+      "fidelity_gap": null,
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/sgf.parg",
+        "sha256": "sha256:738d2d8b52fed165592bfa6b36b0a48cfa303ca610fe5ba04a5b2a754f57da2b"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "sg_punct",
+        "capture": "sg_punct"
+      },
+      "bindings": {
+        "path": "languages/sgf/sgf.smls",
+        "sha256": "sha256:69216aa7403691709a2e7edef73465dfdacedb3b297a33cf4c54aaf41f4bf79e",
+        "selectors": 10,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "turtle",
+      "unit": "turtle",
+      "path": "grammars/turtle.parg",
+      "tier": "A",
+      "parser_rules": 19,
+      "fidelity_gap_cause": "none",
+      "fidelity_gap": null,
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/turtle.parg",
+        "sha256": "sha256:b149cb96742d679d89feb7111c41ab873c1eddfa694c84bcd767cc629f2bf684"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "spacing",
+        "capture": "spacing"
+      },
+      "bindings": {
+        "path": "languages/turtle/turtle.smls",
+        "sha256": "sha256:110966157a6416917c2cc1bb5e4ddd5f6fe889b7fef93304b5c8142e75eb30bb",
+        "selectors": 23,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "ocl",
+      "unit": "ocl_ocl",
+      "path": "grammars/ocl_ocl.parg",
+      "tier": "A",
+      "parser_rules": 24,
+      "fidelity_gap_cause": "none",
+      "fidelity_gap": null,
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/ocl_ocl.parg",
+        "sha256": "sha256:60b4e7be0791ef094eaa18096bc0c39a6a7bc9683bd28cf52925c111d338111f"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "spacing",
+        "capture": "spacing"
+      },
+      "bindings": {
+        "path": "languages/ocl/ocl.smls",
+        "sha256": "sha256:2d5e8d9d1e9b95cc5e958620ac924763a5f2a5a8fa261d124b34363ae646add9",
+        "selectors": 15,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "velocity",
+      "unit": "velocity",
+      "path": "grammars/velocity.parg",
+      "tier": "A",
+      "parser_rules": 31,
+      "fidelity_gap_cause": "none",
+      "fidelity_gap": null,
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/velocity.parg",
+        "sha256": "sha256:a686b6d2bff8548b916e616048903eb542820f896eccb94a3b65c9033f07b57a"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "v_comment_block",
+        "capture": "v_comment_block"
+      },
+      "bindings": {
+        "path": "languages/velocity/velocity.smls",
+        "sha256": "sha256:2ff1f7f43fbc110fbbce718e800f5e9270f5e54d6a1e6459ade7944aaafdb324",
+        "selectors": 62,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "less",
+      "unit": "less",
+      "path": "grammars/less.parg",
+      "tier": "A",
+      "parser_rules": 37,
+      "fidelity_gap_cause": "none",
+      "fidelity_gap": null,
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/less.parg",
+        "sha256": "sha256:77a0dd73ec9fe8cc749d8b43f2e3756db58f740265ec404d201dac6736b79768"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "less_wrap_content_tok",
+        "capture": "less_wrap_content_tok"
+      },
+      "bindings": {
+        "path": "languages/less/less.smls",
+        "sha256": "sha256:de361ef4b43f8bcf142151d47639fdb4b1e08abf4ccd8781a52e6da70a764781",
+        "selectors": 149,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "elixir",
+      "unit": "elixir",
+      "path": "grammars/elixir.parg",
+      "tier": "A",
+      "parser_rules": 45,
+      "fidelity_gap_cause": "none",
+      "fidelity_gap": null,
+      "oracle_available": false,
+      "deep_grammar": {
+        "path": "grammars/elixir.parg",
+        "sha256": "sha256:f96026729a779a3d9e4a01ab4431fbf67853cf581c386cb88b1d1270e542189f"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "builtin_pseudo",
+        "capture": "builtin_pseudo"
+      },
+      "bindings": {
+        "path": "languages/elixir/elixir.smls",
+        "sha256": "sha256:ecf24591b3f96800f911d5afdf895fd618b88d9026cc8e800c8f8340232e588d",
+        "selectors": 274,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "icon",
+      "unit": "icon",
+      "path": "grammars/icon.parg",
+      "tier": "B",
+      "parser_rules": 53,
+      "fidelity_gap_cause": "none",
+      "fidelity_gap": null,
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/icon.parg",
+        "sha256": "sha256:2d10779e0994626dd7deedfe80dc000204814c6210a2755bd34748c6fd910f35"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "icon_brackets",
+        "capture": "icon_brackets"
+      },
+      "bindings": {
+        "path": "languages/icon/icon.smls",
+        "sha256": "sha256:b9d5395dca61f4e87e799232700396e7e0ac95e7f6013d64ed0e7e388ccd5e28",
+        "selectors": 39,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "pike",
+      "unit": "pike",
+      "path": "grammars/pike.parg",
+      "tier": "B",
+      "parser_rules": 54,
+      "fidelity_gap_cause": "none",
+      "fidelity_gap": null,
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/pike.parg",
+        "sha256": "sha256:783eab6bb32fa832c851f7cae6a08e20eaae545f880ad53b38212c6d3e16cdcc"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "if0_comment_line",
+        "capture": "if0_comment_line"
+      },
+      "bindings": {
+        "path": "languages/pike/pike.smls",
+        "sha256": "sha256:a22a03c8303c1d0af118b4321d2566cad542e934c071e8d24637d757b8d91295",
+        "selectors": 114,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "protobuf",
+      "unit": "protobuf_protobuf3",
+      "path": "grammars/protobuf_protobuf3.parg",
+      "tier": "B",
+      "parser_rules": 59,
+      "fidelity_gap_cause": "none",
+      "fidelity_gap": null,
+      "oracle_available": false,
+      "deep_grammar": {
+        "path": "grammars/protobuf_protobuf3.parg",
+        "sha256": "sha256:d3921c4cea6d742e9b3d7b9e81216d8e18e29fe4fe6abdc5d152e28912de4a4e"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "spacing",
+        "capture": "spacing"
+      },
+      "bindings": {
+        "path": "languages/protobuf/protobuf.smls",
+        "sha256": "sha256:e96a61d695b4b994f535eb9732c31426c1c40e7c480bdc2e32644b7ec89eb979",
+        "selectors": 27,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "glsl",
+      "unit": "glsl_glsl",
+      "path": "grammars/glsl_glsl.parg",
+      "tier": "B",
+      "parser_rules": 69,
+      "fidelity_gap_cause": "none",
+      "fidelity_gap": null,
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/glsl_glsl.parg",
+        "sha256": "sha256:335654be7102622230cde8484964a3f9e84e5385b700746fd783204c91e50ffe"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "spacing",
+        "capture": "spacing"
+      },
+      "bindings": {
+        "path": "languages/glsl/glsl.smls",
+        "sha256": "sha256:2964d632ddedddf9a0cc9850719f0fa42231a42714b0776a6847db41f4f86df3",
+        "selectors": 21,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "pddl",
+      "unit": "pddl",
+      "path": "grammars/pddl.parg",
+      "tier": "B",
+      "parser_rules": 70,
+      "fidelity_gap_cause": "none",
+      "fidelity_gap": null,
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/pddl.parg",
+        "sha256": "sha256:3c782c94834a3050553ed60577171b2ab345f2376b33c94a12938d9642ef68ea"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "pd_ws",
+        "capture": "pd_ws"
+      },
+      "bindings": {
+        "path": "languages/pddl/pddl.smls",
+        "sha256": "sha256:9e62d7ba523a8d812a42503732c07bf4dfeb3dab03cb10def2e701ff43f93997",
+        "selectors": 11,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "aspectj",
+      "unit": "aspectj",
+      "path": "grammars/aspectj.parg",
+      "tier": "B",
+      "parser_rules": 72,
+      "fidelity_gap_cause": "none",
+      "fidelity_gap": null,
+      "oracle_available": false,
+      "deep_grammar": {
+        "path": "grammars/aspectj.parg",
+        "sha256": "sha256:699b7d7107d1814e8b100b1cea86f067e01e3560c022b92d5cfc96fc7efa5bf6"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "aj_attribute_name",
+        "capture": "aj_attribute_name"
+      },
+      "bindings": {
+        "path": "languages/aspectj/aspectj.smls",
+        "sha256": "sha256:c0227829f408ad7de61d225009ecc5216762f1012672bb4592d963c711762b56",
+        "selectors": 66,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "graphql",
+      "unit": "graphql",
+      "path": "grammars/graphql.parg",
+      "tier": "B",
+      "parser_rules": 73,
+      "fidelity_gap_cause": "none",
+      "fidelity_gap": null,
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/graphql.parg",
+        "sha256": "sha256:07feeebe34f65416f7c2f3171e2af7d995d9f42611827ddad13c2f3cf9609144"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "args_close",
+        "capture": "args_close"
+      },
+      "bindings": {
+        "path": "languages/graphql/graphql.smls",
+        "sha256": "sha256:0ee0698dcf127738d0d00a8396caaa24daa45a0925e6e7489cde7dc6f890ec41",
+        "selectors": 91,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "modula2",
+      "unit": "modula2pim4",
+      "path": "grammars/modula2pim4.parg",
+      "tier": "B",
+      "parser_rules": 74,
+      "fidelity_gap_cause": "none",
+      "fidelity_gap": null,
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/modula2pim4.parg",
+        "sha256": "sha256:11ab9118e236383bc5c5284f863aaf8b8e7edc8cbf831aa98444338f6afec6f8"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "m2_ws",
+        "capture": "m2_ws"
+      },
+      "bindings": {
+        "path": "languages/modula2/modula2.smls",
+        "sha256": "sha256:d928be04ceb1b7f1f17cf2ac6ec5a4eb92926ff4a8294528bb2946c57f614f68",
+        "selectors": 26,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "wast",
+      "unit": "wat",
+      "path": "grammars/wat.parg",
+      "tier": "B",
+      "parser_rules": 75,
+      "fidelity_gap_cause": "none",
+      "fidelity_gap": null,
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/wat.parg",
+        "sha256": "sha256:933685fb5e5e30bde7b4e56540df0a7eb585bddd58260fa907e10d2b27ef8123"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "wat_keyword",
+        "capture": "wat_keyword"
+      },
+      "bindings": {
+        "path": "languages/wast/wast.smls",
+        "sha256": "sha256:e80e45da944d67816c18bd98b8118a2e88550872cb8b08d1e90a9bb0d41b40b6",
+        "selectors": 16,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "python2",
+      "unit": "python_python2",
+      "path": "grammars/python_python2.parg",
+      "tier": "B",
+      "parser_rules": 85,
+      "fidelity_gap_cause": "none",
+      "fidelity_gap": null,
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/python_python2.parg",
+        "sha256": "sha256:7661a32f15bd28ce6feb763f16634250f50e4554a52bb2186c208bab3ef9fe4d"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "py_affix_rdq_cap",
+        "capture": "py_affix_rdq_cap"
+      },
+      "bindings": {
+        "path": "languages/python2/python2.smls",
+        "sha256": "sha256:fda756a9557058e8446e7a20ce3ad3016b7a7ab8dc0be4d25ec88276c121c3ca",
+        "selectors": 72,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "jsx",
+      "unit": "javascript_jsx",
+      "path": "grammars/javascript_jsx.parg",
+      "tier": "B",
+      "parser_rules": 94,
+      "fidelity_gap_cause": "none",
+      "fidelity_gap": null,
+      "oracle_available": false,
+      "deep_grammar": {
+        "path": "grammars/javascript_jsx.parg",
+        "sha256": "sha256:94f95fd46b62b380db27655e4e6e095a0f932fc3c0a3156afead6da9c0b86dc5"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "at_punct",
+        "capture": "at_punct"
+      },
+      "bindings": {
+        "path": "languages/jsx/jsx.smls",
+        "sha256": "sha256:cb5ec9079ffc79c5d78d538fbe7a23384308c6794e071dbdd485df06e15708fe",
+        "selectors": 98,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "scss",
+      "unit": "scss",
+      "path": "grammars/scss.parg",
+      "tier": "B",
+      "parser_rules": 97,
+      "fidelity_gap_cause": "none",
+      "fidelity_gap": null,
+      "oracle_available": false,
+      "deep_grammar": {
+        "path": "grammars/scss.parg",
+        "sha256": "sha256:0924e031893938f82784fd518878ba8b165e00fafb0e83fe7c83e574eab3eb45"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "ampersand_keyword_token",
+        "capture": "ampersand_keyword_token"
+      },
+      "bindings": {
+        "path": "languages/scss/scss.smls",
+        "sha256": "sha256:725d8dec857f3dc8d2e9c4e2dd28b4e67e981a286eda34b766ee11bb22bac909",
+        "selectors": 61,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "zig",
+      "unit": "zig",
+      "path": "grammars/zig.parg",
+      "tier": "B",
+      "parser_rules": 102,
+      "fidelity_gap_cause": "none",
+      "fidelity_gap": null,
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/zig.parg",
+        "sha256": "sha256:8d64c786b77be1482db3390cf8a82617f37c2cf132ddfdc2f7be49c99fd72e96"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "spacing",
+        "capture": "spacing"
+      },
+      "bindings": {
+        "path": "languages/zig/zig.smls",
+        "sha256": "sha256:844ddc40f068d43f7cc94302c1519e2246eaafa91c83bed004dddb4fc9ad25cb",
+        "selectors": 27,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "apex",
+      "unit": "apex",
+      "path": "grammars/apex.parg",
+      "tier": "B",
+      "parser_rules": 108,
+      "fidelity_gap_cause": "none",
+      "fidelity_gap": null,
+      "oracle_available": false,
+      "deep_grammar": {
+        "path": "grammars/apex.parg",
+        "sha256": "sha256:4b7332cbfe411e1218de248584e57612e0c433ca9e56403150dd7c7e50d61d56"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "bin_num",
+        "capture": "bin_num"
+      },
+      "bindings": {
+        "path": "languages/apex/apex.smls",
+        "sha256": "sha256:d0b17ae528bb96ec35809431453cc1b33a72fe70b9469ad3c2c72d76ea9fe5fb",
+        "selectors": 43,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "webidl",
+      "unit": "webidl",
+      "path": "grammars/webidl.parg",
+      "tier": "B",
+      "parser_rules": 113,
+      "fidelity_gap_cause": "none",
+      "fidelity_gap": null,
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/webidl.parg",
+        "sha256": "sha256:b9954f1f0d3f3fe205545664efa51f6fac26f92cef17a75a52e50c29178b44d2"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "w_builtin_ty",
+        "capture": "w_builtin_ty"
+      },
+      "bindings": {
+        "path": "languages/webidl/webidl.smls",
+        "sha256": "sha256:8a9a3573d0602945fefd07b6c59cbb292efa50b90c28b09371dfec05c2d349ff",
+        "selectors": 54,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "python",
+      "unit": "python_python3",
+      "path": "grammars/python_python3.parg",
+      "tier": "B",
+      "parser_rules": 119,
+      "fidelity_gap_cause": "none",
+      "fidelity_gap": null,
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/python_python3.parg",
+        "sha256": "sha256:ce7f17a097e4bcecf2c8d7bb051ebc91e8b436e4f30cb4671c6f427a13f19295"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "bin_token",
+        "capture": "bin_token"
+      },
+      "bindings": {
+        "path": "languages/python/python.smls",
+        "sha256": "sha256:63bf83263b9b0ecc76b7e4c700fdffb082cef6e894052cd4e38e19ef3c6684f1",
+        "selectors": 35,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "php",
+      "unit": "php",
+      "path": "grammars/php.parg",
+      "tier": "B",
+      "parser_rules": 137,
+      "fidelity_gap_cause": "none",
+      "fidelity_gap": null,
+      "oracle_available": false,
+      "deep_grammar": {
+        "path": "grammars/php.parg",
+        "sha256": "sha256:9b857eff3d0a284337a2ebf1e84cd77c4fdc175537b36fc398ea18e880b7fdd6"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "p_comment_block",
+        "capture": "p_comment_block"
+      },
+      "bindings": {
+        "path": "languages/php/php.smls",
+        "sha256": "sha256:cb079ee3a9b3914fd83feee4a3b2b8c2694c7ed2d544ef4d41661bc734afddde",
+        "selectors": 35,
+        "embeds": 1
+      }
+    },
+    {
+      "language": "objective_c",
+      "unit": "objc",
+      "path": "grammars/objc.parg",
+      "tier": "B",
+      "parser_rules": 165,
+      "fidelity_gap_cause": "none",
+      "fidelity_gap": null,
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/objc.parg",
+        "sha256": "sha256:4cebc9fecbdf5f849f340540492931985df76c71beac65179f61d7b988db2c4e"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "block_comment",
+        "capture": "block_comment"
+      },
+      "bindings": {
+        "path": "languages/objective_c/objective_c.smls",
+        "sha256": "sha256:61aa2fc0d9b9238f56a68d4a0613b57053b8115aad270e91d90005011a4d0f5b",
+        "selectors": 111,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "objective_cpp",
+      "unit": "objc",
+      "path": "grammars/objc.parg",
+      "tier": "B",
+      "parser_rules": 165,
+      "fidelity_gap_cause": "none",
+      "fidelity_gap": null,
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/objc.parg",
+        "sha256": "sha256:4cebc9fecbdf5f849f340540492931985df76c71beac65179f61d7b988db2c4e"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "block_comment",
+        "capture": "block_comment"
+      },
+      "bindings": {
+        "path": "languages/objective_cpp/objective_cpp.smls",
+        "sha256": "sha256:5f4530624f3e61b9dff0bd3455cbec1cbe64e6cce927a0d5168dd00177b4304f",
+        "selectors": 129,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "rust",
+      "unit": "rust",
+      "path": "grammars/rust.parg",
+      "tier": "B",
+      "parser_rules": 196,
+      "fidelity_gap_cause": "none",
+      "fidelity_gap": null,
+      "oracle_available": false,
+      "deep_grammar": {
+        "path": "grammars/rust.parg",
+        "sha256": "sha256:16ccd2eeb3fede5b0d61d0c6076f5776a1c2eb92887a7057e40ede6baadd7a54"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "arrow_bidi_token_tok",
+        "capture": "arrow_bidi_token_tok"
+      },
+      "bindings": {
+        "path": "languages/rust/rust.smls",
+        "sha256": "sha256:e3e050947fff232dae40c2658ad3a5b7bcac098a4851832bafb3084612fffa16",
+        "selectors": 54,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "csharp",
+      "unit": "csharp_v15",
+      "path": "grammars/csharp_v15.parg",
+      "tier": "C",
+      "parser_rules": 238,
+      "fidelity_gap_cause": "none",
+      "fidelity_gap": null,
+      "oracle_available": false,
+      "deep_grammar": {
+        "path": "grammars/csharp_v15.parg",
+        "sha256": "sha256:ad415128faa8cb70702047b78cef4a9519fa72268cc251d45bcf6d5dfcff7bb0"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "spacing",
+        "capture": "spacing"
+      },
+      "bindings": {
+        "path": "languages/csharp/csharp.smls",
+        "sha256": "sha256:e11eaa0629f06ebec6a3a2eb71c8ea27f16d058fc3042c939ec2ad3994d62182",
+        "selectors": 44,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "cpp",
+      "unit": "cpp_cpp23",
+      "path": "grammars/cpp_cpp23.parg",
+      "tier": "C",
+      "parser_rules": 246,
+      "fidelity_gap_cause": "none",
+      "fidelity_gap": null,
+      "oracle_available": false,
+      "deep_grammar": {
+        "path": "grammars/cpp_cpp23.parg",
+        "sha256": "sha256:a23bdd76871b12cd1051ef2d8349a755cc8254e6bd1410bd8f5034cdd273dccb"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "block_comment",
+        "capture": "block_comment"
+      },
+      "bindings": {
+        "path": "languages/cpp/cpp.smls",
+        "sha256": "sha256:f089f1685f899c9d3542b37bd74672ffecd8c8e5b0542eabba9599bcb0157c23",
+        "selectors": 69,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "vhdl",
+      "unit": "vhdl_vhdl",
+      "path": "grammars/vhdl_vhdl.parg",
+      "tier": "C",
+      "parser_rules": 255,
+      "fidelity_gap_cause": "none",
+      "fidelity_gap": null,
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/vhdl_vhdl.parg",
+        "sha256": "sha256:0d8b4f0d51e22f2799f59c444bf5bd5a600ac667dc4f4d5bfe4c5cd0692adaca"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "spacing",
+        "capture": "spacing"
+      },
+      "bindings": {
+        "path": "languages/vhdl/vhdl.smls",
+        "sha256": "sha256:ec6b0545b4857fb1e14196a7a6d5e3a23c0c874ecf2536f4b1c45043c2aa94d4",
+        "selectors": 16,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "xquery",
+      "unit": "xquery_xquery4",
+      "path": "grammars/xquery_xquery4.parg",
+      "tier": "C",
+      "parser_rules": 257,
+      "fidelity_gap_cause": "none",
+      "fidelity_gap": null,
+      "oracle_available": false,
+      "deep_grammar": {
+        "path": "grammars/xquery_xquery4.parg",
+        "sha256": "sha256:2eb289aafb593c6681ca37815e4f35974287f08d6e6672696a82253610e0cd33"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "comment_preproc_token",
+        "capture": "comment_preproc_token"
+      },
+      "bindings": {
+        "path": "languages/xquery/xquery.smls",
+        "sha256": "sha256:0f1ef606b5b156de1f41242a4e033ebc9267566b53628c5034192ae0461f9374",
+        "selectors": 21,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "swift",
+      "unit": "swift_swift5",
+      "path": "grammars/swift_swift5.parg",
+      "tier": "C",
+      "parser_rules": 314,
+      "fidelity_gap_cause": "none",
+      "fidelity_gap": null,
+      "oracle_available": false,
+      "deep_grammar": {
+        "path": "grammars/swift_swift5.parg",
+        "sha256": "sha256:6bceff69b110f8d3baa2abd1d8c1528aa1023e29091dbc0f0ace410691e7761c"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "as_keyword",
+        "capture": "as_keyword"
+      },
+      "bindings": {
+        "path": "languages/swift/swift.smls",
+        "sha256": "sha256:6b0cd724afb2af6ae5593579f799121a8e8f4910e7f13c3be66bf9bb7cc13ee1",
+        "selectors": 86,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "fortran",
+      "unit": "fortran_fortran90",
+      "path": "grammars/fortran_fortran90.parg",
+      "tier": "C",
+      "parser_rules": 350,
+      "fidelity_gap_cause": "none",
+      "fidelity_gap": null,
+      "oracle_available": false,
+      "deep_grammar": {
+        "path": "grammars/fortran_fortran90.parg",
+        "sha256": "sha256:91c41be2e32764b50f9f90c02f51ea7374e780c378c6d8a56d275d8e57d7e20d"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "spacing",
+        "capture": "spacing"
+      },
+      "bindings": {
+        "path": "languages/fortran/fortran.smls",
+        "sha256": "sha256:acda322384ab45b35b188ab8770b08ace5a1ba28a4770251115f6041e412d3a8",
+        "selectors": 39,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "cobol",
+      "unit": "cobol85_cobol85",
+      "path": "grammars/cobol85_cobol85.parg",
+      "tier": "D",
+      "parser_rules": 595,
+      "fidelity_gap_cause": "none",
+      "fidelity_gap": null,
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/cobol85_cobol85.parg",
+        "sha256": "sha256:ebe4545adb8ac797503e6a71f39d7d89c2d31c1e20976c6f89df353841395799"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "comment_special",
+        "capture": "comment_special"
+      },
+      "bindings": {
+        "path": "languages/cobol/cobol.smls",
+        "sha256": "sha256:24821958d02f45bd9216ce708febd740f4151b725e8c4ac6ccefcd9f5dea6de2",
+        "selectors": 23,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "systemverilog",
+      "unit": "verilog_systemverilog_systemverilog",
+      "path": "grammars/verilog_systemverilog_systemverilog.parg",
+      "tier": "D",
+      "parser_rules": 746,
+      "fidelity_gap_cause": "none",
+      "fidelity_gap": null,
+      "oracle_available": true,
+      "deep_grammar": {
+        "path": "grammars/verilog_systemverilog_systemverilog.parg",
+        "sha256": "sha256:674f75f28ab8dffaa09a26e672b13281367b3106d471cc97e941e4c27d6f3604"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "sv_ws_opt_tok",
+        "capture": "sv_ws_opt_tok"
+      },
+      "bindings": {
+        "path": "languages/systemverilog/systemverilog.smls",
+        "sha256": "sha256:9ad094f1fffff6b22885d992fb32dafdcf6068ce475c88c354a46fb789f6e28f",
+        "selectors": 56,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "mysql",
+      "unit": "sql_mysql_Oracle",
+      "path": "grammars/sql_mysql_Oracle.parg",
+      "tier": "D",
+      "parser_rules": 754,
+      "fidelity_gap_cause": "none",
+      "fidelity_gap": null,
+      "oracle_available": false,
+      "deep_grammar": {
+        "path": "grammars/sql_mysql_Oracle.parg",
+        "sha256": "sha256:9b31278943cb8a6245274535e79a017a8d86b81ff4e9957f4566899276e75156"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "mysql_ws_tok",
+        "capture": "mysql_ws_tok"
+      },
+      "bindings": {
+        "path": "languages/mysql/mysql.smls",
+        "sha256": "sha256:9f194558e2decef8fd30a6e075b82a4b798d86300e36bdca8a4f981704c88f24",
+        "selectors": 56,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "plsql",
+      "unit": "sql_plsql",
+      "path": "grammars/sql_plsql.parg",
+      "tier": "D",
+      "parser_rules": 1238,
+      "fidelity_gap_cause": "none",
+      "fidelity_gap": null,
+      "oracle_available": false,
+      "deep_grammar": {
+        "path": "grammars/sql_plsql.parg",
+        "sha256": "sha256:8c4a091dcaf2c7905602e119fb336430f56b0101601df684aecec5eb39cd5b97"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "spacing",
+        "capture": "spacing"
+      },
+      "bindings": {
+        "path": "languages/plsql/plsql.smls",
+        "sha256": "sha256:91768c4e1f3744561b602690ab3265d49cc32ece4b1ae1aed186890258cc3122",
+        "selectors": 72,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "adoc",
+      "unit": "adoc",
+      "path": "grammars/adoc.parg",
+      "tier": "unknown",
+      "parser_rules": null,
+      "fidelity_gap_cause": "none",
+      "fidelity_gap": null,
+      "oracle_available": null,
+      "deep_grammar": {
+        "path": "grammars/adoc.parg",
+        "sha256": "sha256:0ffef3d141a26e932efe3b44d8cd0a9ba29dd18be854233d1c42e735182ac82d"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "stateful-deep-grammar"
+      },
+      "bindings": {
+        "path": "languages/adoc/adoc.smls",
+        "sha256": "sha256:0c3e831ac5e394c53765faee4862f1f5c1ab082453b4da318baffa19a62efcd3",
+        "selectors": 67,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "ini",
+      "unit": "ini",
+      "path": "grammars/ini.parg",
+      "tier": "unknown",
+      "parser_rules": null,
+      "fidelity_gap_cause": "none",
+      "fidelity_gap": null,
+      "oracle_available": null,
+      "deep_grammar": {
+        "path": "grammars/ini.parg",
+        "sha256": "sha256:70a7b5c468797dd390971e31f462db71dde4ba0ce0b48887122a5824082f18be"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "comment_line",
+        "capture": "comment_line"
+      },
+      "bindings": {
+        "path": "languages/ini/ini.smls",
+        "sha256": "sha256:e5777c3b26b0c5af616b422f3d9d8289ea857363d2cc9d4aca9dd14cdd46198f",
+        "selectors": 10,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "parg",
+      "unit": "parg",
+      "path": "grammars/parg.parg",
+      "tier": "unknown",
+      "parser_rules": null,
+      "fidelity_gap_cause": "none",
+      "fidelity_gap": null,
+      "oracle_available": null,
+      "deep_grammar": {
+        "path": "grammars/parg.parg",
+        "sha256": "sha256:9c57761e6d678e3cbcba6144ea07ca6b076d01883cc9da893c1c0ea1c291ea7b"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "parg_punct",
+        "capture": "parg_punct"
+      },
+      "bindings": {
+        "path": "languages/parg/parg.smls",
+        "sha256": "sha256:7db98e554ffe13969094c2ff88ec4421d173077e8584327c8bc4dc65ecad9eeb",
+        "selectors": 18,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "pfs",
+      "unit": "pfs",
+      "path": "grammars/pfs.parg",
+      "tier": "unknown",
+      "parser_rules": null,
+      "fidelity_gap_cause": "none",
+      "fidelity_gap": null,
+      "oracle_available": null,
+      "deep_grammar": {
+        "path": "grammars/pfs.parg",
+        "sha256": "sha256:4ea1922cd6a25964994e70fa10aa23f633f812df14b37abf6fb4a37620c373ff"
+      },
+      "status": "blocked",
+      "blocker": {
+        "code": "selector-unresolved",
+        "kind": "rule",
+        "selector": "flow_key",
+        "capture": "flow_key"
+      },
+      "bindings": {
+        "path": "languages/pfs/pfs.smls",
+        "sha256": "sha256:6f0017195fa425fd780ae10c944e6c71b377b2c5eda2bfc02ce2d6fe16df215f",
+        "selectors": 44,
+        "embeds": 0
+      }
+    },
+    {
+      "language": "smls",
+      "unit": "smls",
+      "path": "grammars/smls.parg",
+      "tier": "unknown",
+      "parser_rules": null,
+      "fidelity_gap_cause": "none",
+      "fidelity_gap": null,
+      "oracle_available": null,
+      "deep_grammar": {
+        "path": "grammars/smls.parg",
+        "sha256": "sha256:1bebb4b77447d5f1fff1bacab5267556a53bb0bb5eb05bb2c147dc9b81e646e2"
+      },
+      "status": "resolved",
+      "blocker": null,
+      "bindings": {
+        "path": "languages/smls/smls.smls",
+        "sha256": "sha256:db909490df3594b142e80a33d415c499381d271c38a2414b2ac214beb075ec90",
+        "selectors": 26,
+        "embeds": 0
+      },
+      "projection": {
+        "selectors": 26,
+        "embeds": 0,
+        "selected_captures": 26,
+        "kept_captures": 26,
+        "derived_grammar_sha256": "sha256:b6408ed044cb8fc64b7577274c0c47708974d13f351e560fa2cf1bcf2e53f904",
+        "report_digest": "sha256:031bb2906505febb265aa5a899671e21c2dd138ccb946232bc37e5a1e8247513"
+      }
+    }
+  ],
+  "provenance": {
+    "engine": {
+      "tool": "semalume-rs tailor",
+      "version": "0.1.22"
+    }
+  }
+}
