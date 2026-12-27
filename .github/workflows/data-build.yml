@@ -127,6 +127,28 @@ jobs:
             --root "$GITHUB_WORKSPACE/sources/grammars" \
             --fetch-pin "$RUNNER_TEMP/parsanol-grammars" --materialize --check
 
+      - name: Resolve build cache key
+        id: build-cache
+        run: |
+          set -euo pipefail
+          key="$( {
+            git -C sources/grammars rev-parse HEAD
+            git -C sources/themes rev-parse HEAD
+            git -C sources/semalume-ruby rev-parse HEAD
+            sha256sum sources/grammars/vocabulary/semalume-vocabulary.json
+            echo "$PARSANOL_VERSION"
+          } | sha256sum | cut -c1-24 )"
+          echo "key=$key" >> "$GITHUB_OUTPUT"
+          echo "semalume build cache key: $key"
+
+      - name: Restore incremental build cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/semalume-build-cache
+          key: semalume-build-${{ steps.build-cache.outputs.key }}
+          restore-keys: |
+            semalume-build-
+
       - name: Self-test data distribution tools
         working-directory: sources/grammars
         run: ruby tools/test_data_distribution.rb
@@ -141,7 +163,14 @@ jobs:
           ruby -I "$GITHUB_WORKSPACE/sources/semalume-ruby/lib" \
             "$GITHUB_WORKSPACE/sources/semalume-ruby/exe/semalume" build \
             --roots "$ROOTS" --jobs 4 \
+            --cache "$RUNNER_TEMP/semalume-build-cache" \
             --vocabulary "$GITHUB_WORKSPACE/sources/grammars/vocabulary/semalume-vocabulary.json"
+
+      - name: Report incremental build cache
+        if: always()
+        run: |
+          entries="$(find "$RUNNER_TEMP/semalume-build-cache" -mindepth 2 -maxdepth 2 -type d 2>/dev/null | wc -l | tr -d ' ')"
+          echo "Incremental build cache entries: ${entries}" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Build bundle and registry index
         working-directory: sources/grammars

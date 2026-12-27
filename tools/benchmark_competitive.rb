@@ -232,6 +232,15 @@ module CompetitiveBenchmark
     message.to_s.lines.first.to_s.strip
   end
 
+  def tree_sitter_version(workspace_root)
+    lock = File.join(workspace_root, "semalume-rs", "Cargo.lock")
+    return nil unless File.file?(lock)
+
+    File.read(lock)[/name = "tree-sitter"\nversion = "([^"]+)"/, 1]
+  rescue StandardError
+    nil
+  end
+
   def command_output(*command)
     stdout, _stderr, status = Open3.capture3(*command)
     status.success? ? stdout.strip : nil
@@ -449,6 +458,17 @@ module CompetitiveBenchmark
     enrich(record, bytes: File.size(input_path))
   end
 
+  def measure_tree_sitter(input_path, iterations, warmup, tsbench)
+    stdout, stderr, status = Open3.capture3(tsbench, input_path, iterations.to_s, warmup.to_s)
+    unless status.success?
+      raise "tree-sitter failed for #{input_path}: #{first_line(stderr)}"
+    end
+
+    record = JSON.parse(stdout)
+    record["method"] = "in_process_warm"
+    enrich(record, bytes: File.size(input_path))
+  end
+
   def measure_runtime(runtime_name, options, grammar, classification, input_path, iterations, warmup)
     stdout, stderr, status =
       case runtime_name
@@ -608,6 +628,19 @@ module CompetitiveBenchmark
           end
         end
 
+        if language == "json" && options[:tsbench] && File.executable?(options[:tsbench])
+          begin
+            entry["tree_sitter"] = measure_tree_sitter(input_path, options[:iterations],
+                                                       options[:warmup], options[:tsbench])
+          rescue StandardError => e
+            skipped["#{language}/#{input_kind}/tree_sitter"] = first_line(e.message)
+          end
+        elsif language == "json"
+          skipped["#{language}/#{input_kind}/tree_sitter"] = "tree-sitter baseline binary is not built"
+        else
+          skipped["#{language}/#{input_kind}/tree_sitter"] = "tree-sitter baseline is JSON-only in this harness"
+        end
+
         rouge_tag = if REFERENCE_TAG_OVERRIDES.key?(language)
                       REFERENCE_TAG_OVERRIDES[language]
                     else
@@ -631,6 +664,9 @@ module CompetitiveBenchmark
           end
           if entry["rouge"]
             reference_speedups["vs_rouge"] = (entry["rouge"]["median_ms"] / semalume_ms).round(3)
+          end
+          if entry["tree_sitter"]
+            reference_speedups["vs_tree_sitter"] = (entry["tree_sitter"]["median_ms"] / semalume_ms).round(3)
           end
         end
         entry["speedup_reference_over_semalume"] = reference_speedups
@@ -756,6 +792,7 @@ module CompetitiveBenchmark
       "node_version" => node_version,
       "rouge_version" => command_output("ruby", "-e", 'require "rouge"; print Rouge.version'),
       "pygments_version" => command_output("python3", "-c", "import pygments; print(pygments.__version__)"),
+      "tree_sitter_version" => tree_sitter_version(options[:workspace_root]),
       "semalume_rs_version" => command_output(options[:semalume_rs], "version"),
       "load_average" => load_average,
     }
@@ -802,6 +839,7 @@ module CompetitiveBenchmark
         "Semalume Rust CLI timings include fresh-process startup, artifact JSON loading, tokenization and stdout serialization; Pygments and Rouge are timed in-process after warmup, so the comparison is conservative for Semalume.",
         "The Rust engine is a generic PARG artifact interpreter; compiled hot-path codegen and zero-copy artifact loading are not enabled in this receipt.",
         "Installed Pygments 2.20.0 and Rouge 5.1.0 provide no AsciiDoc lexer; adoc speedups are null and recorded under skipped.",
+        "Tree-sitter baseline parses JSON only; it is a parser baseline and is not compared on token counts.",
         "Formatting timings are CLI wall times and therefore include process startup and artifact load; the formatted output is serialized on stdout.",
         "Timings were taken on a shared machine; load_average is recorded and sample spread is visible in samples_ms. Synthetic inputs are repeated corpus text, not natural large documents.",
       ],
@@ -840,6 +878,7 @@ module CompetitiveBenchmark
       ruby_root: File.join(workspace_root, "semalume-ruby"),
       python_root: File.join(workspace_root, "semalume-py"),
       ts_root: File.join(workspace_root, "semalume-ts"),
+      tsbench: File.join(workspace_root, "semalume-rs", "target", "release", "examples", "tsbench"),
       grammars_root: grammars_root,
       workspace_root: workspace_root,
       verbose: true,
@@ -870,6 +909,7 @@ module CompetitiveBenchmark
       parser.on("--ruby-root DIR", "semalume-ruby root") { |value| options[:ruby_root] = File.expand_path(value) }
       parser.on("--python-root DIR", "semalume-py root") { |value| options[:python_root] = File.expand_path(value) }
       parser.on("--ts-root DIR", "semalume-ts root") { |value| options[:ts_root] = File.expand_path(value) }
+      parser.on("--tsbench PATH", "tree-sitter JSON baseline binary") { |value| options[:tsbench] = File.expand_path(value) }
       parser.on("--quiet", "Suppress progress output") { options[:verbose] = false }
       parser.on("--[no-]verbose", "Verbose progress output") { |value| options[:verbose] = value }
     end.parse!(argv)

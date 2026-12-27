@@ -139,6 +139,7 @@ module LspConformance
     expect.call("definition provider", caps["definitionProvider"] == true)
     expect.call("declaration provider", caps["declarationProvider"] == true)
     expect.call("references provider", caps["referencesProvider"] == true)
+    expect.call("call hierarchy provider", caps["callHierarchyProvider"] == true)
     expect.call("rename provider prepare", caps.dig("renameProvider", "prepareProvider") == true)
     expect.call("document highlight provider", caps["documentHighlightProvider"] == true)
     expect.call("document symbol provider", caps["documentSymbolProvider"] == true)
@@ -276,6 +277,15 @@ module LspConformance
     }, id: 41)
     xref_changes = xref_rename.dig("result", "changes") || {}
     expect.call("rename includes cross-document edits", xref_changes.key?(xref_uri) && xref_changes.key?(uri) && xref_changes.values.all? { |edits| edits.all? { |edit| edit["newText"] == "alpha" } })
+    call_prepare = client.request("textDocument/prepareCallHierarchy", {
+      textDocument: { uri: uri }, position: { line: 0, character: 2 },
+    }, id: 42)
+    call_item = (call_prepare.dig("result") || []).first
+    expect.call("prepareCallHierarchy returns item", call_item.is_a?(Hash) && call_item["uri"] == uri && call_item["name"].to_s.include?("a") && call_item.dig("data", "offset").is_a?(Integer))
+    incoming = client.request("callHierarchy/incomingCalls", { item: call_item }, id: 43)
+    expect.call("callHierarchy incoming calls", (incoming.dig("result") || []).any? { |entry| entry.dig("from", "uri") == xref_uri })
+    outgoing = client.request("callHierarchy/outgoingCalls", { item: call_item }, id: 44)
+    expect.call("callHierarchy outgoing calls returns array", outgoing.dig("result").is_a?(Array))
 
     folding = client.request("textDocument/foldingRange", { textDocument: { uri: multi_uri } }, id: 15)
     expect.call("folding ranges", (folding.dig("result") || []).any? { |r| r["startLine"] == 0 && r["endLine"] && r["endLine"] >= 5 })
