@@ -60,6 +60,11 @@ jobs:
       - name: Validate corpora (schema, cases.json sync, token streams)
         run: ruby tools/validate_corpora.rb
 
+      - name: Validate token-stream corpus fixture and parity receipt
+        run: |
+          ruby tools/test_token_stream_corpus.rb
+          ruby tools/token_stream_parity.rb --check
+
       - name: Validate schema JSON and tool syntax
         run: |
           ruby -rjson -e 'Dir["schema/*.json"].sort.each { |f| JSON.parse(File.read(f)) }; JSON.parse(File.read("vocabulary/semalume-vocabulary.json")); puts "schema + vocabulary JSON valid"'
@@ -76,6 +81,9 @@ jobs:
         run: |
           ruby tools/test_adversarial_benchmark.rb
           ruby tools/adversarial_benchmark.rb --check receipts/adversarial-tokens.json
+
+      - name: Competitive benchmark helper self-test
+        run: ruby tools/test_benchmark_competitive.rb
 
       - name: Language closure self-test
         run: ruby tools/test_language_closure.rb

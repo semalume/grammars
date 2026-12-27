@@ -41,4 +41,6 @@ console.log(JSON.stringify({
   samples_ms: samples,
   tokens,
   input_bytes: Buffer.byteLength(input),
+  cpu_ms: Number((process.cpuUsage().user + process.cpuUsage().system) / 1000).toFixed(2),
+  rss_bytes: process.resourceUsage().maxRSS * 1024,
 }))
