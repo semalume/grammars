@@ -233,10 +233,23 @@ module CompetitiveBenchmark
   end
 
   def tree_sitter_version(workspace_root)
+    cargo_lock_version(workspace_root, "tree-sitter")
+  end
+
+  def cargo_lock_version(workspace_root, crate)
     lock = File.join(workspace_root, "semalume-rs", "Cargo.lock")
     return nil unless File.file?(lock)
 
-    File.read(lock)[/name = "tree-sitter"\nversion = "([^"]+)"/, 1]
+    File.read(lock)[/name = "#{crate}"\nversion = "([^"]+)"/, 1]
+  rescue StandardError
+    nil
+  end
+
+  def shiki_version(module_path)
+    return nil unless module_path
+
+    package = File.join(File.dirname(module_path), "..", "package.json")
+    JSON.parse(File.read(package)).fetch("version")
   rescue StandardError
     nil
   end
@@ -458,6 +471,32 @@ module CompetitiveBenchmark
     enrich(record, bytes: File.size(input_path))
   end
 
+  def measure_shiki(language, input_path, iterations, warmup, module_path)
+    stdout, stderr, status = Open3.capture3(
+      { "SHIKI_MODULE" => module_path },
+      "node", File.join(__dir__, "shiki_bench.mjs"), input_path, language, iterations.to_s, warmup.to_s
+    )
+    unless status.success?
+      raise "shiki failed for #{language}: #{first_line(stderr)}"
+    end
+
+    record = JSON.parse(stdout)
+    record["method"] = "in_process_warm"
+    enrich(record, bytes: File.size(input_path))
+  end
+
+  def measure_syntect(language, input_path, iterations, warmup, syntect_bench)
+    stdout, stderr, status = Open3.capture3(syntect_bench, input_path, language,
+                                            iterations.to_s, warmup.to_s)
+    unless status.success?
+      raise "syntect failed for #{language}: #{first_line(stderr)}"
+    end
+
+    record = JSON.parse(stdout)
+    record["method"] = "in_process_warm"
+    enrich(record, bytes: File.size(input_path))
+  end
+
   def measure_tree_sitter(input_path, iterations, warmup, tsbench)
     stdout, stderr, status = Open3.capture3(tsbench, input_path, iterations.to_s, warmup.to_s)
     unless status.success?
@@ -641,6 +680,27 @@ module CompetitiveBenchmark
           skipped["#{language}/#{input_kind}/tree_sitter"] = "tree-sitter baseline is JSON-only in this harness"
         end
 
+        if options[:shiki_module] && File.file?(options[:shiki_module])
+          begin
+            entry["shiki"] = measure_shiki(language, input_path, options[:iterations],
+                                          options[:warmup], options[:shiki_module])
+          rescue StandardError => e
+            skipped["#{language}/#{input_kind}/shiki"] = first_line(e.message)
+          end
+        else
+          skipped["#{language}/#{input_kind}/shiki"] = "shiki module is not configured"
+        end
+        if options[:syntect_bench] && File.executable?(options[:syntect_bench])
+          begin
+            entry["syntect"] = measure_syntect(language, input_path, options[:iterations],
+                                               options[:warmup], options[:syntect_bench])
+          rescue StandardError => e
+            skipped["#{language}/#{input_kind}/syntect"] = first_line(e.message)
+          end
+        else
+          skipped["#{language}/#{input_kind}/syntect"] = "syntect baseline binary is not built"
+        end
+
         rouge_tag = if REFERENCE_TAG_OVERRIDES.key?(language)
                       REFERENCE_TAG_OVERRIDES[language]
                     else
@@ -667,6 +727,12 @@ module CompetitiveBenchmark
           end
           if entry["tree_sitter"]
             reference_speedups["vs_tree_sitter"] = (entry["tree_sitter"]["median_ms"] / semalume_ms).round(3)
+          end
+          if entry["shiki"]
+            reference_speedups["vs_shiki"] = (entry["shiki"]["median_ms"] / semalume_ms).round(3)
+          end
+          if entry["syntect"]
+            reference_speedups["vs_syntect"] = (entry["syntect"]["median_ms"] / semalume_ms).round(3)
           end
         end
         entry["speedup_reference_over_semalume"] = reference_speedups
@@ -793,6 +859,8 @@ module CompetitiveBenchmark
       "rouge_version" => command_output("ruby", "-e", 'require "rouge"; print Rouge.version'),
       "pygments_version" => command_output("python3", "-c", "import pygments; print(pygments.__version__)"),
       "tree_sitter_version" => tree_sitter_version(options[:workspace_root]),
+      "syntect_version" => cargo_lock_version(options[:workspace_root], "syntect"),
+      "shiki_version" => shiki_version(options[:shiki_module]),
       "semalume_rs_version" => command_output(options[:semalume_rs], "version"),
       "load_average" => load_average,
     }
@@ -840,6 +908,7 @@ module CompetitiveBenchmark
         "The Rust engine is a generic PARG artifact interpreter; compiled hot-path codegen and zero-copy artifact loading are not enabled in this receipt.",
         "Installed Pygments 2.20.0 and Rouge 5.1.0 provide no AsciiDoc lexer; adoc speedups are null and recorded under skipped.",
         "Tree-sitter baseline parses JSON only; it is a parser baseline and is not compared on token counts.",
+        "Shiki and Syntect baselines are in-process highlighter timings; they are optional and recorded under skipped when not installed.",
         "Formatting timings are CLI wall times and therefore include process startup and artifact load; the formatted output is serialized on stdout.",
         "Timings were taken on a shared machine; load_average is recorded and sample spread is visible in samples_ms. Synthetic inputs are repeated corpus text, not natural large documents.",
       ],
@@ -879,6 +948,8 @@ module CompetitiveBenchmark
       python_root: File.join(workspace_root, "semalume-py"),
       ts_root: File.join(workspace_root, "semalume-ts"),
       tsbench: File.join(workspace_root, "semalume-rs", "target", "release", "examples", "tsbench"),
+      syntect_bench: File.join(workspace_root, "semalume-rs", "target", "release", "examples", "syntect_bench"),
+      shiki_module: ENV["SHIKI_MODULE"],
       grammars_root: grammars_root,
       workspace_root: workspace_root,
       verbose: true,
@@ -910,6 +981,8 @@ module CompetitiveBenchmark
       parser.on("--python-root DIR", "semalume-py root") { |value| options[:python_root] = File.expand_path(value) }
       parser.on("--ts-root DIR", "semalume-ts root") { |value| options[:ts_root] = File.expand_path(value) }
       parser.on("--tsbench PATH", "tree-sitter JSON baseline binary") { |value| options[:tsbench] = File.expand_path(value) }
+      parser.on("--syntect-bench PATH", "syntect baseline binary") { |value| options[:syntect_bench] = File.expand_path(value) }
+      parser.on("--shiki-module PATH", "Shiki ESM module path") { |value| options[:shiki_module] = File.expand_path(value) }
       parser.on("--quiet", "Suppress progress output") { options[:verbose] = false }
       parser.on("--[no-]verbose", "Verbose progress output") { |value| options[:verbose] = value }
     end.parse!(argv)
