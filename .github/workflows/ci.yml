@@ -65,6 +65,11 @@ jobs:
           ruby tools/test_token_stream_corpus.rb
           ruby tools/token_stream_parity.rb --check
 
+      - name: Validate full-registry token-stream digest fixture and receipt
+        run: |
+          ruby tools/test_token_stream_digests.rb
+          ruby tools/token_stream_digest_parity.rb --check
+
       - name: Validate schema JSON and tool syntax
         run: |
           ruby -rjson -e 'Dir["schema/*.json"].sort.each { |f| JSON.parse(File.read(f)) }; JSON.parse(File.read("vocabulary/semalume-vocabulary.json")); puts "schema + vocabulary JSON valid"'
