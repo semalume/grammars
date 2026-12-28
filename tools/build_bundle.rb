@@ -224,7 +224,8 @@ module BuildBundle
       File.join(root, "#{id}.plan.json"),
       File.join(root, "#{id}.compiled.json"),
       File.join(root, id, "#{id}.json"),
-      File.join(root, id, "#{id}.plan.json")
+      File.join(root, id, "#{id}.plan.json"),
+      File.join(root, id, "#{id}.compiled.json")
     ]
     matches = candidates.select { |path| File.file?(path) }
     raise "multiple compiled plans for language #{id}: #{matches.join(", ")}" if matches.length > 1
