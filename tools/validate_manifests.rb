@@ -7,6 +7,7 @@
 require "json"
 require "optparse"
 
+require_relative "lib/compiled_plan"
 require_relative "lib/data_support"
 require_relative "lib/json_schema"
 
@@ -29,7 +30,16 @@ module ValidateManifests
       return ["schema file not found: #{schema_path}"]
     end
 
-    Semalume::DataSupport.schema_errors(data, schema_path)
+    errors = Semalume::DataSupport.schema_errors(data, schema_path)
+    return errors unless errors.empty?
+    if data["kind"] == "semalume.compiled-plan"
+      begin
+        Semalume::CompiledPlan.validate(data)
+      rescue StandardError => e
+        return [e.message]
+      end
+    end
+    []
   rescue RuntimeError => e
     [e.message]
   end

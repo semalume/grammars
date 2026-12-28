@@ -4,8 +4,9 @@
 # Builds a self-contained Semalume data bundle (semalume.bundle, contract v1)
 # from a compiled artifacts directory plus the language/theme sources.
 #
-# Copies languages/<id>/{package,parg,smls}.json, themes/*.smlt.json,
-# formatting/*.smlf.json and vocabulary.json into the output bundle directory,
+# Copies languages/<id>/{package,parg,smls}.json (and optional compiled plans
+# from --compiled-dir), themes/*.smlt.json, formatting/*.smlf.json and
+# vocabulary.json into the output bundle directory,
 # writes semalume.bundle.json (entries sorted by (kind, id), checksum over the
 # canonical manifest minus checksum), optionally writes a deterministic
 # tarball (mtime=0, uid/gid=0, sorted files), and validates the manifest
@@ -18,6 +19,7 @@ require "optparse"
 require "zlib"
 
 require_relative "lib/canonical_json"
+require_relative "lib/compiled_plan"
 require_relative "lib/language_closure"
 require_relative "lib/data_support"
 require_relative "lib/semver"
@@ -59,7 +61,10 @@ module BuildBundle
     vocabulary_sha = Semalume::DataSupport.sha256_file(vocabulary_dest)
 
     entries = []
-    entries.concat(build_language_entries(languages_dir, grammars_dir, out_dir, options[:base_url], options[:bundle_version]))
+    entries.concat(build_language_entries(
+      languages_dir, grammars_dir, out_dir, options[:base_url], options[:bundle_version],
+      options[:compiled_dir], options[:schema_dir]
+    ))
     entries.concat(build_theme_entries(artifacts_dir, themes_dir, out_dir, options[:base_url]))
     entries.concat(build_formatting_entries(artifacts_dir, out_dir, options[:base_url]))
     entries.sort_by! { |entry| [entry["kind"], entry["id"]] }
@@ -98,7 +103,7 @@ module BuildBundle
     { manifest: manifest, manifest_path: manifest_path, tarball: tarball, tarball_sha256: tarball_sha }
   end
 
-  def build_language_entries(languages_dir, grammars_dir, out_dir, base_url, _bundle_version)
+  def build_language_entries(languages_dir, grammars_dir, out_dir, base_url, _bundle_version, compiled_dir = nil, schema_dir = nil)
     smls_cache = {}
     dirs = Dir.children(languages_dir).sort.map { |name| File.join(languages_dir, name) }.select { |path| File.directory?(path) }
     complete_dirs = []
@@ -154,6 +159,23 @@ module BuildBundle
         "grammar" => [grammar_path, File.join(out_dir, files["grammar"])],
         "semantics" => [semantics_path, File.join(out_dir, files["semantics"])]
       }
+      compiled_path = find_compiled_plan(compiled_dir, id)
+      if compiled_path
+        plan = Semalume::CompiledPlan.validate_file(
+          compiled_path,
+          language_id: id,
+          grammar_checksum: grammar_checksum,
+          semantics_checksum: semantics_checksum,
+          source_hash: source_hash
+        )
+        errors = Semalume::DataSupport.validate_instance(
+          plan, "compiled-plan.schema.json", schema_dir: schema_dir || Semalume::DataSupport.default_schema_dir
+        )
+        raise "#{compiled_path}: compiled plan failed schema validation:\n#{errors.join("\n")}" unless errors.empty?
+
+        files["compiled"] = "languages/#{id}/#{id}.compiled.json"
+        file_paths["compiled"] = [compiled_path, File.join(out_dir, files["compiled"])]
+      end
       file_sha256 = {}
       urls = {}
       file_paths.each do |key, (source, dest)|
@@ -189,6 +211,25 @@ module BuildBundle
     return {} unless File.file?(path)
 
     Semalume::DataSupport.load_json(path, what: "language manifest #{id}")
+  end
+
+  def find_compiled_plan(compiled_dir, id)
+    return nil if compiled_dir.nil? || compiled_dir.to_s.empty?
+
+    root = File.expand_path(compiled_dir)
+    raise "compiled plan directory not found: #{root}" unless File.directory?(root)
+
+    candidates = [
+      File.join(root, "#{id}.json"),
+      File.join(root, "#{id}.plan.json"),
+      File.join(root, "#{id}.compiled.json"),
+      File.join(root, id, "#{id}.json"),
+      File.join(root, id, "#{id}.plan.json")
+    ]
+    matches = candidates.select { |path| File.file?(path) }
+    raise "multiple compiled plans for language #{id}: #{matches.join(", ")}" if matches.length > 1
+
+    matches.first
   end
 
   # Transitive embedded-language closure from compiled semantics packages
@@ -398,6 +439,7 @@ module BuildBundle
       runtime_min: DEFAULT_RUNTIME_MIN,
       runtime_max: DEFAULT_RUNTIME_MAX,
       vocabulary: nil,
+      compiled_dir: nil,
       tarball: nil,
       schema_dir: Semalume::DataSupport.default_schema_dir
     }
@@ -408,6 +450,7 @@ module BuildBundle
       parser.on("--grammars-dir DIR", "Grammars source checkout (manifests) (default #{DEFAULT_GRAMMARS})") { |value| options[:grammars_dir] = value }
       parser.on("--themes-dir DIR", "Themes source checkout (default #{DEFAULT_THEMES})") { |value| options[:themes_dir] = value }
       parser.on("--vocabulary PATH", "Vocabulary JSON (default <artifacts>/vocabulary.json)") { |value| options[:vocabulary] = value }
+      parser.on("--compiled-dir DIR", "Optional directory containing <id>.json compiled plans") { |value| options[:compiled_dir] = value }
       parser.on("--bundle-version VERSION", "Bundle version x.y.z (default #{DEFAULT_BUNDLE_VERSION})") { |value| options[:bundle_version] = value }
       parser.on("--runtime-min VERSION", "runtime_compat.min inclusive (default #{DEFAULT_RUNTIME_MIN})") { |value| options[:runtime_min] = value }
       parser.on("--runtime-max VERSION", "runtime_compat.max exclusive (default #{DEFAULT_RUNTIME_MAX})") { |value| options[:runtime_max] = value }
