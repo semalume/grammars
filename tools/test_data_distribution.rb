@@ -295,7 +295,7 @@ module TestDataDistribution
     }
   end
 
-  def build_bundle!(fixture, out_dir, tarball: nil, base_url: nil, bundle_version: "1.0.0")
+  def build_bundle!(fixture, out_dir, tarball: nil, base_url: nil, bundle_version: "1.0.0", compiled_dir: nil)
     args = [
       "--artifacts", fixture[:artifacts],
       "--grammars-dir", fixture[:grammars],
@@ -307,8 +307,47 @@ module TestDataDistribution
     ]
     args += ["--base-url", base_url] if base_url
     args += ["--tarball", tarball] if tarball
+    args += ["--compiled-dir", compiled_dir] if compiled_dir
     stdout, stderr = run_tool!("build_bundle.rb", *args)
     [stdout, stderr]
+  end
+
+  def compiled_plan_fixture(language, expected)
+    plan = {
+      "kind" => "semalume.compiled-plan",
+      "schema_version" => "1.0.0",
+      "plan_format_version" => 1,
+      "codegen_version" => "0.1.0",
+      "main_language" => language,
+      "main_entry" => "main",
+      "sources" => [{
+        "language" => language,
+        "grammar_checksum" => expected[:grammar_checksum],
+        "semantics_checksum" => expected[:semantics_checksum],
+        "source_hash" => expected[:source_hash]
+      }],
+      "char_classes" => [],
+      "languages" => [{
+        "id" => language,
+        "entries" => [{
+          "name" => "main",
+          "root" => 0,
+          "atoms" => [{ "Str" => "" }],
+          "memo_modes" => []
+        }],
+        "default_entry" => "main",
+        "defaults" => {
+          "role" => "text",
+          "whitespace_role" => "whitespace",
+          "unparsed_role" => "text",
+          "invalid_role" => "invalid",
+          "modifiers" => []
+        },
+        "bindings" => [],
+        "embeds" => []
+      }]
+    }
+    Semalume::CanonicalJSON.with_checksum(plan)
   end
 
   def make_ref(kind, id, version, seed, embedded: nil)
@@ -1078,6 +1117,76 @@ module TestDataDistribution
 
   # ---------------------------------------------------------------- runner
 
+  def test_compiled_plan_role(fixture, tmp)
+    compiled_dir = File.join(tmp, "compiled-plans")
+    FileUtils.mkdir_p(compiled_dir)
+    plan = compiled_plan_fixture("json", fixture[:expected][:languages]["json"])
+    write_json_file(File.join(compiled_dir, "json.json"), plan)
+    standalone = write_json_file(File.join(tmp, "standalone.plan.json"), plan)
+    stdout, = run_tool!("validate_manifests.rb", standalone)
+    assert_includes stdout, "valid:"
+
+    bad_plan = Marshal.load(Marshal.dump(plan))
+    bad_plan["checksum"] = sha_tag("wrong")
+    bad_path = write_json_file(File.join(tmp, "bad.plan.json"), bad_plan)
+    _stdout, stderr, code = run_tool("validate_manifests.rb", bad_path)
+    assert_equal 1, code, "tampered compiled plan checksum must fail validation"
+    assert_includes stderr, "checksum mismatch"
+
+    bundle_dir = File.join(tmp, "bundle-compiled")
+    tar_path = File.join(tmp, "tarballs-compiled", "1.0.0.tar.gz")
+    build_bundle!(fixture, bundle_dir, tarball: tar_path, compiled_dir: compiled_dir)
+    manifest = load_json(File.join(bundle_dir, "semalume.bundle.json"))
+    run_tool!("validate_manifests.rb", File.join(bundle_dir, "semalume.bundle.json"))
+    languages = manifest["entries"].select { |entry| entry["kind"] == "language" }
+    json_entry = languages.find { |entry| entry["id"] == "json" }
+    core_entry = languages.find { |entry| entry["id"] == "core" }
+    assert_equal "languages/json/json.compiled.json", json_entry["files"]["compiled"]
+    assert_equal nil, core_entry["files"]["compiled"], "languages without a supplied plan omit the role"
+    compiled_file = File.join(bundle_dir, json_entry["files"]["compiled"])
+    assert File.file?(compiled_file), "compiled plan file must be copied into the bundle"
+    compiled_sha = Semalume::DataSupport.sha256_file(compiled_file)
+    assert_equal compiled_sha, json_entry["file_sha256"]["compiled"], "compiled plan file_sha256"
+    assert_equal Semalume::DataSupport.object_url("https://www.semalume.org/data", compiled_sha, "json.compiled.json"),
+                 json_entry["urls"]["compiled"], "compiled plan content-addressed URL"
+    expected_names = ["semalume.bundle.json", "vocabulary.json"] +
+                     manifest["entries"].flat_map { |entry| entry["files"].values }
+    inspect_tarball(tar_path, expected_names)
+
+    registry_path = File.join(tmp, "registry-compiled.json")
+    run_tool!("build_registry.rb", "--bundle-dir", bundle_dir, "--tarball", tar_path,
+              "--out", registry_path, "--base-url", "https://www.semalume.org/data")
+    registry = load_json(registry_path)
+    json_ref = registry["artifacts"].find { |entry| entry["kind"] == "language" && entry["id"] == "json" }
+    assert_equal "languages/json/json.compiled.json", json_ref["files"]["compiled"]
+    assert_equal compiled_sha, json_ref["file_sha256"]["compiled"]
+    assert_equal json_entry["urls"]["compiled"], json_ref["urls"]["compiled"]
+
+    wrong = compiled_plan_fixture("json", fixture[:expected][:languages]["json"])
+    wrong["sources"][0]["grammar_checksum"] = sha_tag("not-the-artifact")
+    wrong = Semalume::CanonicalJSON.with_checksum(wrong)
+    write_json_file(File.join(compiled_dir, "json.json"), wrong)
+    _stdout, stderr, code = run_tool("build_bundle.rb",
+                                     "--artifacts", fixture[:artifacts],
+                                     "--grammars-dir", fixture[:grammars],
+                                     "--themes-dir", fixture[:themes],
+                                     "--out", File.join(tmp, "bundle-bad-plan"),
+                                     "--compiled-dir", compiled_dir)
+    assert_equal 1, code, "mismatched plan provenance must fail closed"
+    assert_includes stderr, "grammar_checksum"
+
+    bad_json_path = File.join(compiled_dir, "json.json")
+    File.write(bad_json_path, "{not json")
+    _stdout, stderr, code = run_tool("build_bundle.rb",
+                                     "--artifacts", fixture[:artifacts],
+                                     "--grammars-dir", fixture[:grammars],
+                                     "--themes-dir", fixture[:themes],
+                                     "--out", File.join(tmp, "bundle-invalid-plan"),
+                                     "--compiled-dir", compiled_dir)
+    assert_equal 1, code, "malformed compiled plan must fail closed"
+    assert_includes stderr, "invalid JSON"
+  end
+
   def test(name)
     yield
     puts "ok - #{name}"
@@ -1101,6 +1210,9 @@ module TestDataDistribution
 
       failures += 1 unless test("bundle build, checksum, tarball determinism, closure") do
         test_bundle_build(fixture, tmp, bundle_dir, tar_path)
+      end
+      failures += 1 unless test("compiled plan role: bundle/registry/validation") do
+        test_compiled_plan_role(fixture, tmp)
       end
       failures += 1 unless test("validate_manifests: schemas, positive and negative cases") do
         test_validate_manifests(fixture, tmp, bundle_dir)

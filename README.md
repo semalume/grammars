@@ -331,7 +331,12 @@ The data distribution formats (contract v1) are plain canonical-JSON manifests v
 - `semalume.bundle` (`semalume.bundle.json`) — self-contained bundle: copies every
   language's `package`/`parg`/`smls` files, themes, formatting packages and `vocabulary.json`,
   lists Refs sorted by `(kind, id)` with file hashes + content-addressed object URLs, and carries
-  a canonical manifest checksum and `runtime_compat` range.
+  a canonical manifest checksum and `runtime_compat` range. Language Refs may carry an optional
+  `compiled` file role pointing at a canonical `semalume.compiled-plan` JSON artifact
+  (`schema/compiled-plan.schema.json`); legacy manifests without the role remain valid.
+- `semalume.compiled-plan` — canonical data-only tokenizer plan produced by
+  `semalume-codegen` (`kind`, `plan_format_version`, `sources` provenance,
+  `char_classes`, `languages`, canonical `checksum`).
 - `semalume.collection` — named version constraints (`*`, `^`, `~`, `>= <= > < = !=`
   comma conjunctions, aliases, `include_embedded`).
 - `semalume.lock` — pinned resolution of a collection (exact versions, checksums,
@@ -361,8 +366,11 @@ ruby tools/test_data_distribution.rb
 
 `build_bundle.rb` defaults to the sibling `../build/artifacts` and `../themes` directories
 (this repository for grammars) and `https://www.semalume.org/data` as the object URL base;
-all paths/URLs are overridable with flags. The tarball is deterministic (sorted files,
-mtime=0, uid/gid=0). Local build outputs go to `dist/` (gitignored).
+all paths/URLs are overridable with flags. Pass `--compiled-dir DIR` to attach validated
+`<id>.compiled.json` (or `<id>.plan.json`) plans to matching language entries; plans are
+verified against schema, canonical checksum, and language provenance before packaging.
+The tarball is deterministic (sorted files, mtime=0, uid/gid=0). Local build outputs go to
+`dist/` (gitignored).
 
 ### Canonical data build (single compiler pass)
 
