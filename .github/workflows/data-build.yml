@@ -40,6 +40,16 @@ on:
         required: false
         type: string
         default: "main"
+      codegen_ref:
+        description: "semalume-codegen commit/ref used to generate compiled plans (default main)"
+        required: false
+        type: string
+        default: "main"
+      compiled_languages:
+        description: "Comma-separated language ids to package compiled plans for"
+        required: false
+        type: string
+        default: "json,markdown,adoc,ruby,python,html,css,javascript"
       bundle_version:
         description: "Bundle version (x.y.z)"
         required: false
@@ -96,6 +106,7 @@ jobs:
           THEMES_REF: ${{ inputs.themes_ref }}
           RUBY_REF: ${{ inputs.ruby_ref }}
           RS_REF: ${{ inputs.rs_ref }}
+          CODEGEN_REF: ${{ inputs.codegen_ref }}
         run: |
           set -euo pipefail
           checkout() {
@@ -112,10 +123,13 @@ jobs:
           checkout semalume/themes "$THEMES_REF" sources/themes
           checkout semalume/semalume-ruby "$RUBY_REF" sources/semalume-ruby
           checkout semalume/semalume-rs "$RS_REF" sources/semalume-rs
+          checkout semalume/semalume-codegen "$CODEGEN_REF" sources/semalume-codegen
 
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: "4.0"
+
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
 
       - name: Install pinned parsanol
         run: gem install parsanol --no-document -v "$PARSANOL_VERSION"
@@ -172,6 +186,30 @@ jobs:
           entries="$(find "$RUNNER_TEMP/semalume-build-cache" -mindepth 2 -maxdepth 2 -type d 2>/dev/null | wc -l | tr -d ' ')"
           echo "Incremental build cache entries: ${entries}" >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Generate compiled tokenizer plans
+        env:
+          COMPILED_LANGUAGES: ${{ inputs.compiled_languages }}
+        run: |
+          set -euo pipefail
+          ARTIFACTS="$RUNNER_TEMP/semalume-roots/build/artifacts"
+          OUT="$RUNNER_TEMP/semalume-compiled-plans"
+          mkdir -p "$OUT"
+          cargo build --release --locked \
+            --manifest-path "$GITHUB_WORKSPACE/sources/semalume-codegen/Cargo.toml"
+          CODEGEN="$GITHUB_WORKSPACE/sources/semalume-codegen/target/release/semalume-codegen"
+          IFS=',' read -ra LANGUAGES <<< "$COMPILED_LANGUAGES"
+          for raw_id in "${LANGUAGES[@]}"; do
+            id="$(printf '%s' "$raw_id" | xargs)"
+            [ -n "$id" ] || continue
+            "$CODEGEN" generate \
+              --grammar "$ARTIFACTS/languages/$id/$id.parg.json" \
+              --classification "$ARTIFACTS/languages/$id/$id.smls.json" \
+              --languages-dir "$ARTIFACTS/languages" \
+              --output "$OUT/$id.json"
+            cp "$OUT/$id.json" "$ARTIFACTS/languages/$id/$id.compiled.json"
+          done
+          ls -lh "$OUT"
+
       - name: Build bundle and registry index
         working-directory: sources/grammars
         run: |
@@ -186,6 +224,7 @@ jobs:
             --artifacts "$ARTIFACTS" \
             --grammars-dir "$GITHUB_WORKSPACE/sources/grammars" \
             --themes-dir "$GITHUB_WORKSPACE/sources/themes" \
+            --compiled-dir "$RUNNER_TEMP/semalume-compiled-plans" \
             --out "$BUNDLE_DIR" \
             --bundle-version "$BUNDLE_VERSION" \
             --runtime-min "$RUNTIME_MIN" \
@@ -212,8 +251,10 @@ jobs:
           THEMES_COMMIT=$(git -C "$GITHUB_WORKSPACE/sources/themes" rev-parse HEAD)
           RUBY_COMMIT=$(git -C "$GITHUB_WORKSPACE/sources/semalume-ruby" rev-parse HEAD)
           RS_COMMIT=$(git -C "$GITHUB_WORKSPACE/sources/semalume-rs" rev-parse HEAD)
+          CODEGEN_COMMIT=$(git -C "$GITHUB_WORKSPACE/sources/semalume-codegen" rev-parse HEAD)
           COMPILER_VERSION=$(ruby -I "$GITHUB_WORKSPACE/sources/semalume-ruby/lib" \
             -e 'require "semalume/version"; print Semalume::VERSION')
+          CODEGEN_VERSION=$(sed -n 's/^version = "\(.*\)"/\1/p' "$GITHUB_WORKSPACE/sources/semalume-codegen/Cargo.toml" | head -1)
           ruby tools/data_manifest.rb create \
             --root "$DATA" \
             --out "$DATA/manifest.json" \
@@ -223,7 +264,9 @@ jobs:
             --source "themes=semalume/themes@$THEMES_COMMIT" \
             --source "semalume-ruby=semalume/semalume-ruby@$RUBY_COMMIT" \
             --source "semalume-rs=semalume/semalume-rs@$RS_COMMIT" \
+            --source "semalume-codegen=semalume/semalume-codegen@$CODEGEN_COMMIT" \
             --tool "compiler=$COMPILER_VERSION" \
+            --tool "codegen=$CODEGEN_VERSION" \
             --tool "parsanol=$PARSANOL_VERSION"
           ruby tools/data_manifest.rb verify --root "$DATA"
           CHECKSUM=$(ruby -rjson -e 'print JSON.parse(File.read(ARGV[0]))["checksum"]' "$DATA/manifest.json")

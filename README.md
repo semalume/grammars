@@ -376,8 +376,11 @@ The tarball is deterministic (sorted files, mtime=0, uid/gid=0). Local build out
 
 `.github/workflows/data-build.yml` is the reusable canonical data-build pipeline. It compiles
 the full registry once (semalume-ruby compiler, pinned parsanol, grammar/themes sources
-pinned to explicit commits), builds the bundle + registry index from that single compilation,
-and emits one `semalume-data` artifact:
+pinned to explicit commits), generates canonical `semalume.compiled-plan` artifacts with
+semalume-codegen for the configured `compiled_languages` (top-language tier by default),
+packages those plans in the artifact tree (and optional `compiled` bundle/registry roles),
+builds the bundle + registry index from that single compilation, and emits one
+`semalume-data` artifact:
 
 ```
 semalume-data/
