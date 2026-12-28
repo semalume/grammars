@@ -33,6 +33,8 @@ module CompetitiveBenchmark
   }.freeze
   # Installed Rouge 5.1.0 and Pygments 2.20.0 have no AsciiDoc lexer.
   REFERENCE_TAG_OVERRIDES = { "adoc" => nil }.freeze
+  # Languages with a Tree-sitter grammar crate linked into examples/tsbench.
+  TREE_SITTER_LANGUAGES = %w[json markdown javascript python ruby html css].freeze
 
   RUBY_RUNTIME_SCRIPT = <<~'RB'
     require "json"
@@ -585,16 +587,17 @@ module CompetitiveBenchmark
     attach_child_resources(record, [syntect_bench, input_path, language, iterations.to_s, warmup.to_s])
   end
 
-  def measure_tree_sitter(input_path, iterations, warmup, tsbench)
-    stdout, stderr, status = Open3.capture3(tsbench, input_path, iterations.to_s, warmup.to_s)
+  def measure_tree_sitter(language, input_path, iterations, warmup, tsbench)
+    command = [tsbench, "--language", language, input_path, iterations.to_s, warmup.to_s]
+    stdout, stderr, status = Open3.capture3(*command)
     unless status.success?
-      raise "tree-sitter failed for #{input_path}: #{first_line(stderr)}"
+      raise "tree-sitter failed for #{language}: #{first_line(stderr)}"
     end
 
     record = JSON.parse(stdout)
     record["method"] = "in_process_warm"
     enrich(record, bytes: File.size(input_path))
-    attach_child_resources(record, [tsbench, input_path, iterations.to_s, warmup.to_s])
+    attach_child_resources(record, command)
   end
 
   def measure_runtime(runtime_name, options, grammar, classification, input_path, iterations, warmup)
@@ -757,17 +760,17 @@ module CompetitiveBenchmark
           end
         end
 
-        if language == "json" && options[:tsbench] && File.executable?(options[:tsbench])
+        if TREE_SITTER_LANGUAGES.include?(language) && options[:tsbench] && File.executable?(options[:tsbench])
           begin
-            entry["tree_sitter"] = measure_tree_sitter(input_path, options[:iterations],
+            entry["tree_sitter"] = measure_tree_sitter(language, input_path, options[:iterations],
                                                        options[:warmup], options[:tsbench])
           rescue StandardError => e
             skipped["#{language}/#{input_kind}/tree_sitter"] = first_line(e.message)
           end
-        elsif language == "json"
-          skipped["#{language}/#{input_kind}/tree_sitter"] = "tree-sitter baseline binary is not built"
+        elsif !TREE_SITTER_LANGUAGES.include?(language)
+          skipped["#{language}/#{input_kind}/tree_sitter"] = "no Tree-sitter baseline grammar for #{language} in this harness"
         else
-          skipped["#{language}/#{input_kind}/tree_sitter"] = "tree-sitter baseline is JSON-only in this harness"
+          skipped["#{language}/#{input_kind}/tree_sitter"] = "tree-sitter baseline binary is not built"
         end
 
         if options[:shiki_module] && File.file?(options[:shiki_module])
@@ -1079,7 +1082,7 @@ module CompetitiveBenchmark
       parser.on("--ruby-root DIR", "semalume-ruby root") { |value| options[:ruby_root] = File.expand_path(value) }
       parser.on("--python-root DIR", "semalume-py root") { |value| options[:python_root] = File.expand_path(value) }
       parser.on("--ts-root DIR", "semalume-ts root") { |value| options[:ts_root] = File.expand_path(value) }
-      parser.on("--tsbench PATH", "tree-sitter JSON baseline binary") { |value| options[:tsbench] = File.expand_path(value) }
+      parser.on("--tsbench PATH", "tree-sitter multi-language baseline binary") { |value| options[:tsbench] = File.expand_path(value) }
       parser.on("--syntect-bench PATH", "syntect baseline binary") { |value| options[:syntect_bench] = File.expand_path(value) }
       parser.on("--shiki-module PATH", "Shiki ESM module path") { |value| options[:shiki_module] = File.expand_path(value) }
       parser.on("--quiet", "Suppress progress output") { options[:verbose] = false }

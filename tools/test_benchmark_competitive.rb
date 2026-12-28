@@ -31,5 +31,8 @@ assert(linux_sample["peak_rss_bytes"] == 2_097_152, "linux rss parse failed: #{l
 
 assert(CompetitiveBenchmark.quiet_host?([1.0, 1.0, 1.0], [1.0, 1.0, 1.0], 10), "quiet host not detected")
 assert(!CompetitiveBenchmark.quiet_host?([9.0, 1.0, 1.0], [1.0, 1.0, 1.0], 10), "contended host not detected")
+assert(CompetitiveBenchmark::TREE_SITTER_LANGUAGES.include?("javascript"), "javascript Tree-sitter baseline missing")
+assert(CompetitiveBenchmark::TREE_SITTER_LANGUAGES.include?("markdown"), "markdown Tree-sitter baseline missing")
+assert(!CompetitiveBenchmark::TREE_SITTER_LANGUAGES.include?("adoc"), "adoc should be an explicit Tree-sitter skip")
 
 puts "benchmark competitive helpers ok"
