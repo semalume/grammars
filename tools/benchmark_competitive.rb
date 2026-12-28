@@ -20,16 +20,21 @@ require "optparse"
 require "time"
 
 module CompetitiveBenchmark
-  DEFAULT_LANGUAGES = %w[json markdown adoc ruby python].freeze
+  DEFAULT_LANGUAGES = %w[json markdown adoc ruby python html css javascript].freeze
   PREFERRED_BASE_CASES = {
     "json" => %w[object_mixed nested_objects],
     "markdown" => %w[document links_and_references],
     "adoc" => %w[header_section_inline comments_directives],
     "ruby" => %w[program],
     "python" => %w[program],
+    "html" => %w[document markup_extras],
+    "css" => %w[basic_rules at_rules],
+    "javascript" => %w[program keywords_builtins],
   }.freeze
   # Installed Rouge 5.1.0 and Pygments 2.20.0 have no AsciiDoc lexer.
   REFERENCE_TAG_OVERRIDES = { "adoc" => nil }.freeze
+  # Languages with a Tree-sitter grammar crate linked into examples/tsbench.
+  TREE_SITTER_LANGUAGES = %w[json markdown javascript python ruby html css].freeze
 
   RUBY_RUNTIME_SCRIPT = <<~'RB'
     require "json"
@@ -63,13 +68,16 @@ module CompetitiveBenchmark
       "first_tokenize_ms" => first_ms,
       "samples_ms" => samples,
       "tokens" => tokens,
-      "input_bytes" => input.bytesize
+      "input_bytes" => input.bytesize,
+      "cpu_ms" => (Process.clock_gettime(Process::CLOCK_PROCESS_CPUTIME_ID) * 1000.0).round(2),
+      "rss_bytes" => IO.popen(["ps", "-o", "rss=", "-p", Process.pid.to_s], &:read).to_i * 1024
     })
   RB
 
   PYTHON_RUNTIME_SCRIPT = <<~'PY'
     import json
     import platform
+    import resource
     import sys
     import time
     import semalume_py
@@ -95,6 +103,8 @@ module CompetitiveBenchmark
         t0 = time.perf_counter()
         runtime.tokenize(input_text)
         samples.append((time.perf_counter() - t0) * 1000.0)
+    maxrss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    rss_bytes = maxrss if platform.system() == "Darwin" else maxrss * 1024
     print(json.dumps({
         "engine": "python-pyo3",
         "kind": "highlighter",
@@ -103,7 +113,9 @@ module CompetitiveBenchmark
         "first_tokenize_ms": first_ms,
         "samples_ms": samples,
         "tokens": tokens,
-        "input_bytes": len(input_text.encode())
+        "input_bytes": len(input_text.encode()),
+        "cpu_ms": round(time.process_time() * 1000.0, 2),
+        "rss_bytes": rss_bytes
     }))
   PY
 
@@ -143,12 +155,16 @@ module CompetitiveBenchmark
       first_tokenize_ms: firstMs,
       samples_ms: samples,
       tokens: tokens,
-      input_bytes: Buffer.byteLength(input)
+      input_bytes: Buffer.byteLength(input),
+      cpu_ms: Number((process.cpuUsage().user + process.cpuUsage().system) / 1000).toFixed(2),
+      rss_bytes: process.resourceUsage().maxRSS * 1024
     }));
   JS
 
   PYGMENTS_SCRIPT = <<~'PY'
     import json
+    import platform
+    import resource
     import sys
     import time
     import pygments
@@ -167,6 +183,8 @@ module CompetitiveBenchmark
         t0 = time.perf_counter()
         tokens = len(list(lexer.get_tokens(input_text)))
         samples.append((time.perf_counter() - t0) * 1000.0)
+    maxrss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    rss_bytes = maxrss if platform.system() == "Darwin" else maxrss * 1024
     print(json.dumps({
         "engine": "pygments-" + pygments.__version__,
         "kind": "lexer",
@@ -174,7 +192,9 @@ module CompetitiveBenchmark
         "runtime": "python",
         "samples_ms": samples,
         "tokens": tokens,
-        "input_bytes": len(input_text.encode())
+        "input_bytes": len(input_text.encode()),
+        "cpu_ms": round(time.process_time() * 1000.0, 2),
+        "rss_bytes": rss_bytes
     }))
   PY
 
@@ -202,7 +222,9 @@ module CompetitiveBenchmark
       "runtime" => "ruby #{RUBY_VERSION}",
       "samples_ms" => samples,
       "tokens" => tokens,
-      "input_bytes" => input.bytesize
+      "input_bytes" => input.bytesize,
+      "cpu_ms" => (Process.clock_gettime(Process::CLOCK_PROCESS_CPUTIME_ID) * 1000.0).round(2),
+      "rss_bytes" => IO.popen(["ps", "-o", "rss=", "-p", Process.pid.to_s], &:read).to_i * 1024
     })
   RB
 
@@ -222,6 +244,66 @@ module CompetitiveBenchmark
     else
       (sorted[length / 2 - 1] + sorted[length / 2]) / 2.0
     end
+  end
+
+  def percentile(values, fraction)
+    sorted = values.map(&:to_f).sort
+    return 0.0 if sorted.empty?
+
+    rank = (sorted.length - 1) * fraction.to_f
+    lower = rank.floor
+    upper = rank.ceil
+    return sorted[lower] if lower == upper
+
+    weight = rank - lower
+    sorted[lower] + ((sorted[upper] - sorted[lower]) * weight)
+  end
+
+  def parse_time_output(text, darwin: Gem::Platform.local.os == "darwin")
+    text = text.to_s
+    if darwin
+      user = text[/([\d.]+)\s+user/, 1]
+      sys = text[/([\d.]+)\s+sys/, 1]
+      rss = text[/(\d+)\s+maximum resident set size/, 1]
+    else
+      user = text[/User time \(seconds\):\s*([\d.]+)/, 1]
+      sys = text[/System time \(seconds\):\s*([\d.]+)/, 1]
+      rss = text[/Maximum resident set size \(kbytes\):\s*(\d+)/, 1]
+      rss = rss.to_i * 1024 unless rss.nil?
+    end
+    return nil if user.nil? || sys.nil? || rss.nil?
+
+    {
+      "cpu_ms" => ((user.to_f + sys.to_f) * 1000.0).round(2),
+      "peak_rss_bytes" => rss.to_i,
+      "method" => "usr_bin_time"
+    }
+  end
+
+  def child_resource_sample(command)
+    time_bin = "/usr/bin/time"
+    return nil unless File.executable?(time_bin)
+
+    flags = Gem::Platform.local.os == "darwin" ? ["-l"] : ["-v"]
+    _stdout, stderr, status = Open3.capture3(time_bin, *flags, *command)
+    return nil unless status.success?
+
+    parse_time_output(stderr)
+  rescue StandardError
+    nil
+  end
+
+  def attach_child_resources(record, command)
+    sample = child_resource_sample(command)
+    record.merge!(sample) if sample
+    record
+  end
+
+  def quiet_host?(load_start, load_end, cpu_count)
+    threshold = [cpu_count.to_f * 0.5, 1.0].max
+    return false if load_start.nil? || load_end.nil?
+
+    [load_start[0].to_f, load_end[0].to_f].max <= threshold
   end
 
   def round_value(value, digits = 4)
@@ -307,6 +389,9 @@ module CompetitiveBenchmark
     record["iterations"] = raw_samples.length
     record["samples_ms"] = raw_samples.map { |value| value.round(4) }
     record["median_ms"] = med.round(4)
+    record["p50_ms"] = percentile(raw_samples, 0.50).round(4)
+    record["p95_ms"] = percentile(raw_samples, 0.95).round(4)
+    record["p99_ms"] = percentile(raw_samples, 0.99).round(4)
     record["min_ms"] = raw_samples.min.round(4)
     record["max_ms"] = raw_samples.max.round(4)
     record["input_bytes"] = bytes
@@ -443,6 +528,10 @@ module CompetitiveBenchmark
       "includes_process_startup_and_artifact_load" => true,
     }
     enrich(record, bytes: File.size(input_path))
+    attach_child_resources(
+      record,
+      [bin, "tokenize", "--grammar", grammar, "--classification", classification, "--input", input_path]
+    )
   end
 
   def measure_pygments(tag, input_path, iterations, warmup)
@@ -495,17 +584,20 @@ module CompetitiveBenchmark
     record = JSON.parse(stdout)
     record["method"] = "in_process_warm"
     enrich(record, bytes: File.size(input_path))
+    attach_child_resources(record, [syntect_bench, input_path, language, iterations.to_s, warmup.to_s])
   end
 
-  def measure_tree_sitter(input_path, iterations, warmup, tsbench)
-    stdout, stderr, status = Open3.capture3(tsbench, input_path, iterations.to_s, warmup.to_s)
+  def measure_tree_sitter(language, input_path, iterations, warmup, tsbench)
+    command = [tsbench, "--language", language, input_path, iterations.to_s, warmup.to_s]
+    stdout, stderr, status = Open3.capture3(*command)
     unless status.success?
-      raise "tree-sitter failed for #{input_path}: #{first_line(stderr)}"
+      raise "tree-sitter failed for #{language}: #{first_line(stderr)}"
     end
 
     record = JSON.parse(stdout)
     record["method"] = "in_process_warm"
     enrich(record, bytes: File.size(input_path))
+    attach_child_resources(record, command)
   end
 
   def measure_runtime(runtime_name, options, grammar, classification, input_path, iterations, warmup)
@@ -564,7 +656,7 @@ module CompetitiveBenchmark
       "elapsed_ns" => parsed["elapsed_ns"],
       "external_wall_ms" => wall_ms.round(4),
       "note" => "examples/bench performs 5 fixed warmup tokenizations before its timed loop.",
-    }
+    }.tap { |record| attach_child_resources(record, [bin, grammar, classification, input_path, "1"]) }
   rescue StandardError
     nil
   end
@@ -620,6 +712,7 @@ module CompetitiveBenchmark
     raise "semalume-rs binary not found: #{options[:semalume_rs]}" unless File.executable?(options[:semalume_rs])
     raise "--iterations must be positive" unless options[:iterations].positive?
     raise "--large-bytes must be positive" unless options[:large_bytes].positive?
+    load_average_start = load_average_value
 
     languages = options[:languages]
     input_languages = (languages + ["json"]).uniq
@@ -667,17 +760,17 @@ module CompetitiveBenchmark
           end
         end
 
-        if language == "json" && options[:tsbench] && File.executable?(options[:tsbench])
+        if TREE_SITTER_LANGUAGES.include?(language) && options[:tsbench] && File.executable?(options[:tsbench])
           begin
-            entry["tree_sitter"] = measure_tree_sitter(input_path, options[:iterations],
+            entry["tree_sitter"] = measure_tree_sitter(language, input_path, options[:iterations],
                                                        options[:warmup], options[:tsbench])
           rescue StandardError => e
             skipped["#{language}/#{input_kind}/tree_sitter"] = first_line(e.message)
           end
-        elsif language == "json"
-          skipped["#{language}/#{input_kind}/tree_sitter"] = "tree-sitter baseline binary is not built"
+        elsif !TREE_SITTER_LANGUAGES.include?(language)
+          skipped["#{language}/#{input_kind}/tree_sitter"] = "no Tree-sitter baseline grammar for #{language} in this harness"
         else
-          skipped["#{language}/#{input_kind}/tree_sitter"] = "tree-sitter baseline is JSON-only in this harness"
+          skipped["#{language}/#{input_kind}/tree_sitter"] = "tree-sitter baseline binary is not built"
         end
 
         if options[:shiki_module] && File.file?(options[:shiki_module])
@@ -847,7 +940,8 @@ module CompetitiveBenchmark
     python_version = command_output("python3", "--version")
     node_version = command_output("node", "--version")
     os_name = command_output("uname", "-srm") || RUBY_PLATFORM
-    load_average = load_average_value
+    load_average_end = load_average_value
+    quiet = quiet_host?(load_average_start, load_average_end, Etc.nprocessors)
     machine = {
       "os" => os_name,
       "platform" => RUBY_PLATFORM,
@@ -862,7 +956,11 @@ module CompetitiveBenchmark
       "syntect_version" => cargo_lock_version(options[:workspace_root], "syntect"),
       "shiki_version" => shiki_version(options[:shiki_module]),
       "semalume_rs_version" => command_output(options[:semalume_rs], "version"),
-      "load_average" => load_average,
+      "load_average" => load_average_start,
+      "load_average_start" => load_average_start,
+      "load_average_end" => load_average_end,
+      "quiet_host" => quiet,
+      "quiet_threshold" => [Etc.nprocessors.to_f * 0.5, 1.0].max,
     }
     host = {
       "platform" => RUBY_PLATFORM,
@@ -876,7 +974,7 @@ module CompetitiveBenchmark
 
     receipt = {
       "kind" => "semalume.competitive-benchmark-receipt",
-      "schema_version" => "1.0.0",
+      "schema_version" => "1.1.0",
       "tool" => "grammars/tools/benchmark_competitive.rb",
       "generated_at" => Time.now.utc.iso8601,
       "machine" => machine,
@@ -910,7 +1008,7 @@ module CompetitiveBenchmark
         "Tree-sitter baseline parses JSON only; it is a parser baseline and is not compared on token counts.",
         "Shiki and Syntect baselines are in-process highlighter timings; they are optional and recorded under skipped when not installed.",
         "Formatting timings are CLI wall times and therefore include process startup and artifact load; the formatted output is serialized on stdout.",
-        "Timings were taken on a shared machine; load_average is recorded and sample spread is visible in samples_ms. Synthetic inputs are repeated corpus text, not natural large documents.",
+        "Timings were taken on a shared machine; load_average_start/load_average_end and quiet_host are recorded, and sample spread is visible in samples_ms. p95_ms/p99_ms, cpu_ms, rss_bytes, and peak_rss_bytes are recorded where available. Synthetic inputs are repeated corpus text, not natural large documents.",
       ],
       "waiver_or_plan" => {
         "status" => "documented",
@@ -919,6 +1017,9 @@ module CompetitiveBenchmark
     }
 
     FileUtils.mkdir_p(File.dirname(options[:receipt]))
+    if options[:require_quiet] && !quiet
+      raise "host is not quiet (load #{load_average_start&.first} -> #{load_average_end&.first}, threshold #{machine['quiet_threshold']}); rerun on an uncontended host"
+    end
     File.write(options[:receipt], JSON.pretty_generate(receipt) + "\n")
 
     puts "wrote #{display_path(options[:receipt], options[:workspace_root])}"
@@ -953,6 +1054,7 @@ module CompetitiveBenchmark
       grammars_root: grammars_root,
       workspace_root: workspace_root,
       verbose: true,
+      require_quiet: false,
     }
     OptionParser.new do |parser|
       parser.banner = "usage: ruby tools/benchmark_competitive.rb [options]"
@@ -980,11 +1082,14 @@ module CompetitiveBenchmark
       parser.on("--ruby-root DIR", "semalume-ruby root") { |value| options[:ruby_root] = File.expand_path(value) }
       parser.on("--python-root DIR", "semalume-py root") { |value| options[:python_root] = File.expand_path(value) }
       parser.on("--ts-root DIR", "semalume-ts root") { |value| options[:ts_root] = File.expand_path(value) }
-      parser.on("--tsbench PATH", "tree-sitter JSON baseline binary") { |value| options[:tsbench] = File.expand_path(value) }
+      parser.on("--tsbench PATH", "tree-sitter multi-language baseline binary") { |value| options[:tsbench] = File.expand_path(value) }
       parser.on("--syntect-bench PATH", "syntect baseline binary") { |value| options[:syntect_bench] = File.expand_path(value) }
       parser.on("--shiki-module PATH", "Shiki ESM module path") { |value| options[:shiki_module] = File.expand_path(value) }
       parser.on("--quiet", "Suppress progress output") { options[:verbose] = false }
       parser.on("--[no-]verbose", "Verbose progress output") { |value| options[:verbose] = value }
+      parser.on("--require-quiet", "Fail instead of writing a receipt on a contended host") do
+        options[:require_quiet] = true
+      end
     end.parse!(argv)
     run(options)
   end

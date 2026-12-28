@@ -1,0 +1,105 @@
+body { color: red; margin: 0 auto; padding: 10px 20px }
+.card > .title, #main a:hover::before { font-size: 1.5rem; }
+a[href="x"] { text-decoration: none; }
+
+@charset "utf-8";
+@import url("base.css") screen;
+@media screen and (max-width: 600px) {
+  .a { color: #fff; }
+}
+@font-face { font-family: "Test"; src: url(test.woff2) format("woff2"); }
+@page :first { margin: 1cm; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@supports (display: grid) { .g { display: grid; } }
+
+a {
+  width: 50%;
+  margin: -2px .5em 1.25rem 10Q;
+  top: 1.5e2;
+  opacity: .5;
+  z-index: 10;
+  background: linear-gradient(to right, #fff 0%, #000 100%) no-repeat;
+  color: #abcd;
+  border-color: #12345678 #ABC;
+  font: true false TRUE;
+  grid-template-columns: var(--cols);
+  transform: translateX(10px) rotate(45deg);
+  content: "a\"b";
+  quotes: 'x\'y';
+  cursor: url(foo.png) 0 0, auto;
+}
+
+/* leading comment */
+a { content: "line\nbreak"; background: url( "img.png" ); }
+/* multi
+   line */
+b { color: red } /* trailing */
+
+* { box-sizing: border-box }
+a[href="x"]:not(.disabled) ~ span { color: red }
+input[type='text']::placeholder { color: #999 }
+a, b, c > d + e { text-decoration: none }
+50% .foo#bar:hover { color: red }
+#only { color: blue }
+
+a { background: url(foo.png); }
+b { background: url( "x y.png" ); }
+c { background: url(a
+b) ; }
+d { background: url-prefix(x) }
+e { background: URL(x) }
+f { background: urlx(y) }
+g { background: url() }
+
+a {
+  -webkit-transform: none;
+  -moz-box-shadow: 0 0 1px red;
+  -ms-filter: none;
+  -o-transition: none;
+  mso-bidi-font-weight: normal;
+  prince-page: x;
+  --custom-prop: 1px;
+  COLOR: red;
+  unknown-prop: 1;
+  border  : 1px solid;
+  position:absolute;
+}
+
+a {
+  color: red !important;
+  margin: 0 ! important;
+  padding: 0 !
+important;
+}
+b {
+  width: 1px
+  @apply foo;
+}
+c { color: @x; }
+
+.café { content: "naïve 😀 日本"; }
+/* コメント */ .日本語 { color: #fff; }
+div::after { content: "café \A "; }
+.éx { color: red; }
+
+/* crlf */
+body {
+  color: red;
+  margin: 0 auto;
+}
+@media screen {
+  .a { color: #fff; }
+}
+
+a { content: "unterminated; color: red; }
+b { color: 'also unterminated }
+
+/* unclosed
+body { color: red }
+a { background: url(x) }
+
+a { # } @ ; 1000% 1e ;
+b { color: red }
+@
+}
+
