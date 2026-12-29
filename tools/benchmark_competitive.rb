@@ -1003,7 +1003,7 @@ module CompetitiveBenchmark
       "note" => "Medians over timed runs; all samples are recorded. Semalume rust-cli and formatting timings are fresh-process wall times including process startup, artifact JSON load and output serialization; Pygments/Rouge results and non-Rust runtimes are in-process warm timings. Speedups are reference median_ms divided by Semalume median_ms (greater than 1 means Semalume was faster). Inputs: concatenated corpus cases plus deterministic synthetic inputs built by repeating a valid corpus case to ~50 KB. Different engines produce different token counts; timings, not token counts, are compared.",
       "limitations" => [
         "Semalume Rust CLI timings include fresh-process startup, artifact JSON loading, tokenization and stdout serialization; Pygments and Rouge are timed in-process after warmup, so the comparison is conservative for Semalume.",
-        "The Rust engine is a generic PARG artifact interpreter; compiled hot-path codegen and zero-copy artifact loading are not enabled in this receipt.",
+        "The Rust engine interprets generic PARG artifacts; compiled tokenizer plans (semalume-codegen) are available through the shared compiled-plan runtime (embedded for top languages and loadable from verified bundle/cache roles). Zero-copy artifact loading is not enabled in this receipt.",
         "Installed Pygments 2.20.0 and Rouge 5.1.0 provide no AsciiDoc lexer; adoc speedups are null and recorded under skipped.",
         "Tree-sitter baseline parses JSON only; it is a parser baseline and is not compared on token counts.",
         "Shiki and Syntect baselines are in-process highlighter timings; they are optional and recorded under skipped when not installed.",
@@ -1012,7 +1012,7 @@ module CompetitiveBenchmark
       ],
       "waiver_or_plan" => {
         "status" => "documented",
-        "details" => "Measured ratios are recorded as-is without claiming parity where Semalume trails. Speedups compare fresh-process Semalume CLI medians against in-process reference lexers; the Rust engine is a generic PARG artifact interpreter and plans for compiled hot-path codegen and zero-copy artifact loading remain future work. See skipped entries for unavailable baselines and limitations for methodology caveats.",
+        "details" => "Measured ratios are recorded as-is without claiming parity where Semalume trails. Speedups compare fresh-process Semalume CLI medians against in-process reference lexers; the Rust engine interprets generic PARG artifacts, compiled tokenizer plans (semalume-codegen) are available through the shared compiled-plan runtime, and zero-copy artifact loading remains future work. See skipped entries for unavailable baselines and limitations for methodology caveats.",
       },
     }
 

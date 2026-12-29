@@ -126,6 +126,6 @@
   "note": "In-process wall time per iteration on the same runner after warmup. Each engine's `kind` distinguishes highlighters, lexers, and parser-only baselines (tree-sitter, Lezer, Prism parse). Compare per_iteration_us within the same kind.",
   "waiver_or_plan": {
     "status": "documented",
-    "details": "Semalume's Rust engine is a generic PARG PEG artifact interpreter; on the JSON input its per-iteration time is recorded in ratios_vs_rust. Where it trails specialized native parsers (tree-sitter/Lezer) or hand-written lexers, the receipt records the measured ratio rather than claiming parity; planned work is compiled hot-path codegen (semalume-codegen) and zero-copy artifact loading, which are not yet enabled."
+    "details": "Semalume's Rust engine runs sealed PARG artifacts; compiled tokenizer plans (semalume-codegen) are available through the shared compiled-plan runtime (embedded for top languages and loadable from verified bundle/cache roles), with the interpreter as fallback. On the JSON input its per-iteration time is recorded in ratios_vs_rust. Where it trails specialized native parsers (tree-sitter/Lezer) or hand-written lexers, the receipt records the measured ratio rather than claiming parity; zero-copy artifact loading remains future work."
   }
 }
