@@ -50,10 +50,44 @@
           "default_entry": { "type": "string", "minLength": 1 },
           "defaults": { "type": "object" },
           "bindings": { "type": "array" },
-          "embeds": { "type": "array" }
+          "embeds": { "type": "array" },
+          "delegate": {
+            "oneOf": [
+              {
+                "type": "object",
+                "required": ["kind", "root", "language"],
+                "properties": {
+                  "kind": { "const": "delegating" },
+                  "root": { "$ref": "#/$defs/language_ref" },
+                  "language": { "$ref": "#/$defs/language_ref" },
+                  "needle": { "type": "string" }
+                }
+              },
+              {
+                "type": "object",
+                "required": ["kind", "base", "tex"],
+                "properties": {
+                  "kind": { "const": "literate" },
+                  "base": { "$ref": "#/$defs/language_ref" },
+                  "tex": { "$ref": "#/$defs/language_ref" },
+                  "style": { "type": "string", "enum": ["auto", "bird", "latex"] }
+                }
+              }
+            ]
+          }
         }
       }
     },
     "checksum": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+  },
+  "$defs": {
+    "language_ref": {
+      "type": "object",
+      "required": ["language", "entry"],
+      "properties": {
+        "language": { "type": "string", "minLength": 1 },
+        "entry": { "type": "string", "minLength": 1 }
+      }
+    }
   }
 }
