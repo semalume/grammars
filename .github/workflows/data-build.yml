@@ -143,13 +143,21 @@ jobs:
 
       - name: Resolve build cache key
         id: build-cache
+        # Hash the content that produces the compiled artifacts (grammar
+        # sources, formatting models, vocabulary, themes, compiler code, and
+        # the parsanol version) instead of repository HEADs so unrelated
+        # commits such as docs, CI config, or platform metadata reuse the
+        # same cache key.
         run: |
           set -euo pipefail
           key="$( {
-            git -C sources/grammars rev-parse HEAD
-            git -C sources/themes rev-parse HEAD
-            git -C sources/semalume-ruby rev-parse HEAD
-            sha256sum sources/grammars/vocabulary/semalume-vocabulary.json
+            find sources/grammars/languages sources/grammars/formatting sources/grammars/vocabulary \
+              -type f -print0 | LC_ALL=C sort -z | xargs -0 -r sha256sum
+            find sources/themes/themes -type f -print0 \
+              | LC_ALL=C sort -z | xargs -0 -r sha256sum
+            find sources/semalume-ruby/lib sources/semalume-ruby/ext sources/semalume-ruby/exe \
+              sources/semalume-ruby/Cargo.toml sources/semalume-ruby/Cargo.lock \
+              -type f -print0 2>/dev/null | LC_ALL=C sort -z | xargs -0 -r sha256sum
             echo "$PARSANOL_VERSION"
           } | sha256sum | cut -c1-24 )"
           echo "key=$key" >> "$GITHUB_OUTPUT"
