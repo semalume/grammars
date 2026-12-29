@@ -46,10 +46,10 @@ on:
         type: string
         default: "main"
       compiled_languages:
-        description: "Comma-separated language ids to package compiled plans for"
+        description: "Comma-separated language ids or 'all' (default: every language with compiled artifacts)"
         required: false
         type: string
-        default: "json,markdown,adoc,ruby,python,html,css,javascript"
+        default: "all"
       bundle_version:
         description: "Bundle version (x.y.z)"
         required: false
@@ -197,18 +197,45 @@ jobs:
           cargo build --release --locked \
             --manifest-path "$GITHUB_WORKSPACE/sources/semalume-codegen/Cargo.toml"
           CODEGEN="$GITHUB_WORKSPACE/sources/semalume-codegen/target/release/semalume-codegen"
-          IFS=',' read -ra LANGUAGES <<< "$COMPILED_LANGUAGES"
-          for raw_id in "${LANGUAGES[@]}"; do
-            id="$(printf '%s' "$raw_id" | xargs)"
-            [ -n "$id" ] || continue
-            "$CODEGEN" generate \
+          LANGUAGES=()
+          if [ "$COMPILED_LANGUAGES" = "all" ]; then
+            for dir in "$ARTIFACTS"/languages/*/; do
+              id="$(basename "$dir")"
+              if [ -f "$dir/$id.parg.json" ] && [ -f "$dir/$id.smls.json" ]; then
+                LANGUAGES+=("$id")
+              fi
+            done
+          else
+            IFS=',' read -ra RAW_LANGUAGES <<< "$COMPILED_LANGUAGES"
+            for raw_id in "${RAW_LANGUAGES[@]}"; do
+              id="$(printf '%s' "$raw_id" | xargs)"
+              [ -n "$id" ] || continue
+              LANGUAGES+=("$id")
+            done
+          fi
+          if [ "${#LANGUAGES[@]}" -eq 0 ]; then
+            echo "::error::no languages selected for compiled plan generation (compiled_languages=$COMPILED_LANGUAGES)"
+            exit 1
+          fi
+          generated=0
+          for id in "${LANGUAGES[@]}"; do
+            if ! "$CODEGEN" generate \
               --grammar "$ARTIFACTS/languages/$id/$id.parg.json" \
               --classification "$ARTIFACTS/languages/$id/$id.smls.json" \
               --languages-dir "$ARTIFACTS/languages" \
-              --output "$OUT/$id.json"
+              --output "$OUT/$id.json"; then
+              echo "::error::compiled plan generation failed for language $id"
+              exit 1
+            fi
             cp "$OUT/$id.json" "$ARTIFACTS/languages/$id/$id.compiled.json"
+            generated=$((generated + 1))
           done
-          ls -lh "$OUT"
+          if [ "$generated" -ne "${#LANGUAGES[@]}" ]; then
+            echo "::error::generated $generated compiled plans for ${#LANGUAGES[@]} languages"
+            exit 1
+          fi
+          echo "Generated $generated compiled plans for ${#LANGUAGES[@]} languages" >> "$GITHUB_STEP_SUMMARY"
+          ls -lh "$OUT" | tail -5
 
       - name: Build bundle and registry index
         working-directory: sources/grammars

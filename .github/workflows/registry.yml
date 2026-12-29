@@ -31,6 +31,11 @@ on:
         required: false
         type: string
         default: "1.0.0"
+      compiled_languages:
+        description: "Comma-separated language ids or 'all' for compiled plans"
+        required: false
+        type: string
+        default: "all"
 permissions:
   contents: read
 jobs:
@@ -42,6 +47,7 @@ jobs:
       registry_version: ${{ github.event.inputs.registry_version || '1.0.0' }}
       runtime_min: ${{ github.event.inputs.runtime_min || '0.1.0' }}
       runtime_max: ${{ github.event.inputs.runtime_max || '1.0.0' }}
+      compiled_languages: ${{ github.event.inputs.compiled_languages || 'all' }}
       attest: true
     permissions:
       contents: read
