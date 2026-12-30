@@ -2,26 +2,75 @@
   "kind": "semalume.formatting-corpus",
   "schema_version": "1.0.0",
   "language": "fluent",
+  "unsupported_constructs": [
+    "selector/attribute syntax and inline placeables are not reflowed; only line comments and blank lines are normalized"
+  ],
   "document_cases": [
     {
       "name": "comments_and_whitespace",
       "input": "#comment  \n#  spaced comment\nhello = Hi   \n\n\n\nnext = Value\n",
-      "formatted": "# comment\n# spaced comment\nhello = Hi\n\nnext = Value\n"
+      "formatted": "# comment\n# spaced comment\nhello = Hi\n\nnext = Value\n",
+      "tags": [
+        "comments",
+        "trivia"
+      ]
     },
     {
       "name": "indented_continuation_untouched",
       "input": "hello = Hello\n    # not a comment\n    world\n",
-      "formatted": "hello = Hello\n    # not a comment\n    world\n"
+      "formatted": "hello = Hello\n    # not a comment\n    world\n",
+      "tags": [
+        "idempotence",
+        "trivia"
+      ]
     },
     {
       "name": "empty",
       "input": "",
-      "formatted": ""
+      "formatted": "",
+      "tags": [
+        "empty",
+        "idempotence"
+      ]
     },
     {
       "name": "already_formatted",
       "input": "# comment\n# spaced comment\nhello = Hi\n\nnext = Value\n",
-      "formatted": "# comment\n# spaced comment\nhello = Hi\n\nnext = Value\n"
+      "formatted": "# comment\n# spaced comment\nhello = Hi\n\nnext = Value\n",
+      "tags": [
+        "idempotence",
+        "trivia"
+      ]
+    },
+    {
+      "name": "unicode_text",
+      "tags": [
+        "group",
+        "unicode",
+        "trivia"
+      ],
+      "input": "#héllo 😀  \nhello = Héllo 😀   \n",
+      "formatted": "# héllo 😀\nhello = Héllo 😀\n"
+    },
+    {
+      "name": "crlf_normalized",
+      "tags": [
+        "group",
+        "crlf",
+        "trivia"
+      ],
+      "input": "#comment  \r\nhello = Hi\r\n",
+      "formatted": "# comment\nhello = Hi\n"
+    },
+    {
+      "name": "malformed_unterminated_untouched",
+      "tags": [
+        "idempotence",
+        "malformed",
+        "trivia"
+      ],
+      "input": "hello = \"unterminated\n",
+      "formatted": "hello = \"unterminated\n"
     }
   ],
   "range_cases": [
@@ -30,14 +79,24 @@
       "input": "#comment  \nhello = Hi\n",
       "start": 0,
       "end": 11,
-      "formatted": "# comment\nhello = Hi\n"
+      "formatted": "# comment\nhello = Hi\n",
+      "tags": [
+        "range",
+        "comments",
+        "trivia"
+      ]
     },
     {
       "name": "second_comment",
       "input": "#   One  \n#   Two  \n",
       "start": 10,
       "end": 20,
-      "formatted": "#   One  \n# Two\n"
+      "formatted": "#   One  \n# Two\n",
+      "tags": [
+        "range",
+        "comments",
+        "trivia"
+      ]
     }
   ],
   "on_type_cases": [
@@ -46,14 +105,24 @@
       "input": "hello = Hi\n#comment  \n",
       "offset": 22,
       "typed": "\n",
-      "formatted": "hello = Hi\n# comment\n"
+      "formatted": "hello = Hi\n# comment\n",
+      "tags": [
+        "on-type",
+        "comments",
+        "trivia"
+      ]
     },
     {
       "name": "non_trigger_untouched",
       "input": "hello = Hi\n#comment  \n",
       "offset": 22,
       "typed": "x",
-      "formatted": "hello = Hi\n#comment  \n"
+      "formatted": "hello = Hi\n#comment  \n",
+      "tags": [
+        "on-type",
+        "idempotence",
+        "trivia"
+      ]
     }
   ]
 }

@@ -1,0 +1,43 @@
+{
+  "kind": "semalume.formatting-differential",
+  "schema_version": "1.0.0",
+  "language": "go",
+  "reference": {
+    "name": "gofmt",
+    "version": "go tool gofmt",
+    "command": [
+      "gofmt",
+      "{file}"
+    ],
+    "extension": "go",
+    "output": "stdout"
+  },
+  "cases": [
+    {
+      "name": "package_and_var",
+      "input": "package main\nvar x=1\n",
+      "reference_output": "package main\n\nvar x = 1\n",
+      "semalume_output": "package main var x = 1\n",
+      "matches": false,
+      "intentional_differences": [
+        {
+          "category": "statement_layout",
+          "rationale": "gofmt inserts a blank line after the package clause and removes explicit semicolons (Go automatic semicolon insertion); the token formatter keeps top-level tokens in source order and treats `;` as a line-breaking separator."
+        }
+      ]
+    },
+    {
+      "name": "function_body_expands",
+      "input": "package main\nfunc f(){var x=1;_=x}\n",
+      "reference_output": "package main\n\nfunc f() { var x = 1; _ = x }\n",
+      "semalume_output": "package main\nfunc f(){var x=1;_=x}\n",
+      "matches": false,
+      "intentional_differences": [
+        {
+          "category": "block_layout",
+          "rationale": "gofmt expands function bodies; Semalume's Go grammar marks most function-body tokens recovered, so the input is left untouched."
+        }
+      ]
+    }
+  ]
+}

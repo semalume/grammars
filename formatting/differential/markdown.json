@@ -1,0 +1,52 @@
+{
+  "kind": "semalume.formatting-differential",
+  "schema_version": "1.0.0",
+  "language": "markdown",
+  "reference": {
+    "name": "prettier",
+    "version": "3.10.3",
+    "command": [
+      "npx",
+      "--yes",
+      "prettier@3.10.3",
+      "--parser",
+      "markdown",
+      "--prose-wrap",
+      "preserve",
+      "{file}"
+    ],
+    "extension": "markdown",
+    "output": "stdout"
+  },
+  "cases": [
+    {
+      "name": "heading_and_list",
+      "input": "#   Title  \n\n-    item\n",
+      "reference_output": "# Title\n\n- item\n",
+      "semalume_output": "# Title\n\n- item\n",
+      "matches": true,
+      "intentional_differences": []
+    },
+    {
+      "name": "table_alignment",
+      "input": "| a | bb |\n| --- | :---: |\n| 1 | 222 |\n",
+      "reference_output": "| a   | bb  |\n| --- | :-: |\n| 1   | 222 |\n",
+      "semalume_output": "| a   |  bb   |\n| --- | :---: |\n| 1   |  222  |\n",
+      "matches": false,
+      "intentional_differences": [
+        {
+          "category": "table_padding",
+          "rationale": "Semalume pads every table cell to the widest cell in its column (including separator cells); Prettier uses its own Markdown table width algorithm and does not pad body cells wider than the header/separator."
+        }
+      ]
+    },
+    {
+      "name": "unicode_heading",
+      "input": "#   Héllo 😀  \n\n- item\n",
+      "reference_output": "# Héllo 😀\n\n- item\n",
+      "semalume_output": "# Héllo 😀\n\n- item\n",
+      "matches": true,
+      "intentional_differences": []
+    }
+  ]
+}

@@ -63,30 +63,46 @@ compiled packages are build outputs under `../build/artifacts/`.
   `antlr-token-roles.tsv`) onto canonical Semalume semantic roles.
 - `fixtures/ecosystem/` — importer fixtures (`textmate/scopes.txt`, `prism/tokens.txt`,
   `lezer/tags.txt`, `treesitter/highlights.scm`, `antlr/SampleLexer.g4`).
-- `formatting/<id>.smlf` — formatting DSL sources (`semalume_formatting "<id>" { ... }`).
-  `json.smlf` uses the token/pair constructs; `markdown.smlf` and `adoc.smlf` use the SML4
-  block constructs (`block heading`, `block fence`, `block list`, `block table`,
-  `block callout`) for block-document formatting. The brace-language models `javascript`,
-  `typescript`, `css`, `java`, `c`, `cpp`, `go`, `rust` and `php` use the token/pair
-  constructs (`{}`, `[]`, `()` pairs, `,`/`;` separators, `:` spacing, `.`/`,`/`;` no-space,
-  `}`/`]`/`;`/newline on-type triggers, 2-space indent). `ladl.smlf` formats MN 112 (LADL)
-  label-style profiles (`{}`/`[]`/`()` pairs, `,` separators, compact `ref:(Name)`
-  references, 2-space indent).
-- `formatting/corpus/<id>.json` — formatting corpus fixtures (document/range/on-type cases).
+- `formatting/<id>.smlf` — formatting DSL sources (`semalume_formatting "<id>" { ... }`)
+  for 33 languages; see `formatting/README.md` for the model catalog, options and
+  documented unsupported constructs. `json.smlf` uses the token/pair constructs;
+  `markdown.smlf` and `adoc.smlf` use the SML4 block constructs (`block heading`,
+  `block fence`, `block list`, `block table`, `block callout`) for block-document
+  formatting. The brace-language models `javascript`, `typescript`, `css`, `java`, `c`,
+  `cpp`, `go`, `rust`, `php`, `csharp`, `dart`, `protobuf`, `zig`, `solidity`, `scss`,
+  `glsl`, `vhdl`, `ada`, `apex`, `sql`, `clojure`, `nix` and `graphql` use the
+  token/pair constructs. `ladl.smlf` formats MN 112 (LADL) label-style profiles.
+  Newline-delimited languages (Kotlin, Swift, Scala, Groovy, Lua, Elixir, YAML, TOML,
+  Shell, ...) are deliberately not modelled until the engine can preserve statement
+  boundaries.
+- `formatting/corpus/<id>.json` — formatting corpus fixtures (document/range/on-type
+  cases with `trivia`, `crlf`, `unicode`, `malformed` and `idempotence` coverage tags,
+  documented `unsupported_constructs` and optional `known_issues`); schema
+  `schema/formatting-corpus.schema.json`.
+- `formatting/differential/<id>.json` — differential oracle fixtures against
+  reference formatters (Prettier, Black, rustfmt, gofmt, clang-format, RuboCop) with
+  documented intentional differences; schema `schema/formatting-differential.schema.json`.
+- `conformance/format-parity.json` — language-independent full/range/on-type
+  formatting vectors shared by the Rust, Ruby, Python and TypeScript runtimes;
+  schema `schema/format-parity.schema.json`.
 - `benchmarks/` — deterministic benchmark inputs (e.g. `json-large.json`).
 - `receipts/` — stored receipts: `benchmark-json.json`, `benchmark-competitive.json`,
   `benchmark-warm.json`, `lsp-conformance.json`, `smp-conformance.json`,
   `semantic-lint-conformance.json`, `format-conformance.json`, `load-budget.json`,
-  `incremental-benchmark.json`, `language-capability-matrix.json`.
+  `incremental-benchmark.json`, `language-capability-matrix.json`,
+  `format-differential.json`, `format-parity.json`.
 - `benchmarks/perf-budgets.json` — per-language latency (median/p95/p99), throughput
   (MB/s and tokens/s) and peak-RSS budgets for in-process warm tokenization and the nested
   `cli` fresh-process path, checked by `tools/check_perf_budget.rb` (blocking in CI).
+- `benchmarks/format-perf-budgets.json` — per-language fresh-process formatting CPU
+  ceilings checked by `tools/format_property.rb`.
 - `tools/` — inventory/analyzer/golden harness, corpus builder, validators, runtime replay,
   end-to-end Rouge HTML+CSS equivalence comparator, semantic-lint compiler + conformance suite,
   language capability matrix builder/gate (`capability_matrix.rb`), LSP + SMP conformance
   suites, benchmark harness (fresh-process competitive and warm
   in-process engines), performance budget gate, load-budget and incremental-reparse
-  benchmark drivers.
+  benchmark drivers, formatting gates (conformance, differential oracle, deterministic
+  property/fuzz and cross-runtime parity).
 
 ## Canonical grammar sources (parsanol/grammars SSOT)
 
@@ -223,6 +239,9 @@ ruby tools/lsp_conformance.rb
 ruby tools/load_budget.rb --baseline-receipt receipts/load-budget.json  # refresh the load-budget receipt
 ruby tools/smp_conformance.rb
 ruby tools/format_conformance.rb
+ruby tools/format_differential.rb
+ruby tools/format_property.rb
+ruby tools/format_parity.rb --require-all
 ruby tools/tailor_lite_grammar.rb --deep-grammar ../parsanol/grammars/grammars/ladl.parg \
   --semalume-bin ../semalume-rs/target/release/semalume-rs --artifacts-dir ../build/artifacts
 ruby tools/tailor_lite_grammar.rb --language fluent \
@@ -305,7 +324,16 @@ Language refs in `semalume.bundle` and `semalume.registry` may carry the optiona
 Block formatting is line-oriented, deterministic, minimal (one edit), idempotent and
 token/trivia-preserving (only whitespace changes); malformed input (`invalid` tokens or
 partial fence ranges) is left untouched. `tools/format_conformance.rb` exercises
-`formatting/corpus/*.json` over full/range/on-type formatting.
+`formatting/corpus/*.json` over full/range/on-type formatting for all 33 models (validated
+against `schema/formatting-corpus.schema.json` with required category coverage and
+`known_issues` accounting). The full formatting quality gate also includes
+`tools/format_differential.rb` (recorded reference-formatter oracle with documented
+intentional differences), `tools/format_property.rb` (seeded mutation/truncation
+properties plus CPU-latency budgets from `benchmarks/format-perf-budgets.json`) and
+`tools/format_parity.rb` (byte-identical formatting across Rust, Ruby, Python and
+TypeScript over `conformance/format-parity.json`). See `formatting/README.md` for the
+model catalog and documented unsupported constructs; CI runs these gates in
+`.github/workflows/formatting.yml`.
 
 Tools read compiled packages from `../build/artifacts/languages/` (override with `--build-dir`) and
 themes from `../build/artifacts/themes/`. `replay_runtimes.rb` computes the embedded-language

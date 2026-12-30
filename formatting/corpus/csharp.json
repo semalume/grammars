@@ -1,0 +1,123 @@
+{
+  "kind": "semalume.formatting-corpus",
+  "schema_version": "1.0.0",
+  "language": "csharp",
+  "unsupported_constructs": [
+    "bracket attachment is context-free (`int[]` may become `int []`)",
+    "preprocessor directives and interpolated strings are not modeled"
+  ],
+  "document_cases": [
+    {
+      "name": "compact_class",
+      "tags": [
+        "group"
+      ],
+      "input": "class A{int F(int x){return x+1;}}\n",
+      "formatted": "class A { int F(int x) { return x + 1; } }\n"
+    },
+    {
+      "name": "multi_statement",
+      "tags": [
+        "group",
+        "multiline"
+      ],
+      "input": "class A{int F(int x){int y=x+1;return y;}}\n",
+      "formatted": "class A { int F(int x) { int y = x + 1; return y; } }\n"
+    },
+    {
+      "name": "comment_preserved",
+      "tags": [
+        "trivia",
+        "comments"
+      ],
+      "input": "class A{\n// sum\nint F(int x){return x+1;}\n}\n",
+      "formatted": "class A {\n    // sum\n    int F(int x) { return x + 1; }\n}\n"
+    },
+    {
+      "name": "unicode_string",
+      "tags": [
+        "unicode",
+        "trivia"
+      ],
+      "input": "class A{string S(){return \"héllo 😀\";}}\n",
+      "formatted": "class A { string S() { return \"héllo 😀\"; } }\n"
+    },
+    {
+      "name": "crlf_normalized",
+      "tags": [
+        "crlf",
+        "trivia"
+      ],
+      "input": "class A{\r\nint F(int x){return x+1;}\r\n}\r\n",
+      "formatted": "class A { int F(int x) { return x + 1; } }\n"
+    },
+    {
+      "name": "malformed_unbalanced_untouched",
+      "tags": [
+        "malformed"
+      ],
+      "input": "class A{int F(int x){return x+1;}\n",
+      "formatted": "class A{int F(int x){return x+1;}\n"
+    },
+    {
+      "name": "empty",
+      "tags": [
+        "empty"
+      ],
+      "input": "",
+      "formatted": ""
+    },
+    {
+      "name": "already_formatted",
+      "tags": [
+        "idempotence"
+      ],
+      "input": "class A { int F(int x) { return x + 1; } }\n",
+      "formatted": "class A { int F(int x) { return x + 1; } }\n"
+    }
+  ],
+  "range_cases": [
+    {
+      "name": "second_call",
+      "tags": [
+        "range"
+      ],
+      "input": "int a=f(1,2);\nint b=g(3,4);\n",
+      "start": 21,
+      "end": 26,
+      "formatted": "int a=f(1,2);\nint b=g(3, 4);\n"
+    },
+    {
+      "name": "interior_noop",
+      "tags": [
+        "range"
+      ],
+      "input": "int a=f(1,2);\nint b=g(3,4);\n",
+      "start": 14,
+      "end": 19,
+      "formatted": "int a=f(1,2);\nint b=g(3,4);\n"
+    }
+  ],
+  "on_type_cases": [
+    {
+      "name": "newline_on_second_line",
+      "tags": [
+        "on-type"
+      ],
+      "input": "int a=f(1,2);\nint b=g(3,4);\n",
+      "offset": 27,
+      "typed": "\n",
+      "formatted": "int a=f(1,2);\nint b=g(3, 4);\n"
+    },
+    {
+      "name": "non_trigger_untouched",
+      "tags": [
+        "on-type"
+      ],
+      "input": "int a=f(1,2);\nint b=g(3,4);\n",
+      "offset": 27,
+      "typed": "x",
+      "formatted": "int a=f(1,2);\nint b=g(3,4);\n"
+    }
+  ]
+}

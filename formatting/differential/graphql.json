@@ -1,0 +1,34 @@
+{
+  "kind": "semalume.formatting-differential",
+  "schema_version": "1.0.0",
+  "language": "graphql",
+  "reference": {
+    "name": "prettier",
+    "version": "3.10.3",
+    "command": [
+      "npx",
+      "--yes",
+      "prettier@3.10.3",
+      "--parser",
+      "graphql",
+      "{file}"
+    ],
+    "extension": "graphql",
+    "output": "stdout"
+  },
+  "cases": [
+    {
+      "name": "compact_query",
+      "input": "query User($id:ID!){user(id:$id){name email}}\n",
+      "reference_output": "query User($id: ID!) {\n  user(id: $id) {\n    name\n    email\n  }\n}\n",
+      "semalume_output": "query User($id: ID!) { user(id: $id) { name email } }\n",
+      "matches": false,
+      "intentional_differences": [
+        {
+          "category": "selection_layout",
+          "rationale": "Prettier expands each GraphQL selection set onto indented lines; the token/pair formatter is width-driven and keeps selection sets flat when they fit."
+        }
+      ]
+    }
+  ]
+}

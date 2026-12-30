@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://semalume.org/schema/format-parity.schema.json",
+  "title": "Semalume cross-runtime formatting parity fixture",
+  "description": "Language-independent formatting vectors (full, range and on-type) shared by the Rust, Ruby, Python and TypeScript runtimes; every runtime must produce byte-identical formatted output and edit lists.",
+  "type": "object",
+  "required": ["kind", "schema_version", "vectors"],
+  "properties": {
+    "kind": { "const": "semalume.format-parity" },
+    "schema_version": { "const": "1.0.0" },
+    "vectors": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "language", "mode", "input", "formatted", "edits"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "language": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+          "mode": { "enum": ["full", "range", "on-type"] },
+          "input": { "type": "string" },
+          "start": { "type": "integer", "minimum": 0 },
+          "end": { "type": "integer", "minimum": 0 },
+          "offset": { "type": "integer", "minimum": 0 },
+          "typed": { "type": "string", "minLength": 1 },
+          "formatted": { "type": "string" },
+          "edits": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["start", "end", "newText"],
+              "properties": {
+                "start": { "type": "integer", "minimum": 0 },
+                "end": { "type": "integer", "minimum": 0 },
+                "newText": { "type": "string" }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

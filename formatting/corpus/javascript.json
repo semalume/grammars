@@ -2,16 +2,67 @@
   "kind": "semalume.formatting-corpus",
   "schema_version": "1.0.0",
   "language": "javascript",
+  "unsupported_constructs": [
+    "line and block comments are left unparsed by the JavaScript grammar, so inputs containing them are left untouched",
+    "template-literal internals and automatic semicolon insertion are not modeled",
+    "keyword-parenthesis spacing is not context-sensitive"
+  ],
   "document_cases": [
     {
       "name": "compact_single_statement",
       "input": "const a=[1,2,3];\n",
-      "formatted": "const a = [1, 2, 3];\n"
+      "formatted": "const a = [1, 2, 3];\n",
+      "tags": [
+        "trivia"
+      ]
     },
     {
       "name": "already_formatted",
       "input": "const a = [1, 2, 3];\n",
+      "formatted": "const a = [1, 2, 3];\n",
+      "tags": [
+        "idempotence",
+        "trivia"
+      ]
+    },
+    {
+      "name": "unicode_string",
+      "tags": [
+        "group",
+        "unicode",
+        "trivia"
+      ],
+      "input": "const s=\"héllo 😀\";\n",
+      "formatted": "const s = \"héllo 😀\";\n"
+    },
+    {
+      "name": "crlf_normalized",
+      "tags": [
+        "group",
+        "crlf",
+        "trivia"
+      ],
+      "input": "const a=[1,2,3];\r\n",
       "formatted": "const a = [1, 2, 3];\n"
+    },
+    {
+      "name": "malformed_unbalanced_untouched",
+      "tags": [
+        "idempotence",
+        "malformed",
+        "trivia"
+      ],
+      "input": "const a=[1,2;\n",
+      "formatted": "const a=[1,2;\n"
+    },
+    {
+      "name": "dot_member",
+      "tags": [
+        "group",
+        "trivia"
+      ],
+      "input": "const x=obj.field;\n",
+      "formatted": "const x = obj.field;\n"
     }
   ],
   "range_cases": [
@@ -20,7 +71,22 @@
       "input": "const a=[1,2,3];\nconst b=[4,5,6];\n",
       "start": 0,
       "end": 17,
-      "formatted": "const a=[1, 2, 3];\nconst b=[4,5,6];\n"
+      "formatted": "const a=[1, 2, 3];\nconst b=[4,5,6];\n",
+      "tags": [
+        "range",
+        "trivia"
+      ]
+    },
+    {
+      "name": "second_call",
+      "tags": [
+        "range",
+        "trivia"
+      ],
+      "input": "const a=f(1,2);\nconst b=g(3,4);\n",
+      "start": 25,
+      "end": 30,
+      "formatted": "const a=f(1,2);\nconst b=g(3, 4);\n"
     }
   ],
   "on_type_cases": [
@@ -29,7 +95,34 @@
       "input": "const a=[1,2,3];\nconst b=[4,5,6];\n",
       "offset": 34,
       "typed": "\n",
+      "formatted": "const a=[1,2,3];\nconst b=[4, 5, 6];\n",
+      "tags": [
+        "on-type",
+        "trivia"
+      ]
+    },
+    {
+      "name": "compact_second_line",
+      "tags": [
+        "on-type",
+        "trivia"
+      ],
+      "input": "const a=[1,2,3];\nconst b=[4,5,6];\n",
+      "offset": 33,
+      "typed": "\n",
       "formatted": "const a=[1,2,3];\nconst b=[4, 5, 6];\n"
+    },
+    {
+      "name": "non_trigger_untouched",
+      "tags": [
+        "on-type",
+        "idempotence",
+        "trivia"
+      ],
+      "input": "const a=[1,2,3];\nconst b=[4,5,6];\n",
+      "offset": 33,
+      "typed": "x",
+      "formatted": "const a=[1,2,3];\nconst b=[4,5,6];\n"
     }
   ]
 }

@@ -1,0 +1,147 @@
+{
+  "kind": "semalume.formatting-corpus",
+  "schema_version": "1.0.0",
+  "language": "json",
+  "unsupported_constructs": [
+    "object/array line breaks are width-driven; source line breaks without blank lines collapse when the group fits"
+  ],
+  "document_cases": [
+    {
+      "name": "compact_object",
+      "tags": [
+        "group",
+        "trivia"
+      ],
+      "input": "{\"a\":1,\"b\":[1,2,3]}",
+      "formatted": "{\"a\": 1, \"b\": [1, 2, 3]}\n"
+    },
+    {
+      "name": "nested_groups",
+      "tags": [
+        "group",
+        "trivia"
+      ],
+      "input": "{\"a\":{\"b\":1},\"c\":[{\"d\":2},{\"e\":3}]}",
+      "formatted": "{\"a\": {\"b\": 1}, \"c\": [{\"d\": 2}, {\"e\": 3}]}\n"
+    },
+    {
+      "name": "blank_lines_preserved",
+      "tags": [
+        "group",
+        "multiline",
+        "idempotence",
+        "trivia"
+      ],
+      "input": "{\n  \"a\": 1,\n\n  \"b\": 2\n}\n",
+      "formatted": "{\n  \"a\": 1,\n\n  \"b\": 2\n}\n"
+    },
+    {
+      "name": "long_array_wraps",
+      "tags": [
+        "group",
+        "multiline",
+        "trivia"
+      ],
+      "input": "{\"items\":[\"alpha\",\"beta\",\"gamma\",\"delta\",\"epsilon\",\"zeta\",\"eta\",\"theta\"]}",
+      "formatted": "{\n  \"items\": [\n    \"alpha\",\n    \"beta\",\n    \"gamma\",\n    \"delta\",\n    \"epsilon\",\n    \"zeta\",\n    \"eta\",\n    \"theta\"\n  ]\n}\n"
+    },
+    {
+      "name": "unicode_strings",
+      "tags": [
+        "group",
+        "unicode",
+        "trivia"
+      ],
+      "input": "{\"name\":\"héllo 😀\",\"～\":\"value\"}",
+      "formatted": "{\"name\": \"héllo 😀\", \"～\": \"value\"}\n"
+    },
+    {
+      "name": "crlf_normalized",
+      "tags": [
+        "group",
+        "crlf",
+        "trivia"
+      ],
+      "input": "{\r\n \"a\": 1\r\n}\r\n",
+      "formatted": "{\"a\": 1}\n"
+    },
+    {
+      "name": "empty_document",
+      "tags": [
+        "empty",
+        "idempotence"
+      ],
+      "input": "",
+      "formatted": ""
+    },
+    {
+      "name": "malformed_unbalanced_untouched",
+      "tags": [
+        "idempotence",
+        "malformed",
+        "trivia"
+      ],
+      "input": "{\"a\": [1, 2",
+      "formatted": "{\"a\": [1, 2"
+    },
+    {
+      "name": "already_formatted",
+      "tags": [
+        "idempotence",
+        "trivia"
+      ],
+      "input": "{\"a\": 1, \"b\": [1, 2, 3]}\n",
+      "formatted": "{\"a\": 1, \"b\": [1, 2, 3]}\n"
+    }
+  ],
+  "range_cases": [
+    {
+      "name": "contained_array",
+      "tags": [
+        "range",
+        "trivia"
+      ],
+      "input": "{\n  \"a\": [1,2,3],\n  \"b\": {\"c\": 5}\n}\n",
+      "start": 9,
+      "end": 16,
+      "formatted": "{\n  \"a\": [1, 2, 3],\n  \"b\": {\"c\": 5}\n}\n"
+    },
+    {
+      "name": "interior_noop",
+      "tags": [
+        "range",
+        "idempotence",
+        "trivia"
+      ],
+      "input": "{\n  \"a\": [1,2,3],\n  \"b\": {\"c\": 5}\n}\n",
+      "start": 4,
+      "end": 7,
+      "formatted": "{\n  \"a\": [1,2,3],\n  \"b\": {\"c\": 5}\n}\n"
+    }
+  ],
+  "on_type_cases": [
+    {
+      "name": "newline_on_second_line",
+      "tags": [
+        "on-type",
+        "trivia"
+      ],
+      "input": "{\n  \"a\": [1,2,3],\n  \"b\": {\"c\": 5}\n}\n",
+      "offset": 18,
+      "typed": "\n",
+      "formatted": "{\n  \"a\": [1, 2, 3],\n  \"b\": {\"c\": 5}\n}\n"
+    },
+    {
+      "name": "non_trigger_untouched",
+      "tags": [
+        "on-type",
+        "idempotence",
+        "trivia"
+      ],
+      "input": "{\n  \"a\": [1,2,3],\n  \"b\": {\"c\": 5}\n}\n",
+      "offset": 18,
+      "typed": "x",
+      "formatted": "{\n  \"a\": [1,2,3],\n  \"b\": {\"c\": 5}\n}\n"
+    }
+  ]
+}

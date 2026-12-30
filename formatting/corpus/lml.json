@@ -2,21 +2,66 @@
   "kind": "semalume.formatting-corpus",
   "schema_version": "1.0.0",
   "language": "lml",
+  "unsupported_constructs": [
+    "attribute/class layout is line-oriented; inline block content is not reflowed"
+  ],
   "document_cases": [
     {
       "name": "comments_and_whitespace",
       "input": "#comment  \n#   spaced comment\nlml \"1.0\"   \n\nclass Studio {  \n  attribute location, String    \n}\n\n\n\n# done\n",
-      "formatted": "# comment\n# spaced comment\nlml \"1.0\"\n\nclass Studio {\n  attribute location, String\n}\n\n# done\n"
+      "formatted": "# comment\n# spaced comment\nlml \"1.0\"\n\nclass Studio {\n  attribute location, String\n}\n\n# done\n",
+      "tags": [
+        "comments",
+        "trivia"
+      ]
     },
     {
       "name": "empty",
       "input": "",
-      "formatted": ""
+      "formatted": "",
+      "tags": [
+        "empty",
+        "idempotence"
+      ]
     },
     {
       "name": "already_formatted",
       "input": "# comment\n# spaced comment\nlml \"1.0\"\n\nclass Studio {\n  attribute location, String\n}\n\n# done\n",
-      "formatted": "# comment\n# spaced comment\nlml \"1.0\"\n\nclass Studio {\n  attribute location, String\n}\n\n# done\n"
+      "formatted": "# comment\n# spaced comment\nlml \"1.0\"\n\nclass Studio {\n  attribute location, String\n}\n\n# done\n",
+      "tags": [
+        "idempotence",
+        "trivia"
+      ]
+    },
+    {
+      "name": "unicode_text",
+      "tags": [
+        "group",
+        "unicode",
+        "trivia"
+      ],
+      "input": "# héllo 😀  \nlml \"1.0\"   \nclass A { attribute name, String }\n",
+      "formatted": "# héllo 😀\nlml \"1.0\"\nclass A { attribute name, String }\n"
+    },
+    {
+      "name": "crlf_normalized",
+      "tags": [
+        "group",
+        "crlf",
+        "trivia"
+      ],
+      "input": "#comment  \r\nlml \"1.0\"\r\n",
+      "formatted": "# comment\nlml \"1.0\"\n"
+    },
+    {
+      "name": "malformed_unterminated_untouched",
+      "tags": [
+        "idempotence",
+        "malformed",
+        "trivia"
+      ],
+      "input": "class A { attribute name, String\n",
+      "formatted": "class A { attribute name, String\n"
     }
   ],
   "range_cases": [
@@ -25,7 +70,12 @@
       "input": "#comment  \nlml \"1.0\"\n",
       "start": 0,
       "end": 11,
-      "formatted": "# comment\nlml \"1.0\"\n"
+      "formatted": "# comment\nlml \"1.0\"\n",
+      "tags": [
+        "range",
+        "comments",
+        "trivia"
+      ]
     }
   ],
   "on_type_cases": [
@@ -34,14 +84,24 @@
       "input": "lml \"1.0\"\n#comment  \n",
       "offset": 20,
       "typed": "\n",
-      "formatted": "lml \"1.0\"\n# comment\n"
+      "formatted": "lml \"1.0\"\n# comment\n",
+      "tags": [
+        "on-type",
+        "comments",
+        "trivia"
+      ]
     },
     {
       "name": "non_trigger_untouched",
       "input": "lml \"1.0\"\n#comment  \n",
       "offset": 20,
       "typed": "x",
-      "formatted": "lml \"1.0\"\n#comment  \n"
+      "formatted": "lml \"1.0\"\n#comment  \n",
+      "tags": [
+        "on-type",
+        "idempotence",
+        "trivia"
+      ]
     }
   ]
 }

@@ -2,16 +2,66 @@
   "kind": "semalume.formatting-corpus",
   "schema_version": "1.0.0",
   "language": "rust",
+  "unsupported_constructs": [
+    "tokens that fold punctuation into property access (`.field`) are not re-attached to the receiver",
+    "macro bodies and item-level blank lines are not reflowed"
+  ],
   "document_cases": [
     {
       "name": "compact_single_statement",
       "input": "fn main(){let x=1;}\n",
-      "formatted": "fn main() { let x = 1; }\n"
+      "formatted": "fn main() { let x = 1; }\n",
+      "tags": [
+        "trivia"
+      ]
     },
     {
       "name": "already_formatted",
       "input": "fn main() { let x = 1; }\n",
+      "formatted": "fn main() { let x = 1; }\n",
+      "tags": [
+        "idempotence",
+        "trivia"
+      ]
+    },
+    {
+      "name": "comment_preserved",
+      "tags": [
+        "comments",
+        "trivia"
+      ],
+      "input": "// sum\nfn main(){let x=1;}\n",
+      "formatted": "// sum\nfn main() { let x = 1; }\n"
+    },
+    {
+      "name": "unicode_string",
+      "tags": [
+        "group",
+        "unicode",
+        "trivia"
+      ],
+      "input": "fn main(){let s=\"héllo 😀\";}\n",
+      "formatted": "fn main() { let s = \"héllo 😀\"; }\n"
+    },
+    {
+      "name": "crlf_normalized",
+      "tags": [
+        "group",
+        "crlf",
+        "trivia"
+      ],
+      "input": "fn main(){\r\nlet x=1;\r\n}\r\n",
       "formatted": "fn main() { let x = 1; }\n"
+    },
+    {
+      "name": "malformed_unbalanced_untouched",
+      "tags": [
+        "idempotence",
+        "malformed",
+        "trivia"
+      ],
+      "input": "fn main(){let x=1;\n",
+      "formatted": "fn main(){let x=1;\n"
     }
   ],
   "range_cases": [
@@ -20,7 +70,23 @@
       "input": "fn main() { let x = 1; }\nfn g() { let y = 2; }\n",
       "start": 0,
       "end": 25,
-      "formatted": "fn main() { let x = 1; }\nfn g() { let y = 2; }\n"
+      "formatted": "fn main() { let x = 1; }\nfn g() { let y = 2; }\n",
+      "tags": [
+        "range",
+        "idempotence",
+        "trivia"
+      ]
+    },
+    {
+      "name": "second_call",
+      "tags": [
+        "range",
+        "trivia"
+      ],
+      "input": "fn main(){let x=f(1,2);}\nfn g(){let y=h(3,4);}\n",
+      "start": 38,
+      "end": 44,
+      "formatted": "fn main(){let x=f(1,2);}\nfn g(){let y=h(3, 4);}\n"
     }
   ],
   "on_type_cases": [
@@ -29,7 +95,35 @@
       "input": "fn main() { let x = 1; }\nfn g() { let y = 2; }\n",
       "offset": 47,
       "typed": "\n",
-      "formatted": "fn main() { let x = 1; }\nfn g() { let y = 2; }\n"
+      "formatted": "fn main() { let x = 1; }\nfn g() { let y = 2; }\n",
+      "tags": [
+        "on-type",
+        "idempotence",
+        "trivia"
+      ]
+    },
+    {
+      "name": "compact_second_line",
+      "tags": [
+        "on-type",
+        "trivia"
+      ],
+      "input": "fn main(){let x=1;}\nfn g(){let y=2;}\n",
+      "offset": 33,
+      "typed": "\n",
+      "formatted": "fn main(){let x=1;}\nfn g(){ let y = 2; }\n"
+    },
+    {
+      "name": "non_trigger_untouched",
+      "tags": [
+        "on-type",
+        "idempotence",
+        "trivia"
+      ],
+      "input": "fn main(){let x=1;}\nfn g(){let y=2;}\n",
+      "offset": 33,
+      "typed": "x",
+      "formatted": "fn main(){let x=1;}\nfn g(){let y=2;}\n"
     }
   ]
 }

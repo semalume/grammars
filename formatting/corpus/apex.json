@@ -1,0 +1,122 @@
+{
+  "kind": "semalume.formatting-corpus",
+  "schema_version": "1.0.0",
+  "language": "apex",
+  "unsupported_constructs": [
+    "annotations and SOQL/SOSL queries are not specially modeled",
+    "keyword-parenthesis spacing is not context-sensitive"
+  ],
+  "document_cases": [
+    {
+      "name": "compact_class",
+      "tags": [
+        "group"
+      ],
+      "input": "public class A{public Integer f(Integer x){return x+1;}}\n",
+      "formatted": "public class A { public Integer f(Integer x) { return x + 1; } }\n"
+    },
+    {
+      "name": "multi_statement",
+      "tags": [
+        "group"
+      ],
+      "input": "public class A{Integer x=1;String y='hi';}\n",
+      "formatted": "public class A { Integer x = 1; String y = 'hi'; }\n"
+    },
+    {
+      "name": "comment_preserved",
+      "tags": [
+        "trivia",
+        "comments"
+      ],
+      "input": "// apex\npublic class A{Integer x=1;}\n",
+      "formatted": "// apex\npublic class A { Integer x = 1; }\n"
+    },
+    {
+      "name": "unicode_string",
+      "tags": [
+        "unicode",
+        "trivia"
+      ],
+      "input": "public class A{String s='héllo 😀';}\n",
+      "formatted": "public class A { String s = 'héllo 😀'; }\n"
+    },
+    {
+      "name": "crlf_normalized",
+      "tags": [
+        "crlf",
+        "trivia"
+      ],
+      "input": "public class A{Integer x=1;}\r\n",
+      "formatted": "public class A { Integer x = 1; }\n"
+    },
+    {
+      "name": "malformed_unbalanced_untouched",
+      "tags": [
+        "malformed"
+      ],
+      "input": "public class A{Integer x=1;\n",
+      "formatted": "public class A{Integer x=1;\n"
+    },
+    {
+      "name": "empty",
+      "tags": [
+        "empty"
+      ],
+      "input": "",
+      "formatted": ""
+    },
+    {
+      "name": "already_formatted",
+      "tags": [
+        "idempotence"
+      ],
+      "input": "public class A { public Integer f(Integer x) { return x + 1; } }\n",
+      "formatted": "public class A { public Integer f(Integer x) { return x + 1; } }\n"
+    }
+  ],
+  "range_cases": [
+    {
+      "name": "second_call",
+      "tags": [
+        "range"
+      ],
+      "input": "Integer a=f(1,2);\nInteger b=g(3,4);\n",
+      "start": 29,
+      "end": 34,
+      "formatted": "Integer a=f(1,2);\nInteger b=g(3, 4);\n"
+    },
+    {
+      "name": "interior_noop",
+      "tags": [
+        "range"
+      ],
+      "input": "Integer a=f(1,2);\nInteger b=g(3,4);\n",
+      "start": 18,
+      "end": 27,
+      "formatted": "Integer a=f(1,2);\nInteger b=g(3,4);\n"
+    }
+  ],
+  "on_type_cases": [
+    {
+      "name": "newline_on_second_line",
+      "tags": [
+        "on-type"
+      ],
+      "input": "Integer a=f(1,2);\nInteger b=g(3,4);\n",
+      "offset": 35,
+      "typed": "\n",
+      "formatted": "Integer a=f(1,2);\nInteger b=g(3, 4);\n"
+    },
+    {
+      "name": "non_trigger_untouched",
+      "tags": [
+        "on-type"
+      ],
+      "input": "Integer a=f(1,2);\nInteger b=g(3,4);\n",
+      "offset": 35,
+      "typed": "x",
+      "formatted": "Integer a=f(1,2);\nInteger b=g(3,4);\n"
+    }
+  ]
+}

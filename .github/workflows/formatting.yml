@@ -1,0 +1,193 @@
+name: formatting
+
+# Formatting quality gates for the SMLF models:
+# - schema/coverage/conformance over every model and corpus (Rust engine)
+# - differential oracle fixtures against reference formatters
+# - deterministic property/fuzz guard with CPU performance budgets
+# - byte-identical cross-runtime parity (Rust, Ruby, Python, TypeScript)
+#
+# The Rust-only gates run on every pull request and push to main. The
+# cross-runtime parity job builds the four runtimes against the same pinned
+# semalume-rs release used by the Ruby native extension (v0.1.29) so every
+# runtime exercises the same engine. The nightly schedule re-runs the full
+# gate as a fuzz/performance regression tripwire.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: formatting-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rust-gates:
+    name: Formatting conformance, differential and property gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Install parsanol
+        run: gem install parsanol --no-document -v 1.8.20.7
+
+      - name: Materialize grammar sources from parsanol/grammars
+        run: ruby tools/parsanol_sync.rb --fetch-pin "$RUNNER_TEMP/parsanol-grammars" --materialize --check
+
+      - name: Validate formatting data schemas
+        run: |
+          set -euo pipefail
+          ruby tools/validate_manifests.rb \
+            formatting/corpus/*.json \
+            formatting/differential/*.json \
+            conformance/format-parity.json \
+            benchmarks/format-perf-budgets.json
+
+      - name: Build semalume-rs (v0.1.29)
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch v0.1.29 https://github.com/semalume/semalume-rs.git "$RUNNER_TEMP/semalume-rs"
+          cargo build --release --manifest-path "$RUNNER_TEMP/semalume-rs/Cargo.toml"
+
+      - name: Build formatting artifacts
+        run: |
+          set -euo pipefail
+          git clone --depth 1 https://github.com/semalume/semalume-ruby.git "$RUNNER_TEMP/semalume-ruby"
+          ROOTS="$RUNNER_TEMP/semalume-roots"
+          mkdir -p "$ROOTS/grammars/languages"
+          ln -s "$GITHUB_WORKSPACE/formatting" "$ROOTS/grammars/formatting"
+          ruby -Itools/lib -rlanguage_closure -e 'puts LanguageClosure.source_closure(".", Dir["formatting/corpus/*.json"].map { |path| File.basename(path, ".json") })' > "$RUNNER_TEMP/format-languages.txt"
+          while IFS= read -r id; do
+            [ -n "$id" ] || continue
+            ln -s "$GITHUB_WORKSPACE/languages/$id" "$ROOTS/grammars/languages/$id"
+          done < "$RUNNER_TEMP/format-languages.txt"
+          ruby -I "$RUNNER_TEMP/semalume-ruby/lib" "$RUNNER_TEMP/semalume-ruby/exe/semalume" build \
+            --only languages --roots "$ROOTS" \
+            --vocabulary "$GITHUB_WORKSPACE/vocabulary/semalume-vocabulary.json"
+          ruby -I "$RUNNER_TEMP/semalume-ruby/lib" "$RUNNER_TEMP/semalume-ruby/exe/semalume" build \
+            --only formatting --roots "$ROOTS"
+
+      - name: Formatting conformance gate
+        run: |
+          set -euo pipefail
+          ruby tools/format_conformance.rb \
+            --bin "$RUNNER_TEMP/semalume-rs/target/release/semalume-rs" \
+            --artifacts-dir "$RUNNER_TEMP/semalume-roots/build/artifacts" --check
+
+      - name: Differential oracle gate
+        run: |
+          set -euo pipefail
+          ruby tools/format_differential.rb \
+            --bin "$RUNNER_TEMP/semalume-rs/target/release/semalume-rs" \
+            --artifacts-dir "$RUNNER_TEMP/semalume-roots/build/artifacts" --check
+
+      - name: Property, fuzz and performance budget gate
+        run: |
+          set -euo pipefail
+          ruby tools/format_property.rb \
+            --bin "$RUNNER_TEMP/semalume-rs/target/release/semalume-rs" \
+            --artifacts-dir "$RUNNER_TEMP/semalume-roots/build/artifacts" --check
+
+  cross-runtime-parity:
+    name: Cross-runtime formatting parity
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Checkout sibling runtime repositories at the shared engine pin
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch v0.1.29 https://github.com/semalume/semalume-rs.git "$GITHUB_WORKSPACE/semalume-rs"
+          git clone --depth 1 https://github.com/semalume/semalume-ruby.git "$GITHUB_WORKSPACE/semalume-ruby"
+          git clone --depth 1 https://github.com/semalume/semalume-py.git "$GITHUB_WORKSPACE/semalume-py"
+          git clone --depth 1 https://github.com/semalume/semalume-ts.git "$GITHUB_WORKSPACE/semalume-ts"
+
+      - name: Install parsanol
+        run: gem install parsanol --no-document -v 1.8.20.7
+
+      - name: Materialize grammar sources from parsanol/grammars
+        run: ruby tools/parsanol_sync.rb --fetch-pin "$RUNNER_TEMP/parsanol-grammars" --materialize --check
+
+      - name: Build semalume-rs
+        run: cargo build --release --manifest-path "$GITHUB_WORKSPACE/semalume-rs/Cargo.toml"
+
+      - name: Build formatting artifacts
+        run: |
+          set -euo pipefail
+          ROOTS="$RUNNER_TEMP/semalume-roots"
+          mkdir -p "$ROOTS/grammars/languages"
+          ln -s "$GITHUB_WORKSPACE/formatting" "$ROOTS/grammars/formatting"
+          ruby -Itools/lib -rlanguage_closure -e 'puts LanguageClosure.source_closure(".", Dir["formatting/corpus/*.json"].map { |path| File.basename(path, ".json") })' > "$RUNNER_TEMP/format-languages.txt"
+          while IFS= read -r id; do
+            [ -n "$id" ] || continue
+            ln -s "$GITHUB_WORKSPACE/languages/$id" "$ROOTS/grammars/languages/$id"
+          done < "$RUNNER_TEMP/format-languages.txt"
+          ruby -I "$GITHUB_WORKSPACE/semalume-ruby/lib" "$GITHUB_WORKSPACE/semalume-ruby/exe/semalume" build \
+            --only languages --roots "$ROOTS" \
+            --vocabulary "$GITHUB_WORKSPACE/vocabulary/semalume-vocabulary.json"
+          ruby -I "$GITHUB_WORKSPACE/semalume-ruby/lib" "$GITHUB_WORKSPACE/semalume-ruby/exe/semalume" build \
+            --only formatting --roots "$ROOTS"
+
+      - name: Build Ruby native runtime
+        working-directory: semalume-ruby
+        run: |
+          set -euo pipefail
+          gem install --no-document rb_sys rake rake-compiler
+          rake compile
+
+      - name: Build Python runtime
+        working-directory: semalume-py
+        run: |
+          set -euo pipefail
+          python3 -m pip install --upgrade pip
+          python3 -m pip install "maturin>=1.5,<2.0"
+          python3 -m maturin build --release --out "$RUNNER_TEMP/wheels"
+          python3 -m pip install "$RUNNER_TEMP"/wheels/*.whl
+
+      - name: Build TypeScript/wasm runtime
+        working-directory: semalume-ts
+        run: |
+          set -euo pipefail
+          cargo install wasm-bindgen-cli --version 0.2.130
+          npm run build:wasm
+
+      - name: Cross-runtime formatting parity gate
+        run: |
+          set -euo pipefail
+          ruby tools/format_parity.rb \
+            --semalume-rs "$GITHUB_WORKSPACE/semalume-rs/target/release/semalume-rs" \
+            --ruby-root "$GITHUB_WORKSPACE/semalume-ruby" \
+            --python-root "$GITHUB_WORKSPACE/semalume-py" \
+            --ts-root "$GITHUB_WORKSPACE/semalume-ts" \
+            --artifacts-dir "$RUNNER_TEMP/semalume-roots/build/artifacts" \
+            --require-all --check

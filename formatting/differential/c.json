@@ -1,0 +1,46 @@
+{
+  "kind": "semalume.formatting-differential",
+  "schema_version": "1.0.0",
+  "language": "c",
+  "reference": {
+    "name": "clang-format",
+    "version": "11.1.0",
+    "command": [
+      "clang-format",
+      "{file}"
+    ],
+    "extension": "c",
+    "output": "stdout"
+  },
+  "cases": [
+    {
+      "name": "compact_function",
+      "input": "int main(){int x=1;}\n",
+      "reference_output": "int main() { int x = 1; }\n",
+      "semalume_output": "int main() { int x = 1; }\n",
+      "matches": true,
+      "intentional_differences": []
+    },
+    {
+      "name": "dot_member",
+      "input": "int main(){return obj.field;}\n",
+      "reference_output": "int main() { return obj.field; }\n",
+      "semalume_output": "int main() { return obj.field; }\n",
+      "matches": true,
+      "intentional_differences": []
+    },
+    {
+      "name": "multiline_function_collapses",
+      "input": "int main(){\nint x=1;\nreturn x;\n}\n",
+      "reference_output": "int main() {\n  int x = 1;\n  return x;\n}\n",
+      "semalume_output": "int main() { int x = 1; return x; }\n",
+      "matches": false,
+      "intentional_differences": [
+        {
+          "category": "statement_layout",
+          "rationale": "clang-format preserves one statement per line; the Semalume token formatter ignores single newlines (`;` separators keep statements on separate lines when present but a compact input is reflowed by width)."
+        }
+      ]
+    }
+  ]
+}

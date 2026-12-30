@@ -1,0 +1,75 @@
+{
+  "kind": "semalume.formatting-differential",
+  "schema_version": "1.0.0",
+  "language": "json",
+  "reference": {
+    "name": "prettier",
+    "version": "3.10.3",
+    "command": [
+      "npx",
+      "--yes",
+      "prettier@3.10.3",
+      "--parser",
+      "json",
+      "--no-bracket-spacing",
+      "{file}"
+    ],
+    "extension": "json",
+    "output": "stdout"
+  },
+  "cases": [
+    {
+      "name": "compact_object",
+      "input": "{\"a\":1,\"b\":[1,2,3]}",
+      "reference_output": "{\"a\": 1, \"b\": [1, 2, 3]}\n",
+      "semalume_output": "{\"a\": 1, \"b\": [1, 2, 3]}\n",
+      "matches": true,
+      "intentional_differences": []
+    },
+    {
+      "name": "nested_groups",
+      "input": "{\"a\":{\"b\":1},\"c\":[{\"d\":2},{\"e\":3}]}",
+      "reference_output": "{\"a\": {\"b\": 1}, \"c\": [{\"d\": 2}, {\"e\": 3}]}\n",
+      "semalume_output": "{\"a\": {\"b\": 1}, \"c\": [{\"d\": 2}, {\"e\": 3}]}\n",
+      "matches": true,
+      "intentional_differences": []
+    },
+    {
+      "name": "long_array_wraps",
+      "input": "{\"items\":[\"alpha\",\"beta\",\"gamma\",\"delta\",\"epsilon\",\"zeta\",\"eta\",\"theta\"]}",
+      "reference_output": "{\n  \"items\": [\n    \"alpha\",\n    \"beta\",\n    \"gamma\",\n    \"delta\",\n    \"epsilon\",\n    \"zeta\",\n    \"eta\",\n    \"theta\"\n  ]\n}\n",
+      "semalume_output": "{\n  \"items\": [\n    \"alpha\",\n    \"beta\",\n    \"gamma\",\n    \"delta\",\n    \"epsilon\",\n    \"zeta\",\n    \"eta\",\n    \"theta\"\n  ]\n}\n",
+      "matches": true,
+      "intentional_differences": []
+    },
+    {
+      "name": "unicode_strings",
+      "input": "{\"name\":\"héllo 😀\",\"～\":\"value\"}",
+      "reference_output": "{\"name\": \"héllo 😀\", \"～\": \"value\"}\n",
+      "semalume_output": "{\"name\": \"héllo 😀\", \"～\": \"value\"}\n",
+      "matches": true,
+      "intentional_differences": []
+    },
+    {
+      "name": "multiline_object_preserved",
+      "input": "{\n  \"a\": 1,\n  \"b\": 2\n}\n",
+      "reference_output": "{\n  \"a\": 1,\n  \"b\": 2\n}\n",
+      "semalume_output": "{\"a\": 1, \"b\": 2}\n",
+      "matches": false,
+      "intentional_differences": [
+        {
+          "category": "object_wrap",
+          "rationale": "Prettier's default objectWrap=preserve keeps a source-expanded object multi-line; the Semalume formatter is width-driven (the SMLF schema has no source-line-break construct) and reflows the object to one line when it fits the line width."
+        }
+      ]
+    },
+    {
+      "name": "blank_lines_preserved",
+      "input": "{\n  \"a\": 1,\n\n  \"b\": 2\n}\n",
+      "reference_output": "{\n  \"a\": 1,\n\n  \"b\": 2\n}\n",
+      "semalume_output": "{\n  \"a\": 1,\n\n  \"b\": 2\n}\n",
+      "matches": true,
+      "intentional_differences": []
+    }
+  ]
+}

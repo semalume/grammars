@@ -1,0 +1,63 @@
+{
+  "kind": "semalume.formatting-differential",
+  "schema_version": "1.0.0",
+  "language": "typescript",
+  "reference": {
+    "name": "prettier",
+    "version": "3.10.3",
+    "command": [
+      "npx",
+      "--yes",
+      "prettier@3.10.3",
+      "--parser",
+      "typescript",
+      "{file}"
+    ],
+    "extension": "typescript",
+    "output": "stdout"
+  },
+  "cases": [
+    {
+      "name": "typed_const",
+      "input": "const a: number=[1,2,3];\n",
+      "reference_output": "const a: number = [1, 2, 3];\n",
+      "semalume_output": "const a: number = [1, 2, 3];\n",
+      "matches": true,
+      "intentional_differences": []
+    },
+    {
+      "name": "unicode_string",
+      "input": "const s=\"héllo 😀\";\n",
+      "reference_output": "const s = \"héllo 😀\";\n",
+      "semalume_output": "const s = \"héllo 😀\";\n",
+      "matches": true,
+      "intentional_differences": []
+    },
+    {
+      "name": "interface_expands",
+      "input": "interface P{name:string;age:number;}\n",
+      "reference_output": "interface P {\n  name: string;\n  age: number;\n}\n",
+      "semalume_output": "interface P { name: string; age: number; }\n",
+      "matches": false,
+      "intentional_differences": [
+        {
+          "category": "block_layout",
+          "rationale": "Prettier expands interface members one per line; the token/pair formatter keeps the braced group flat while it fits 80 columns."
+        }
+      ]
+    },
+    {
+      "name": "function_body_expands",
+      "input": "function f(a: number){return [1,2,3];}\n",
+      "reference_output": "function f(a: number) {\n  return [1, 2, 3];\n}\n",
+      "semalume_output": "function f(a: number) { return [1, 2, 3]; }\n",
+      "matches": false,
+      "intentional_differences": [
+        {
+          "category": "block_layout",
+          "rationale": "Prettier expands function bodies; the Semalume formatter breaks pair groups by width only."
+        }
+      ]
+    }
+  ]
+}

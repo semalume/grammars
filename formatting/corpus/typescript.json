@@ -6,12 +6,58 @@
     {
       "name": "compact_single_statement",
       "input": "function f(a: number) { return [1,2,3]; }\n",
-      "formatted": "function f(a: number) { return [1, 2, 3]; }\n"
+      "formatted": "function f(a: number) { return [1, 2, 3]; }\n",
+      "tags": [
+        "trivia"
+      ]
     },
     {
       "name": "already_formatted",
       "input": "function f(a: number) { return [1, 2, 3]; }\n",
-      "formatted": "function f(a: number) { return [1, 2, 3]; }\n"
+      "formatted": "function f(a: number) { return [1, 2, 3]; }\n",
+      "tags": [
+        "idempotence",
+        "trivia"
+      ]
+    },
+    {
+      "name": "unicode_string",
+      "tags": [
+        "group",
+        "unicode",
+        "trivia"
+      ],
+      "input": "const s=\"héllo 😀\";\n",
+      "formatted": "const s = \"héllo 😀\";\n"
+    },
+    {
+      "name": "crlf_normalized",
+      "tags": [
+        "group",
+        "crlf",
+        "trivia"
+      ],
+      "input": "const a:number=[1,2,3];\r\n",
+      "formatted": "const a: number = [1, 2, 3];\n"
+    },
+    {
+      "name": "malformed_unbalanced_untouched",
+      "tags": [
+        "idempotence",
+        "malformed",
+        "trivia"
+      ],
+      "input": "const a=[1,2;\n",
+      "formatted": "const a=[1,2;\n"
+    },
+    {
+      "name": "dot_member",
+      "tags": [
+        "group",
+        "trivia"
+      ],
+      "input": "const x=obj.field;\n",
+      "formatted": "const x = obj.field;\n"
     }
   ],
   "range_cases": [
@@ -20,7 +66,11 @@
       "input": "function f(a: number) { return [1,2,3]; }\ninterface P { name: string; age: number; }\n",
       "start": 0,
       "end": 42,
-      "formatted": "function f(a: number) { return [1, 2, 3]; }\ninterface P { name: string; age: number; }\n"
+      "formatted": "function f(a: number) { return [1, 2, 3]; }\ninterface P { name: string; age: number; }\n",
+      "tags": [
+        "range",
+        "trivia"
+      ]
     }
   ],
   "on_type_cases": [
@@ -29,7 +79,35 @@
       "input": "function f(a: number) { return [1,2,3]; }\ninterface P { name: string; age: number; }\n",
       "offset": 85,
       "typed": "\n",
-      "formatted": "function f(a: number) { return [1,2,3]; }\ninterface P { name: string; age: number; }\n"
+      "formatted": "function f(a: number) { return [1,2,3]; }\ninterface P { name: string; age: number; }\n",
+      "tags": [
+        "on-type",
+        "idempotence",
+        "trivia"
+      ]
+    },
+    {
+      "name": "compact_second_line",
+      "tags": [
+        "on-type",
+        "trivia"
+      ],
+      "input": "const a=[1,2,3];\nconst b=[4,5,6];\n",
+      "offset": 33,
+      "typed": "\n",
+      "formatted": "const a=[1,2,3];\nconst b=[4, 5, 6];\n"
+    },
+    {
+      "name": "non_trigger_untouched",
+      "tags": [
+        "on-type",
+        "idempotence",
+        "trivia"
+      ],
+      "input": "const a=[1,2,3];\nconst b=[4,5,6];\n",
+      "offset": 33,
+      "typed": "x",
+      "formatted": "const a=[1,2,3];\nconst b=[4,5,6];\n"
     }
   ]
 }

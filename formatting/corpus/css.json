@@ -2,16 +2,66 @@
   "kind": "semalume.formatting-corpus",
   "schema_version": "1.0.0",
   "language": "css",
+  "unsupported_constructs": [
+    "selector tokens that include the leading dot (`.cls`) are not re-attached to the preceding selector",
+    "at-rule block layout is width-driven"
+  ],
   "document_cases": [
     {
       "name": "compact_single_statement",
       "input": ".a{color:red;}\n",
-      "formatted": ".a { color: red; }\n"
+      "formatted": ".a { color: red; }\n",
+      "tags": [
+        "trivia"
+      ]
     },
     {
       "name": "already_formatted",
       "input": ".a { color: red; }\n",
+      "formatted": ".a { color: red; }\n",
+      "tags": [
+        "idempotence",
+        "trivia"
+      ]
+    },
+    {
+      "name": "comment_preserved",
+      "tags": [
+        "comments",
+        "trivia"
+      ],
+      "input": "/* header */\n.a{color:red;}\n",
+      "formatted": "/* header */\n.a { color: red; }\n"
+    },
+    {
+      "name": "unicode_string",
+      "tags": [
+        "group",
+        "unicode",
+        "trivia"
+      ],
+      "input": ".a{content:\"héllo 😀\";}\n",
+      "formatted": ".a { content: \"héllo 😀\"; }\n"
+    },
+    {
+      "name": "crlf_normalized",
+      "tags": [
+        "group",
+        "crlf",
+        "trivia"
+      ],
+      "input": ".a{\r\ncolor:red;\r\n}\r\n",
       "formatted": ".a { color: red; }\n"
+    },
+    {
+      "name": "malformed_unbalanced_untouched",
+      "tags": [
+        "idempotence",
+        "malformed",
+        "trivia"
+      ],
+      "input": ".a{color:red;\n",
+      "formatted": ".a{color:red;\n"
     }
   ],
   "range_cases": [
@@ -20,7 +70,23 @@
       "input": ".a { color: red; }\n.b { margin: 0; }\n",
       "start": 0,
       "end": 19,
-      "formatted": ".a { color: red; }\n.b { margin: 0; }\n"
+      "formatted": ".a { color: red; }\n.b { margin: 0; }\n",
+      "tags": [
+        "range",
+        "idempotence",
+        "trivia"
+      ]
+    },
+    {
+      "name": "second_rule",
+      "tags": [
+        "range",
+        "trivia"
+      ],
+      "input": ".a{margin:0;}\n.b{padding:1px;}\n",
+      "start": 16,
+      "end": 30,
+      "formatted": ".a{margin:0;}\n.b{ padding: 1px; }\n"
     }
   ],
   "on_type_cases": [
@@ -29,6 +95,23 @@
       "input": ".a { color: red; }\n.b { margin: 0; }\n",
       "offset": 37,
       "typed": "\n",
+      "formatted": ".a { color: red; }\n.b { margin: 0; }\n",
+      "tags": [
+        "on-type",
+        "idempotence",
+        "trivia"
+      ]
+    },
+    {
+      "name": "non_trigger_untouched",
+      "tags": [
+        "on-type",
+        "idempotence",
+        "trivia"
+      ],
+      "input": ".a { color: red; }\n.b { margin: 0; }\n",
+      "offset": 37,
+      "typed": "x",
       "formatted": ".a { color: red; }\n.b { margin: 0; }\n"
     }
   ]

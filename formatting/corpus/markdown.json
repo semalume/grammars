@@ -2,26 +2,66 @@
   "kind": "semalume.formatting-corpus",
   "schema_version": "1.0.0",
   "language": "markdown",
+  "unsupported_constructs": [
+    "inline emphasis, links and inline code spans are not reflowed",
+    "fence content is verbatim"
+  ],
   "document_cases": [
     {
       "name": "blocks",
       "input": "#   Title  \n\n\n\n-    one\n    continued\n- two\n\n| a | bb |\n| --- | :---: |\n| 1 | 222 |\n\n```rust\n  x = 1   \n```\n",
-      "formatted": "# Title\n\n- one\n  continued\n- two\n\n| a   |  bb   |\n| --- | :---: |\n| 1   |  222  |\n\n```rust\n  x = 1   \n```\n"
+      "formatted": "# Title\n\n- one\n  continued\n- two\n\n| a   |  bb   |\n| --- | :---: |\n| 1   |  222  |\n\n```rust\n  x = 1   \n```\n",
+      "tags": [
+        "trivia"
+      ]
     },
     {
       "name": "malformed_untouched",
       "input": "#   Title  \n\n`unclosed code\n\n[a](x\n\n**unclosed bold\n",
-      "formatted": "#   Title  \n\n`unclosed code\n\n[a](x\n\n**unclosed bold\n"
+      "formatted": "#   Title  \n\n`unclosed code\n\n[a](x\n\n**unclosed bold\n",
+      "tags": [
+        "idempotence",
+        "malformed",
+        "trivia"
+      ]
     },
     {
       "name": "empty",
       "input": "",
-      "formatted": ""
+      "formatted": "",
+      "tags": [
+        "empty",
+        "idempotence"
+      ]
     },
     {
       "name": "already_formatted",
       "input": "# Title\n\n- one\n  continued\n- two\n\n| a   |  bb   |\n| --- | :---: |\n| 1   |  222  |\n\n```rust\n  x = 1   \n```\n",
-      "formatted": "# Title\n\n- one\n  continued\n- two\n\n| a   |  bb   |\n| --- | :---: |\n| 1   |  222  |\n\n```rust\n  x = 1   \n```\n"
+      "formatted": "# Title\n\n- one\n  continued\n- two\n\n| a   |  bb   |\n| --- | :---: |\n| 1   |  222  |\n\n```rust\n  x = 1   \n```\n",
+      "tags": [
+        "idempotence",
+        "trivia"
+      ]
+    },
+    {
+      "name": "unicode_text",
+      "tags": [
+        "group",
+        "unicode",
+        "trivia"
+      ],
+      "input": "#   Héllo 😀  \n\n-   item 😀\n",
+      "formatted": "# Héllo 😀\n\n- item 😀\n"
+    },
+    {
+      "name": "crlf_normalized",
+      "tags": [
+        "group",
+        "crlf",
+        "trivia"
+      ],
+      "input": "#   Title  \r\n\r\n- item\r\n",
+      "formatted": "# Title\n\n- item\n"
     }
   ],
   "range_cases": [
@@ -30,14 +70,22 @@
       "input": "#   One  \n#   Two  \n",
       "start": 0,
       "end": 10,
-      "formatted": "# One\n#   Two  \n"
+      "formatted": "# One\n#   Two  \n",
+      "tags": [
+        "range",
+        "trivia"
+      ]
     },
     {
       "name": "second_line",
       "input": "#   One  \n#   Two  \n",
       "start": 10,
       "end": 20,
-      "formatted": "#   One  \n# Two\n"
+      "formatted": "#   One  \n# Two\n",
+      "tags": [
+        "range",
+        "trivia"
+      ]
     }
   ],
   "on_type_cases": [
@@ -46,14 +94,23 @@
       "input": "intro\n#   Title  \n",
       "offset": 18,
       "typed": "\n",
-      "formatted": "intro\n# Title\n"
+      "formatted": "intro\n# Title\n",
+      "tags": [
+        "on-type",
+        "trivia"
+      ]
     },
     {
       "name": "non_trigger_untouched",
       "input": "intro\n#   Title  \n",
       "offset": 18,
       "typed": "x",
-      "formatted": "intro\n#   Title  \n"
+      "formatted": "intro\n#   Title  \n",
+      "tags": [
+        "on-type",
+        "idempotence",
+        "trivia"
+      ]
     }
   ]
 }

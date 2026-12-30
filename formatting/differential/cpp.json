@@ -1,0 +1,33 @@
+{
+  "kind": "semalume.formatting-differential",
+  "schema_version": "1.0.0",
+  "language": "cpp",
+  "reference": {
+    "name": "clang-format",
+    "version": "11.1.0",
+    "command": [
+      "clang-format",
+      "{file}"
+    ],
+    "extension": "cpp",
+    "output": "stdout"
+  },
+  "cases": [
+    {
+      "name": "compact_function",
+      "input": "int main(){int x=1;}\n",
+      "reference_output": "int main() { int x = 1; }\n",
+      "semalume_output": "int main() { int x = 1; }\n",
+      "matches": true,
+      "intentional_differences": []
+    },
+    {
+      "name": "dot_member",
+      "input": "int main(){return obj.field;}\n",
+      "reference_output": "int main() { return obj.field; }\n",
+      "semalume_output": "int main() { return obj.field; }\n",
+      "matches": true,
+      "intentional_differences": []
+    }
+  ]
+}

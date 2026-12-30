@@ -1,0 +1,58 @@
+{
+  "kind": "semalume.formatting-differential",
+  "schema_version": "1.0.0",
+  "language": "javascript",
+  "reference": {
+    "name": "prettier",
+    "version": "3.10.3",
+    "command": [
+      "npx",
+      "--yes",
+      "prettier@3.10.3",
+      "--parser",
+      "babel",
+      "{file}"
+    ],
+    "extension": "babel",
+    "output": "stdout"
+  },
+  "cases": [
+    {
+      "name": "compact_array",
+      "input": "const a=[1,2,3];\n",
+      "reference_output": "const a = [1, 2, 3];\n",
+      "semalume_output": "const a = [1, 2, 3];\n",
+      "matches": true,
+      "intentional_differences": []
+    },
+    {
+      "name": "unicode_string",
+      "input": "const s=\"héllo 😀\";\n",
+      "reference_output": "const s = \"héllo 😀\";\n",
+      "semalume_output": "const s = \"héllo 😀\";\n",
+      "matches": true,
+      "intentional_differences": []
+    },
+    {
+      "name": "dot_member",
+      "input": "const x=obj.field;\n",
+      "reference_output": "const x = obj.field;\n",
+      "semalume_output": "const x = obj.field;\n",
+      "matches": true,
+      "intentional_differences": []
+    },
+    {
+      "name": "function_body_expands",
+      "input": "function f(a){return [1,2,3];}\n",
+      "reference_output": "function f(a) {\n  return [1, 2, 3];\n}\n",
+      "semalume_output": "function f(a) { return [1, 2, 3]; }\n",
+      "matches": false,
+      "intentional_differences": [
+        {
+          "category": "block_layout",
+          "rationale": "Prettier always expands a non-empty function body onto its own lines; the token/pair formatter keeps `{ ... }` flat while the group fits the line width and only breaks on overflow."
+        }
+      ]
+    }
+  ]
+}

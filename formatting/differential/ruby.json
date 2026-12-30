@@ -1,0 +1,46 @@
+{
+  "kind": "semalume.formatting-differential",
+  "schema_version": "1.0.0",
+  "language": "ruby",
+  "reference": {
+    "name": "rubocop",
+    "version": "1.93.0",
+    "command": [
+      "rubocop",
+      "-A",
+      "--only",
+      "Layout",
+      "--format",
+      "quiet",
+      "{file}"
+    ],
+    "extension": "rb",
+    "output": "in_place"
+  },
+  "cases": [
+    {
+      "name": "compact_hash",
+      "input": "h={a:1,b:2}\n",
+      "reference_output": "h = { a: 1, b: 2 }\n",
+      "semalume_output": "h = { a: 1, b: 2 }\n",
+      "matches": true,
+      "intentional_differences": []
+    },
+    {
+      "name": "compact_array",
+      "input": "x=[1,2,3]\n",
+      "reference_output": "x = [1, 2, 3]\n",
+      "semalume_output": "x = [1, 2, 3]\n",
+      "matches": true,
+      "intentional_differences": []
+    },
+    {
+      "name": "interpolation_preserved",
+      "input": "puts \"a#{b}c\", 1 + 2\n",
+      "reference_output": "puts \"a#{b}c\", 1 + 2\n",
+      "semalume_output": "puts \"a#{b}c\", 1 + 2\n",
+      "matches": true,
+      "intentional_differences": []
+    }
+  ]
+}

@@ -2,21 +2,66 @@
   "kind": "semalume.formatting-corpus",
   "schema_version": "1.0.0",
   "language": "smls",
+  "unsupported_constructs": [
+    "semantics rule bodies are line-oriented; inline expression layout is not reflowed"
+  ],
   "document_cases": [
     {
       "name": "comments_and_whitespace",
       "input": "#comment  \nsemalume_semantics \"1.0\" language demo {\n  grammar \"demo.parg\" entry \"main\"   \n}\n\n\n\n# done\n",
-      "formatted": "# comment\nsemalume_semantics \"1.0\" language demo {\n  grammar \"demo.parg\" entry \"main\"\n}\n\n# done\n"
+      "formatted": "# comment\nsemalume_semantics \"1.0\" language demo {\n  grammar \"demo.parg\" entry \"main\"\n}\n\n# done\n",
+      "tags": [
+        "comments",
+        "trivia"
+      ]
     },
     {
       "name": "empty",
       "input": "",
-      "formatted": ""
+      "formatted": "",
+      "tags": [
+        "empty",
+        "idempotence"
+      ]
     },
     {
       "name": "already_formatted",
       "input": "# comment\nsemalume_semantics \"1.0\" language demo {\n  grammar \"demo.parg\" entry \"main\"\n}\n\n# done\n",
-      "formatted": "# comment\nsemalume_semantics \"1.0\" language demo {\n  grammar \"demo.parg\" entry \"main\"\n}\n\n# done\n"
+      "formatted": "# comment\nsemalume_semantics \"1.0\" language demo {\n  grammar \"demo.parg\" entry \"main\"\n}\n\n# done\n",
+      "tags": [
+        "idempotence",
+        "trivia"
+      ]
+    },
+    {
+      "name": "unicode_text",
+      "tags": [
+        "group",
+        "unicode",
+        "trivia"
+      ],
+      "input": "# héllo 😀  \nsemalume_semantics \"1.0\" language demo { grammar \"d.parg\" entry \"main\" }\n",
+      "formatted": "# héllo 😀\nsemalume_semantics \"1.0\" language demo { grammar \"d.parg\" entry \"main\" }\n"
+    },
+    {
+      "name": "crlf_normalized",
+      "tags": [
+        "group",
+        "crlf",
+        "trivia"
+      ],
+      "input": "#comment  \r\nsemalume_semantics \"1.0\" language demo {\r\n}\r\n",
+      "formatted": "# comment\nsemalume_semantics \"1.0\" language demo {\n}\n"
+    },
+    {
+      "name": "malformed_unterminated_untouched",
+      "tags": [
+        "idempotence",
+        "malformed",
+        "trivia"
+      ],
+      "input": "semalume_semantics \"1.0\" language demo {\n",
+      "formatted": "semalume_semantics \"1.0\" language demo {\n"
     }
   ],
   "range_cases": [
@@ -25,7 +70,12 @@
       "input": "#comment  \nsemalume_semantics \"1.0\" language demo {\n}\n",
       "start": 0,
       "end": 11,
-      "formatted": "# comment\nsemalume_semantics \"1.0\" language demo {\n}\n"
+      "formatted": "# comment\nsemalume_semantics \"1.0\" language demo {\n}\n",
+      "tags": [
+        "range",
+        "comments",
+        "trivia"
+      ]
     }
   ],
   "on_type_cases": [
@@ -34,14 +84,24 @@
       "input": "semalume_semantics \"1.0\" language demo {\n}\n#comment  \n",
       "offset": 54,
       "typed": "\n",
-      "formatted": "semalume_semantics \"1.0\" language demo {\n}\n# comment\n"
+      "formatted": "semalume_semantics \"1.0\" language demo {\n}\n# comment\n",
+      "tags": [
+        "on-type",
+        "comments",
+        "trivia"
+      ]
     },
     {
       "name": "non_trigger_untouched",
       "input": "semalume_semantics \"1.0\" language demo {\n}\n#comment  \n",
       "offset": 54,
       "typed": "x",
-      "formatted": "semalume_semantics \"1.0\" language demo {\n}\n#comment  \n"
+      "formatted": "semalume_semantics \"1.0\" language demo {\n}\n#comment  \n",
+      "tags": [
+        "on-type",
+        "idempotence",
+        "trivia"
+      ]
     }
   ]
 }

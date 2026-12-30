@@ -38,6 +38,38 @@
       "language": "json",
       "mode": "full",
       "name": "json_idempotent"
+    },
+    {
+      "name": "json_full_crlf",
+      "language": "json",
+      "mode": "full",
+      "input": "{\"a\":1}\r\n",
+      "formatted": "{\"a\": 1}\n",
+      "edit_count": 1
+    },
+    {
+      "name": "json_full_unicode",
+      "language": "json",
+      "mode": "full",
+      "input": "{\"name\":\"héllo 😀\"}",
+      "formatted": "{\"name\": \"héllo 😀\"}\n",
+      "edit_count": 1
+    },
+    {
+      "name": "json_full_nested",
+      "language": "json",
+      "mode": "full",
+      "input": "{\"a\":{\"b\":1},\"c\":[1,2]}",
+      "formatted": "{\"a\": {\"b\": 1}, \"c\": [1, 2]}\n",
+      "edit_count": 1
+    },
+    {
+      "name": "json_full_malformed_untouched",
+      "language": "json",
+      "mode": "full",
+      "input": "{\"a\": [1, 2",
+      "formatted": "{\"a\": [1, 2",
+      "edit_count": 0
     }
   ]
 }
