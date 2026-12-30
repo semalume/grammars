@@ -1,23 +1,293 @@
 {
   "kind": "semalume.incremental-benchmark-receipt",
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "tool": "grammars/tools/incremental_benchmark.rb",
-  "measured_at": "2026-12-19",
-  "methodology": "median wall-clock over repeated trials on a synthetic 300-item JSON document with a single mid-document edit; full-open includes tokenize + CST shape parse; tree-sitter-json full/incremental parse on the same text and edit as the incremental baseline.",
+  "measured_at": "2026-12-30",
+  "methodology": "median wall-clock over repeated trials on synthetic JSON documents with a single mid-document edit; full-tokenize excludes artifact loading, while full-open constructs an engine (including lexicon loading) + tokenize + CST shape parse per trial; incremental change/CST/delta reuse the already-open engine. tree-sitter-json full/incremental parse on the same text and edit is a parser baseline (not a tokenizer) and is labelled accordingly.",
+  "methodology_labels": {
+    "full_tokenize_ms": {
+      "method": "in_process_warm",
+      "statistic": "median",
+      "includes_process_startup": false,
+      "includes_artifact_load": false,
+      "note": "lexicon loaded once before the timed loop; each trial times tokenize only"
+    },
+    "full_open_ms": {
+      "method": "in_process_warm",
+      "statistic": "median",
+      "includes_process_startup": false,
+      "includes_artifact_load": true,
+      "note": "each trial constructs an incremental engine (including lexicon artifact loading), opens the document, tokenizes and parses the CST shape"
+    },
+    "incremental_change_ms": {
+      "method": "in_process_warm",
+      "statistic": "median",
+      "includes_process_startup": false,
+      "includes_artifact_load": false,
+      "note": "engine opened before the timed single-edit change; measures windowed tokenization and retained CST update"
+    },
+    "incremental_cst_ms": {
+      "method": "in_process_warm",
+      "statistic": "median",
+      "includes_process_startup": false,
+      "includes_artifact_load": false,
+      "note": "ensure_cst after the edit on the already-open engine"
+    },
+    "semantic_delta_ms": {
+      "method": "in_process_warm",
+      "statistic": "median",
+      "includes_process_startup": false,
+      "includes_artifact_load": false,
+      "note": "semantic-token delta after the edit on the already-open engine"
+    },
+    "tree_sitter_full_parse_ms": {
+      "method": "in_process_warm",
+      "statistic": "median",
+      "includes_process_startup": false,
+      "includes_artifact_load": false,
+      "kind": "parser",
+      "note": "tree-sitter-json full parse baseline; parser is created once"
+    },
+    "tree_sitter_incremental_parse_ms": {
+      "method": "in_process_warm",
+      "statistic": "median",
+      "includes_process_startup": false,
+      "includes_artifact_load": false,
+      "kind": "parser",
+      "note": "tree-sitter-json reparse of the edited tree; initial parse happens before the timed edit reparse"
+    }
+  },
+  "language": "json",
+  "trials": 7,
+  "machine": {
+    "os": "Darwin 23.1.0 arm64",
+    "cpu_count": 10,
+    "ruby_version": "4.0.7",
+    "load_average_start": [
+      141.55,
+      129.18,
+      142.74
+    ],
+    "load_average_end": [
+      157.12,
+      133.57,
+      144.0
+    ],
+    "load_average_peak": 157.12,
+    "load_average_samples": [
+      {
+        "phase": "start",
+        "load_average": [
+          141.55,
+          129.18,
+          142.74
+        ]
+      },
+      {
+        "phase": "end",
+        "load_average": [
+          157.12,
+          133.57,
+          144.0
+        ]
+      }
+    ],
+    "quiet_host": false,
+    "quiet_threshold": 5.0
+  },
+  "workloads": [
+    {
+      "items": 300,
+      "input": {
+        "bytes": 21550,
+        "lines": 304,
+        "sha256": "0caadd0da4e8b06d408dd77d25b3e2c6cd5865ff25e9aead1318d3803925259a",
+        "recipe": "synthetic JSON document with 300 items and a single mid-document edit replacing a quoted value"
+      },
+      "result": {
+        "language": "json",
+        "input_bytes": 21550,
+        "input_lines": 304,
+        "trials": 7,
+        "full_tokenize_ms": 134.1109,
+        "full_open_ms": 909.8545,
+        "incremental_change_ms": 3.1091,
+        "incremental_cst_ms": 0.001,
+        "change_speedup_vs_full_tokenize": 43.14,
+        "change_speedup_vs_full_open": 292.64,
+        "diagnostics_miss_ms": 0.0046,
+        "diagnostics_hit_ms": 0.0007,
+        "semantic_delta_ms": 5.6095,
+        "latency_ms": {
+          "full_tokenize": {
+            "p50": 134.1109,
+            "p95": 210.7396,
+            "p99": 210.7396,
+            "min": 83.5419,
+            "max": 210.7396
+          },
+          "full_open": {
+            "p50": 909.8545,
+            "p95": 1155.0277,
+            "p99": 1155.0277,
+            "min": 758.0154,
+            "max": 1155.0277
+          },
+          "incremental_change": {
+            "p50": 3.1091,
+            "p95": 153.7718,
+            "p99": 153.7718,
+            "min": 2.9389,
+            "max": 153.7718
+          },
+          "incremental_cst": {
+            "p50": 0.001,
+            "p95": 0.0019,
+            "p99": 0.0019,
+            "min": 0.0008,
+            "max": 0.0019
+          },
+          "semantic_delta": {
+            "p50": 5.6095,
+            "p95": 175.2283,
+            "p99": 175.2283,
+            "min": 5.2013,
+            "max": 175.2283
+          }
+        },
+        "engine_stats": {
+          "queries": 1,
+          "memo_hits": 0,
+          "memo_misses": 1,
+          "invalidations": 0,
+          "edits_applied": 1,
+          "incremental_updates": 1,
+          "memo_reuse_updates": 0,
+          "full_fallbacks": 0,
+          "expanded_windows": 0,
+          "window_verifications": 1,
+          "cst_incremental_updates": 1,
+          "cst_full_rebuilds": 0,
+          "diagnostic_memo_hits": 0
+        },
+        "tree_sitter_baseline": {
+          "full_parse_ms": 1.8032,
+          "incremental_parse_ms": 0.0741
+        },
+        "peak_rss_bytes": 124633088,
+        "cpu_ms": 2560.0,
+        "resource_method": "usr_bin_time",
+        "resource_scope": "whole incremental_bench process across all trials",
+        "full_tokenize_mb_per_second": 0.1607,
+        "full_open_mb_per_second": 0.0237,
+        "incremental_change_mb_per_second": 6.9313,
+        "methodology_labels": {
+          "full_tokenize_ms": {
+            "method": "in_process_warm",
+            "statistic": "median",
+            "includes_process_startup": false,
+            "includes_artifact_load": false,
+            "note": "lexicon loaded once before the timed loop; each trial times tokenize only"
+          },
+          "full_open_ms": {
+            "method": "in_process_warm",
+            "statistic": "median",
+            "includes_process_startup": false,
+            "includes_artifact_load": true,
+            "note": "each trial constructs an incremental engine (including lexicon artifact loading), opens the document, tokenizes and parses the CST shape"
+          },
+          "incremental_change_ms": {
+            "method": "in_process_warm",
+            "statistic": "median",
+            "includes_process_startup": false,
+            "includes_artifact_load": false,
+            "note": "engine opened before the timed single-edit change; measures windowed tokenization and retained CST update"
+          },
+          "incremental_cst_ms": {
+            "method": "in_process_warm",
+            "statistic": "median",
+            "includes_process_startup": false,
+            "includes_artifact_load": false,
+            "note": "ensure_cst after the edit on the already-open engine"
+          },
+          "semantic_delta_ms": {
+            "method": "in_process_warm",
+            "statistic": "median",
+            "includes_process_startup": false,
+            "includes_artifact_load": false,
+            "note": "semantic-token delta after the edit on the already-open engine"
+          },
+          "tree_sitter_full_parse_ms": {
+            "method": "in_process_warm",
+            "statistic": "median",
+            "includes_process_startup": false,
+            "includes_artifact_load": false,
+            "kind": "parser",
+            "note": "tree-sitter-json full parse baseline; parser is created once"
+          },
+          "tree_sitter_incremental_parse_ms": {
+            "method": "in_process_warm",
+            "statistic": "median",
+            "includes_process_startup": false,
+            "includes_artifact_load": false,
+            "kind": "parser",
+            "note": "tree-sitter-json reparse of the edited tree; initial parse happens before the timed edit reparse"
+          }
+        }
+      }
+    }
+  ],
   "result": {
     "language": "json",
     "input_bytes": 21550,
     "input_lines": 304,
     "trials": 7,
-    "full_tokenize_ms": 61.041,
-    "full_open_ms": 157.8735,
-    "incremental_change_ms": 9.6046,
-    "incremental_cst_ms": 2.918,
-    "change_speedup_vs_full_tokenize": 6.36,
-    "change_speedup_vs_full_open": 16.44,
-    "diagnostics_miss_ms": 4.1688,
-    "diagnostics_hit_ms": 2.1736,
-    "semantic_delta_ms": 9.0314,
+    "full_tokenize_ms": 134.1109,
+    "full_open_ms": 909.8545,
+    "incremental_change_ms": 3.1091,
+    "incremental_cst_ms": 0.001,
+    "change_speedup_vs_full_tokenize": 43.14,
+    "change_speedup_vs_full_open": 292.64,
+    "diagnostics_miss_ms": 0.0046,
+    "diagnostics_hit_ms": 0.0007,
+    "semantic_delta_ms": 5.6095,
+    "latency_ms": {
+      "full_tokenize": {
+        "p50": 134.1109,
+        "p95": 210.7396,
+        "p99": 210.7396,
+        "min": 83.5419,
+        "max": 210.7396
+      },
+      "full_open": {
+        "p50": 909.8545,
+        "p95": 1155.0277,
+        "p99": 1155.0277,
+        "min": 758.0154,
+        "max": 1155.0277
+      },
+      "incremental_change": {
+        "p50": 3.1091,
+        "p95": 153.7718,
+        "p99": 153.7718,
+        "min": 2.9389,
+        "max": 153.7718
+      },
+      "incremental_cst": {
+        "p50": 0.001,
+        "p95": 0.0019,
+        "p99": 0.0019,
+        "min": 0.0008,
+        "max": 0.0019
+      },
+      "semantic_delta": {
+        "p50": 5.6095,
+        "p95": 175.2283,
+        "p99": 175.2283,
+        "min": 5.2013,
+        "max": 175.2283
+      }
+    },
     "engine_stats": {
       "queries": 1,
       "memo_hits": 0,
@@ -34,8 +304,79 @@
       "diagnostic_memo_hits": 0
     },
     "tree_sitter_baseline": {
-      "full_parse_ms": 1.8498,
-      "incremental_parse_ms": 0.0764
+      "full_parse_ms": 1.8032,
+      "incremental_parse_ms": 0.0741
+    },
+    "peak_rss_bytes": 124633088,
+    "cpu_ms": 2560.0,
+    "resource_method": "usr_bin_time",
+    "resource_scope": "whole incremental_bench process across all trials",
+    "full_tokenize_mb_per_second": 0.1607,
+    "full_open_mb_per_second": 0.0237,
+    "incremental_change_mb_per_second": 6.9313,
+    "methodology_labels": {
+      "full_tokenize_ms": {
+        "method": "in_process_warm",
+        "statistic": "median",
+        "includes_process_startup": false,
+        "includes_artifact_load": false,
+        "note": "lexicon loaded once before the timed loop; each trial times tokenize only"
+      },
+      "full_open_ms": {
+        "method": "in_process_warm",
+        "statistic": "median",
+        "includes_process_startup": false,
+        "includes_artifact_load": true,
+        "note": "each trial constructs an incremental engine (including lexicon artifact loading), opens the document, tokenizes and parses the CST shape"
+      },
+      "incremental_change_ms": {
+        "method": "in_process_warm",
+        "statistic": "median",
+        "includes_process_startup": false,
+        "includes_artifact_load": false,
+        "note": "engine opened before the timed single-edit change; measures windowed tokenization and retained CST update"
+      },
+      "incremental_cst_ms": {
+        "method": "in_process_warm",
+        "statistic": "median",
+        "includes_process_startup": false,
+        "includes_artifact_load": false,
+        "note": "ensure_cst after the edit on the already-open engine"
+      },
+      "semantic_delta_ms": {
+        "method": "in_process_warm",
+        "statistic": "median",
+        "includes_process_startup": false,
+        "includes_artifact_load": false,
+        "note": "semantic-token delta after the edit on the already-open engine"
+      },
+      "tree_sitter_full_parse_ms": {
+        "method": "in_process_warm",
+        "statistic": "median",
+        "includes_process_startup": false,
+        "includes_artifact_load": false,
+        "kind": "parser",
+        "note": "tree-sitter-json full parse baseline; parser is created once"
+      },
+      "tree_sitter_incremental_parse_ms": {
+        "method": "in_process_warm",
+        "statistic": "median",
+        "includes_process_startup": false,
+        "includes_artifact_load": false,
+        "kind": "parser",
+        "note": "tree-sitter-json reparse of the edited tree; initial parse happens before the timed edit reparse"
+      }
     }
+  },
+  "limitations": [
+    "The incremental workload is a synthetic JSON document generated by this tool; tree-sitter baseline uses the JSON grammar regardless of --language.",
+    "Per-trial samples are summarized as p50/p95/p99/min/max latency percentiles; raw samples and per-allocation memory are not exposed by the example binary.",
+    "Peak RSS comes from /usr/bin/time for the whole benchmark process; per-allocation memory is not measured.",
+    "Timings are only trustworthy on a quiet host; load samples and quiet_host are recorded."
+  ],
+  "waiver_or_plan": {
+    "status": "documented_contended_host",
+    "quiet_host": false,
+    "details": "Median timings are recorded as-is. Rerun on an uncontended host with --require-quiet before publishing budgets; tree-sitter is a parser baseline and its ratios are not tokenizer parity claims."
   }
 }
