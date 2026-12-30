@@ -3,8 +3,8 @@
   "schema_version": "1.0.0",
   "language": "json5",
   "artifacts": {
-    "grammar_checksum": "sha256:09378d80a14cc990c4c5e71f47973b843d2be51cc52c389f0283ec4d6fd146db",
-    "semantics_checksum": "sha256:0379a206ff8fa7696087bbc70c8598519bedbce6882e6f7bd772afbbe22c72ea"
+    "grammar_checksum": "sha256:e4c1f012d026949d5f97c56552fe9413d826893e705e3387ac3a8ae72004c9e0",
+    "semantics_checksum": "sha256:b2707c1533355421239f3d7ff8268944d4a5d707291e3f8763d71c2068403d4b"
   },
   "cases": [
     {
@@ -18,11 +18,9 @@
           "column": 1,
           "length": 1,
           "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
+          "modifiers": [],
           "offset": 0,
-          "role": "invalid"
+          "role": "punctuation"
         },
         {
           "column": 2,
@@ -36,11 +34,9 @@
           "column": 3,
           "length": 2,
           "line": 2,
-          "modifiers": [
-            "recovered"
-          ],
+          "modifiers": [],
           "offset": 4,
-          "role": "invalid"
+          "role": "unparsed"
         },
         {
           "column": 5,
@@ -54,11 +50,9 @@
           "column": 6,
           "length": 4,
           "line": 2,
-          "modifiers": [
-            "recovered"
-          ],
+          "modifiers": [],
           "offset": 7,
-          "role": "invalid"
+          "role": "unparsed"
         },
         {
           "column": 10,
@@ -72,11 +66,9 @@
           "column": 11,
           "length": 7,
           "line": 2,
-          "modifiers": [
-            "recovered"
-          ],
+          "modifiers": [],
           "offset": 12,
-          "role": "invalid"
+          "role": "unparsed"
         },
         {
           "column": 18,
@@ -146,11 +138,9 @@
           "column": 11,
           "length": 1,
           "line": 4,
-          "modifiers": [
-            "recovered"
-          ],
+          "modifiers": [],
           "offset": 52,
-          "role": "invalid"
+          "role": "punctuation"
         },
         {
           "column": 12,
@@ -164,11 +154,9 @@
           "column": 13,
           "length": 1,
           "line": 4,
-          "modifiers": [
-            "recovered"
-          ],
+          "modifiers": [],
           "offset": 54,
-          "role": "invalid"
+          "role": "punctuation"
         },
         {
           "column": 14,
@@ -292,39 +280,19 @@
         },
         {
           "column": 41,
-          "length": 1,
+          "length": 4,
           "line": 4,
           "modifiers": [],
           "offset": 82,
           "role": "number"
         },
         {
-          "column": 42,
-          "length": 1,
-          "line": 4,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 83,
-          "role": "invalid"
-        },
-        {
-          "column": 43,
+          "column": 45,
           "length": 1,
           "line": 4,
           "modifiers": [],
-          "offset": 84,
-          "role": "number"
-        },
-        {
-          "column": 44,
-          "length": 2,
-          "line": 4,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 85,
-          "role": "invalid"
+          "offset": 86,
+          "role": "punctuation"
         },
         {
           "column": 46,
@@ -346,11 +314,9 @@
           "column": 3,
           "length": 2,
           "line": 5,
-          "modifiers": [
-            "recovered"
-          ],
+          "modifiers": [],
           "offset": 91,
-          "role": "invalid"
+          "role": "unparsed"
         },
         {
           "column": 5,
@@ -364,11 +330,9 @@
           "column": 6,
           "length": 5,
           "line": 5,
-          "modifiers": [
-            "recovered"
-          ],
+          "modifiers": [],
           "offset": 94,
-          "role": "invalid"
+          "role": "unparsed"
         },
         {
           "column": 11,
@@ -382,11 +346,9 @@
           "column": 6,
           "length": 7,
           "line": 6,
-          "modifiers": [
-            "recovered"
-          ],
+          "modifiers": [],
           "offset": 105,
-          "role": "invalid"
+          "role": "unparsed"
         },
         {
           "column": 13,
@@ -400,11 +362,9 @@
           "column": 14,
           "length": 2,
           "line": 6,
-          "modifiers": [
-            "recovered"
-          ],
+          "modifiers": [],
           "offset": 113,
-          "role": "invalid"
+          "role": "unparsed"
         },
         {
           "column": 16,
@@ -674,11 +634,9 @@
           "column": 1,
           "length": 1,
           "line": 8,
-          "modifiers": [
-            "recovered"
-          ],
+          "modifiers": [],
           "offset": 169,
-          "role": "invalid"
+          "role": "punctuation"
         },
         {
           "column": 2,
@@ -691,13 +649,81 @@
       ],
       "diagnostics": [
         {
-          "code": "parse-recovery",
-          "column": 42,
-          "line": 4,
-          "message": "Parse failed at offset 83 (line 4, column 42): expected ',', '.', '/*', '//', ']', [ ], [E], [\\u00a0], [\\u2003], [\\ufeff], [\\x09\\x0a], [\\x0d], [e]",
-          "offset": 83,
+          "code": "unparsed-region",
+          "column": 3,
+          "end": 6,
+          "endOffset": 6,
+          "line": 2,
+          "message": "grammar parse left a non-whitespace span uncovered (unparsed); check for duplicate capture names across nested scopes",
+          "offset": 4,
           "severity": "warning",
-          "start": 83
+          "start": 4
+        },
+        {
+          "code": "unparsed-region",
+          "column": 6,
+          "end": 11,
+          "endOffset": 11,
+          "line": 2,
+          "message": "grammar parse left a non-whitespace span uncovered (unparsed); check for duplicate capture names across nested scopes",
+          "offset": 7,
+          "severity": "warning",
+          "start": 7
+        },
+        {
+          "code": "unparsed-region",
+          "column": 11,
+          "end": 19,
+          "endOffset": 19,
+          "line": 2,
+          "message": "grammar parse left a non-whitespace span uncovered (unparsed); check for duplicate capture names across nested scopes",
+          "offset": 12,
+          "severity": "warning",
+          "start": 12
+        },
+        {
+          "code": "unparsed-region",
+          "column": 3,
+          "end": 93,
+          "endOffset": 93,
+          "line": 5,
+          "message": "grammar parse left a non-whitespace span uncovered (unparsed); check for duplicate capture names across nested scopes",
+          "offset": 91,
+          "severity": "warning",
+          "start": 91
+        },
+        {
+          "code": "unparsed-region",
+          "column": 6,
+          "end": 99,
+          "endOffset": 99,
+          "line": 5,
+          "message": "grammar parse left a non-whitespace span uncovered (unparsed); check for duplicate capture names across nested scopes",
+          "offset": 94,
+          "severity": "warning",
+          "start": 94
+        },
+        {
+          "code": "unparsed-region",
+          "column": 6,
+          "end": 112,
+          "endOffset": 112,
+          "line": 6,
+          "message": "grammar parse left a non-whitespace span uncovered (unparsed); check for duplicate capture names across nested scopes",
+          "offset": 105,
+          "severity": "warning",
+          "start": 105
+        },
+        {
+          "code": "unparsed-region",
+          "column": 14,
+          "end": 115,
+          "endOffset": 115,
+          "line": 6,
+          "message": "grammar parse left a non-whitespace span uncovered (unparsed); check for duplicate capture names across nested scopes",
+          "offset": 113,
+          "severity": "warning",
+          "start": 113
         }
       ]
     },
@@ -873,11 +899,9 @@
           "column": 1,
           "length": 1,
           "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
+          "modifiers": [],
           "offset": 0,
-          "role": "invalid"
+          "role": "punctuation"
         },
         {
           "column": 2,
@@ -987,11 +1011,9 @@
           "column": 22,
           "length": 2,
           "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
+          "modifiers": [],
           "offset": 21,
-          "role": "invalid"
+          "role": "unparsed"
         },
         {
           "column": 24,
@@ -1005,11 +1027,9 @@
           "column": 25,
           "length": 1,
           "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
+          "modifiers": [],
           "offset": 24,
-          "role": "invalid"
+          "role": "unparsed"
         },
         {
           "column": 26,
@@ -1029,39 +1049,11 @@
         },
         {
           "column": 28,
-          "length": 1,
+          "length": 5,
           "line": 1,
           "modifiers": [],
           "offset": 27,
           "role": "number"
-        },
-        {
-          "column": 29,
-          "length": 1,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 28,
-          "role": "invalid"
-        },
-        {
-          "column": 30,
-          "length": 1,
-          "line": 1,
-          "modifiers": [],
-          "offset": 29,
-          "role": "number"
-        },
-        {
-          "column": 31,
-          "length": 2,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 30,
-          "role": "invalid"
         },
         {
           "column": 33,
@@ -1121,28 +1113,10 @@
         },
         {
           "column": 40,
-          "length": 1,
+          "length": 4,
           "line": 1,
           "modifiers": [],
           "offset": 39,
-          "role": "number"
-        },
-        {
-          "column": 41,
-          "length": 1,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 40,
-          "role": "invalid"
-        },
-        {
-          "column": 42,
-          "length": 2,
-          "line": 1,
-          "modifiers": [],
-          "offset": 41,
           "role": "number"
         },
         {
@@ -1165,11 +1139,9 @@
           "column": 46,
           "length": 2,
           "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
+          "modifiers": [],
           "offset": 45,
-          "role": "invalid"
+          "role": "unparsed"
         },
         {
           "column": 48,
@@ -1181,13 +1153,19 @@
         },
         {
           "column": 49,
-          "length": 2,
+          "length": 1,
           "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
+          "modifiers": [],
           "offset": 48,
-          "role": "invalid"
+          "role": "unparsed"
+        },
+        {
+          "column": 50,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 49,
+          "role": "punctuation"
         },
         {
           "column": 51,
@@ -1200,13 +1178,48 @@
       ],
       "diagnostics": [
         {
-          "code": "parse-recovery",
-          "column": 29,
+          "code": "unparsed-region",
+          "column": 22,
+          "end": 23,
+          "endOffset": 23,
           "line": 1,
-          "message": "Parse failed at offset 28 (line 1, column 29): expected ',', '.', '/*', '//', ']', [ ], [E], [\\u00a0], [\\u2003], [\\ufeff], [\\x09\\x0a], [\\x0d], [e]",
-          "offset": 28,
+          "message": "grammar parse left a non-whitespace span uncovered (unparsed); check for duplicate capture names across nested scopes",
+          "offset": 21,
           "severity": "warning",
-          "start": 28
+          "start": 21
+        },
+        {
+          "code": "unparsed-region",
+          "column": 25,
+          "end": 25,
+          "endOffset": 25,
+          "line": 1,
+          "message": "grammar parse left a non-whitespace span uncovered (unparsed); check for duplicate capture names across nested scopes",
+          "offset": 24,
+          "severity": "warning",
+          "start": 24
+        },
+        {
+          "code": "unparsed-region",
+          "column": 46,
+          "end": 47,
+          "endOffset": 47,
+          "line": 1,
+          "message": "grammar parse left a non-whitespace span uncovered (unparsed); check for duplicate capture names across nested scopes",
+          "offset": 45,
+          "severity": "warning",
+          "start": 45
+        },
+        {
+          "code": "unparsed-region",
+          "column": 49,
+          "end": 49,
+          "endOffset": 49,
+          "line": 1,
+          "message": "grammar parse left a non-whitespace span uncovered (unparsed); check for duplicate capture names across nested scopes",
+          "offset": 48,
+          "severity": "warning",
+          "start": 48
         }
       ]
     },
@@ -1550,30 +1563,12 @@
       "tokens": [
         {
           "column": 1,
-          "length": 1,
+          "length": 5,
           "line": 1,
           "modifiers": [
             "recovered"
           ],
           "offset": 0,
-          "role": "invalid"
-        },
-        {
-          "column": 2,
-          "length": 3,
-          "line": 1,
-          "modifiers": [],
-          "offset": 1,
-          "role": "string"
-        },
-        {
-          "column": 5,
-          "length": 1,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 4,
           "role": "invalid"
         },
         {
@@ -1604,19 +1599,13 @@
         },
         {
           "column": 1,
-          "length": 1,
+          "length": 2,
           "line": 2,
-          "modifiers": [],
+          "modifiers": [
+            "recovered"
+          ],
           "offset": 20,
-          "role": "entity.name"
-        },
-        {
-          "column": 2,
-          "length": 1,
-          "line": 2,
-          "modifiers": [],
-          "offset": 21,
-          "role": "punctuation"
+          "role": "invalid"
         },
         {
           "column": 3,
@@ -1630,9 +1619,11 @@
           "column": 4,
           "length": 1,
           "line": 2,
-          "modifiers": [],
+          "modifiers": [
+            "recovered"
+          ],
           "offset": 23,
-          "role": "number"
+          "role": "invalid"
         },
         {
           "column": 5,
@@ -1646,12 +1637,12 @@
       "diagnostics": [
         {
           "code": "parse-recovery",
-          "column": 20,
+          "column": 7,
           "line": 1,
-          "message": "Parse failed at offset 19 (line 1, column 20): expected '\"', '\\', [\\ue000-\\u{10ffff}], [\\x00-\\x09], [\\x0b\\x0c], [\\x0e-\\x21], [\\x23-\\x5b], [\\x5d-\\ud7ff]",
-          "offset": 19,
+          "message": "Parse failed at offset 6 (line 1, column 7): expected LITERAL, NUMBER, NUMERIC_LITERAL, STRING, SYMBOL, lbrace, lbracket",
+          "offset": 6,
           "severity": "warning",
-          "start": 19
+          "start": 6
         }
       ]
     },
@@ -1736,19 +1727,13 @@
         },
         {
           "column": 3,
-          "length": 3,
+          "length": 4,
           "line": 2,
-          "modifiers": [],
+          "modifiers": [
+            "recovered"
+          ],
           "offset": 20,
-          "role": "string"
-        },
-        {
-          "column": 6,
-          "length": 1,
-          "line": 2,
-          "modifiers": [],
-          "offset": 23,
-          "role": "punctuation"
+          "role": "invalid"
         },
         {
           "column": 7,
@@ -1762,9 +1747,11 @@
           "column": 8,
           "length": 1,
           "line": 2,
-          "modifiers": [],
+          "modifiers": [
+            "recovered"
+          ],
           "offset": 25,
-          "role": "number"
+          "role": "invalid"
         },
         {
           "column": 9,
@@ -1778,12 +1765,12 @@
       "diagnostics": [
         {
           "code": "parse-recovery",
-          "column": 1,
-          "line": 3,
-          "message": "Parse failed at offset 27 (line 3, column 1): expected '*/', [\\ue000-\\u{10ffff}], [\\x00-\\ud7ff]",
-          "offset": 27,
+          "column": 3,
+          "line": 1,
+          "message": "Parse failed at offset 2 (line 1, column 3): expected IDENTIFIER, LITERAL, NUMERIC_LITERAL, STRING, rbrace",
+          "offset": 2,
           "severity": "warning",
-          "start": 27
+          "start": 2
         }
       ]
     },
@@ -1796,27 +1783,13 @@
       "tokens": [
         {
           "column": 1,
-          "length": 1,
+          "length": 5,
           "line": 1,
-          "modifiers": [],
+          "modifiers": [
+            "recovered"
+          ],
           "offset": 0,
-          "role": "punctuation"
-        },
-        {
-          "column": 2,
-          "length": 3,
-          "line": 1,
-          "modifiers": [],
-          "offset": 1,
-          "role": "string"
-        },
-        {
-          "column": 5,
-          "length": 1,
-          "line": 1,
-          "modifiers": [],
-          "offset": 4,
-          "role": "punctuation"
+          "role": "invalid"
         },
         {
           "column": 6,
@@ -1828,19 +1801,13 @@
         },
         {
           "column": 7,
-          "length": 1,
+          "length": 2,
           "line": 1,
-          "modifiers": [],
+          "modifiers": [
+            "recovered"
+          ],
           "offset": 6,
-          "role": "number"
-        },
-        {
-          "column": 8,
-          "length": 1,
-          "line": 1,
-          "modifiers": [],
-          "offset": 7,
-          "role": "punctuation"
+          "role": "invalid"
         },
         {
           "column": 9,
@@ -1892,7 +1859,7 @@
           "code": "parse-recovery",
           "column": 10,
           "line": 1,
-          "message": "Parse failed at offset 9 (line 1, column 10): expected '/*', '//', [ ], [\\u00a0], [\\u2003], [\\ufeff], [\\x09\\x0a], [\\x0d]",
+          "message": "Parse failed at offset 9 (line 1, column 10): expected EOF, [,], [\\]], [}]",
           "offset": 9,
           "severity": "warning",
           "start": 9
