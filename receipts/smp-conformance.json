@@ -1,176 +1,6754 @@
 {
   "kind": "semalume.smp-conformance-receipt",
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "tool": "grammars/tools/smp_conformance.rb",
   "protocol": "smp",
   "protocol_version": "1.0.0",
-  "checks": 41,
-  "passed": 41,
+  "checks": 1016,
+  "passed": 1016,
   "failures": [],
+  "baseline": {
+    "language": "json",
+    "checks": 41,
+    "passed": 41
+  },
+  "matrix": {
+    "manifest": "conformance/protocol-matrix.json",
+    "languages": 10,
+    "kinds": {
+      "delegate": 3,
+      "embedded": 4,
+      "literate": 2,
+      "plain": 1
+    },
+    "checks": 975,
+    "passed": 975
+  },
+  "languages": [
+    {
+      "id": "json",
+      "kind": "plain",
+      "title": "JSON",
+      "embedded_languages": [],
+      "cases": [
+        "baseline",
+        "matrix",
+        "encoding:utf-8",
+        "encoding:utf-16",
+        "encoding:utf-32",
+        "fuzz"
+      ]
+    },
+    {
+      "id": "markdown",
+      "kind": "embedded",
+      "title": "Markdown (embeds fenced code languages)",
+      "embedded_languages": [
+        "json"
+      ],
+      "cases": [
+        "matrix",
+        "encoding:utf-8",
+        "encoding:utf-16",
+        "encoding:utf-32",
+        "fuzz"
+      ]
+    },
+    {
+      "id": "html",
+      "kind": "embedded",
+      "title": "HTML (embeds JavaScript and CSS)",
+      "embedded_languages": [
+        "javascript",
+        "css"
+      ],
+      "cases": [
+        "matrix",
+        "encoding:utf-8",
+        "encoding:utf-16",
+        "encoding:utf-32",
+        "fuzz"
+      ]
+    },
+    {
+      "id": "php",
+      "kind": "embedded",
+      "title": "PHP (embeds HTML)",
+      "embedded_languages": [
+        "html"
+      ],
+      "cases": [
+        "matrix",
+        "encoding:utf-8",
+        "encoding:utf-16",
+        "encoding:utf-32",
+        "fuzz"
+      ]
+    },
+    {
+      "id": "jinja",
+      "kind": "embedded",
+      "title": "Jinja (embeds HTML)",
+      "embedded_languages": [
+        "html"
+      ],
+      "cases": [
+        "matrix",
+        "encoding:utf-8",
+        "encoding:utf-16",
+        "encoding:utf-32",
+        "fuzz"
+      ]
+    },
+    {
+      "id": "html_mako",
+      "kind": "delegate",
+      "title": "HTML+Mako (delegating composition)",
+      "embedded_languages": [],
+      "cases": [
+        "matrix",
+        "encoding:utf-8",
+        "encoding:utf-16",
+        "encoding:utf-32",
+        "fuzz"
+      ]
+    },
+    {
+      "id": "html_handlebars",
+      "kind": "delegate",
+      "title": "HTML+Handlebars (delegating composition)",
+      "embedded_languages": [],
+      "cases": [
+        "matrix",
+        "encoding:utf-8",
+        "encoding:utf-16",
+        "encoding:utf-32",
+        "fuzz"
+      ]
+    },
+    {
+      "id": "css_php",
+      "kind": "delegate",
+      "title": "CSS+PHP (delegating composition)",
+      "embedded_languages": [],
+      "cases": [
+        "matrix",
+        "encoding:utf-8",
+        "encoding:utf-16",
+        "encoding:utf-32",
+        "fuzz"
+      ]
+    },
+    {
+      "id": "literate_agda",
+      "kind": "literate",
+      "title": "Literate Agda (LaTeX literate composition)",
+      "embedded_languages": [],
+      "cases": [
+        "matrix",
+        "encoding:utf-8",
+        "encoding:utf-16",
+        "encoding:utf-32",
+        "fuzz"
+      ]
+    },
+    {
+      "id": "literate_cryptol",
+      "kind": "literate",
+      "title": "Literate Cryptol (auto-style literate composition)",
+      "embedded_languages": [],
+      "cases": [
+        "matrix",
+        "encoding:utf-8",
+        "encoding:utf-16",
+        "encoding:utf-32",
+        "fuzz"
+      ]
+    }
+  ],
+  "coverage": [
+    "smp-1.0.0",
+    "embedded-routing",
+    "delegate-routing",
+    "literate-routing",
+    "utf-8",
+    "utf-16",
+    "utf-32",
+    "astral-unicode",
+    "crlf",
+    "malformed-recovery",
+    "incremental-edits",
+    "multi-document-workspace",
+    "cancellation",
+    "stale-versions",
+    "concurrent-requests",
+    "malformed-params",
+    "unknown-methods",
+    "invalid-ranges",
+    "json-rpc-errors",
+    "transport-parse-errors",
+    "protocol-fuzz",
+    "transactions",
+    "subscriptions",
+    "invalidation"
+  ],
+  "cases": [
+    {
+      "name": "baseline/json",
+      "category": "baseline",
+      "language": "json",
+      "kind": "plain",
+      "checks": 41,
+      "passed": 41,
+      "failures": []
+    },
+    {
+      "name": "matrix/plain:json",
+      "category": "matrix",
+      "language": "json",
+      "kind": "plain",
+      "checks": 53,
+      "passed": 53,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-8:json",
+      "category": "encoding:utf-8",
+      "language": "json",
+      "kind": "plain",
+      "checks": 12,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-16:json",
+      "category": "encoding:utf-16",
+      "language": "json",
+      "kind": "plain",
+      "checks": 12,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-32:json",
+      "category": "encoding:utf-32",
+      "language": "json",
+      "kind": "plain",
+      "checks": 12,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "name": "fuzz/json",
+      "category": "fuzz",
+      "language": "json",
+      "kind": "plain",
+      "checks": 8,
+      "passed": 8,
+      "failures": []
+    },
+    {
+      "name": "matrix/embedded:markdown",
+      "category": "matrix",
+      "language": "markdown",
+      "kind": "embedded",
+      "checks": 54,
+      "passed": 54,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-8:markdown",
+      "category": "encoding:utf-8",
+      "language": "markdown",
+      "kind": "embedded",
+      "checks": 12,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-16:markdown",
+      "category": "encoding:utf-16",
+      "language": "markdown",
+      "kind": "embedded",
+      "checks": 12,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-32:markdown",
+      "category": "encoding:utf-32",
+      "language": "markdown",
+      "kind": "embedded",
+      "checks": 12,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "name": "fuzz/markdown",
+      "category": "fuzz",
+      "language": "markdown",
+      "kind": "embedded",
+      "checks": 8,
+      "passed": 8,
+      "failures": []
+    },
+    {
+      "name": "matrix/embedded:html",
+      "category": "matrix",
+      "language": "html",
+      "kind": "embedded",
+      "checks": 55,
+      "passed": 55,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-8:html",
+      "category": "encoding:utf-8",
+      "language": "html",
+      "kind": "embedded",
+      "checks": 12,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-16:html",
+      "category": "encoding:utf-16",
+      "language": "html",
+      "kind": "embedded",
+      "checks": 12,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-32:html",
+      "category": "encoding:utf-32",
+      "language": "html",
+      "kind": "embedded",
+      "checks": 12,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "name": "fuzz/html",
+      "category": "fuzz",
+      "language": "html",
+      "kind": "embedded",
+      "checks": 8,
+      "passed": 8,
+      "failures": []
+    },
+    {
+      "name": "matrix/embedded:php",
+      "category": "matrix",
+      "language": "php",
+      "kind": "embedded",
+      "checks": 54,
+      "passed": 54,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-8:php",
+      "category": "encoding:utf-8",
+      "language": "php",
+      "kind": "embedded",
+      "checks": 12,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-16:php",
+      "category": "encoding:utf-16",
+      "language": "php",
+      "kind": "embedded",
+      "checks": 12,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-32:php",
+      "category": "encoding:utf-32",
+      "language": "php",
+      "kind": "embedded",
+      "checks": 12,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "name": "fuzz/php",
+      "category": "fuzz",
+      "language": "php",
+      "kind": "embedded",
+      "checks": 8,
+      "passed": 8,
+      "failures": []
+    },
+    {
+      "name": "matrix/embedded:jinja",
+      "category": "matrix",
+      "language": "jinja",
+      "kind": "embedded",
+      "checks": 54,
+      "passed": 54,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-8:jinja",
+      "category": "encoding:utf-8",
+      "language": "jinja",
+      "kind": "embedded",
+      "checks": 12,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-16:jinja",
+      "category": "encoding:utf-16",
+      "language": "jinja",
+      "kind": "embedded",
+      "checks": 12,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-32:jinja",
+      "category": "encoding:utf-32",
+      "language": "jinja",
+      "kind": "embedded",
+      "checks": 12,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "name": "fuzz/jinja",
+      "category": "fuzz",
+      "language": "jinja",
+      "kind": "embedded",
+      "checks": 8,
+      "passed": 8,
+      "failures": []
+    },
+    {
+      "name": "matrix/delegate:html_mako",
+      "category": "matrix",
+      "language": "html_mako",
+      "kind": "delegate",
+      "checks": 53,
+      "passed": 53,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-8:html_mako",
+      "category": "encoding:utf-8",
+      "language": "html_mako",
+      "kind": "delegate",
+      "checks": 12,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-16:html_mako",
+      "category": "encoding:utf-16",
+      "language": "html_mako",
+      "kind": "delegate",
+      "checks": 12,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-32:html_mako",
+      "category": "encoding:utf-32",
+      "language": "html_mako",
+      "kind": "delegate",
+      "checks": 12,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "name": "fuzz/html_mako",
+      "category": "fuzz",
+      "language": "html_mako",
+      "kind": "delegate",
+      "checks": 8,
+      "passed": 8,
+      "failures": []
+    },
+    {
+      "name": "matrix/delegate:html_handlebars",
+      "category": "matrix",
+      "language": "html_handlebars",
+      "kind": "delegate",
+      "checks": 53,
+      "passed": 53,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-8:html_handlebars",
+      "category": "encoding:utf-8",
+      "language": "html_handlebars",
+      "kind": "delegate",
+      "checks": 12,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-16:html_handlebars",
+      "category": "encoding:utf-16",
+      "language": "html_handlebars",
+      "kind": "delegate",
+      "checks": 12,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-32:html_handlebars",
+      "category": "encoding:utf-32",
+      "language": "html_handlebars",
+      "kind": "delegate",
+      "checks": 12,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "name": "fuzz/html_handlebars",
+      "category": "fuzz",
+      "language": "html_handlebars",
+      "kind": "delegate",
+      "checks": 8,
+      "passed": 8,
+      "failures": []
+    },
+    {
+      "name": "matrix/delegate:css_php",
+      "category": "matrix",
+      "language": "css_php",
+      "kind": "delegate",
+      "checks": 53,
+      "passed": 53,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-8:css_php",
+      "category": "encoding:utf-8",
+      "language": "css_php",
+      "kind": "delegate",
+      "checks": 12,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-16:css_php",
+      "category": "encoding:utf-16",
+      "language": "css_php",
+      "kind": "delegate",
+      "checks": 12,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-32:css_php",
+      "category": "encoding:utf-32",
+      "language": "css_php",
+      "kind": "delegate",
+      "checks": 12,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "name": "fuzz/css_php",
+      "category": "fuzz",
+      "language": "css_php",
+      "kind": "delegate",
+      "checks": 8,
+      "passed": 8,
+      "failures": []
+    },
+    {
+      "name": "matrix/literate:literate_agda",
+      "category": "matrix",
+      "language": "literate_agda",
+      "kind": "literate",
+      "checks": 53,
+      "passed": 53,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-8:literate_agda",
+      "category": "encoding:utf-8",
+      "language": "literate_agda",
+      "kind": "literate",
+      "checks": 12,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-16:literate_agda",
+      "category": "encoding:utf-16",
+      "language": "literate_agda",
+      "kind": "literate",
+      "checks": 12,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-32:literate_agda",
+      "category": "encoding:utf-32",
+      "language": "literate_agda",
+      "kind": "literate",
+      "checks": 12,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "name": "fuzz/literate_agda",
+      "category": "fuzz",
+      "language": "literate_agda",
+      "kind": "literate",
+      "checks": 8,
+      "passed": 8,
+      "failures": []
+    },
+    {
+      "name": "matrix/literate:literate_cryptol",
+      "category": "matrix",
+      "language": "literate_cryptol",
+      "kind": "literate",
+      "checks": 53,
+      "passed": 53,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-8:literate_cryptol",
+      "category": "encoding:utf-8",
+      "language": "literate_cryptol",
+      "kind": "literate",
+      "checks": 12,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-16:literate_cryptol",
+      "category": "encoding:utf-16",
+      "language": "literate_cryptol",
+      "kind": "literate",
+      "checks": 12,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-32:literate_cryptol",
+      "category": "encoding:utf-32",
+      "language": "literate_cryptol",
+      "kind": "literate",
+      "checks": 12,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "name": "fuzz/literate_cryptol",
+      "category": "fuzz",
+      "language": "literate_cryptol",
+      "kind": "literate",
+      "checks": 8,
+      "passed": 8,
+      "failures": []
+    }
+  ],
   "results": [
     {
       "name": "initialize protocol",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "capabilities transactions/subscribe/diff",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "capabilities position encodings",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "model graph language",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "model graph dependencies",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "model graph theme (derived)",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "open returns tokens",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "open diagnostics empty",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "tokens semantic data 5-tuples",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "tokens semantic resultId",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "tokens range filters",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "cst complete and lossless",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "cst node kinds include grammar nodes",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "cst nodeAt resolves leaf",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "cst leaves cover input",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "hover describes token role",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "symbols from entity tokens",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "diagnostics empty",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "change succeeds valid",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "change semantic delta announced",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "semanticTokens delta mode",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "semanticTokens range mode",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "diff from previous version",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "cst valid after incremental change",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "format full",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "format on-type trigger",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "format on-type non-trigger",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "format range",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "subscribe returns id",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "push event delivered",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "unsubscribe",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "transactional batch reports failure",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "transactional batch rolls back",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "invalidate bumps revision",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "invalidate clears memo",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "cancel acknowledged",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "unknown method error",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "workspace references across documents",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "workspace rename across documents",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "unknown document error",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "shutdown",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "initialize protocol",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "initialize language matches matrix",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "capabilities position encodings",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "capabilities transactions/subscribe/diff",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "model graph language",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "model graph reports no embedded languages",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "open returns tokens",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "valid sample diagnostics empty",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "tokens semantic data 5-tuples",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "tokens semantic resultId uses negotiated encoding",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "token stream is lossless",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "semantic token spans decode",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "token roles include entity.name.label",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "token roles include string.quoted.double",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "cst complete and lossless",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "cst nodeAt resolves token",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "cst leaves cover input",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "hover describes token role",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "symbols from entity tokens",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "diagnostics empty",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "incremental edit stays valid",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "incremental edit semantic delta announced",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "semanticTokens delta mode",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "semanticTokens range mode",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "diff from previous version",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "token stream applies insert anchor",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "cst valid after incremental change",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "recovery diagnostics reported",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "malformed token stream is lossless",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "cst reconstructs malformed document",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "repair after malformed document clears diagnostics",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "cst reconstructs repaired document",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "multi-document workspace tracks each document",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "workspace symbols aggregate open documents",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "close reports closed document",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "closed document is unknown",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "other documents survive close",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "stale version change rejected",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "stale version change leaves document intact",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "newer version change applies",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "cancel acknowledged",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "cancel without id is a no-op",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "concurrent requests both answered",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "unknown method error",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "open without uri returns -32602",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "change without changes returns -32602",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "invalid change range rejected",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "invalid edit leaves document intact",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "unsupported encoding rejected",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "mid-character edit rejected",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "transactional batch rolls back",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "invalidate bumps revision",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "capabilities position encodings",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "tokens semantic resultId uses utf-8",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "token stream is lossless under utf-8",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "semantic token spans decode under utf-8",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-8",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-8",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "semanticTokens range covers astral target under utf-8",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "astral range edit applies under utf-8",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-8",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "change semantic delta announced under utf-8",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "capabilities position encodings",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "tokens semantic resultId uses utf-16",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "token stream is lossless under utf-16",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "semantic token spans decode under utf-16",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-16",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-16",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "semanticTokens range covers astral target under utf-16",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "astral range edit applies under utf-16",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-16",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "change semantic delta announced under utf-16",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "capabilities position encodings",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "tokens semantic resultId uses utf-32",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "token stream is lossless under utf-32",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "semantic token spans decode under utf-32",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-32",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-32",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "semanticTokens range covers astral target under utf-32",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "astral range edit applies under utf-32",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-32",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "change semantic delta announced under utf-32",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "invalid JSON line answered with -32700",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "invalid UTF-8 line answered with -32700",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "non-object message answered with -32600",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "method-less message answered with -32600",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "missing method with id answered with -32600",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "fuzz: every request answered exactly once",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "fuzz: server remains responsive",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "initialize protocol",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "initialize language matches matrix",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "capabilities position encodings",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "capabilities transactions/subscribe/diff",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "model graph language",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "model graph reports embedded languages",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "open returns tokens",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "valid sample diagnostics empty",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "tokens semantic data 5-tuples",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "tokens semantic resultId uses negotiated encoding",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "token stream is lossless",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic token spans decode",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "token roles include markup.heading",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "token roles include string.quoted.double",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "tokens tagged with embedded language json",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "cst complete and lossless",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "cst nodeAt resolves token",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "cst leaves cover input",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "hover describes token role",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "symbols from entity tokens",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "diagnostics empty",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "incremental edit stays valid",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "incremental edit semantic delta announced",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "semanticTokens delta mode",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "semanticTokens range mode",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "diff from previous version",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "token stream applies insert anchor",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "cst valid after incremental change",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "recovery diagnostics reported",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "malformed token stream is lossless",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "cst reconstructs malformed document",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "repair after malformed document clears diagnostics",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "cst reconstructs repaired document",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "multi-document workspace tracks each document",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "workspace symbols aggregate open documents",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "close reports closed document",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "closed document is unknown",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "other documents survive close",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "stale version change rejected",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "stale version change leaves document intact",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "newer version change applies",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "cancel acknowledged",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "cancel without id is a no-op",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "concurrent requests both answered",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "unknown method error",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "open without uri returns -32602",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "change without changes returns -32602",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "invalid change range rejected",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "invalid edit leaves document intact",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "unsupported encoding rejected",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "mid-character edit rejected",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "transactional batch rolls back",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "invalidate bumps revision",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "capabilities position encodings",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "tokens semantic resultId uses utf-8",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "token stream is lossless under utf-8",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic token spans decode under utf-8",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-8",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-8",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "semanticTokens range covers astral target under utf-8",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "astral range edit applies under utf-8",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-8",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "change semantic delta announced under utf-8",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "capabilities position encodings",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "tokens semantic resultId uses utf-16",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "token stream is lossless under utf-16",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic token spans decode under utf-16",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-16",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-16",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "semanticTokens range covers astral target under utf-16",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "astral range edit applies under utf-16",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-16",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "change semantic delta announced under utf-16",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "capabilities position encodings",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "tokens semantic resultId uses utf-32",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "token stream is lossless under utf-32",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic token spans decode under utf-32",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-32",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-32",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "semanticTokens range covers astral target under utf-32",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "astral range edit applies under utf-32",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-32",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "change semantic delta announced under utf-32",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "invalid JSON line answered with -32700",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "invalid UTF-8 line answered with -32700",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "non-object message answered with -32600",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "method-less message answered with -32600",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "missing method with id answered with -32600",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "fuzz: every request answered exactly once",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "fuzz: server remains responsive",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "initialize protocol",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "initialize language matches matrix",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "capabilities position encodings",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "capabilities transactions/subscribe/diff",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "model graph language",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "model graph reports embedded languages",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "open returns tokens",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "valid sample diagnostics empty",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "tokens semantic data 5-tuples",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "tokens semantic resultId uses negotiated encoding",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "token stream is lossless",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic token spans decode",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "token roles include entity.name.tag",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "token roles include keyword.declaration",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "tokens tagged with embedded language javascript",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "tokens tagged with embedded language css",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "cst complete and lossless",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "cst nodeAt resolves token",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "cst leaves cover input",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "hover describes token role",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "symbols from entity tokens",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "diagnostics empty",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "incremental edit stays valid",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "incremental edit semantic delta announced",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "semanticTokens delta mode",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "semanticTokens range mode",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "diff from previous version",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "token stream applies insert anchor",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "cst valid after incremental change",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "malformed document accepted",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "malformed token stream is lossless",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "cst reconstructs malformed document",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "repair after malformed document clears diagnostics",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "cst reconstructs repaired document",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "multi-document workspace tracks each document",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "workspace symbols aggregate open documents",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "close reports closed document",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "closed document is unknown",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "other documents survive close",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "stale version change rejected",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "stale version change leaves document intact",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "newer version change applies",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "cancel acknowledged",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "cancel without id is a no-op",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "concurrent requests both answered",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "unknown method error",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "open without uri returns -32602",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "change without changes returns -32602",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "invalid change range rejected",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "invalid edit leaves document intact",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "unsupported encoding rejected",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "mid-character edit rejected",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "transactional batch rolls back",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "invalidate bumps revision",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "capabilities position encodings",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "tokens semantic resultId uses utf-8",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "token stream is lossless under utf-8",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic token spans decode under utf-8",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-8",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-8",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "semanticTokens range covers astral target under utf-8",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "astral range edit applies under utf-8",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-8",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "change semantic delta announced under utf-8",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "capabilities position encodings",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "tokens semantic resultId uses utf-16",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "token stream is lossless under utf-16",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic token spans decode under utf-16",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-16",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-16",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "semanticTokens range covers astral target under utf-16",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "astral range edit applies under utf-16",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-16",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "change semantic delta announced under utf-16",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "capabilities position encodings",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "tokens semantic resultId uses utf-32",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "token stream is lossless under utf-32",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic token spans decode under utf-32",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-32",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-32",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "semanticTokens range covers astral target under utf-32",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "astral range edit applies under utf-32",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-32",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "change semantic delta announced under utf-32",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "invalid JSON line answered with -32700",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "invalid UTF-8 line answered with -32700",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "non-object message answered with -32600",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "method-less message answered with -32600",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "missing method with id answered with -32600",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "fuzz: every request answered exactly once",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "fuzz: server remains responsive",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "initialize protocol",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "initialize language matches matrix",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "capabilities position encodings",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "capabilities transactions/subscribe/diff",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "model graph language",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "model graph reports embedded languages",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "open returns tokens",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "valid sample diagnostics empty",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "tokens semantic data 5-tuples",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "tokens semantic resultId uses negotiated encoding",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "token stream is lossless",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic token spans decode",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "token roles include comment.preprocessor",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "token roles include entity.name.tag",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "tokens tagged with embedded language html",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "cst complete and lossless",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "cst nodeAt resolves token",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "cst leaves cover input",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "hover describes token role",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "symbols from entity tokens",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "diagnostics empty",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "incremental edit stays valid",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "incremental edit semantic delta announced",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "semanticTokens delta mode",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "semanticTokens range mode",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "diff from previous version",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "token stream applies insert anchor",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "cst valid after incremental change",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "malformed document accepted",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "malformed token stream is lossless",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "cst reconstructs malformed document",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "repair after malformed document clears diagnostics",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "cst reconstructs repaired document",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "multi-document workspace tracks each document",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "workspace symbols aggregate open documents",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "close reports closed document",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "closed document is unknown",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "other documents survive close",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "stale version change rejected",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "stale version change leaves document intact",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "newer version change applies",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "cancel acknowledged",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "cancel without id is a no-op",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "concurrent requests both answered",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "unknown method error",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "open without uri returns -32602",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "change without changes returns -32602",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "invalid change range rejected",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "invalid edit leaves document intact",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "unsupported encoding rejected",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "mid-character edit rejected",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "transactional batch rolls back",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "invalidate bumps revision",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "capabilities position encodings",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "tokens semantic resultId uses utf-8",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "token stream is lossless under utf-8",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic token spans decode under utf-8",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-8",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-8",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "semanticTokens range covers astral target under utf-8",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "astral range edit applies under utf-8",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-8",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "change semantic delta announced under utf-8",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "capabilities position encodings",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "tokens semantic resultId uses utf-16",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "token stream is lossless under utf-16",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic token spans decode under utf-16",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-16",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-16",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "semanticTokens range covers astral target under utf-16",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "astral range edit applies under utf-16",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-16",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "change semantic delta announced under utf-16",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "capabilities position encodings",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "tokens semantic resultId uses utf-32",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "token stream is lossless under utf-32",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic token spans decode under utf-32",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-32",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-32",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "semanticTokens range covers astral target under utf-32",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "astral range edit applies under utf-32",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-32",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "change semantic delta announced under utf-32",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "invalid JSON line answered with -32700",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "invalid UTF-8 line answered with -32700",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "non-object message answered with -32600",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "method-less message answered with -32600",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "missing method with id answered with -32600",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "fuzz: every request answered exactly once",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "fuzz: server remains responsive",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "initialize protocol",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "initialize language matches matrix",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "capabilities position encodings",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "capabilities transactions/subscribe/diff",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "model graph language",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "model graph reports embedded languages",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "open returns tokens",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "valid sample diagnostics empty",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "tokens semantic data 5-tuples",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "tokens semantic resultId uses negotiated encoding",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "token stream is lossless",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic token spans decode",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "token roles include comment.preprocessor",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "token roles include entity.name.tag",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "tokens tagged with embedded language html",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "cst complete and lossless",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "cst nodeAt resolves token",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "cst leaves cover input",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "hover describes token role",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "symbols from entity tokens",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "diagnostics empty",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "incremental edit stays valid",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "incremental edit semantic delta announced",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "semanticTokens delta mode",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "semanticTokens range mode",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "diff from previous version",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "token stream applies insert anchor",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "cst valid after incremental change",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "malformed document accepted",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "malformed token stream is lossless",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "cst reconstructs malformed document",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "repair after malformed document clears diagnostics",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "cst reconstructs repaired document",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "multi-document workspace tracks each document",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "workspace symbols aggregate open documents",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "close reports closed document",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "closed document is unknown",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "other documents survive close",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "stale version change rejected",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "stale version change leaves document intact",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "newer version change applies",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "cancel acknowledged",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "cancel without id is a no-op",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "concurrent requests both answered",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "unknown method error",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "open without uri returns -32602",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "change without changes returns -32602",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "invalid change range rejected",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "invalid edit leaves document intact",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "unsupported encoding rejected",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "mid-character edit rejected",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "transactional batch rolls back",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "invalidate bumps revision",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "capabilities position encodings",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "tokens semantic resultId uses utf-8",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "token stream is lossless under utf-8",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic token spans decode under utf-8",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-8",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-8",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "semanticTokens range covers astral target under utf-8",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "astral range edit applies under utf-8",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-8",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "change semantic delta announced under utf-8",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "capabilities position encodings",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "tokens semantic resultId uses utf-16",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "token stream is lossless under utf-16",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic token spans decode under utf-16",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-16",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-16",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "semanticTokens range covers astral target under utf-16",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "astral range edit applies under utf-16",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-16",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "change semantic delta announced under utf-16",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "capabilities position encodings",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "tokens semantic resultId uses utf-32",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "token stream is lossless under utf-32",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic token spans decode under utf-32",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-32",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-32",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "semanticTokens range covers astral target under utf-32",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "astral range edit applies under utf-32",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-32",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "change semantic delta announced under utf-32",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "invalid JSON line answered with -32700",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "invalid UTF-8 line answered with -32700",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "non-object message answered with -32600",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "method-less message answered with -32600",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "missing method with id answered with -32600",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "fuzz: every request answered exactly once",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "fuzz: server remains responsive",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "initialize protocol",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "initialize language matches matrix",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "capabilities position encodings",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "capabilities transactions/subscribe/diff",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "model graph language",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "model graph reports no embedded languages",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "open returns tokens",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "valid sample diagnostics empty",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "tokens semantic data 5-tuples",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "tokens semantic resultId uses negotiated encoding",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "token stream is lossless",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "semantic token spans decode",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "token roles include entity.name.tag",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "token roles include comment.preprocessor",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "cst complete and lossless",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "cst nodeAt resolves token",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "cst leaves cover input",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "hover describes token role",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "symbols from entity tokens",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "diagnostics empty",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "incremental edit stays valid",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "incremental edit semantic delta announced",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "semanticTokens delta mode",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "semanticTokens range mode",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "diff from previous version",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "token stream applies insert anchor",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "cst valid after incremental change",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "malformed document accepted",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "malformed token stream is lossless",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "cst reconstructs malformed document",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "repair after malformed document clears diagnostics",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "cst reconstructs repaired document",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "multi-document workspace tracks each document",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "workspace symbols aggregate open documents",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "close reports closed document",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "closed document is unknown",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "other documents survive close",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "stale version change rejected",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "stale version change leaves document intact",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "newer version change applies",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "cancel acknowledged",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "cancel without id is a no-op",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "concurrent requests both answered",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "unknown method error",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "open without uri returns -32602",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "change without changes returns -32602",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "invalid change range rejected",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "invalid edit leaves document intact",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "unsupported encoding rejected",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "mid-character edit rejected",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "transactional batch rolls back",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "invalidate bumps revision",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "capabilities position encodings",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "tokens semantic resultId uses utf-8",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "token stream is lossless under utf-8",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "semantic token spans decode under utf-8",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-8",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-8",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "semanticTokens range covers astral target under utf-8",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "astral range edit applies under utf-8",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-8",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "change semantic delta announced under utf-8",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "capabilities position encodings",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "tokens semantic resultId uses utf-16",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "token stream is lossless under utf-16",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "semantic token spans decode under utf-16",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-16",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-16",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "semanticTokens range covers astral target under utf-16",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "astral range edit applies under utf-16",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-16",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "change semantic delta announced under utf-16",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "capabilities position encodings",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "tokens semantic resultId uses utf-32",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "token stream is lossless under utf-32",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "semantic token spans decode under utf-32",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-32",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-32",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "semanticTokens range covers astral target under utf-32",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "astral range edit applies under utf-32",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-32",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "change semantic delta announced under utf-32",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "invalid JSON line answered with -32700",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "invalid UTF-8 line answered with -32700",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "non-object message answered with -32600",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "method-less message answered with -32600",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "missing method with id answered with -32600",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "fuzz: every request answered exactly once",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "fuzz: server remains responsive",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "initialize protocol",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "initialize language matches matrix",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "capabilities position encodings",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "capabilities transactions/subscribe/diff",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "model graph language",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "model graph reports no embedded languages",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "open returns tokens",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "valid sample diagnostics empty",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "tokens semantic data 5-tuples",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "tokens semantic resultId uses negotiated encoding",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "token stream is lossless",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "semantic token spans decode",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "token roles include entity.name.tag",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "token roles include comment.preprocessor",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "cst complete and lossless",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "cst nodeAt resolves token",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "cst leaves cover input",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "hover describes token role",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "symbols from entity tokens",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "diagnostics empty",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "incremental edit stays valid",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "incremental edit semantic delta announced",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "semanticTokens delta mode",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "semanticTokens range mode",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "diff from previous version",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "token stream applies insert anchor",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "cst valid after incremental change",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "malformed document accepted",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "malformed token stream is lossless",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "cst reconstructs malformed document",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "repair after malformed document clears diagnostics",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "cst reconstructs repaired document",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "multi-document workspace tracks each document",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "workspace symbols aggregate open documents",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "close reports closed document",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "closed document is unknown",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "other documents survive close",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "stale version change rejected",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "stale version change leaves document intact",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "newer version change applies",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "cancel acknowledged",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "cancel without id is a no-op",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "concurrent requests both answered",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "unknown method error",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "open without uri returns -32602",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "change without changes returns -32602",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "invalid change range rejected",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "invalid edit leaves document intact",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "unsupported encoding rejected",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "mid-character edit rejected",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "transactional batch rolls back",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "invalidate bumps revision",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "capabilities position encodings",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "tokens semantic resultId uses utf-8",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "token stream is lossless under utf-8",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "semantic token spans decode under utf-8",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-8",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-8",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "semanticTokens range covers astral target under utf-8",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "astral range edit applies under utf-8",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-8",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "change semantic delta announced under utf-8",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "capabilities position encodings",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "tokens semantic resultId uses utf-16",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "token stream is lossless under utf-16",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "semantic token spans decode under utf-16",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-16",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-16",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "semanticTokens range covers astral target under utf-16",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "astral range edit applies under utf-16",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-16",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "change semantic delta announced under utf-16",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "capabilities position encodings",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "tokens semantic resultId uses utf-32",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "token stream is lossless under utf-32",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "semantic token spans decode under utf-32",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-32",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-32",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "semanticTokens range covers astral target under utf-32",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "astral range edit applies under utf-32",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-32",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "change semantic delta announced under utf-32",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "invalid JSON line answered with -32700",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "invalid UTF-8 line answered with -32700",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "non-object message answered with -32600",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "method-less message answered with -32600",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "missing method with id answered with -32600",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "fuzz: every request answered exactly once",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "fuzz: server remains responsive",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "initialize protocol",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "initialize language matches matrix",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "capabilities position encodings",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "capabilities transactions/subscribe/diff",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "model graph language",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "model graph reports no embedded languages",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "open returns tokens",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "valid sample diagnostics empty",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "tokens semantic data 5-tuples",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "tokens semantic resultId uses negotiated encoding",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "token stream is lossless",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "semantic token spans decode",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "token roles include entity.name.tag",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "token roles include comment.preprocessor",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "cst complete and lossless",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "cst nodeAt resolves token",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "cst leaves cover input",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "hover describes token role",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "symbols from entity tokens",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "diagnostics empty",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "incremental edit stays valid",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "incremental edit semantic delta announced",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "semanticTokens delta mode",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "semanticTokens range mode",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "diff from previous version",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "token stream applies insert anchor",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "cst valid after incremental change",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "malformed document accepted",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "malformed token stream is lossless",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "cst reconstructs malformed document",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "repair after malformed document clears diagnostics",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "cst reconstructs repaired document",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "multi-document workspace tracks each document",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "workspace symbols aggregate open documents",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "close reports closed document",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "closed document is unknown",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "other documents survive close",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "stale version change rejected",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "stale version change leaves document intact",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "newer version change applies",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "cancel acknowledged",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "cancel without id is a no-op",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "concurrent requests both answered",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "unknown method error",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "open without uri returns -32602",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "change without changes returns -32602",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "invalid change range rejected",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "invalid edit leaves document intact",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "unsupported encoding rejected",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "mid-character edit rejected",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "transactional batch rolls back",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "invalidate bumps revision",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "capabilities position encodings",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "tokens semantic resultId uses utf-8",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "token stream is lossless under utf-8",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "semantic token spans decode under utf-8",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-8",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-8",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "semanticTokens range covers astral target under utf-8",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "astral range edit applies under utf-8",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-8",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "change semantic delta announced under utf-8",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "capabilities position encodings",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "tokens semantic resultId uses utf-16",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "token stream is lossless under utf-16",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "semantic token spans decode under utf-16",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-16",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-16",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "semanticTokens range covers astral target under utf-16",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "astral range edit applies under utf-16",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-16",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "change semantic delta announced under utf-16",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "capabilities position encodings",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "tokens semantic resultId uses utf-32",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "token stream is lossless under utf-32",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "semantic token spans decode under utf-32",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-32",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-32",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "semanticTokens range covers astral target under utf-32",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "astral range edit applies under utf-32",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-32",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "change semantic delta announced under utf-32",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "invalid JSON line answered with -32700",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "invalid UTF-8 line answered with -32700",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "non-object message answered with -32600",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "method-less message answered with -32600",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "missing method with id answered with -32600",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "fuzz: every request answered exactly once",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "fuzz: server remains responsive",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "initialize protocol",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "initialize language matches matrix",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "capabilities position encodings",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "capabilities transactions/subscribe/diff",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "model graph language",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "model graph reports no embedded languages",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "open returns tokens",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "valid sample diagnostics empty",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "tokens semantic data 5-tuples",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "tokens semantic resultId uses negotiated encoding",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "token stream is lossless",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "semantic token spans decode",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "token roles include keyword",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "token roles include keyword.reserved",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "cst complete and lossless",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "cst nodeAt resolves token",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "cst leaves cover input",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "hover describes token role",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "symbols from entity tokens",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "diagnostics empty",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "incremental edit stays valid",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "incremental edit semantic delta announced",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "semanticTokens delta mode",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "semanticTokens range mode",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "diff from previous version",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "token stream applies insert anchor",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "cst valid after incremental change",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "malformed document accepted",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "malformed token stream is lossless",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "cst reconstructs malformed document",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "repair after malformed document clears diagnostics",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "cst reconstructs repaired document",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "multi-document workspace tracks each document",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "workspace symbols aggregate open documents",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "close reports closed document",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "closed document is unknown",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "other documents survive close",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "stale version change rejected",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "stale version change leaves document intact",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "newer version change applies",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "cancel acknowledged",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "cancel without id is a no-op",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "concurrent requests both answered",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "unknown method error",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "open without uri returns -32602",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "change without changes returns -32602",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "invalid change range rejected",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "invalid edit leaves document intact",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "unsupported encoding rejected",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "mid-character edit rejected",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "transactional batch rolls back",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "invalidate bumps revision",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "capabilities position encodings",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "tokens semantic resultId uses utf-8",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "token stream is lossless under utf-8",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "semantic token spans decode under utf-8",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-8",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-8",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "semanticTokens range covers astral target under utf-8",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "astral range edit applies under utf-8",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-8",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "change semantic delta announced under utf-8",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "capabilities position encodings",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "tokens semantic resultId uses utf-16",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "token stream is lossless under utf-16",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "semantic token spans decode under utf-16",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-16",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-16",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "semanticTokens range covers astral target under utf-16",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "astral range edit applies under utf-16",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-16",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "change semantic delta announced under utf-16",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "capabilities position encodings",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "tokens semantic resultId uses utf-32",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "token stream is lossless under utf-32",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "semantic token spans decode under utf-32",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-32",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-32",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "semanticTokens range covers astral target under utf-32",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "astral range edit applies under utf-32",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-32",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "change semantic delta announced under utf-32",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "invalid JSON line answered with -32700",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "invalid UTF-8 line answered with -32700",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "non-object message answered with -32600",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "method-less message answered with -32600",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "missing method with id answered with -32600",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "fuzz: every request answered exactly once",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "fuzz: server remains responsive",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "initialize protocol",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "initialize language matches matrix",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "capabilities position encodings",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "capabilities transactions/subscribe/diff",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "model graph language",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "model graph reports no embedded languages",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "open returns tokens",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "valid sample diagnostics empty",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "tokens semantic data 5-tuples",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "tokens semantic resultId uses negotiated encoding",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "token stream is lossless",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "semantic token spans decode",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "token roles include keyword",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "token roles include keyword.reserved",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "cst complete and lossless",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "cst nodeAt resolves token",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "cst leaves cover input",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "hover describes token role",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "symbols from entity tokens",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "diagnostics empty",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "incremental edit stays valid",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "incremental edit semantic delta announced",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "semanticTokens delta mode",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "semanticTokens range mode",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "diff from previous version",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "token stream applies insert anchor",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "cst valid after incremental change",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "malformed document accepted",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "malformed token stream is lossless",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "cst reconstructs malformed document",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "repair after malformed document clears diagnostics",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "cst reconstructs repaired document",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "multi-document workspace tracks each document",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "workspace symbols aggregate open documents",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "close reports closed document",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "closed document is unknown",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "other documents survive close",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "stale version change rejected",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "stale version change leaves document intact",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "newer version change applies",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "cancel acknowledged",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "cancel without id is a no-op",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "concurrent requests both answered",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "unknown method error",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "open without uri returns -32602",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "change without changes returns -32602",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "invalid change range rejected",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "invalid edit leaves document intact",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "unsupported encoding rejected",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "mid-character edit rejected",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "transactional batch rolls back",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "invalidate bumps revision",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "capabilities position encodings",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "tokens semantic resultId uses utf-8",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "token stream is lossless under utf-8",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "semantic token spans decode under utf-8",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-8",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-8",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "semanticTokens range covers astral target under utf-8",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "astral range edit applies under utf-8",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-8",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "change semantic delta announced under utf-8",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "capabilities position encodings",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "tokens semantic resultId uses utf-16",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "token stream is lossless under utf-16",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "semantic token spans decode under utf-16",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-16",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-16",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "semanticTokens range covers astral target under utf-16",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "astral range edit applies under utf-16",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-16",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "change semantic delta announced under utf-16",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "capabilities position encodings",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "tokens semantic resultId uses utf-32",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "token stream is lossless under utf-32",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "semantic token spans decode under utf-32",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-32",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-32",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "semanticTokens range covers astral target under utf-32",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "astral range edit applies under utf-32",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-32",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "change semantic delta announced under utf-32",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "invalid JSON line answered with -32700",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "invalid UTF-8 line answered with -32700",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "non-object message answered with -32600",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "method-less message answered with -32600",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "missing method with id answered with -32600",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "fuzz: every request answered exactly once",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "fuzz: server remains responsive",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "shutdown",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
     }
   ]
 }

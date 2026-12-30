@@ -1,0 +1,167 @@
+{
+  "kind": "semalume.protocol-matrix",
+  "schema_version": "1.0.0",
+  "description": "Language matrix for the LSP/SMP protocol conformance harnesses: representative plain, embedded, delegate and literate languages with valid, malformed (recovery), unicode (astral + CRLF) and incremental-edit samples. Every sample is exercised across UTF-8/UTF-16/UTF-32 position encodings, multi-document workspaces, stale versions, cancellation, concurrent requests and protocol fuzzing.",
+  "languages": [
+    {
+      "id": "json",
+      "kind": "plain",
+      "title": "JSON",
+      "embedded_languages": [],
+      "sample": "{\"a\": [1, true], \"b\": \"x\"}\r\n",
+      "malformed": "{\"a\": [1, 2\r\n",
+      "unicode": "{\"😀\": 1, \"alpha\": 2}\r\n",
+      "unicode_target": "alpha",
+      "insert": {
+        "before": "\"b\"",
+        "text": "\"z\": 0, "
+      },
+      "roles": ["entity.name.label", "string.quoted.double"],
+      "expect_recovery_diagnostics": true
+    },
+    {
+      "id": "markdown",
+      "kind": "embedded",
+      "title": "Markdown (embeds fenced code languages)",
+      "embedded_languages": ["json"],
+      "sample": "```json\r\n{\"a\": \"x\"}\r\n```\r\n\r\n# Title\r\n\r\nA paragraph.\r\n",
+      "malformed": "```json\r\n{\"a\": 1\r\n",
+      "unicode": "# 😀 Title\r\n\r\nText with 😀 and alpha.\r\n",
+      "unicode_target": "alpha",
+      "insert": {
+        "before": "# Title",
+        "text": "More *text*.\r\n\r\n"
+      },
+      "roles": ["markup.heading", "string.quoted.double"],
+      "expect_recovery_diagnostics": true
+    },
+    {
+      "id": "html",
+      "kind": "embedded",
+      "title": "HTML (embeds JavaScript and CSS)",
+      "embedded_languages": ["javascript", "css"],
+      "sample": "<html><body><script>var x = 1;</script><style>a { color: red; }</style><p>alpha</p></body></html>\r\n",
+      "malformed": "<html><body><script>var x = \"oops\r\n",
+      "unicode": "<p>😀 alpha</p>\r\n",
+      "unicode_target": "alpha",
+      "insert": {
+        "before": "</body>",
+        "text": "<p>extra</p>"
+      },
+      "roles": ["entity.name.tag", "keyword.declaration"],
+      "expect_recovery_diagnostics": false
+    },
+    {
+      "id": "php",
+      "kind": "embedded",
+      "title": "PHP (embeds HTML)",
+      "embedded_languages": ["html"],
+      "sample": "<?php echo \"hi\"; ?>\r\n<div>x</div>\r\n",
+      "malformed": "<?php function f( { $x = 1;\r\n",
+      "unicode": "<?php $x = \"😀\"; $alpha = 1; ?>\r\n",
+      "unicode_target": "alpha",
+      "insert": {
+        "before": "<div>",
+        "text": "<?php $z = 2; ?>\r\n"
+      },
+      "roles": ["comment.preprocessor", "entity.name.tag"],
+      "expect_recovery_diagnostics": false
+    },
+    {
+      "id": "jinja",
+      "kind": "embedded",
+      "title": "Jinja (embeds HTML)",
+      "embedded_languages": ["html"],
+      "sample": "<div>{{ user.name }}</div>\r\n",
+      "malformed": "{% if user %}\r\n<div>{{ unclosed\r\n",
+      "unicode": "<div>😀 {{ user }}</div>\r\n",
+      "unicode_target": "user",
+      "insert": {
+        "before": "</div>",
+        "text": "{{ z }}"
+      },
+      "roles": ["comment.preprocessor", "entity.name.tag"],
+      "expect_recovery_diagnostics": false
+    },
+    {
+      "id": "html_mako",
+      "kind": "delegate",
+      "title": "HTML+Mako (delegating composition)",
+      "embedded_languages": [],
+      "sample": "<div>${x}</div>\r\n% y = 1\r\n",
+      "malformed": "<div>${x\r\n",
+      "unicode": "<div>😀 ${alpha}</div>\r\n",
+      "unicode_target": "alpha",
+      "insert": {
+        "before": "% y = 1",
+        "text": "<p>${z}</p>\r\n"
+      },
+      "roles": ["entity.name.tag", "comment.preprocessor"],
+      "expect_recovery_diagnostics": false
+    },
+    {
+      "id": "html_handlebars",
+      "kind": "delegate",
+      "title": "HTML+Handlebars (delegating composition)",
+      "embedded_languages": [],
+      "sample": "<div>{{name}}</div>\r\n",
+      "malformed": "<div>{{name\r\n",
+      "unicode": "<div>😀 {{user}}</div>\r\n",
+      "unicode_target": "user",
+      "insert": {
+        "before": "</div>",
+        "text": "<span>{{z}}</span>"
+      },
+      "roles": ["entity.name.tag", "comment.preprocessor"],
+      "expect_recovery_diagnostics": false
+    },
+    {
+      "id": "css_php",
+      "kind": "delegate",
+      "title": "CSS+PHP (delegating composition)",
+      "embedded_languages": [],
+      "sample": "a { color: <?php echo $c; ?>; }\r\n",
+      "malformed": "a { color: <?php echo\r\n",
+      "unicode": "a { content: \"😀\"; color: red; }\r\n",
+      "unicode_target": "color",
+      "insert": {
+        "before": "color",
+        "text": "margin: 0; "
+      },
+      "roles": ["entity.name.tag", "comment.preprocessor"],
+      "expect_recovery_diagnostics": false
+    },
+    {
+      "id": "literate_agda",
+      "kind": "literate",
+      "title": "Literate Agda (LaTeX literate composition)",
+      "embedded_languages": [],
+      "sample": "\\section{Intro}\r\n\\begin{code}\r\nmodule Foo where\r\nf : Nat -> Nat\r\nf n = n\r\n\\end{code}\r\n",
+      "malformed": "\\begin{code}\r\nf : \r\n",
+      "unicode": "\\section{😀 Intro}\r\n\\begin{code}\r\nf : Nat -> Nat\r\n\\end{code}\r\n",
+      "unicode_target": "Intro",
+      "insert": {
+        "before": "\\end{code}",
+        "text": "g : Nat\r\ng = 2\r\n"
+      },
+      "roles": ["keyword", "keyword.reserved"],
+      "expect_recovery_diagnostics": false
+    },
+    {
+      "id": "literate_cryptol",
+      "kind": "literate",
+      "title": "Literate Cryptol (auto-style literate composition)",
+      "embedded_languages": [],
+      "sample": "\\section{Cryptol}\r\n\\begin{code}\r\nmodule Main where\r\nf x = x + 1\r\n\\end{code}\r\nTail text.\r\n",
+      "malformed": "\\begin{code}\r\nmodule Main where\r\n",
+      "unicode": "\\section{😀 Cryptol}\r\n\\begin{code}\r\nx = 1\r\n\\end{code}\r\n",
+      "unicode_target": "Cryptol",
+      "insert": {
+        "before": "\\end{code}",
+        "text": "g x = x + 2\r\n"
+      },
+      "roles": ["keyword", "keyword.reserved"],
+      "expect_recovery_diagnostics": false
+    }
+  ]
+}
