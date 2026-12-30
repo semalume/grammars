@@ -5,8 +5,8 @@
 #
 # Dependencies come from two representations of the same information:
 # - `.smls` sources: `embed <capture> with grammar "../<id>/<id>.parg" ...`
-#   lines and `delegate root ".../<id>/..." language ".../<id>/..." ...`
-#   lines (literate composition uses the same delegate line shape);
+#   lines, `delegate root ".../<id>/..." language ".../<id>/..." ...` lines
+#   and `literate base ".../<id>/..." tex ".../<id>/..." ...` lines;
 # - compiled `<id>.smls.json` packages: an `embedded` array plus a `delegate`
 #   object with `kind: "delegating"` (root/language) or `kind: "literate"`
 #   (base/tex).
@@ -19,7 +19,8 @@ module LanguageClosure
 
   module_function
 
-  # Dependency ids referenced by one `.smls` source (embed + delegate lines).
+  # Dependency ids referenced by one `.smls` source (embed, delegate and
+  # literate lines).
   def source_dependency_ids(root, id)
     path = File.join(root, "languages", id, "#{id}.smls")
     raise "missing semantics source #{path}" unless File.file?(path)
@@ -27,7 +28,7 @@ module LanguageClosure
     deps = []
     File.foreach(path) do |line|
       text = line.split("#").first.to_s
-      next unless text.match?(/\A\s*(embed|delegate)\s/)
+      next unless text.match?(/\A\s*(embed|delegate|literate)\s/)
 
       deps.concat(text.scan(GRAMMAR_REF).map(&:first))
     end

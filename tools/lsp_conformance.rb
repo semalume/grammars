@@ -7,114 +7,70 @@
 # folding/selection/inlay hints, code actions/links/lenses, formatting
 # (document/range/ranges/on-type), cancellation, invalid requests, LSP 3.19
 # capability gating, and UTF-8/16/32 position negotiation.
+#
+# The JSON baseline is followed by a language matrix (plain, embedded,
+# delegate and literate languages from conformance/protocol-matrix.json):
+# every language runs a protocol workload, an encoding/astral/CRLF workload
+# per position encoding, and a deterministic protocol fuzz pass. Receipts
+# list languages, cases and coverage.
 
 require "json"
 require "open3"
+require "zlib"
+
+require_relative "lib/protocol_conformance"
 
 module LspConformance
-  class Client
-    attr_reader :notifications
-
-    def initialize(bin, grammar, classification, vocabulary, model)
-      @stdin, @stdout, @stderr, @wait = Open3.popen3(
-        bin, "lsp", "--grammar", grammar, "--classification", classification,
-        "--vocabulary", vocabulary, "--model", model
-      )
-      @notifications = []
-      @next_id = 0
-    end
-
-    def send_message(message)
-      body = JSON.generate(message)
-      @stdin.write("Content-Length: #{body.bytesize}\r\n\r\n#{body}")
-      @stdin.flush
-    end
-
-    def read_message
-      length = nil
-      while (line = @stdout.gets)
-        stripped = line.chomp
-        break if stripped.empty?
-
-        length = stripped.split(":", 2)[1].to_i if stripped.start_with?("Content-Length:")
-      end
-      return nil if length.nil?
-
-      JSON.parse(@stdout.read(length))
-    end
-
-    def notify(method, params)
-      send_message({ jsonrpc: "2.0", method: method, params: params })
-    end
-
-    def request(method, params, id: nil)
-      @next_id += 1 if id.nil?
-      id ||= @next_id
-      send_message({ jsonrpc: "2.0", id: id, method: method, params: params })
-      read_until { |message| message["id"] == id }
-    end
-
-    def read_until
-      loop do
-        message = read_message
-        raise "server closed the connection" if message.nil?
-
-        if message.key?("id")
-          return message if yield(message)
-
-          next
-        end
-        @notifications << message
-        return message if yield(message)
-      end
-    end
-
-    def wait_notification(method)
-      loop do
-        existing = @notifications.find { |message| message["method"] == method }
-        if existing
-          @notifications.delete(existing)
-          return existing
-        end
-        message = read_message
-        raise "server closed the connection" if message.nil?
-
-        if message.key?("id")
-          next
-        end
-        @notifications << message
-        if message["method"] == method
-          @notifications.delete(message)
-          return message
-        end
-      end
-    end
-
-    def close
-      @stdin.close unless @stdin.closed?
-      @stdout.close unless @stdout.closed?
-      @wait.value
-    end
-  end
+  TOOL = "grammars/tools/lsp_conformance.rb"
+  COVERAGE = %w[
+    lsp-3.18-baseline lsp-3.19-gated embedded-routing delegate-routing
+    literate-routing utf-8 utf-16 utf-32 astral-unicode crlf
+    malformed-recovery incremental-edits multi-document-workspace cancellation
+    stale-versions concurrent-requests malformed-params unknown-methods
+    invalid-ranges json-rpc-errors transport-parse-errors protocol-fuzz
+  ].freeze
 
   module_function
 
-  def main
-    root = File.expand_path("../..", __dir__)
-    bin = File.join(root, "semalume-rs/target/release/semalume-rs")
-    grammar = File.join(root, "build/artifacts/languages/json/json.parg.json")
-    classification = File.join(root, "build/artifacts/languages/json/json.smls.json")
-    vocabulary = File.join(root, "grammars/vocabulary/semalume-vocabulary.json")
-    model = File.join(root, "build/artifacts/formatting/json.smlf.json")
-    receipt_path = File.join(root, "grammars/receipts/lsp-conformance.json")
-    report_path = File.join(root, "grammars/receipts/lsp-conformance.txt")
+  def first_token(tokens, text)
+    tokens.find { |token| token[:length].positive? && !text.text.byteslice(token[:start], token[:end] - token[:start]).to_s.strip.empty? }
+  end
 
-    results = []
-    expect = lambda do |name, condition|
-      results << { "name" => name, "passed" => condition ? true : false }
+  def hover_roles(client, uri, text, tokens, encoding)
+    tokens.filter_map do |token|
+      response = client.request("textDocument/hover", {
+        textDocument: { uri: uri },
+        position: text.position(token[:start], encoding),
+      })
+      markdown = response.dig("result", "contents", "value").to_s
+      { role: markdown[/Semalume role: \*\*([^*]+)\*\*/, 1], language: markdown[/Embedded language: `([^`]+)`/, 1] }
     end
+  end
 
-    client = Client.new(bin, grammar, classification, vocabulary, model)
+  def valid_reply?(message, id, allowed_codes)
+    return false unless message.is_a?(Hash)
+    return false unless message["jsonrpc"] == "2.0" && message["id"] == id
+    return false unless message.key?("result") ^ message.key?("error")
+
+    if (error = message["error"])
+      return false unless error.is_a?(Hash) && error["message"].is_a?(String)
+      return false unless allowed_codes.include?(error["code"])
+
+    end
+    true
+  end
+
+  # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
+  def run_baseline(recorder, options)
+    bin = options[:bin]
+    paths = ProtocolConformance.artifact_paths(options[:build_dir], "json")
+    grammar = paths[:grammar]
+    classification = paths[:classification]
+    vocabulary = options[:vocabulary]
+    model = paths[:model]
+    expect = ->(name, condition, detail = nil) { recorder.expect(name, condition, detail: detail) }
+
+    client = ProtocolConformance::LspClient.new(bin, grammar, classification, vocabulary, model)
     init = client.request("initialize", {
       processId: nil, rootUri: nil,
       capabilities: {
@@ -418,7 +374,7 @@ module LspConformance
     client.close
 
     # Second connection: utf-32 negotiation + LSP 3.19 capability gating.
-    client2 = Client.new(bin, grammar, classification, vocabulary, model)
+    client2 = ProtocolConformance::LspClient.new(bin, grammar, classification, vocabulary, model)
     init2 = client2.request("initialize", {
       processId: nil, rootUri: nil,
       capabilities: {
@@ -449,7 +405,7 @@ module LspConformance
 
     # Third connection: LSP 3.18 snippet edits in workspace edits, code action
     # kind documentation, completion itemDefaults editRange/applyKind + snippets.
-    client3 = Client.new(bin, grammar, classification, vocabulary, model)
+    client3 = ProtocolConformance::LspClient.new(bin, grammar, classification, vocabulary, model)
     init3 = client3.request("initialize", {
       processId: nil, rootUri: nil,
       capabilities: {
@@ -497,29 +453,385 @@ module LspConformance
     client3.request("shutdown", nil, id: 4)
     client3.notify("exit", nil)
     client3.close
+  end
+  # rubocop:enable Metrics/AbcSize, Metrics/MethodLength
 
-    failures = results.reject { |result| result["passed"] }
-    receipt = {
-      "kind" => "semalume.lsp-conformance-receipt",
-      "schema_version" => "1.0.0",
-      "tool" => "grammars/tools/lsp_conformance.rb",
-      "lsp_target" => "3.18",
-      "lsp319_gated" => true,
-      "checks" => results.length,
-      "passed" => results.length - failures.length,
-      "failures" => failures.map { |failure| failure["name"] },
-      "results" => results,
-    }
-    File.write(receipt_path, JSON.pretty_generate(receipt) + "\n")
-    if failures.empty?
-      File.write(report_path, "LSP conformance: #{results.length} checks passed\n")
-      puts "LSP conformance: #{results.length} checks passed"
-      exit 0
-    else
-      File.write(report_path, "LSP conformance failures: #{failures.map { |f| f['name'] }.join(', ')}\n")
-      warn "LSP conformance failures: #{failures.map { |f| f['name'] }.join(', ')}"
-      exit 1
+  # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
+  def run_matrix_language(recorder, options, entry)
+    paths = ProtocolConformance.artifact_paths(options[:build_dir], entry.id)
+    client = ProtocolConformance::LspClient.new(
+      options[:bin], paths[:grammar], paths[:classification], options[:vocabulary], paths[:model],
+      language: entry.id
+    )
+    expect = ->(name, condition, detail = nil) { recorder.expect(name, condition, detail: detail) }
+    encoding = "utf-16"
+    base = "file:///matrix/#{entry.id}"
+    init = client.request("initialize", {
+      processId: nil, rootUri: nil,
+      capabilities: { general: { positionEncodings: [encoding] } },
+    }, id: 1)
+    caps = init.dig("result", "capabilities") || {}
+    expect.call("initialize returns serverInfo", init.dig("result", "serverInfo", "name") == "semalume-rs")
+    expect.call("positionEncoding negotiated", caps["positionEncoding"] == encoding)
+    expect.call("incremental document sync advertised", caps.dig("textDocumentSync", "change") == 2)
+    expect.call("lsp319 gate off by default", caps["experimental"].nil?)
+    client.notify("initialized", {})
+
+    sample_uri = "#{base}/sample"
+    sample = entry.sample
+    client.notify("textDocument/didOpen", {
+      textDocument: { uri: sample_uri, languageId: entry.id, version: 1, text: sample }
+    })
+    expect.call("valid sample has no diagnostics", client.wait_diagnostics(sample_uri) == [])
+    full = client.request("textDocument/semanticTokens/full", { textDocument: { uri: sample_uri } }, id: 2)
+    data = full.dig("result", "data") || []
+    result_id = full.dig("result", "resultId")
+    expect.call("semantic tokens full", data.length.positive? && (data.length % 5).zero?)
+    text = ProtocolConformance::PositionedText.new(sample)
+    tokens = begin
+      text.decode_semantic_tokens(data, encoding)
+    rescue ProtocolConformance::ProtocolError => e
+      expect.call("semantic token spans decode", false, e.message)
+      []
     end
+    expect.call("semantic token spans decode", tokens.length == data.length / 5)
+    first = first_token(tokens, text) || { start: 0, end: 0 }
+    expect.call("hover resolves token role", !first.nil? && !client.request("textDocument/hover", {
+      textDocument: { uri: sample_uri }, position: text.position(first[:start], encoding),
+    }, id: 3).dig("result").nil?)
+    roles = hover_roles(client, sample_uri, text, tokens, encoding)
+    entry.roles.each do |role|
+      expect.call("token roles include #{role}", roles.any? { |item| item[:role] == role })
+    end
+    entry.embedded_languages.each do |language|
+      expect.call("hover reports embedded language #{language}", roles.any? { |item| item[:language] == language })
+    end
+
+    expect.call("document symbols from sample", (client.request("textDocument/documentSymbol", { textDocument: { uri: sample_uri } }, id: 4).dig("result") || []).any?)
+    expect.call("folding ranges array", client.request("textDocument/foldingRange", { textDocument: { uri: sample_uri } }, id: 5).dig("result").is_a?(Array))
+    selection = client.request("textDocument/selectionRange", {
+      textDocument: { uri: sample_uri }, positions: [text.position(first[:start], encoding)],
+    }, id: 6)
+    expect.call("selection range nested", selection.dig("result", 0, "range").is_a?(Hash) && selection.dig("result", 0, "parent").is_a?(Hash))
+    expect.call("inlay hints array", client.request("textDocument/inlayHint", {
+      textDocument: { uri: sample_uri }, range: { start: { line: 0, character: 0 }, end: { line: 99, character: 0 } },
+    }, id: 7).dig("result").is_a?(Array))
+    expect.call("code lenses array", client.request("textDocument/codeLens", { textDocument: { uri: sample_uri } }, id: 8).dig("result").is_a?(Array))
+
+    # Incremental edit expressed in negotiated (utf-16) position units.
+    insert_position = text.position(entry.insert_at, encoding)
+    client.notify("textDocument/didChange", {
+      textDocument: { uri: sample_uri, version: 2 },
+      contentChanges: [{ range: { start: insert_position, end: insert_position }, text: entry.insert_text }],
+    })
+    expect.call("incremental edit stays valid", client.wait_diagnostics(sample_uri) == [])
+    content = client.request("workspace/textDocumentContent", { uri: sample_uri }, id: 9)
+    expect.call("incremental edit applies at position", content.dig("result", "text") == entry.inserted_sample)
+    delta = client.request("textDocument/semanticTokens/full/delta", {
+      textDocument: { uri: sample_uri }, previousResultId: result_id,
+    }, id: 10)
+    expect.call("semantic tokens delta after edit", delta.dig("result", "edits").is_a?(Array) && delta.dig("result", "edits").any? && delta.dig("result", "resultId") != result_id)
+    full_after = client.request("textDocument/semanticTokens/full", { textDocument: { uri: sample_uri } }, id: 11)
+    expect.call("semantic tokens full after edit", (full_after.dig("result", "data") || []).length != data.length)
+
+    # Malformed (recovery) document and repair.
+    malformed_uri = "#{base}/malformed"
+    client.notify("textDocument/didOpen", {
+      textDocument: { uri: malformed_uri, languageId: entry.id, version: 1, text: entry.malformed }
+    })
+    malformed_diagnostics = client.wait_diagnostics(malformed_uri)
+    if entry.expect_recovery_diagnostics
+      expect.call("recovery diagnostics reported", malformed_diagnostics.to_a.any?)
+    else
+      expect.call("malformed document accepted", malformed_diagnostics.is_a?(Array))
+    end
+    malformed_full = client.request("textDocument/semanticTokens/full", { textDocument: { uri: malformed_uri } }, id: 12)
+    expect.call("malformed document tokenizes", ((malformed_full.dig("result", "data") || []).length % 5).zero? && !malformed_full.key?("error"))
+    expect.call("hover on malformed document answers", !client.request("textDocument/hover", {
+      textDocument: { uri: malformed_uri }, position: { line: 0, character: 0 },
+    }, id: 13).key?("error"))
+    pull = client.request("textDocument/diagnostic", { textDocument: { uri: malformed_uri } }, id: 14)
+    expect.call("pull diagnostics for malformed document", pull.dig("result", "kind") == "full" && (pull.dig("result", "items") || []).length == malformed_diagnostics.length)
+    client.notify("textDocument/didChange", {
+      textDocument: { uri: malformed_uri, version: 2 }, contentChanges: [{ text: sample }]
+    })
+    expect.call("repair after malformed document clears diagnostics", client.wait_diagnostics(malformed_uri) == [])
+
+    # Multi-document workspace.
+    second_uri = "#{base}/second"
+    client.notify("textDocument/didOpen", {
+      textDocument: { uri: second_uri, languageId: entry.id, version: 1, text: sample }
+    })
+    expect.call("second document opens cleanly", client.wait_diagnostics(second_uri) == [])
+    expect.call("multi-document workspace tracks each document",
+                client.request("workspace/textDocumentContent", { uri: sample_uri }, id: 15).dig("result", "text") == entry.inserted_sample &&
+                client.request("workspace/textDocumentContent", { uri: second_uri }, id: 16).dig("result", "text") == sample)
+    workspace_symbols = client.request("workspace/symbol", { query: "" }, id: 17)
+    symbol_uris = (workspace_symbols.dig("result") || []).map { |symbol| symbol.dig("location", "uri") }.uniq
+    expect.call("workspace symbols aggregate open documents", symbol_uris.include?(sample_uri) && symbol_uris.include?(second_uri))
+    workspace_diag = client.request("workspace/diagnostic", {}, id: 18)
+    expect.call("workspace diagnostics aggregate open documents", (workspace_diag.dig("result", "items") || []).all? { |item| item["items"].is_a?(Array) })
+
+    # Stale versions are ignored; newer versions apply.
+    stale_uri = "#{base}/stale"
+    client.notify("textDocument/didOpen", {
+      textDocument: { uri: stale_uri, languageId: entry.id, version: 5, text: sample }
+    })
+    client.wait_diagnostics(stale_uri)
+    client.notify("textDocument/didChange", {
+      textDocument: { uri: stale_uri, version: 3 },
+      contentChanges: [{ range: { start: insert_position, end: insert_position }, text: entry.insert_text }],
+    })
+    expect.call("stale version change ignored", client.wait_diagnostics(stale_uri) == [] &&
+                client.request("workspace/textDocumentContent", { uri: stale_uri }, id: 19).dig("result", "text") == sample)
+    client.notify("textDocument/didChange", {
+      textDocument: { uri: stale_uri, version: 6 },
+      contentChanges: [{ range: { start: insert_position, end: insert_position }, text: entry.insert_text }],
+    })
+    expect.call("newer version change applies", client.wait_diagnostics(stale_uri) == [] &&
+                client.request("workspace/textDocumentContent", { uri: stale_uri }, id: 20).dig("result", "text") == entry.inserted_sample)
+
+    # Cancellation and concurrent (pipelined) requests.
+    client.notify("$/cancelRequest", { id: 700 })
+    cancelled = client.request("textDocument/hover", { textDocument: { uri: second_uri }, position: text.position(first[:start], encoding) }, id: 700)
+    expect.call("$/cancelRequest returns RequestCancelled", cancelled.dig("error", "code") == -32800)
+    client.send_request("textDocument/hover", { textDocument: { uri: second_uri }, position: text.position(first[:start], encoding) }, 710)
+    client.send_request("textDocument/semanticTokens/full", { textDocument: { uri: second_uri } }, 711)
+    pipelined_hover = client.read_until { |message| message["id"] == 710 }
+    pipelined_tokens = client.read_until { |message| message["id"] == 711 }
+    expect.call("concurrent requests both answered", !pipelined_hover.dig("result").nil? && ((pipelined_tokens.dig("result", "data") || []).length % 5).zero?)
+
+    # Protocol robustness: unknown methods, malformed params, invalid ranges.
+    expect.call("unknown method returns -32601", client.request("workspace/nonexistent", {}, id: 720).dig("error", "code") == -32601)
+    client.send_message({ jsonrpc: "2.0", id: 721 })
+    expect.call("missing method returns -32600", client.read_until { |message| message["id"] == 721 }.dig("error", "code") == -32600)
+    expect.call("malformed params answered without crash", !client.request("textDocument/hover", 42, id: 722).key?("error"))
+    expect.call("missing document returns -32602", client.request("textDocument/semanticTokens/full", {}, id: 723).dig("error", "code") == -32602)
+    inverted = client.request("textDocument/semanticTokens/range", {
+      textDocument: { uri: second_uri }, range: { start: { line: 1, character: 4 }, end: { line: 0, character: 0 } },
+    }, id: 724)
+    expect.call("inverted range clamps to empty", ((inverted.dig("result", "data") || []).length % 5).zero? && !inverted.key?("error"))
+    expect.call("out-of-range positions clamp", client.request("textDocument/selectionRange", {
+      textDocument: { uri: second_uri }, positions: [{ line: 99_999, character: 99_999 }, { line: -1, character: -1 }],
+    }, id: 725).dig("result", 0, "range").is_a?(Hash) &&
+                client.request("textDocument/rangeFormatting", {
+                  textDocument: { uri: second_uri }, range: { start: { line: 5, character: 5 }, end: { line: 0, character: 0 } },
+                  options: { tabSize: 2, insertSpaces: true },
+                }, id: 726).dig("result").is_a?(Array))
+    client.notify("textDocument/didChange", {
+      textDocument: { uri: second_uri, version: 2 },
+      contentChanges: [
+        { range: { start: { line: 0, character: 5 }, end: { line: 0, character: 1 } }, "text" => "y" },
+        { "text" => 42 },
+        "not-an-object",
+      ],
+    })
+    client.wait_diagnostics(second_uri)
+    expect.call("malformed content changes leave document intact", client.request("workspace/textDocumentContent", { uri: second_uri }, id: 727).dig("result", "text") == sample)
+
+    expect.call("shutdown ok", client.request("shutdown", nil, id: 730).key?("result"))
+    client.notify("exit", nil)
+    client.close
+  ensure
+    client&.close unless client.nil? || client.wait_thread.nil? || !client.wait_thread.alive?
+  end
+  # rubocop:enable Metrics/AbcSize, Metrics/MethodLength
+
+  # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
+  def run_encoding_case(recorder, options, entry, encoding)
+    paths = ProtocolConformance.artifact_paths(options[:build_dir], entry.id)
+    client = ProtocolConformance::LspClient.new(
+      options[:bin], paths[:grammar], paths[:classification], options[:vocabulary], paths[:model],
+      language: entry.id
+    )
+    expect = ->(name, condition, detail = nil) { recorder.expect(name, condition, detail: detail) }
+    init = client.request("initialize", {
+      processId: nil, rootUri: nil,
+      capabilities: {
+        general: { positionEncodings: [encoding] },
+        experimental: { semalume: { lsp319: true } },
+      },
+    }, id: 1)
+    caps = init.dig("result", "capabilities") || {}
+    expect.call("positionEncoding negotiated #{encoding}", caps["positionEncoding"] == encoding)
+    expect.call("lsp319 gate advertised when requested", caps.dig("experimental", "semalume", "lsp319", "semanticTokensLanguageMetadata") == true)
+    client.notify("initialized", {})
+
+    uri = "file:///encoding/#{encoding}/#{entry.id}"
+    unicode = entry.unicode
+    client.notify("textDocument/didOpen", {
+      textDocument: { uri: uri, languageId: entry.id, version: 1, text: unicode }
+    })
+    expect.call("unicode CRLF document valid", client.wait_diagnostics(uri) == [])
+    full = client.request("textDocument/semanticTokens/full", { textDocument: { uri: uri } }, id: 2)
+    data = full.dig("result", "data") || []
+    expect.call("semantic tokens full", data.length.positive? && (data.length % 5).zero?)
+    text = ProtocolConformance::PositionedText.new(unicode)
+    tokens = begin
+      text.decode_semantic_tokens(data, encoding)
+    rescue ProtocolConformance::ProtocolError => e
+      expect.call("semantic token spans decode under #{encoding}", false, e.message)
+      []
+    end
+    expect.call("semantic token spans decode under #{encoding}", tokens.length == data.length / 5)
+    target_offset = entry.unicode_target_offset
+    target_position = text.position(target_offset, encoding)
+    hover = client.request("textDocument/hover", { textDocument: { uri: uri }, position: target_position }, id: 3)
+    expect.call("hover resolves target after astral char under #{encoding}", hover.dig("result", "contents", "value").to_s.include?(entry.unicode_target))
+    expect.call("astral target lies inside a semantic token under #{encoding}", tokens.any? { |token| token[:start] <= target_offset && target_offset < token[:end] })
+    augmented = client.request("semalume/experimental/augmentedSemanticTokens", { textDocument: { uri: uri } }, id: 4)
+    expect.call("lsp319 augmented semantic tokens under #{encoding}", (augmented.dig("result", "tokens") || []).any? { |token| token.key?("language") })
+
+    # Replace the astral character through an encoding-dependent range
+    # (4 UTF-8 / 2 UTF-16 / 1 UTF-32 units wide).
+    astral_offset = entry.astral_offset
+    client.notify("textDocument/didChange", {
+      textDocument: { uri: uri, version: 2 },
+      contentChanges: [{
+        range: {
+          start: text.position(astral_offset, encoding),
+          end: text.position(astral_offset + "😀".bytesize, encoding),
+        },
+        text: "é",
+      }],
+    })
+    expect.call("astral range edit applies under #{encoding}", client.wait_diagnostics(uri) == [] &&
+                client.request("workspace/textDocumentContent", { uri: uri }, id: 5).dig("result", "text") == entry.unicode_astral_replaced)
+
+    # Multi-line CRLF document: the matrix insert edit expressed in the
+    # negotiated position units.
+    sample_uri = "file:///encoding/#{encoding}/#{entry.id}/sample"
+    client.notify("textDocument/didOpen", {
+      textDocument: { uri: sample_uri, languageId: entry.id, version: 1, text: entry.sample }
+    })
+    expect.call("CRLF sample valid under #{encoding}", client.wait_diagnostics(sample_uri) == [])
+    if entry.embedded_languages.any?
+      sample_augmented = client.request("semalume/experimental/augmentedSemanticTokens", { textDocument: { uri: sample_uri } }, id: 6)
+      entry.embedded_languages.each do |language|
+        expect.call("augmented tokens carry embedded language #{language} under #{encoding}",
+                    (sample_augmented.dig("result", "tokens") || []).any? { |token| token["language"] == language })
+      end
+    end
+    sample_text = ProtocolConformance::PositionedText.new(entry.sample)
+    insert_position = sample_text.position(entry.insert_at, encoding)
+    client.notify("textDocument/didChange", {
+      textDocument: { uri: sample_uri, version: 2 },
+      contentChanges: [{ range: { start: insert_position, end: insert_position }, text: entry.insert_text }],
+    })
+    expect.call("CRLF incremental edit applies under #{encoding}", client.wait_diagnostics(sample_uri) == [] &&
+                client.request("workspace/textDocumentContent", { uri: sample_uri }, id: 7).dig("result", "text") == entry.inserted_sample)
+    expect.call("shutdown ok", client.request("shutdown", nil, id: 8).key?("result"))
+    client.notify("exit", nil)
+    client.close
+  ensure
+    client&.close unless client.nil? || client.wait_thread.nil? || !client.wait_thread.alive?
+  end
+  # rubocop:enable Metrics/AbcSize, Metrics/MethodLength
+
+  # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
+  def run_fuzz_case(recorder, options, entry, index)
+    paths = ProtocolConformance.artifact_paths(options[:build_dir], entry.id)
+    client = ProtocolConformance::LspClient.new(
+      options[:bin], paths[:grammar], paths[:classification], options[:vocabulary], paths[:model],
+      language: entry.id
+    )
+    expect = ->(name, condition, detail = nil) { recorder.expect(name, condition, detail: detail) }
+    client.request("initialize", { processId: nil, rootUri: nil, capabilities: { general: { positionEncodings: ["utf-16"] } } }, id: 1)
+    client.notify("initialized", {})
+
+    documents = [entry.sample, entry.malformed, entry.unicode, "", "😀\r\n", "\u{FEFF}", "\u{2028}x\r\n", "\x00\r\n", "<", "{", "\\"]
+    uris = documents.each_with_index.map do |document, position|
+      uri = "file:///fuzz/#{entry.id}/#{position}"
+      client.notify("textDocument/didOpen", {
+        textDocument: { uri: uri, languageId: entry.id, version: 1, text: document }
+      })
+      client.wait_diagnostics(uri)
+      uri
+    end
+    uris << "file:///fuzz/#{entry.id}/missing"
+
+    # Transport-level parse errors: answered with -32700 and the connection survives.
+    client.send_raw_frame("{not json")
+    parse_error = client.read_message
+    expect.call("invalid JSON frame answered with -32700", parse_error.dig("error", "code") == -32700 && parse_error["id"].nil?)
+    client.send_raw_frame([0xFF, 0xFE].pack("C*"))
+    utf8_error = client.read_message
+    expect.call("invalid UTF-8 frame answered with -32700", utf8_error.dig("error", "code") == -32700 && utf8_error["id"].nil?)
+    client.send_raw_text("Content-Type: application/vscode-jsonrpc; charset=utf-8\r\n\r\n")
+    header_error = client.read_message
+    expect.call("frame without Content-Length answered with -32700", header_error.dig("error", "code") == -32700 && header_error["id"].nil?)
+    client.send_message([1, 2])
+    array_reply = client.read_message
+    expect.call("non-object message answered with -32600", array_reply.dig("error", "code") == -32600 && array_reply["id"].nil?)
+    client.send_message({ "jsonrpc" => "2.0" })
+    empty_reply = client.read_message
+    expect.call("method-less message answered with -32600", empty_reply.dig("error", "code") == -32600 && empty_reply["id"].nil?)
+
+    requests = ProtocolConformance::Fuzz.lsp_requests(
+      seed: options[:seed] + Zlib.crc32(entry.id), rounds: options[:fuzz_rounds], uris: uris
+    )
+    violations = []
+    requests.each do |id, method, params|
+      client.send_request(method, params, id)
+      reply = client.read_until { |message| message["id"] == id }
+      violations << "#{method} ##{id}: malformed reply #{reply.inspect[0, 200]}" unless valid_reply?(reply, id, ProtocolConformance::Fuzz::ALLOWED_LSP_CODES)
+      result = reply.is_a?(Hash) ? reply["result"] : nil
+      data = result.is_a?(Hash) ? result["data"] : nil
+      violations << "#{method} ##{id}: semantic token data length #{data.length}" if data.is_a?(Array) && !(data.length % 5).zero?
+    end
+    fuzz_ids = requests.map(&:first)
+    duplicates = client.pending_replies.count { |message| fuzz_ids.include?(message["id"]) }
+    expect.call("fuzz: every request answered exactly once", violations.empty? && duplicates.zero?, (violations + ["#{duplicates} duplicate replies"]).first)
+    expect.call("fuzz: server remains responsive", !client.request("textDocument/hover", {
+      textDocument: { uri: uris.first }, position: { line: 0, character: 0 },
+    }, id: 900_000).key?("error"))
+    client.request("shutdown", nil, id: 900_001)
+    client.notify("exit", nil)
+    client.close
+  ensure
+    client&.close unless client.nil? || client.wait_thread.nil? || !client.wait_thread.alive?
+  end
+  # rubocop:enable Metrics/AbcSize, Metrics/MethodLength
+
+  def main
+    options = ProtocolConformance.parse_options(ARGV, protocol: "lsp")
+    if options[:closure]
+      ProtocolConformance.print_closure(options[:matrix_path], options[:languages])
+      exit 0
+    end
+    entries = ProtocolConformance::Matrix.load(options[:matrix_path], languages: options[:languages])
+    ProtocolConformance.require_language_artifacts!(options[:build_dir], entries.map(&:id))
+    ProtocolConformance.require_file!(options[:vocabulary], "vocabulary")
+    unless File.executable?(options[:bin])
+      raise ProtocolConformance::MissingArtifacts,
+            "semalume-rs binary not found or not executable: #{options[:bin]} (build with `cargo build --release` or pass --bin)"
+    end
+    recorder = ProtocolConformance::Recorder.new
+    recorder.record_case("baseline/json", language: "json", kind: "plain", category: "baseline") do
+      run_baseline(recorder, options)
+    end
+    entries.each_with_index do |entry, index|
+      recorder.record_case("matrix/#{entry.kind}:#{entry.id}", language: entry.id, kind: entry.kind, category: "matrix") do
+        run_matrix_language(recorder, options, entry)
+      end
+      ProtocolConformance::ENCODINGS.each do |encoding|
+        recorder.record_case("encoding/#{encoding}:#{entry.id}", language: entry.id, kind: entry.kind, category: "encoding:#{encoding}") do
+          run_encoding_case(recorder, options, entry, encoding)
+        end
+      end
+      recorder.record_case("fuzz/#{entry.id}", language: entry.id, kind: entry.kind, category: "fuzz") do
+        run_fuzz_case(recorder, options, entry, index)
+      end
+    end
+    ProtocolConformance.finalize(
+      protocol: "lsp", label: "LSP conformance", tool: TOOL,
+      extra: { "lsp_target" => "3.18", "lsp319_gated" => true },
+      recorder: recorder, entries: entries, matrix_path: options[:matrix_path],
+      coverage: COVERAGE, options: options
+    )
+  rescue ProtocolConformance::MissingArtifacts, ProtocolConformance::MatrixError, ProtocolConformance::ProtocolError => e
+    warn "LSP conformance error: #{e.message}"
+    exit 1
   end
 end
 

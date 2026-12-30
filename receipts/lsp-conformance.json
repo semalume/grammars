@@ -1,380 +1,6308 @@
 {
   "kind": "semalume.lsp-conformance-receipt",
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "tool": "grammars/tools/lsp_conformance.rb",
   "lsp_target": "3.18",
   "lsp319_gated": true,
-  "checks": 92,
-  "passed": 92,
+  "checks": 942,
+  "passed": 942,
   "failures": [],
+  "baseline": {
+    "language": "json",
+    "checks": 92,
+    "passed": 92
+  },
+  "matrix": {
+    "manifest": "conformance/protocol-matrix.json",
+    "languages": 10,
+    "kinds": {
+      "delegate": 3,
+      "embedded": 4,
+      "literate": 2,
+      "plain": 1
+    },
+    "checks": 850,
+    "passed": 850
+  },
+  "languages": [
+    {
+      "id": "json",
+      "kind": "plain",
+      "title": "JSON",
+      "embedded_languages": [],
+      "cases": [
+        "baseline",
+        "matrix",
+        "encoding:utf-8",
+        "encoding:utf-16",
+        "encoding:utf-32",
+        "fuzz"
+      ]
+    },
+    {
+      "id": "markdown",
+      "kind": "embedded",
+      "title": "Markdown (embeds fenced code languages)",
+      "embedded_languages": [
+        "json"
+      ],
+      "cases": [
+        "matrix",
+        "encoding:utf-8",
+        "encoding:utf-16",
+        "encoding:utf-32",
+        "fuzz"
+      ]
+    },
+    {
+      "id": "html",
+      "kind": "embedded",
+      "title": "HTML (embeds JavaScript and CSS)",
+      "embedded_languages": [
+        "javascript",
+        "css"
+      ],
+      "cases": [
+        "matrix",
+        "encoding:utf-8",
+        "encoding:utf-16",
+        "encoding:utf-32",
+        "fuzz"
+      ]
+    },
+    {
+      "id": "php",
+      "kind": "embedded",
+      "title": "PHP (embeds HTML)",
+      "embedded_languages": [
+        "html"
+      ],
+      "cases": [
+        "matrix",
+        "encoding:utf-8",
+        "encoding:utf-16",
+        "encoding:utf-32",
+        "fuzz"
+      ]
+    },
+    {
+      "id": "jinja",
+      "kind": "embedded",
+      "title": "Jinja (embeds HTML)",
+      "embedded_languages": [
+        "html"
+      ],
+      "cases": [
+        "matrix",
+        "encoding:utf-8",
+        "encoding:utf-16",
+        "encoding:utf-32",
+        "fuzz"
+      ]
+    },
+    {
+      "id": "html_mako",
+      "kind": "delegate",
+      "title": "HTML+Mako (delegating composition)",
+      "embedded_languages": [],
+      "cases": [
+        "matrix",
+        "encoding:utf-8",
+        "encoding:utf-16",
+        "encoding:utf-32",
+        "fuzz"
+      ]
+    },
+    {
+      "id": "html_handlebars",
+      "kind": "delegate",
+      "title": "HTML+Handlebars (delegating composition)",
+      "embedded_languages": [],
+      "cases": [
+        "matrix",
+        "encoding:utf-8",
+        "encoding:utf-16",
+        "encoding:utf-32",
+        "fuzz"
+      ]
+    },
+    {
+      "id": "css_php",
+      "kind": "delegate",
+      "title": "CSS+PHP (delegating composition)",
+      "embedded_languages": [],
+      "cases": [
+        "matrix",
+        "encoding:utf-8",
+        "encoding:utf-16",
+        "encoding:utf-32",
+        "fuzz"
+      ]
+    },
+    {
+      "id": "literate_agda",
+      "kind": "literate",
+      "title": "Literate Agda (LaTeX literate composition)",
+      "embedded_languages": [],
+      "cases": [
+        "matrix",
+        "encoding:utf-8",
+        "encoding:utf-16",
+        "encoding:utf-32",
+        "fuzz"
+      ]
+    },
+    {
+      "id": "literate_cryptol",
+      "kind": "literate",
+      "title": "Literate Cryptol (auto-style literate composition)",
+      "embedded_languages": [],
+      "cases": [
+        "matrix",
+        "encoding:utf-8",
+        "encoding:utf-16",
+        "encoding:utf-32",
+        "fuzz"
+      ]
+    }
+  ],
+  "coverage": [
+    "lsp-3.18-baseline",
+    "lsp-3.19-gated",
+    "embedded-routing",
+    "delegate-routing",
+    "literate-routing",
+    "utf-8",
+    "utf-16",
+    "utf-32",
+    "astral-unicode",
+    "crlf",
+    "malformed-recovery",
+    "incremental-edits",
+    "multi-document-workspace",
+    "cancellation",
+    "stale-versions",
+    "concurrent-requests",
+    "malformed-params",
+    "unknown-methods",
+    "invalid-ranges",
+    "json-rpc-errors",
+    "transport-parse-errors",
+    "protocol-fuzz"
+  ],
+  "cases": [
+    {
+      "name": "baseline/json",
+      "category": "baseline",
+      "language": "json",
+      "kind": "plain",
+      "checks": 92,
+      "passed": 92,
+      "failures": []
+    },
+    {
+      "name": "matrix/plain:json",
+      "category": "matrix",
+      "language": "json",
+      "kind": "plain",
+      "checks": 40,
+      "passed": 40,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-8:json",
+      "category": "encoding:utf-8",
+      "language": "json",
+      "kind": "plain",
+      "checks": 12,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-16:json",
+      "category": "encoding:utf-16",
+      "language": "json",
+      "kind": "plain",
+      "checks": 12,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-32:json",
+      "category": "encoding:utf-32",
+      "language": "json",
+      "kind": "plain",
+      "checks": 12,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "name": "fuzz/json",
+      "category": "fuzz",
+      "language": "json",
+      "kind": "plain",
+      "checks": 7,
+      "passed": 7,
+      "failures": []
+    },
+    {
+      "name": "matrix/embedded:markdown",
+      "category": "matrix",
+      "language": "markdown",
+      "kind": "embedded",
+      "checks": 41,
+      "passed": 41,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-8:markdown",
+      "category": "encoding:utf-8",
+      "language": "markdown",
+      "kind": "embedded",
+      "checks": 13,
+      "passed": 13,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-16:markdown",
+      "category": "encoding:utf-16",
+      "language": "markdown",
+      "kind": "embedded",
+      "checks": 13,
+      "passed": 13,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-32:markdown",
+      "category": "encoding:utf-32",
+      "language": "markdown",
+      "kind": "embedded",
+      "checks": 13,
+      "passed": 13,
+      "failures": []
+    },
+    {
+      "name": "fuzz/markdown",
+      "category": "fuzz",
+      "language": "markdown",
+      "kind": "embedded",
+      "checks": 7,
+      "passed": 7,
+      "failures": []
+    },
+    {
+      "name": "matrix/embedded:html",
+      "category": "matrix",
+      "language": "html",
+      "kind": "embedded",
+      "checks": 42,
+      "passed": 42,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-8:html",
+      "category": "encoding:utf-8",
+      "language": "html",
+      "kind": "embedded",
+      "checks": 14,
+      "passed": 14,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-16:html",
+      "category": "encoding:utf-16",
+      "language": "html",
+      "kind": "embedded",
+      "checks": 14,
+      "passed": 14,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-32:html",
+      "category": "encoding:utf-32",
+      "language": "html",
+      "kind": "embedded",
+      "checks": 14,
+      "passed": 14,
+      "failures": []
+    },
+    {
+      "name": "fuzz/html",
+      "category": "fuzz",
+      "language": "html",
+      "kind": "embedded",
+      "checks": 7,
+      "passed": 7,
+      "failures": []
+    },
+    {
+      "name": "matrix/embedded:php",
+      "category": "matrix",
+      "language": "php",
+      "kind": "embedded",
+      "checks": 41,
+      "passed": 41,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-8:php",
+      "category": "encoding:utf-8",
+      "language": "php",
+      "kind": "embedded",
+      "checks": 13,
+      "passed": 13,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-16:php",
+      "category": "encoding:utf-16",
+      "language": "php",
+      "kind": "embedded",
+      "checks": 13,
+      "passed": 13,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-32:php",
+      "category": "encoding:utf-32",
+      "language": "php",
+      "kind": "embedded",
+      "checks": 13,
+      "passed": 13,
+      "failures": []
+    },
+    {
+      "name": "fuzz/php",
+      "category": "fuzz",
+      "language": "php",
+      "kind": "embedded",
+      "checks": 7,
+      "passed": 7,
+      "failures": []
+    },
+    {
+      "name": "matrix/embedded:jinja",
+      "category": "matrix",
+      "language": "jinja",
+      "kind": "embedded",
+      "checks": 41,
+      "passed": 41,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-8:jinja",
+      "category": "encoding:utf-8",
+      "language": "jinja",
+      "kind": "embedded",
+      "checks": 13,
+      "passed": 13,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-16:jinja",
+      "category": "encoding:utf-16",
+      "language": "jinja",
+      "kind": "embedded",
+      "checks": 13,
+      "passed": 13,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-32:jinja",
+      "category": "encoding:utf-32",
+      "language": "jinja",
+      "kind": "embedded",
+      "checks": 13,
+      "passed": 13,
+      "failures": []
+    },
+    {
+      "name": "fuzz/jinja",
+      "category": "fuzz",
+      "language": "jinja",
+      "kind": "embedded",
+      "checks": 7,
+      "passed": 7,
+      "failures": []
+    },
+    {
+      "name": "matrix/delegate:html_mako",
+      "category": "matrix",
+      "language": "html_mako",
+      "kind": "delegate",
+      "checks": 40,
+      "passed": 40,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-8:html_mako",
+      "category": "encoding:utf-8",
+      "language": "html_mako",
+      "kind": "delegate",
+      "checks": 12,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-16:html_mako",
+      "category": "encoding:utf-16",
+      "language": "html_mako",
+      "kind": "delegate",
+      "checks": 12,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-32:html_mako",
+      "category": "encoding:utf-32",
+      "language": "html_mako",
+      "kind": "delegate",
+      "checks": 12,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "name": "fuzz/html_mako",
+      "category": "fuzz",
+      "language": "html_mako",
+      "kind": "delegate",
+      "checks": 7,
+      "passed": 7,
+      "failures": []
+    },
+    {
+      "name": "matrix/delegate:html_handlebars",
+      "category": "matrix",
+      "language": "html_handlebars",
+      "kind": "delegate",
+      "checks": 40,
+      "passed": 40,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-8:html_handlebars",
+      "category": "encoding:utf-8",
+      "language": "html_handlebars",
+      "kind": "delegate",
+      "checks": 12,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-16:html_handlebars",
+      "category": "encoding:utf-16",
+      "language": "html_handlebars",
+      "kind": "delegate",
+      "checks": 12,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-32:html_handlebars",
+      "category": "encoding:utf-32",
+      "language": "html_handlebars",
+      "kind": "delegate",
+      "checks": 12,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "name": "fuzz/html_handlebars",
+      "category": "fuzz",
+      "language": "html_handlebars",
+      "kind": "delegate",
+      "checks": 7,
+      "passed": 7,
+      "failures": []
+    },
+    {
+      "name": "matrix/delegate:css_php",
+      "category": "matrix",
+      "language": "css_php",
+      "kind": "delegate",
+      "checks": 40,
+      "passed": 40,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-8:css_php",
+      "category": "encoding:utf-8",
+      "language": "css_php",
+      "kind": "delegate",
+      "checks": 12,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-16:css_php",
+      "category": "encoding:utf-16",
+      "language": "css_php",
+      "kind": "delegate",
+      "checks": 12,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-32:css_php",
+      "category": "encoding:utf-32",
+      "language": "css_php",
+      "kind": "delegate",
+      "checks": 12,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "name": "fuzz/css_php",
+      "category": "fuzz",
+      "language": "css_php",
+      "kind": "delegate",
+      "checks": 7,
+      "passed": 7,
+      "failures": []
+    },
+    {
+      "name": "matrix/literate:literate_agda",
+      "category": "matrix",
+      "language": "literate_agda",
+      "kind": "literate",
+      "checks": 40,
+      "passed": 40,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-8:literate_agda",
+      "category": "encoding:utf-8",
+      "language": "literate_agda",
+      "kind": "literate",
+      "checks": 12,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-16:literate_agda",
+      "category": "encoding:utf-16",
+      "language": "literate_agda",
+      "kind": "literate",
+      "checks": 12,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-32:literate_agda",
+      "category": "encoding:utf-32",
+      "language": "literate_agda",
+      "kind": "literate",
+      "checks": 12,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "name": "fuzz/literate_agda",
+      "category": "fuzz",
+      "language": "literate_agda",
+      "kind": "literate",
+      "checks": 7,
+      "passed": 7,
+      "failures": []
+    },
+    {
+      "name": "matrix/literate:literate_cryptol",
+      "category": "matrix",
+      "language": "literate_cryptol",
+      "kind": "literate",
+      "checks": 40,
+      "passed": 40,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-8:literate_cryptol",
+      "category": "encoding:utf-8",
+      "language": "literate_cryptol",
+      "kind": "literate",
+      "checks": 12,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-16:literate_cryptol",
+      "category": "encoding:utf-16",
+      "language": "literate_cryptol",
+      "kind": "literate",
+      "checks": 12,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "name": "encoding/utf-32:literate_cryptol",
+      "category": "encoding:utf-32",
+      "language": "literate_cryptol",
+      "kind": "literate",
+      "checks": 12,
+      "passed": 12,
+      "failures": []
+    },
+    {
+      "name": "fuzz/literate_cryptol",
+      "category": "fuzz",
+      "language": "literate_cryptol",
+      "kind": "literate",
+      "checks": 7,
+      "passed": 7,
+      "failures": []
+    }
+  ],
   "results": [
     {
       "name": "initialize returns serverInfo",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "positionEncoding negotiated utf-16",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "document sync incremental",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "semantic tokens legend tokenTypes",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "semantic tokens legend tokenModifiers",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "semantic tokens full delta",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "semantic tokens range",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "diagnostic provider pull",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "workspace diagnostics",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "hover provider",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "completion provider resolve",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "definition provider",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "declaration provider",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "references provider",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "call hierarchy provider",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "rename provider prepare",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "document highlight provider",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "document symbol provider",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "workspace symbol provider",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "folding range provider",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "selection range provider",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "inlay hint provider",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "code action provider",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "document link provider",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "code lens provider",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "formatting provider",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "range formatting provider",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "on type formatting provider",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "lsp319 gate off by default",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "workspace textDocumentContent capability",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "code action kinds include refactor rewrite",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "code action kind documentation gated off",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "diagnostics notification empty for valid document",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "workspace/textDocumentContent returns open document text",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "workspace/textDocumentContent rejects unknown uri",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "inlineCompletion model-aware picks keyword candidate",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "inlineCompletion respects selectedCompletionInfo range",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "semantic tokens data length",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "semantic tokens resultId",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "semantic tokens range data",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "hover returns role",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "completion returns vocabulary roles",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "completion returns document words",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "completionItem/resolve adds documentation",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "definition returns locations",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "declaration returns locations",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "references returns locations",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "prepareRename returns range+placeholder",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "rename returns workspace edits",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "documentHighlight returns ranges",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "documentSymbol returns symbols",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "workspace/symbol returns symbols",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "references include cross-document occurrences",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "rename includes cross-document edits",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "prepareCallHierarchy returns item",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "callHierarchy incoming calls",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "callHierarchy outgoing calls returns array",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "folding ranges",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "selectionRange nested",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "inlay hints",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "inlayHint/resolve",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "code lenses",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "codeLens/resolve returns command",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "document links",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "code action source.fixAll",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "codeAction/resolve",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "refactor wrap action plain changes when snippet unsupported",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "formatting returns edits",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "rangeFormatting returns edits",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "rangesFormatting returns edits",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "onTypeFormatting returns edits",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "onTypeFormatting ignores non-trigger",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "incremental change stays valid",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "semantic tokens delta edits",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "semantic tokens delta new resultId",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "semantic tokens full after change",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "recovery diagnostics reported",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "pull diagnostics full",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "workspace diagnostics include invalid doc",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "$/cancelRequest returns RequestCancelled",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "unknown method returns -32601",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "shutdown ok",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "utf-32 positionEncoding negotiated",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "lsp319 gate advertised when requested",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "utf-32 token length counts astral char as 1",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "lsp319 augmented semantic tokens",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "code action kind documentation advertised when supported",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "lsp319 remains gated for 3.18-only client",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "completion itemDefaults editRange honoured",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "completion applyKind replace/merge",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "completion snippet pair items",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
     },
     {
       "name": "snippet workspace edit uses SnippetTextEdit",
-      "passed": true
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "initialize returns serverInfo",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "positionEncoding negotiated",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "incremental document sync advertised",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "lsp319 gate off by default",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "valid sample has no diagnostics",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "semantic tokens full",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "semantic token spans decode",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "hover resolves token role",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "token roles include entity.name.label",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "token roles include string.quoted.double",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "document symbols from sample",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "folding ranges array",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "selection range nested",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "inlay hints array",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "code lenses array",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "incremental edit stays valid",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "incremental edit applies at position",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "semantic tokens delta after edit",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "semantic tokens full after edit",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "recovery diagnostics reported",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "malformed document tokenizes",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "hover on malformed document answers",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "pull diagnostics for malformed document",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "repair after malformed document clears diagnostics",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "second document opens cleanly",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "multi-document workspace tracks each document",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "workspace symbols aggregate open documents",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "workspace diagnostics aggregate open documents",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "stale version change ignored",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "newer version change applies",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "$/cancelRequest returns RequestCancelled",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "concurrent requests both answered",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "unknown method returns -32601",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "missing method returns -32600",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "malformed params answered without crash",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "missing document returns -32602",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "inverted range clamps to empty",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "out-of-range positions clamp",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "malformed content changes leave document intact",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "shutdown ok",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "positionEncoding negotiated utf-8",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "lsp319 gate advertised when requested",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "semantic tokens full",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "semantic token spans decode under utf-8",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-8",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-8",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "lsp319 augmented semantic tokens under utf-8",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "astral range edit applies under utf-8",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "CRLF sample valid under utf-8",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-8",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "shutdown ok",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "positionEncoding negotiated utf-16",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "lsp319 gate advertised when requested",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "semantic tokens full",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "semantic token spans decode under utf-16",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-16",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-16",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "lsp319 augmented semantic tokens under utf-16",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "astral range edit applies under utf-16",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "CRLF sample valid under utf-16",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-16",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "shutdown ok",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "positionEncoding negotiated utf-32",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "lsp319 gate advertised when requested",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "semantic tokens full",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "semantic token spans decode under utf-32",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-32",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-32",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "lsp319 augmented semantic tokens under utf-32",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "astral range edit applies under utf-32",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "CRLF sample valid under utf-32",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-32",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "shutdown ok",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "invalid JSON frame answered with -32700",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "invalid UTF-8 frame answered with -32700",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "frame without Content-Length answered with -32700",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "non-object message answered with -32600",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "method-less message answered with -32600",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "fuzz: every request answered exactly once",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "fuzz: server remains responsive",
+      "passed": true,
+      "language": "json",
+      "kind": "plain"
+    },
+    {
+      "name": "initialize returns serverInfo",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "positionEncoding negotiated",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "incremental document sync advertised",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "lsp319 gate off by default",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "valid sample has no diagnostics",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic tokens full",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic token spans decode",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "hover resolves token role",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "token roles include markup.heading",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "token roles include string.quoted.double",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "hover reports embedded language json",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "document symbols from sample",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "folding ranges array",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "selection range nested",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "inlay hints array",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "code lenses array",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "incremental edit stays valid",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "incremental edit applies at position",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic tokens delta after edit",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic tokens full after edit",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "recovery diagnostics reported",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "malformed document tokenizes",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "hover on malformed document answers",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "pull diagnostics for malformed document",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "repair after malformed document clears diagnostics",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "second document opens cleanly",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "multi-document workspace tracks each document",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "workspace symbols aggregate open documents",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "workspace diagnostics aggregate open documents",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "stale version change ignored",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "newer version change applies",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "$/cancelRequest returns RequestCancelled",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "concurrent requests both answered",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "unknown method returns -32601",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "missing method returns -32600",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "malformed params answered without crash",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "missing document returns -32602",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "inverted range clamps to empty",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "out-of-range positions clamp",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "malformed content changes leave document intact",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "shutdown ok",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "positionEncoding negotiated utf-8",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "lsp319 gate advertised when requested",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic tokens full",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic token spans decode under utf-8",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-8",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-8",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "lsp319 augmented semantic tokens under utf-8",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "astral range edit applies under utf-8",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "CRLF sample valid under utf-8",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "augmented tokens carry embedded language json under utf-8",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-8",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "shutdown ok",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "positionEncoding negotiated utf-16",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "lsp319 gate advertised when requested",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic tokens full",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic token spans decode under utf-16",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-16",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-16",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "lsp319 augmented semantic tokens under utf-16",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "astral range edit applies under utf-16",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "CRLF sample valid under utf-16",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "augmented tokens carry embedded language json under utf-16",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-16",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "shutdown ok",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "positionEncoding negotiated utf-32",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "lsp319 gate advertised when requested",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic tokens full",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic token spans decode under utf-32",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-32",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-32",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "lsp319 augmented semantic tokens under utf-32",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "astral range edit applies under utf-32",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "CRLF sample valid under utf-32",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "augmented tokens carry embedded language json under utf-32",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-32",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "shutdown ok",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "invalid JSON frame answered with -32700",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "invalid UTF-8 frame answered with -32700",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "frame without Content-Length answered with -32700",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "non-object message answered with -32600",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "method-less message answered with -32600",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "fuzz: every request answered exactly once",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "fuzz: server remains responsive",
+      "passed": true,
+      "language": "markdown",
+      "kind": "embedded"
+    },
+    {
+      "name": "initialize returns serverInfo",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "positionEncoding negotiated",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "incremental document sync advertised",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "lsp319 gate off by default",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "valid sample has no diagnostics",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic tokens full",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic token spans decode",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "hover resolves token role",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "token roles include entity.name.tag",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "token roles include keyword.declaration",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "hover reports embedded language javascript",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "hover reports embedded language css",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "document symbols from sample",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "folding ranges array",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "selection range nested",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "inlay hints array",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "code lenses array",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "incremental edit stays valid",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "incremental edit applies at position",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic tokens delta after edit",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic tokens full after edit",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "malformed document accepted",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "malformed document tokenizes",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "hover on malformed document answers",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "pull diagnostics for malformed document",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "repair after malformed document clears diagnostics",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "second document opens cleanly",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "multi-document workspace tracks each document",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "workspace symbols aggregate open documents",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "workspace diagnostics aggregate open documents",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "stale version change ignored",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "newer version change applies",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "$/cancelRequest returns RequestCancelled",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "concurrent requests both answered",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "unknown method returns -32601",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "missing method returns -32600",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "malformed params answered without crash",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "missing document returns -32602",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "inverted range clamps to empty",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "out-of-range positions clamp",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "malformed content changes leave document intact",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "shutdown ok",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "positionEncoding negotiated utf-8",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "lsp319 gate advertised when requested",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic tokens full",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic token spans decode under utf-8",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-8",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-8",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "lsp319 augmented semantic tokens under utf-8",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "astral range edit applies under utf-8",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "CRLF sample valid under utf-8",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "augmented tokens carry embedded language javascript under utf-8",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "augmented tokens carry embedded language css under utf-8",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-8",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "shutdown ok",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "positionEncoding negotiated utf-16",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "lsp319 gate advertised when requested",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic tokens full",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic token spans decode under utf-16",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-16",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-16",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "lsp319 augmented semantic tokens under utf-16",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "astral range edit applies under utf-16",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "CRLF sample valid under utf-16",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "augmented tokens carry embedded language javascript under utf-16",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "augmented tokens carry embedded language css under utf-16",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-16",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "shutdown ok",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "positionEncoding negotiated utf-32",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "lsp319 gate advertised when requested",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic tokens full",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic token spans decode under utf-32",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-32",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-32",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "lsp319 augmented semantic tokens under utf-32",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "astral range edit applies under utf-32",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "CRLF sample valid under utf-32",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "augmented tokens carry embedded language javascript under utf-32",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "augmented tokens carry embedded language css under utf-32",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-32",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "shutdown ok",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "invalid JSON frame answered with -32700",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "invalid UTF-8 frame answered with -32700",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "frame without Content-Length answered with -32700",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "non-object message answered with -32600",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "method-less message answered with -32600",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "fuzz: every request answered exactly once",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "fuzz: server remains responsive",
+      "passed": true,
+      "language": "html",
+      "kind": "embedded"
+    },
+    {
+      "name": "initialize returns serverInfo",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "positionEncoding negotiated",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "incremental document sync advertised",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "lsp319 gate off by default",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "valid sample has no diagnostics",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic tokens full",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic token spans decode",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "hover resolves token role",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "token roles include comment.preprocessor",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "token roles include entity.name.tag",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "hover reports embedded language html",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "document symbols from sample",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "folding ranges array",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "selection range nested",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "inlay hints array",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "code lenses array",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "incremental edit stays valid",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "incremental edit applies at position",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic tokens delta after edit",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic tokens full after edit",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "malformed document accepted",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "malformed document tokenizes",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "hover on malformed document answers",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "pull diagnostics for malformed document",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "repair after malformed document clears diagnostics",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "second document opens cleanly",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "multi-document workspace tracks each document",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "workspace symbols aggregate open documents",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "workspace diagnostics aggregate open documents",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "stale version change ignored",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "newer version change applies",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "$/cancelRequest returns RequestCancelled",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "concurrent requests both answered",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "unknown method returns -32601",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "missing method returns -32600",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "malformed params answered without crash",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "missing document returns -32602",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "inverted range clamps to empty",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "out-of-range positions clamp",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "malformed content changes leave document intact",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "shutdown ok",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "positionEncoding negotiated utf-8",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "lsp319 gate advertised when requested",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic tokens full",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic token spans decode under utf-8",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-8",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-8",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "lsp319 augmented semantic tokens under utf-8",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "astral range edit applies under utf-8",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "CRLF sample valid under utf-8",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "augmented tokens carry embedded language html under utf-8",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-8",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "shutdown ok",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "positionEncoding negotiated utf-16",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "lsp319 gate advertised when requested",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic tokens full",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic token spans decode under utf-16",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-16",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-16",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "lsp319 augmented semantic tokens under utf-16",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "astral range edit applies under utf-16",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "CRLF sample valid under utf-16",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "augmented tokens carry embedded language html under utf-16",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-16",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "shutdown ok",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "positionEncoding negotiated utf-32",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "lsp319 gate advertised when requested",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic tokens full",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic token spans decode under utf-32",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-32",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-32",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "lsp319 augmented semantic tokens under utf-32",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "astral range edit applies under utf-32",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "CRLF sample valid under utf-32",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "augmented tokens carry embedded language html under utf-32",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-32",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "shutdown ok",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "invalid JSON frame answered with -32700",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "invalid UTF-8 frame answered with -32700",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "frame without Content-Length answered with -32700",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "non-object message answered with -32600",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "method-less message answered with -32600",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "fuzz: every request answered exactly once",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "fuzz: server remains responsive",
+      "passed": true,
+      "language": "php",
+      "kind": "embedded"
+    },
+    {
+      "name": "initialize returns serverInfo",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "positionEncoding negotiated",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "incremental document sync advertised",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "lsp319 gate off by default",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "valid sample has no diagnostics",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic tokens full",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic token spans decode",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "hover resolves token role",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "token roles include comment.preprocessor",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "token roles include entity.name.tag",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "hover reports embedded language html",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "document symbols from sample",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "folding ranges array",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "selection range nested",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "inlay hints array",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "code lenses array",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "incremental edit stays valid",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "incremental edit applies at position",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic tokens delta after edit",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic tokens full after edit",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "malformed document accepted",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "malformed document tokenizes",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "hover on malformed document answers",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "pull diagnostics for malformed document",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "repair after malformed document clears diagnostics",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "second document opens cleanly",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "multi-document workspace tracks each document",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "workspace symbols aggregate open documents",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "workspace diagnostics aggregate open documents",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "stale version change ignored",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "newer version change applies",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "$/cancelRequest returns RequestCancelled",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "concurrent requests both answered",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "unknown method returns -32601",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "missing method returns -32600",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "malformed params answered without crash",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "missing document returns -32602",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "inverted range clamps to empty",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "out-of-range positions clamp",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "malformed content changes leave document intact",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "shutdown ok",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "positionEncoding negotiated utf-8",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "lsp319 gate advertised when requested",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic tokens full",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic token spans decode under utf-8",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-8",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-8",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "lsp319 augmented semantic tokens under utf-8",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "astral range edit applies under utf-8",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "CRLF sample valid under utf-8",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "augmented tokens carry embedded language html under utf-8",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-8",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "shutdown ok",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "positionEncoding negotiated utf-16",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "lsp319 gate advertised when requested",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic tokens full",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic token spans decode under utf-16",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-16",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-16",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "lsp319 augmented semantic tokens under utf-16",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "astral range edit applies under utf-16",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "CRLF sample valid under utf-16",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "augmented tokens carry embedded language html under utf-16",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-16",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "shutdown ok",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "positionEncoding negotiated utf-32",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "lsp319 gate advertised when requested",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic tokens full",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "semantic token spans decode under utf-32",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-32",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-32",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "lsp319 augmented semantic tokens under utf-32",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "astral range edit applies under utf-32",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "CRLF sample valid under utf-32",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "augmented tokens carry embedded language html under utf-32",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-32",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "shutdown ok",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "invalid JSON frame answered with -32700",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "invalid UTF-8 frame answered with -32700",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "frame without Content-Length answered with -32700",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "non-object message answered with -32600",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "method-less message answered with -32600",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "fuzz: every request answered exactly once",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "fuzz: server remains responsive",
+      "passed": true,
+      "language": "jinja",
+      "kind": "embedded"
+    },
+    {
+      "name": "initialize returns serverInfo",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "positionEncoding negotiated",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "incremental document sync advertised",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "lsp319 gate off by default",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "valid sample has no diagnostics",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "semantic tokens full",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "semantic token spans decode",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "hover resolves token role",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "token roles include entity.name.tag",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "token roles include comment.preprocessor",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "document symbols from sample",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "folding ranges array",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "selection range nested",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "inlay hints array",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "code lenses array",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "incremental edit stays valid",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "incremental edit applies at position",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "semantic tokens delta after edit",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "semantic tokens full after edit",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "malformed document accepted",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "malformed document tokenizes",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "hover on malformed document answers",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "pull diagnostics for malformed document",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "repair after malformed document clears diagnostics",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "second document opens cleanly",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "multi-document workspace tracks each document",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "workspace symbols aggregate open documents",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "workspace diagnostics aggregate open documents",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "stale version change ignored",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "newer version change applies",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "$/cancelRequest returns RequestCancelled",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "concurrent requests both answered",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "unknown method returns -32601",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "missing method returns -32600",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "malformed params answered without crash",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "missing document returns -32602",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "inverted range clamps to empty",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "out-of-range positions clamp",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "malformed content changes leave document intact",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "shutdown ok",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "positionEncoding negotiated utf-8",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "lsp319 gate advertised when requested",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "semantic tokens full",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "semantic token spans decode under utf-8",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-8",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-8",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "lsp319 augmented semantic tokens under utf-8",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "astral range edit applies under utf-8",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "CRLF sample valid under utf-8",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-8",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "shutdown ok",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "positionEncoding negotiated utf-16",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "lsp319 gate advertised when requested",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "semantic tokens full",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "semantic token spans decode under utf-16",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-16",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-16",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "lsp319 augmented semantic tokens under utf-16",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "astral range edit applies under utf-16",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "CRLF sample valid under utf-16",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-16",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "shutdown ok",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "positionEncoding negotiated utf-32",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "lsp319 gate advertised when requested",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "semantic tokens full",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "semantic token spans decode under utf-32",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-32",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-32",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "lsp319 augmented semantic tokens under utf-32",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "astral range edit applies under utf-32",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "CRLF sample valid under utf-32",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-32",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "shutdown ok",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "invalid JSON frame answered with -32700",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "invalid UTF-8 frame answered with -32700",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "frame without Content-Length answered with -32700",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "non-object message answered with -32600",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "method-less message answered with -32600",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "fuzz: every request answered exactly once",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "fuzz: server remains responsive",
+      "passed": true,
+      "language": "html_mako",
+      "kind": "delegate"
+    },
+    {
+      "name": "initialize returns serverInfo",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "positionEncoding negotiated",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "incremental document sync advertised",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "lsp319 gate off by default",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "valid sample has no diagnostics",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "semantic tokens full",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "semantic token spans decode",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "hover resolves token role",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "token roles include entity.name.tag",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "token roles include comment.preprocessor",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "document symbols from sample",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "folding ranges array",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "selection range nested",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "inlay hints array",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "code lenses array",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "incremental edit stays valid",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "incremental edit applies at position",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "semantic tokens delta after edit",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "semantic tokens full after edit",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "malformed document accepted",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "malformed document tokenizes",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "hover on malformed document answers",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "pull diagnostics for malformed document",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "repair after malformed document clears diagnostics",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "second document opens cleanly",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "multi-document workspace tracks each document",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "workspace symbols aggregate open documents",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "workspace diagnostics aggregate open documents",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "stale version change ignored",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "newer version change applies",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "$/cancelRequest returns RequestCancelled",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "concurrent requests both answered",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "unknown method returns -32601",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "missing method returns -32600",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "malformed params answered without crash",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "missing document returns -32602",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "inverted range clamps to empty",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "out-of-range positions clamp",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "malformed content changes leave document intact",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "shutdown ok",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "positionEncoding negotiated utf-8",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "lsp319 gate advertised when requested",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "semantic tokens full",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "semantic token spans decode under utf-8",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-8",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-8",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "lsp319 augmented semantic tokens under utf-8",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "astral range edit applies under utf-8",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "CRLF sample valid under utf-8",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-8",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "shutdown ok",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "positionEncoding negotiated utf-16",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "lsp319 gate advertised when requested",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "semantic tokens full",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "semantic token spans decode under utf-16",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-16",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-16",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "lsp319 augmented semantic tokens under utf-16",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "astral range edit applies under utf-16",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "CRLF sample valid under utf-16",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-16",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "shutdown ok",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "positionEncoding negotiated utf-32",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "lsp319 gate advertised when requested",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "semantic tokens full",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "semantic token spans decode under utf-32",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-32",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-32",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "lsp319 augmented semantic tokens under utf-32",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "astral range edit applies under utf-32",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "CRLF sample valid under utf-32",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-32",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "shutdown ok",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "invalid JSON frame answered with -32700",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "invalid UTF-8 frame answered with -32700",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "frame without Content-Length answered with -32700",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "non-object message answered with -32600",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "method-less message answered with -32600",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "fuzz: every request answered exactly once",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "fuzz: server remains responsive",
+      "passed": true,
+      "language": "html_handlebars",
+      "kind": "delegate"
+    },
+    {
+      "name": "initialize returns serverInfo",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "positionEncoding negotiated",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "incremental document sync advertised",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "lsp319 gate off by default",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "valid sample has no diagnostics",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "semantic tokens full",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "semantic token spans decode",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "hover resolves token role",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "token roles include entity.name.tag",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "token roles include comment.preprocessor",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "document symbols from sample",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "folding ranges array",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "selection range nested",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "inlay hints array",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "code lenses array",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "incremental edit stays valid",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "incremental edit applies at position",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "semantic tokens delta after edit",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "semantic tokens full after edit",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "malformed document accepted",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "malformed document tokenizes",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "hover on malformed document answers",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "pull diagnostics for malformed document",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "repair after malformed document clears diagnostics",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "second document opens cleanly",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "multi-document workspace tracks each document",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "workspace symbols aggregate open documents",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "workspace diagnostics aggregate open documents",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "stale version change ignored",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "newer version change applies",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "$/cancelRequest returns RequestCancelled",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "concurrent requests both answered",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "unknown method returns -32601",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "missing method returns -32600",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "malformed params answered without crash",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "missing document returns -32602",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "inverted range clamps to empty",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "out-of-range positions clamp",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "malformed content changes leave document intact",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "shutdown ok",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "positionEncoding negotiated utf-8",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "lsp319 gate advertised when requested",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "semantic tokens full",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "semantic token spans decode under utf-8",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-8",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-8",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "lsp319 augmented semantic tokens under utf-8",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "astral range edit applies under utf-8",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "CRLF sample valid under utf-8",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-8",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "shutdown ok",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "positionEncoding negotiated utf-16",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "lsp319 gate advertised when requested",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "semantic tokens full",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "semantic token spans decode under utf-16",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-16",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-16",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "lsp319 augmented semantic tokens under utf-16",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "astral range edit applies under utf-16",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "CRLF sample valid under utf-16",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-16",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "shutdown ok",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "positionEncoding negotiated utf-32",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "lsp319 gate advertised when requested",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "semantic tokens full",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "semantic token spans decode under utf-32",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-32",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-32",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "lsp319 augmented semantic tokens under utf-32",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "astral range edit applies under utf-32",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "CRLF sample valid under utf-32",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-32",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "shutdown ok",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "invalid JSON frame answered with -32700",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "invalid UTF-8 frame answered with -32700",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "frame without Content-Length answered with -32700",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "non-object message answered with -32600",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "method-less message answered with -32600",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "fuzz: every request answered exactly once",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "fuzz: server remains responsive",
+      "passed": true,
+      "language": "css_php",
+      "kind": "delegate"
+    },
+    {
+      "name": "initialize returns serverInfo",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "positionEncoding negotiated",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "incremental document sync advertised",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "lsp319 gate off by default",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "valid sample has no diagnostics",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "semantic tokens full",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "semantic token spans decode",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "hover resolves token role",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "token roles include keyword",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "token roles include keyword.reserved",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "document symbols from sample",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "folding ranges array",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "selection range nested",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "inlay hints array",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "code lenses array",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "incremental edit stays valid",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "incremental edit applies at position",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "semantic tokens delta after edit",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "semantic tokens full after edit",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "malformed document accepted",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "malformed document tokenizes",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "hover on malformed document answers",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "pull diagnostics for malformed document",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "repair after malformed document clears diagnostics",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "second document opens cleanly",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "multi-document workspace tracks each document",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "workspace symbols aggregate open documents",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "workspace diagnostics aggregate open documents",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "stale version change ignored",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "newer version change applies",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "$/cancelRequest returns RequestCancelled",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "concurrent requests both answered",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "unknown method returns -32601",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "missing method returns -32600",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "malformed params answered without crash",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "missing document returns -32602",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "inverted range clamps to empty",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "out-of-range positions clamp",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "malformed content changes leave document intact",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "shutdown ok",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "positionEncoding negotiated utf-8",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "lsp319 gate advertised when requested",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "semantic tokens full",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "semantic token spans decode under utf-8",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-8",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-8",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "lsp319 augmented semantic tokens under utf-8",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "astral range edit applies under utf-8",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "CRLF sample valid under utf-8",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-8",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "shutdown ok",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "positionEncoding negotiated utf-16",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "lsp319 gate advertised when requested",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "semantic tokens full",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "semantic token spans decode under utf-16",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-16",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-16",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "lsp319 augmented semantic tokens under utf-16",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "astral range edit applies under utf-16",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "CRLF sample valid under utf-16",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-16",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "shutdown ok",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "positionEncoding negotiated utf-32",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "lsp319 gate advertised when requested",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "semantic tokens full",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "semantic token spans decode under utf-32",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-32",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-32",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "lsp319 augmented semantic tokens under utf-32",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "astral range edit applies under utf-32",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "CRLF sample valid under utf-32",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-32",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "shutdown ok",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "invalid JSON frame answered with -32700",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "invalid UTF-8 frame answered with -32700",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "frame without Content-Length answered with -32700",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "non-object message answered with -32600",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "method-less message answered with -32600",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "fuzz: every request answered exactly once",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "fuzz: server remains responsive",
+      "passed": true,
+      "language": "literate_agda",
+      "kind": "literate"
+    },
+    {
+      "name": "initialize returns serverInfo",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "positionEncoding negotiated",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "incremental document sync advertised",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "lsp319 gate off by default",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "valid sample has no diagnostics",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "semantic tokens full",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "semantic token spans decode",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "hover resolves token role",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "token roles include keyword",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "token roles include keyword.reserved",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "document symbols from sample",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "folding ranges array",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "selection range nested",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "inlay hints array",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "code lenses array",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "incremental edit stays valid",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "incremental edit applies at position",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "semantic tokens delta after edit",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "semantic tokens full after edit",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "malformed document accepted",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "malformed document tokenizes",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "hover on malformed document answers",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "pull diagnostics for malformed document",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "repair after malformed document clears diagnostics",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "second document opens cleanly",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "multi-document workspace tracks each document",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "workspace symbols aggregate open documents",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "workspace diagnostics aggregate open documents",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "stale version change ignored",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "newer version change applies",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "$/cancelRequest returns RequestCancelled",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "concurrent requests both answered",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "unknown method returns -32601",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "missing method returns -32600",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "malformed params answered without crash",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "missing document returns -32602",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "inverted range clamps to empty",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "out-of-range positions clamp",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "malformed content changes leave document intact",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "shutdown ok",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "positionEncoding negotiated utf-8",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "lsp319 gate advertised when requested",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "semantic tokens full",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "semantic token spans decode under utf-8",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-8",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-8",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "lsp319 augmented semantic tokens under utf-8",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "astral range edit applies under utf-8",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "CRLF sample valid under utf-8",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-8",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "shutdown ok",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "positionEncoding negotiated utf-16",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "lsp319 gate advertised when requested",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "semantic tokens full",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "semantic token spans decode under utf-16",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-16",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-16",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "lsp319 augmented semantic tokens under utf-16",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "astral range edit applies under utf-16",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "CRLF sample valid under utf-16",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-16",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "shutdown ok",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "positionEncoding negotiated utf-32",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "lsp319 gate advertised when requested",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "unicode CRLF document valid",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "semantic tokens full",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "semantic token spans decode under utf-32",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "hover resolves target after astral char under utf-32",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "astral target lies inside a semantic token under utf-32",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "lsp319 augmented semantic tokens under utf-32",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "astral range edit applies under utf-32",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "CRLF sample valid under utf-32",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "CRLF incremental edit applies under utf-32",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "shutdown ok",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "invalid JSON frame answered with -32700",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "invalid UTF-8 frame answered with -32700",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "frame without Content-Length answered with -32700",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "non-object message answered with -32600",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "method-less message answered with -32600",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "fuzz: every request answered exactly once",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
+    },
+    {
+      "name": "fuzz: server remains responsive",
+      "passed": true,
+      "language": "literate_cryptol",
+      "kind": "literate"
     }
   ]
 }

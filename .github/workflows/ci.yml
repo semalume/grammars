@@ -33,6 +33,10 @@ on:
         description: Optional language id to validate on manual dispatch (e.g. json)
         required: false
         type: string
+      semalume_rs_ref:
+        description: semalume-rs branch/tag to build for protocol conformance (default main)
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -118,6 +122,9 @@ jobs:
 
       - name: Language closure self-test
         run: ruby tools/test_language_closure.rb
+
+      - name: Protocol conformance helper self-test
+        run: ruby tools/test_protocol_conformance.rb
 
       - name: Ecosystem importer self-test
         run: ruby tools/test_ecosystem_importers.rb
@@ -351,3 +358,71 @@ jobs:
             --bin "$RUNNER_TEMP/semalume-rs/target/release/semalume-rs" \
             --build-dir "$ROOTS/build/artifacts/languages" \
             --receipt receipts/semantic-lint-conformance.json --check
+
+  protocol-conformance:
+    # Builds semalume-rs and the compiled artifacts for the LSP/SMP language
+    # matrix (plain, embedded, delegate and literate languages) and gates on
+    # the conformance suites and their committed receipts. Grammar sources
+    # are materialized from parsanol/grammars above; artifacts are built with
+    # the semalume-ruby compiler from the matrix closure only, mirroring the
+    # semalume-rs integration-test recipe.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Materialize grammar sources from parsanol/grammars
+        run: ruby tools/parsanol_sync.rb --fetch-pin "$RUNNER_TEMP/parsanol-grammars" --materialize --check
+
+      - name: Build semalume-rs
+        env:
+          SEMALUME_RS_REF: ${{ inputs.semalume_rs_ref || 'main' }}
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch "$SEMALUME_RS_REF" https://github.com/semalume/semalume-rs.git "$RUNNER_TEMP/semalume-rs"
+          cargo build --release --manifest-path "$RUNNER_TEMP/semalume-rs/Cargo.toml"
+
+      - name: Build artifacts for the protocol conformance matrix
+        run: |
+          set -euo pipefail
+          ROOTS="$RUNNER_TEMP/semalume-roots"
+          mkdir -p "$ROOTS/grammars/languages" "$ROOTS/grammars/formatting" "$ROOTS/themes/themes"
+          ruby tools/lsp_conformance.rb --closure > "$RUNNER_TEMP/protocol-closure.txt"
+          while IFS= read -r id; do
+            [ -n "$id" ] || continue
+            [ -d "languages/$id" ] || { echo "missing language $id" >&2; exit 1; }
+            ln -s "$GITHUB_WORKSPACE/languages/$id" "$ROOTS/grammars/languages/$id"
+          done < "$RUNNER_TEMP/protocol-closure.txt"
+          for file in formatting/*.smlf; do
+            ln -s "$GITHUB_WORKSPACE/$file" "$ROOTS/grammars/formatting/$(basename "$file")"
+          done
+          git clone --depth 1 https://github.com/semalume/themes.git "$RUNNER_TEMP/themes"
+          for file in "$RUNNER_TEMP"/themes/themes/*.slt; do
+            ln -s "$file" "$ROOTS/themes/themes/$(basename "$file")"
+          done
+          git clone --depth 1 https://github.com/semalume/semalume-ruby.git "$RUNNER_TEMP/semalume-ruby"
+          gem install parsanol --no-document
+          ruby -I "$RUNNER_TEMP/semalume-ruby/lib" "$RUNNER_TEMP/semalume-ruby/exe/semalume" build \
+            --roots "$ROOTS" \
+            --vocabulary "$GITHUB_WORKSPACE/vocabulary/semalume-vocabulary.json"
+
+      - name: LSP conformance matrix and receipt check
+        run: |
+          set -euo pipefail
+          ruby tools/lsp_conformance.rb \
+            --bin "$RUNNER_TEMP/semalume-rs/target/release/semalume-rs" \
+            --build-dir "$RUNNER_TEMP/semalume-roots/build/artifacts" \
+            --check
+
+      - name: SMP conformance matrix and receipt check
+        run: |
+          set -euo pipefail
+          ruby tools/smp_conformance.rb \
+            --bin "$RUNNER_TEMP/semalume-rs/target/release/semalume-rs" \
+            --build-dir "$RUNNER_TEMP/semalume-roots/build/artifacts" \
+            --check

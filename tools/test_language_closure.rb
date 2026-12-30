@@ -41,6 +41,18 @@ test "source dependencies cover embeds and delegate composition" do
   end
 end
 
+test "source dependencies cover literate composition" do
+  Dir.mktmpdir do |root|
+    write(root, "base_lang", "semalume_semantics \"1.0\" language base_lang {\n  grammar \"base_lang.parg\" entry \"main\"\n}\n")
+    write(root, "tex_lang", "semalume_semantics \"1.0\" language tex_lang {\n  grammar \"tex_lang.parg\" entry \"main\"\n}\n")
+    write(root, "literate_lang", "semalume_semantics \"1.0\" language literate_lang {\n  grammar \"literate_lang.parg\" entry \"main\"\n  literate base \"../base_lang/base_lang.parg\" entry \"main\" tex \"../tex_lang/tex_lang.parg\" entry \"main\" style \"latex\"\n}\n")
+    check(LanguageClosure.source_dependency_ids(root, "literate_lang") == %w[base_lang tex_lang],
+          "literate base/tex ids extracted")
+    check(LanguageClosure.source_closure(root, %w[literate_lang]) == %w[base_lang literate_lang tex_lang],
+          "literate dependencies are part of the closure")
+  end
+end
+
 test "source closure fails closed on missing dependencies" do
   Dir.mktmpdir do |root|
     write(root, "orphan", "semalume_semantics \"1.0\" language orphan {\n  grammar \"orphan.parg\" entry \"main\"\n  embed BODY with grammar \"../ghost/ghost.parg\" entry \"main\"\n}\n")
