@@ -2,673 +2,7229 @@
   "kind": "semalume.format-conformance-receipt",
   "schema_version": "1.0.0",
   "tool": "grammars/tools/format_conformance.rb",
-  "checks": 166,
-  "passed": 166,
+  "languages": 33,
+  "documents": 240,
+  "ranges": 59,
+  "on_type": 72,
+  "tag_counts": {
+    "comments": 27,
+    "crlf": 33,
+    "empty": 21,
+    "group": 75,
+    "idempotence": 63,
+    "malformed": 33,
+    "multiline": 6,
+    "trivia": 165,
+    "unicode": 33
+  },
+  "checks": 1440,
+  "passed": 1437,
+  "known_failures": [
+    "ruby/document/already_formatted: formatted",
+    "ruby/document/already_formatted: idempotent",
+    "ruby/document/compact_hash: idempotent"
+  ],
   "failures": [],
   "results": [
     {
+      "name": "ada/document/compact_procedure: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ada/document/compact_procedure: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ada/document/compact_procedure: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ada/document/compact_procedure: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ada/document/compact_procedure: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ada/document/comment_preserved: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ada/document/comment_preserved: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ada/document/comment_preserved: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ada/document/comment_preserved: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ada/document/comment_preserved: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ada/document/unicode_string: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ada/document/unicode_string: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ada/document/unicode_string: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ada/document/unicode_string: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ada/document/unicode_string: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ada/document/crlf_normalized: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ada/document/crlf_normalized: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ada/document/crlf_normalized: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ada/document/crlf_normalized: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ada/document/crlf_normalized: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ada/document/malformed_unbalanced_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ada/document/malformed_unbalanced_untouched: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ada/document/malformed_unbalanced_untouched: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ada/document/malformed_unbalanced_untouched: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ada/document/malformed_unbalanced_untouched: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ada/document/empty: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ada/document/empty: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ada/document/already_formatted: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ada/document/already_formatted: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ada/range/second_call: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ada/range/second_call: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ada/range/second_call: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ada/range/second_call: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ada/range/second_call: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ada/range/interior_noop: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ada/range/interior_noop: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ada/range/interior_noop: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ada/range/interior_noop: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ada/on_type/newline_on_second_line: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ada/on_type/newline_on_second_line: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ada/on_type/newline_on_second_line: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ada/on_type/newline_on_second_line: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ada/on_type/non_trigger_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ada/on_type/non_trigger_untouched: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ada/on_type/non_trigger_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
       "name": "adoc/document/blocks_and_callouts: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "adoc/document/blocks_and_callouts: minimal single edit",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "adoc/document/blocks_and_callouts: edit starts at first difference",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "adoc/document/blocks_and_callouts: token/trivia preservation",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "adoc/document/blocks_and_callouts: idempotent",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "adoc/document/empty: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "adoc/document/empty: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "adoc/document/already_formatted: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "adoc/document/already_formatted: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "adoc/document/unicode_text: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "adoc/document/unicode_text: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "adoc/document/unicode_text: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "adoc/document/unicode_text: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "adoc/document/unicode_text: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "adoc/document/crlf_normalized: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "adoc/document/crlf_normalized: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "adoc/document/crlf_normalized: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "adoc/document/crlf_normalized: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "adoc/document/crlf_normalized: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "adoc/document/malformed_unclosed_fence_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "adoc/document/malformed_unclosed_fence_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "adoc/range/second_heading: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "adoc/range/second_heading: token/trivia preservation",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "adoc/range/second_heading: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "adoc/range/second_heading: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "adoc/range/second_heading: idempotent",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "adoc/on_type/newline_after_heading: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "adoc/on_type/newline_after_heading: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "adoc/on_type/newline_after_heading: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "adoc/on_type/newline_after_heading: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "adoc/on_type/non_trigger_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "adoc/on_type/non_trigger_untouched: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "adoc/on_type/non_trigger_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "apex/document/compact_class: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "apex/document/compact_class: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "apex/document/compact_class: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "apex/document/compact_class: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "apex/document/compact_class: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "apex/document/multi_statement: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "apex/document/multi_statement: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "apex/document/multi_statement: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "apex/document/multi_statement: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "apex/document/multi_statement: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "apex/document/comment_preserved: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "apex/document/comment_preserved: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "apex/document/comment_preserved: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "apex/document/comment_preserved: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "apex/document/comment_preserved: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "apex/document/unicode_string: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "apex/document/unicode_string: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "apex/document/unicode_string: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "apex/document/unicode_string: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "apex/document/unicode_string: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "apex/document/crlf_normalized: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "apex/document/crlf_normalized: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "apex/document/crlf_normalized: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "apex/document/crlf_normalized: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "apex/document/crlf_normalized: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "apex/document/malformed_unbalanced_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "apex/document/malformed_unbalanced_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "apex/document/empty: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "apex/document/empty: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "apex/document/already_formatted: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "apex/document/already_formatted: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "apex/range/second_call: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "apex/range/second_call: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "apex/range/second_call: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "apex/range/second_call: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "apex/range/second_call: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "apex/range/interior_noop: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "apex/range/interior_noop: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "apex/range/interior_noop: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "apex/range/interior_noop: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "apex/on_type/newline_on_second_line: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "apex/on_type/newline_on_second_line: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "apex/on_type/newline_on_second_line: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "apex/on_type/newline_on_second_line: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "apex/on_type/non_trigger_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "apex/on_type/non_trigger_untouched: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "apex/on_type/non_trigger_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "c/document/compact_single_statement: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "c/document/compact_single_statement: minimal single edit",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "c/document/compact_single_statement: edit starts at first difference",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "c/document/compact_single_statement: token/trivia preservation",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "c/document/compact_single_statement: idempotent",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "c/document/already_formatted: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "c/document/already_formatted: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "c/document/comment_preserved: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "c/document/comment_preserved: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "c/document/comment_preserved: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "c/document/comment_preserved: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "c/document/comment_preserved: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "c/document/unicode_comment: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "c/document/unicode_comment: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "c/document/unicode_comment: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "c/document/unicode_comment: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "c/document/unicode_comment: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "c/document/crlf_normalized: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "c/document/crlf_normalized: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "c/document/crlf_normalized: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "c/document/crlf_normalized: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "c/document/crlf_normalized: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "c/document/malformed_unbalanced_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "c/document/malformed_unbalanced_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "c/document/dot_member: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "c/document/dot_member: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "c/document/dot_member: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "c/document/dot_member: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "c/document/dot_member: idempotent",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "c/range/first_line_only: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "c/range/first_line_only: token/trivia preservation",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "c/range/first_line_only: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "c/range/first_line_only: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "c/range/second_call: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "c/range/second_call: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "c/range/second_call: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "c/range/second_call: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "c/range/second_call: idempotent",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "c/on_type/newline_on_second_line: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "c/on_type/newline_on_second_line: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "c/on_type/newline_on_second_line: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "c/on_type/newline_on_second_line: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "c/on_type/non_trigger_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "c/on_type/non_trigger_untouched: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "c/on_type/non_trigger_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "clojure/document/compact_defn: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "clojure/document/compact_defn: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "clojure/document/compact_defn: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "clojure/document/compact_defn: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "clojure/document/compact_defn: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "clojure/document/nested_forms: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "clojure/document/nested_forms: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "clojure/document/comment_preserved: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "clojure/document/comment_preserved: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "clojure/document/unicode_string: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "clojure/document/unicode_string: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "clojure/document/crlf_normalized: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "clojure/document/crlf_normalized: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "clojure/document/crlf_normalized: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "clojure/document/crlf_normalized: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "clojure/document/crlf_normalized: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "clojure/document/malformed_unbalanced_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "clojure/document/malformed_unbalanced_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "clojure/document/empty: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "clojure/document/empty: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "clojure/document/already_formatted: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "clojure/document/already_formatted: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "clojure/range/second_call: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "clojure/range/second_call: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "clojure/range/second_call: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "clojure/range/second_call: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "clojure/range/second_call: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "clojure/range/interior_noop: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "clojure/range/interior_noop: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "clojure/range/interior_noop: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "clojure/range/interior_noop: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "clojure/on_type/newline_on_second_line: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "clojure/on_type/newline_on_second_line: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "clojure/on_type/newline_on_second_line: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "clojure/on_type/newline_on_second_line: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "clojure/on_type/non_trigger_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "clojure/on_type/non_trigger_untouched: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "clojure/on_type/non_trigger_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "cpp/document/compact_single_statement: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "cpp/document/compact_single_statement: minimal single edit",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "cpp/document/compact_single_statement: edit starts at first difference",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "cpp/document/compact_single_statement: token/trivia preservation",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "cpp/document/compact_single_statement: idempotent",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "cpp/document/already_formatted: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "cpp/document/already_formatted: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "cpp/document/comment_preserved: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "cpp/document/comment_preserved: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "cpp/document/comment_preserved: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "cpp/document/comment_preserved: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "cpp/document/comment_preserved: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "cpp/document/unicode_comment: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "cpp/document/unicode_comment: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "cpp/document/unicode_comment: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "cpp/document/unicode_comment: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "cpp/document/unicode_comment: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "cpp/document/crlf_normalized: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "cpp/document/crlf_normalized: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "cpp/document/crlf_normalized: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "cpp/document/crlf_normalized: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "cpp/document/crlf_normalized: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "cpp/document/malformed_unbalanced_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "cpp/document/malformed_unbalanced_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "cpp/document/dot_member: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "cpp/document/dot_member: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "cpp/document/dot_member: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "cpp/document/dot_member: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "cpp/document/dot_member: idempotent",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "cpp/range/first_line_only: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "cpp/range/first_line_only: token/trivia preservation",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "cpp/range/first_line_only: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "cpp/range/first_line_only: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "cpp/range/first_line_only: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "cpp/range/second_call: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "cpp/range/second_call: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "cpp/range/second_call: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "cpp/range/second_call: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "cpp/range/second_call: idempotent",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "cpp/on_type/newline_on_second_line: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "cpp/on_type/newline_on_second_line: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "cpp/on_type/newline_on_second_line: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "cpp/on_type/newline_on_second_line: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "cpp/on_type/non_trigger_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "cpp/on_type/non_trigger_untouched: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "cpp/on_type/non_trigger_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "csharp/document/compact_class: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "csharp/document/compact_class: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "csharp/document/compact_class: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "csharp/document/compact_class: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "csharp/document/compact_class: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "csharp/document/multi_statement: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "csharp/document/multi_statement: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "csharp/document/multi_statement: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "csharp/document/multi_statement: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "csharp/document/multi_statement: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "csharp/document/comment_preserved: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "csharp/document/comment_preserved: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "csharp/document/comment_preserved: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "csharp/document/comment_preserved: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "csharp/document/comment_preserved: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "csharp/document/unicode_string: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "csharp/document/unicode_string: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "csharp/document/unicode_string: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "csharp/document/unicode_string: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "csharp/document/unicode_string: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "csharp/document/crlf_normalized: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "csharp/document/crlf_normalized: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "csharp/document/crlf_normalized: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "csharp/document/crlf_normalized: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "csharp/document/crlf_normalized: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "csharp/document/malformed_unbalanced_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "csharp/document/malformed_unbalanced_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "csharp/document/empty: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "csharp/document/empty: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "csharp/document/already_formatted: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "csharp/document/already_formatted: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "csharp/range/second_call: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "csharp/range/second_call: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "csharp/range/second_call: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "csharp/range/second_call: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "csharp/range/second_call: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "csharp/range/interior_noop: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "csharp/range/interior_noop: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "csharp/range/interior_noop: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "csharp/range/interior_noop: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "csharp/on_type/newline_on_second_line: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "csharp/on_type/newline_on_second_line: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "csharp/on_type/newline_on_second_line: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "csharp/on_type/newline_on_second_line: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "csharp/on_type/non_trigger_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "csharp/on_type/non_trigger_untouched: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "csharp/on_type/non_trigger_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "css/document/compact_single_statement: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "css/document/compact_single_statement: minimal single edit",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "css/document/compact_single_statement: edit starts at first difference",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "css/document/compact_single_statement: token/trivia preservation",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "css/document/compact_single_statement: idempotent",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "css/document/already_formatted: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "css/document/already_formatted: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "css/document/comment_preserved: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "css/document/comment_preserved: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "css/document/comment_preserved: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "css/document/comment_preserved: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "css/document/comment_preserved: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "css/document/unicode_string: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "css/document/unicode_string: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "css/document/unicode_string: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "css/document/unicode_string: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "css/document/unicode_string: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "css/document/crlf_normalized: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "css/document/crlf_normalized: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "css/document/crlf_normalized: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "css/document/crlf_normalized: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "css/document/crlf_normalized: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "css/document/malformed_unbalanced_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "css/document/malformed_unbalanced_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "css/range/first_line_only: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "css/range/first_line_only: token/trivia preservation",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "css/range/first_line_only: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "css/range/first_line_only: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "css/range/second_rule: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "css/range/second_rule: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "css/range/second_rule: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "css/range/second_rule: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "css/range/second_rule: idempotent",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "css/on_type/newline_on_second_line: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "css/on_type/newline_on_second_line: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "css/on_type/newline_on_second_line: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "css/on_type/non_trigger_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "css/on_type/non_trigger_untouched: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "css/on_type/non_trigger_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "dart/document/compact_main: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "dart/document/compact_main: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "dart/document/compact_main: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "dart/document/compact_main: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "dart/document/compact_main: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "dart/document/map_and_list: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "dart/document/map_and_list: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "dart/document/map_and_list: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "dart/document/map_and_list: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "dart/document/map_and_list: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "dart/document/comment_preserved: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "dart/document/comment_preserved: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "dart/document/comment_preserved: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "dart/document/comment_preserved: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "dart/document/comment_preserved: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "dart/document/unicode_string: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "dart/document/unicode_string: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "dart/document/unicode_string: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "dart/document/unicode_string: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "dart/document/unicode_string: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "dart/document/crlf_normalized: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "dart/document/crlf_normalized: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "dart/document/crlf_normalized: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "dart/document/crlf_normalized: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "dart/document/crlf_normalized: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "dart/document/malformed_unbalanced_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "dart/document/malformed_unbalanced_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "dart/document/empty: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "dart/document/empty: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "dart/document/already_formatted: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "dart/document/already_formatted: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "dart/range/second_call: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "dart/range/second_call: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "dart/range/second_call: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "dart/range/second_call: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "dart/range/second_call: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "dart/range/interior_noop: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "dart/range/interior_noop: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "dart/range/interior_noop: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "dart/range/interior_noop: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "dart/on_type/newline_on_second_line: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "dart/on_type/newline_on_second_line: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "dart/on_type/newline_on_second_line: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "dart/on_type/newline_on_second_line: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "dart/on_type/non_trigger_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "dart/on_type/non_trigger_untouched: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "dart/on_type/non_trigger_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "fluent/document/comments_and_whitespace: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "fluent/document/comments_and_whitespace: minimal single edit",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "fluent/document/comments_and_whitespace: edit starts at first difference",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "fluent/document/comments_and_whitespace: token/trivia preservation",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "fluent/document/comments_and_whitespace: idempotent",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "fluent/document/indented_continuation_untouched: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "fluent/document/indented_continuation_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "fluent/document/empty: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "fluent/document/empty: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "fluent/document/already_formatted: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "fluent/document/already_formatted: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "fluent/document/unicode_text: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "fluent/document/unicode_text: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "fluent/document/unicode_text: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "fluent/document/unicode_text: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "fluent/document/unicode_text: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "fluent/document/crlf_normalized: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "fluent/document/crlf_normalized: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "fluent/document/crlf_normalized: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "fluent/document/crlf_normalized: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "fluent/document/crlf_normalized: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "fluent/document/malformed_unterminated_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "fluent/document/malformed_unterminated_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "fluent/range/first_comment: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "fluent/range/first_comment: token/trivia preservation",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "fluent/range/first_comment: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "fluent/range/first_comment: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "fluent/range/first_comment: idempotent",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "fluent/range/second_comment: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "fluent/range/second_comment: token/trivia preservation",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "fluent/range/second_comment: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "fluent/range/second_comment: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "fluent/range/second_comment: idempotent",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "fluent/on_type/newline_after_comment: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "fluent/on_type/newline_after_comment: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "fluent/on_type/newline_after_comment: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "fluent/on_type/newline_after_comment: idempotent",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "fluent/on_type/non_trigger_untouched: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "fluent/on_type/non_trigger_untouched: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "fluent/on_type/non_trigger_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "glsl/document/compact_main: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "glsl/document/compact_main: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "glsl/document/compact_main: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "glsl/document/compact_main: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "glsl/document/compact_main: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "glsl/document/comment_preserved: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "glsl/document/comment_preserved: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "glsl/document/comment_preserved: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "glsl/document/comment_preserved: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "glsl/document/comment_preserved: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "glsl/document/unicode_comment: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "glsl/document/unicode_comment: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "glsl/document/unicode_comment: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "glsl/document/unicode_comment: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "glsl/document/unicode_comment: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "glsl/document/crlf_normalized: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "glsl/document/crlf_normalized: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "glsl/document/crlf_normalized: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "glsl/document/crlf_normalized: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "glsl/document/crlf_normalized: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "glsl/document/malformed_unbalanced_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "glsl/document/malformed_unbalanced_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "glsl/document/empty: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "glsl/document/empty: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "glsl/document/already_formatted: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "glsl/document/already_formatted: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "glsl/range/second_call: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "glsl/range/second_call: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "glsl/range/second_call: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "glsl/range/second_call: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "glsl/range/second_call: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "glsl/range/interior_noop: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "glsl/range/interior_noop: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "glsl/range/interior_noop: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "glsl/range/interior_noop: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "glsl/on_type/newline_on_second_line: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "glsl/on_type/newline_on_second_line: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "glsl/on_type/newline_on_second_line: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "glsl/on_type/newline_on_second_line: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "glsl/on_type/non_trigger_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "glsl/on_type/non_trigger_untouched: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "glsl/on_type/non_trigger_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "go/document/compact_single_statement: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "go/document/compact_single_statement: minimal single edit",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "go/document/compact_single_statement: edit starts at first difference",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "go/document/compact_single_statement: token/trivia preservation",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "go/document/compact_single_statement: idempotent",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "go/document/already_formatted: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "go/document/already_formatted: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "go/document/unicode_string: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "go/document/unicode_string: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "go/document/unicode_string: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "go/document/unicode_string: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "go/document/unicode_string: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "go/document/crlf_normalized: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "go/document/crlf_normalized: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "go/document/crlf_normalized: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "go/document/crlf_normalized: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "go/document/crlf_normalized: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "go/document/multi_statement: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "go/document/multi_statement: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "go/document/multi_statement: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "go/document/multi_statement: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "go/document/multi_statement: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "go/document/malformed_unbalanced_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "go/document/malformed_unbalanced_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "go/document/dot_member: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "go/document/dot_member: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "go/document/dot_member: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "go/document/dot_member: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "go/document/dot_member: idempotent",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "go/range/first_line_only: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "go/range/first_line_only: token/trivia preservation",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "go/range/first_line_only: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "go/range/first_line_only: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "go/range/first_line_only: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "go/range/empty_braces: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "go/range/empty_braces: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "go/range/empty_braces: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "go/range/empty_braces: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "go/range/empty_braces: idempotent",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "go/on_type/newline_on_second_line: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "go/on_type/newline_on_second_line: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "go/on_type/newline_on_second_line: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "go/on_type/newline_on_second_line: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "go/on_type/non_trigger_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "go/on_type/non_trigger_untouched: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "go/on_type/non_trigger_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "graphql/document/compact_query: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "graphql/document/compact_query: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "graphql/document/compact_query: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "graphql/document/compact_query: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "graphql/document/compact_query: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "graphql/document/mutation_with_variables: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "graphql/document/mutation_with_variables: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "graphql/document/mutation_with_variables: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "graphql/document/mutation_with_variables: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "graphql/document/mutation_with_variables: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "graphql/document/comment_preserved: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "graphql/document/comment_preserved: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "graphql/document/comment_preserved: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "graphql/document/comment_preserved: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "graphql/document/comment_preserved: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "graphql/document/unicode_string: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "graphql/document/unicode_string: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "graphql/document/unicode_string: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "graphql/document/unicode_string: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "graphql/document/unicode_string: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "graphql/document/crlf_normalized: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "graphql/document/crlf_normalized: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "graphql/document/crlf_normalized: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "graphql/document/crlf_normalized: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "graphql/document/crlf_normalized: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "graphql/document/malformed_unbalanced_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "graphql/document/malformed_unbalanced_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "graphql/document/empty: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "graphql/document/empty: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "graphql/document/already_formatted: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "graphql/document/already_formatted: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "graphql/range/second_selection: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "graphql/range/second_selection: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "graphql/range/second_selection: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "graphql/range/second_selection: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "graphql/range/second_selection: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "graphql/range/interior_noop: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "graphql/range/interior_noop: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "graphql/range/interior_noop: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "graphql/range/interior_noop: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "graphql/on_type/newline_on_second_line: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "graphql/on_type/newline_on_second_line: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "graphql/on_type/newline_on_second_line: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "graphql/on_type/newline_on_second_line: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "graphql/on_type/non_trigger_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "graphql/on_type/non_trigger_untouched: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "graphql/on_type/non_trigger_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "java/document/compact_single_statement: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "java/document/compact_single_statement: minimal single edit",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "java/document/compact_single_statement: edit starts at first difference",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "java/document/compact_single_statement: token/trivia preservation",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "java/document/compact_single_statement: idempotent",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "java/document/already_formatted: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "java/document/already_formatted: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "java/document/unicode_string: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "java/document/unicode_string: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "java/document/unicode_string: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "java/document/unicode_string: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "java/document/unicode_string: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "java/document/crlf_normalized: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "java/document/crlf_normalized: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "java/document/crlf_normalized: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "java/document/crlf_normalized: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "java/document/crlf_normalized: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "java/document/malformed_unbalanced_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "java/document/malformed_unbalanced_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "java/document/dot_member: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "java/document/dot_member: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "java/document/dot_member: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "java/document/dot_member: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "java/document/dot_member: idempotent",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "java/range/first_line_only: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "java/range/first_line_only: token/trivia preservation",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "java/range/first_line_only: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "java/range/first_line_only: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "java/range/class_body: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "java/range/class_body: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "java/range/class_body: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "java/range/class_body: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "java/range/class_body: idempotent",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "java/on_type/newline_on_second_line: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "java/on_type/newline_on_second_line: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "java/on_type/newline_on_second_line: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "java/on_type/compact_class_body: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "java/on_type/compact_class_body: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "java/on_type/compact_class_body: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "java/on_type/compact_class_body: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "java/on_type/non_trigger_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "java/on_type/non_trigger_untouched: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "java/on_type/non_trigger_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "javascript/document/compact_single_statement: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "javascript/document/compact_single_statement: minimal single edit",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "javascript/document/compact_single_statement: edit starts at first difference",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "javascript/document/compact_single_statement: token/trivia preservation",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "javascript/document/compact_single_statement: idempotent",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "javascript/document/already_formatted: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "javascript/document/already_formatted: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "javascript/document/unicode_string: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "javascript/document/unicode_string: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "javascript/document/unicode_string: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "javascript/document/unicode_string: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "javascript/document/unicode_string: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "javascript/document/crlf_normalized: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "javascript/document/crlf_normalized: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "javascript/document/crlf_normalized: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "javascript/document/crlf_normalized: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "javascript/document/crlf_normalized: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "javascript/document/malformed_unbalanced_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "javascript/document/malformed_unbalanced_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "javascript/document/dot_member: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "javascript/document/dot_member: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "javascript/document/dot_member: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "javascript/document/dot_member: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "javascript/document/dot_member: idempotent",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "javascript/range/first_line_only: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "javascript/range/first_line_only: token/trivia preservation",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "javascript/range/first_line_only: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "javascript/range/first_line_only: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "javascript/range/first_line_only: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "javascript/range/second_call: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "javascript/range/second_call: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "javascript/range/second_call: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "javascript/range/second_call: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "javascript/range/second_call: idempotent",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "javascript/on_type/newline_on_second_line: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "javascript/on_type/newline_on_second_line: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "javascript/on_type/newline_on_second_line: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "javascript/on_type/newline_on_second_line: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "javascript/on_type/compact_second_line: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "javascript/on_type/compact_second_line: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "javascript/on_type/compact_second_line: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "javascript/on_type/compact_second_line: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "javascript/on_type/non_trigger_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "javascript/on_type/non_trigger_untouched: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "javascript/on_type/non_trigger_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "json/document/compact_object: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "json/document/compact_object: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "json/document/compact_object: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "json/document/compact_object: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "json/document/compact_object: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "json/document/nested_groups: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "json/document/nested_groups: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "json/document/nested_groups: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "json/document/nested_groups: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "json/document/nested_groups: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "json/document/blank_lines_preserved: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "json/document/blank_lines_preserved: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "json/document/long_array_wraps: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "json/document/long_array_wraps: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "json/document/long_array_wraps: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "json/document/long_array_wraps: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "json/document/long_array_wraps: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "json/document/unicode_strings: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "json/document/unicode_strings: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "json/document/unicode_strings: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "json/document/unicode_strings: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "json/document/unicode_strings: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "json/document/crlf_normalized: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "json/document/crlf_normalized: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "json/document/crlf_normalized: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "json/document/crlf_normalized: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "json/document/crlf_normalized: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "json/document/empty_document: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "json/document/empty_document: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "json/document/malformed_unbalanced_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "json/document/malformed_unbalanced_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "json/document/already_formatted: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "json/document/already_formatted: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "json/range/contained_array: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "json/range/contained_array: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "json/range/contained_array: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "json/range/contained_array: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "json/range/contained_array: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "json/range/interior_noop: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "json/range/interior_noop: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "json/range/interior_noop: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "json/range/interior_noop: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "json/on_type/newline_on_second_line: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "json/on_type/newline_on_second_line: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "json/on_type/newline_on_second_line: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "json/on_type/newline_on_second_line: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "json/on_type/non_trigger_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "json/on_type/non_trigger_untouched: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "json/on_type/non_trigger_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "ladl/document/compact_instance: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "ladl/document/compact_instance: minimal single edit",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "ladl/document/compact_instance: edit starts at first difference",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "ladl/document/compact_instance: token/trivia preservation",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "ladl/document/compact_instance: idempotent",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "ladl/document/already_formatted: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ladl/document/already_formatted: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "ladl/document/inline_block_and_refs: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "ladl/document/inline_block_and_refs: minimal single edit",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "ladl/document/inline_block_and_refs: edit starts at first difference",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "ladl/document/inline_block_and_refs: token/trivia preservation",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "ladl/document/inline_block_and_refs: idempotent",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ladl/document/unicode_string: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ladl/document/unicode_string: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ladl/document/unicode_string: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ladl/document/unicode_string: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ladl/document/unicode_string: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ladl/document/crlf_normalized: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ladl/document/crlf_normalized: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ladl/document/crlf_normalized: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ladl/document/crlf_normalized: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ladl/document/crlf_normalized: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ladl/document/malformed_unterminated_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ladl/document/malformed_unterminated_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "ladl/range/first_line_only: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "ladl/range/first_line_only: token/trivia preservation",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ladl/range/first_line_only: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ladl/range/first_line_only: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ladl/range/second_instance_body: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ladl/range/second_instance_body: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ladl/range/second_instance_body: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ladl/range/second_instance_body: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ladl/range/second_instance_body: idempotent",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "ladl/on_type/newline_on_second_line: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ladl/on_type/newline_on_second_line: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ladl/on_type/newline_on_second_line: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ladl/on_type/compact_second_line: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ladl/on_type/compact_second_line: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ladl/on_type/compact_second_line: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ladl/on_type/compact_second_line: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ladl/on_type/non_trigger_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ladl/on_type/non_trigger_untouched: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ladl/on_type/non_trigger_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "lml/document/comments_and_whitespace: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "lml/document/comments_and_whitespace: minimal single edit",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "lml/document/comments_and_whitespace: edit starts at first difference",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "lml/document/comments_and_whitespace: token/trivia preservation",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "lml/document/comments_and_whitespace: idempotent",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "lml/document/empty: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "lml/document/empty: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "lml/document/already_formatted: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "lml/document/already_formatted: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "lml/document/unicode_text: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "lml/document/unicode_text: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "lml/document/unicode_text: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "lml/document/unicode_text: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "lml/document/unicode_text: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "lml/document/crlf_normalized: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "lml/document/crlf_normalized: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "lml/document/crlf_normalized: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "lml/document/crlf_normalized: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "lml/document/crlf_normalized: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "lml/document/malformed_unterminated_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "lml/document/malformed_unterminated_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "lml/range/first_comment: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "lml/range/first_comment: token/trivia preservation",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "lml/range/first_comment: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "lml/range/first_comment: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "lml/range/first_comment: idempotent",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "lml/on_type/newline_after_comment: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "lml/on_type/newline_after_comment: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "lml/on_type/newline_after_comment: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "lml/on_type/newline_after_comment: idempotent",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "lml/on_type/non_trigger_untouched: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "lml/on_type/non_trigger_untouched: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "lml/on_type/non_trigger_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "markdown/document/blocks: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "markdown/document/blocks: minimal single edit",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "markdown/document/blocks: edit starts at first difference",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "markdown/document/blocks: token/trivia preservation",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "markdown/document/blocks: idempotent",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "markdown/document/malformed_untouched: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "markdown/document/malformed_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "markdown/document/empty: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "markdown/document/empty: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "markdown/document/already_formatted: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "markdown/document/already_formatted: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "markdown/document/unicode_text: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "markdown/document/unicode_text: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "markdown/document/unicode_text: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "markdown/document/unicode_text: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "markdown/document/unicode_text: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "markdown/document/crlf_normalized: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "markdown/document/crlf_normalized: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "markdown/document/crlf_normalized: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "markdown/document/crlf_normalized: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "markdown/document/crlf_normalized: idempotent",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "markdown/range/first_heading: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "markdown/range/first_heading: token/trivia preservation",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "markdown/range/first_heading: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "markdown/range/first_heading: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "markdown/range/first_heading: idempotent",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "markdown/range/second_line: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "markdown/range/second_line: token/trivia preservation",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "markdown/range/second_line: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "markdown/range/second_line: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "markdown/range/second_line: idempotent",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "markdown/on_type/newline_after_heading: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "markdown/on_type/newline_after_heading: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "markdown/on_type/newline_after_heading: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "markdown/on_type/newline_after_heading: idempotent",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "markdown/on_type/non_trigger_untouched: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "markdown/on_type/non_trigger_untouched: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "markdown/on_type/non_trigger_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "nix/document/compact_attrset: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "nix/document/compact_attrset: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "nix/document/compact_attrset: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "nix/document/compact_attrset: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "nix/document/compact_attrset: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "nix/document/let_binding: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "nix/document/let_binding: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "nix/document/let_binding: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "nix/document/let_binding: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "nix/document/let_binding: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "nix/document/comment_preserved: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "nix/document/comment_preserved: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "nix/document/unicode_string: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "nix/document/unicode_string: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "nix/document/crlf_normalized: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "nix/document/crlf_normalized: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "nix/document/crlf_normalized: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "nix/document/crlf_normalized: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "nix/document/crlf_normalized: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "nix/document/malformed_unbalanced_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "nix/document/malformed_unbalanced_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "nix/document/empty: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "nix/document/empty: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "nix/document/already_formatted: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "nix/document/already_formatted: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "nix/range/second_list: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "nix/range/second_list: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "nix/range/second_list: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "nix/range/second_list: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "nix/range/second_list: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "nix/range/interior_noop: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "nix/range/interior_noop: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "nix/range/interior_noop: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "nix/range/interior_noop: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "nix/on_type/newline_on_second_line: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "nix/on_type/newline_on_second_line: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "nix/on_type/newline_on_second_line: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "nix/on_type/newline_on_second_line: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "nix/on_type/non_trigger_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "nix/on_type/non_trigger_untouched: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "nix/on_type/non_trigger_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "parg/document/comments_and_whitespace: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "parg/document/comments_and_whitespace: minimal single edit",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "parg/document/comments_and_whitespace: edit starts at first difference",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "parg/document/comments_and_whitespace: token/trivia preservation",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "parg/document/comments_and_whitespace: idempotent",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "parg/document/empty: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "parg/document/empty: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "parg/document/already_formatted: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "parg/document/already_formatted: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "parg/document/unicode_text: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "parg/document/unicode_text: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "parg/document/unicode_text: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "parg/document/unicode_text: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "parg/document/unicode_text: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "parg/document/crlf_normalized: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "parg/document/crlf_normalized: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "parg/document/crlf_normalized: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "parg/document/crlf_normalized: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "parg/document/crlf_normalized: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "parg/document/malformed_unterminated_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "parg/document/malformed_unterminated_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "parg/range/first_comment: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "parg/range/first_comment: token/trivia preservation",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "parg/range/first_comment: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "parg/range/first_comment: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "parg/range/first_comment: idempotent",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "parg/on_type/newline_after_comment: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "parg/on_type/newline_after_comment: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "parg/on_type/newline_after_comment: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "parg/on_type/newline_after_comment: idempotent",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "parg/on_type/non_trigger_untouched: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "parg/on_type/non_trigger_untouched: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "parg/on_type/non_trigger_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "php/document/compact_single_statement: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "php/document/compact_single_statement: minimal single edit",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "php/document/compact_single_statement: edit starts at first difference",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "php/document/compact_single_statement: token/trivia preservation",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "php/document/compact_single_statement: idempotent",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "php/document/already_formatted: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "php/document/already_formatted: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "php/document/comment_preserved: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "php/document/comment_preserved: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "php/document/comment_preserved: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "php/document/comment_preserved: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "php/document/comment_preserved: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "php/document/unicode_string: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "php/document/unicode_string: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "php/document/unicode_string: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "php/document/unicode_string: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "php/document/unicode_string: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "php/document/crlf_normalized: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "php/document/crlf_normalized: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "php/document/crlf_normalized: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "php/document/crlf_normalized: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "php/document/crlf_normalized: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "php/document/malformed_unbalanced_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "php/document/malformed_unbalanced_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "php/document/arrow_member: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "php/document/arrow_member: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "php/document/arrow_member: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "php/document/arrow_member: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "php/document/arrow_member: idempotent",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "php/range/first_line_only: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "php/range/first_line_only: token/trivia preservation",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "php/range/first_line_only: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "php/range/first_line_only: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "php/range/first_line_only: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "php/range/second_call: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "php/range/second_call: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "php/range/second_call: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "php/range/second_call: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "php/range/second_call: idempotent",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "php/on_type/newline_on_second_line: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "php/on_type/newline_on_second_line: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "php/on_type/newline_on_second_line: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "php/on_type/newline_on_second_line: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "php/on_type/compact_second_line: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "php/on_type/compact_second_line: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "php/on_type/compact_second_line: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "php/on_type/compact_second_line: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "php/on_type/non_trigger_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "php/on_type/non_trigger_untouched: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "php/on_type/non_trigger_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "protobuf/document/compact_message: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "protobuf/document/compact_message: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "protobuf/document/compact_message: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "protobuf/document/compact_message: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "protobuf/document/compact_message: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "protobuf/document/nested_message: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "protobuf/document/nested_message: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "protobuf/document/nested_message: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "protobuf/document/nested_message: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "protobuf/document/nested_message: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "protobuf/document/comment_preserved: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "protobuf/document/comment_preserved: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "protobuf/document/comment_preserved: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "protobuf/document/comment_preserved: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "protobuf/document/comment_preserved: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "protobuf/document/unicode_string: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "protobuf/document/unicode_string: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "protobuf/document/unicode_string: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "protobuf/document/unicode_string: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "protobuf/document/unicode_string: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "protobuf/document/crlf_normalized: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "protobuf/document/crlf_normalized: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "protobuf/document/crlf_normalized: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "protobuf/document/crlf_normalized: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "protobuf/document/crlf_normalized: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "protobuf/document/malformed_unbalanced_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "protobuf/document/malformed_unbalanced_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "protobuf/document/empty: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "protobuf/document/empty: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "protobuf/document/already_formatted: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "protobuf/document/already_formatted: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "protobuf/range/second_call: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "protobuf/range/second_call: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "protobuf/range/second_call: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "protobuf/range/second_call: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "protobuf/range/second_call: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "protobuf/range/interior_noop: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "protobuf/range/interior_noop: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "protobuf/range/interior_noop: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "protobuf/range/interior_noop: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "protobuf/on_type/newline_on_second_line: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "protobuf/on_type/newline_on_second_line: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "protobuf/on_type/newline_on_second_line: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "protobuf/on_type/newline_on_second_line: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "protobuf/on_type/non_trigger_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "protobuf/on_type/non_trigger_untouched: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "protobuf/on_type/non_trigger_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/document/compact_single_statement: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/document/compact_single_statement: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/document/compact_single_statement: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/document/compact_single_statement: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/document/compact_single_statement: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/document/compact_call: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/document/compact_call: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/document/compact_call: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/document/compact_call: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/document/compact_call: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/document/compact_dict: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/document/compact_dict: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/document/compact_dict: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/document/compact_dict: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/document/compact_dict: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/document/one_line_def: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/document/one_line_def: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/document/one_line_def: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/document/one_line_def: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/document/one_line_def: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/document/already_formatted: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/document/already_formatted: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/document/malformed_unbalanced_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/document/malformed_unbalanced_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/document/comment_preserved: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/document/comment_preserved: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/document/comment_preserved: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/document/comment_preserved: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/document/comment_preserved: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/document/unicode_string: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/document/unicode_string: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/document/unicode_string: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/document/unicode_string: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/document/unicode_string: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/document/crlf_invalid_token_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/document/crlf_invalid_token_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/document/dot_member: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/document/dot_member: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/document/dot_member: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/document/dot_member: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/document/dot_member: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/range/first_line_only: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/range/first_line_only: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/range/first_line_only: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/range/first_line_only: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/range/first_line_only: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/on_type/newline_on_second_line: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/on_type/newline_on_second_line: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/on_type/newline_on_second_line: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/on_type/newline_on_second_line: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/on_type/non_trigger_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/on_type/non_trigger_untouched: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "python/on_type/non_trigger_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/document/compact_single_statement: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/document/compact_single_statement: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/document/compact_single_statement: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/document/compact_single_statement: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/document/compact_single_statement: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/document/compact_hash: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/document/compact_hash: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/document/compact_hash: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/document/compact_hash: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/document/compact_hash: idempotent",
+      "passed": false,
+      "known_issue": true
+    },
+    {
+      "name": "ruby/document/inline_def: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/document/inline_def: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/document/inline_def: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/document/inline_def: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/document/inline_def: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/document/interpolation_preserved: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/document/interpolation_preserved: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/document/already_formatted: formatted",
+      "passed": false,
+      "known_issue": true
+    },
+    {
+      "name": "ruby/document/already_formatted: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/document/already_formatted: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/document/already_formatted: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/document/already_formatted: idempotent",
+      "passed": false,
+      "known_issue": true
+    },
+    {
+      "name": "ruby/document/malformed_unbalanced_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/document/malformed_unbalanced_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/document/comment_preserved: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/document/comment_preserved: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/document/comment_preserved: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/document/comment_preserved: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/document/comment_preserved: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/document/unicode_string: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/document/unicode_string: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/document/unicode_string: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/document/unicode_string: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/document/unicode_string: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/document/crlf_normalized: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/document/crlf_normalized: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/document/crlf_normalized: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/document/crlf_normalized: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/document/crlf_normalized: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/document/dot_member: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/document/dot_member: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/document/dot_member: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/document/dot_member: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/document/dot_member: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/range/first_line_only: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/range/first_line_only: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/range/first_line_only: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/range/first_line_only: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/range/first_line_only: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/on_type/newline_on_second_line: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/on_type/newline_on_second_line: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/on_type/newline_on_second_line: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/on_type/newline_on_second_line: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/on_type/non_trigger_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/on_type/non_trigger_untouched: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "ruby/on_type/non_trigger_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "rust/document/compact_single_statement: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "rust/document/compact_single_statement: minimal single edit",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "rust/document/compact_single_statement: edit starts at first difference",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "rust/document/compact_single_statement: token/trivia preservation",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "rust/document/compact_single_statement: idempotent",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "rust/document/already_formatted: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "rust/document/already_formatted: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "rust/document/comment_preserved: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "rust/document/comment_preserved: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "rust/document/comment_preserved: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "rust/document/comment_preserved: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "rust/document/comment_preserved: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "rust/document/unicode_string: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "rust/document/unicode_string: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "rust/document/unicode_string: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "rust/document/unicode_string: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "rust/document/unicode_string: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "rust/document/crlf_normalized: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "rust/document/crlf_normalized: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "rust/document/crlf_normalized: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "rust/document/crlf_normalized: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "rust/document/crlf_normalized: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "rust/document/malformed_unbalanced_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "rust/document/malformed_unbalanced_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "rust/range/first_line_only: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "rust/range/first_line_only: token/trivia preservation",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "rust/range/first_line_only: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "rust/range/first_line_only: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "rust/range/second_call: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "rust/range/second_call: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "rust/range/second_call: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "rust/range/second_call: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "rust/range/second_call: idempotent",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "rust/on_type/newline_on_second_line: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "rust/on_type/newline_on_second_line: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "rust/on_type/newline_on_second_line: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "rust/on_type/compact_second_line: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "rust/on_type/compact_second_line: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "rust/on_type/compact_second_line: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "rust/on_type/compact_second_line: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "rust/on_type/non_trigger_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "rust/on_type/non_trigger_untouched: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "rust/on_type/non_trigger_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "scss/document/compact_rule: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "scss/document/compact_rule: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "scss/document/compact_rule: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "scss/document/compact_rule: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "scss/document/compact_rule: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "scss/document/nested_rule: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "scss/document/nested_rule: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "scss/document/nested_rule: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "scss/document/nested_rule: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "scss/document/nested_rule: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "scss/document/comment_preserved: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "scss/document/comment_preserved: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "scss/document/comment_preserved: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "scss/document/comment_preserved: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "scss/document/comment_preserved: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "scss/document/unicode_string: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "scss/document/unicode_string: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "scss/document/unicode_string: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "scss/document/unicode_string: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "scss/document/unicode_string: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "scss/document/crlf_normalized: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "scss/document/crlf_normalized: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "scss/document/crlf_normalized: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "scss/document/crlf_normalized: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "scss/document/crlf_normalized: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "scss/document/malformed_unbalanced_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "scss/document/malformed_unbalanced_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "scss/document/empty: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "scss/document/empty: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "scss/document/already_formatted: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "scss/document/already_formatted: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "scss/range/second_rule: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "scss/range/second_rule: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "scss/range/second_rule: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "scss/range/second_rule: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "scss/range/second_rule: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "scss/range/interior_noop: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "scss/range/interior_noop: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "scss/range/interior_noop: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "scss/range/interior_noop: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "scss/on_type/newline_on_second_line: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "scss/on_type/newline_on_second_line: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "scss/on_type/newline_on_second_line: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "scss/on_type/newline_on_second_line: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "scss/on_type/non_trigger_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "scss/on_type/non_trigger_untouched: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "scss/on_type/non_trigger_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "smls/document/comments_and_whitespace: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "smls/document/comments_and_whitespace: minimal single edit",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "smls/document/comments_and_whitespace: edit starts at first difference",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "smls/document/comments_and_whitespace: token/trivia preservation",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "smls/document/comments_and_whitespace: idempotent",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "smls/document/empty: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "smls/document/empty: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "smls/document/already_formatted: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "smls/document/already_formatted: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "smls/document/unicode_text: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "smls/document/unicode_text: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "smls/document/unicode_text: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "smls/document/unicode_text: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "smls/document/unicode_text: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "smls/document/crlf_normalized: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "smls/document/crlf_normalized: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "smls/document/crlf_normalized: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "smls/document/crlf_normalized: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "smls/document/crlf_normalized: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "smls/document/malformed_unterminated_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "smls/document/malformed_unterminated_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "smls/range/first_comment: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "smls/range/first_comment: token/trivia preservation",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "smls/range/first_comment: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "smls/range/first_comment: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "smls/range/first_comment: idempotent",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "smls/on_type/newline_after_comment: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "smls/on_type/newline_after_comment: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "smls/on_type/newline_after_comment: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "smls/on_type/newline_after_comment: idempotent",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "smls/on_type/non_trigger_untouched: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "smls/on_type/non_trigger_untouched: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "smls/on_type/non_trigger_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "solidity/document/compact_contract: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "solidity/document/compact_contract: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "solidity/document/compact_contract: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "solidity/document/compact_contract: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "solidity/document/compact_contract: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "solidity/document/multi_statement: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "solidity/document/multi_statement: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "solidity/document/multi_statement: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "solidity/document/multi_statement: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "solidity/document/multi_statement: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "solidity/document/comment_preserved: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "solidity/document/comment_preserved: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "solidity/document/comment_preserved: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "solidity/document/comment_preserved: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "solidity/document/comment_preserved: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "solidity/document/unicode_string: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "solidity/document/unicode_string: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "solidity/document/unicode_string: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "solidity/document/unicode_string: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "solidity/document/unicode_string: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "solidity/document/crlf_normalized: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "solidity/document/crlf_normalized: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "solidity/document/crlf_normalized: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "solidity/document/crlf_normalized: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "solidity/document/crlf_normalized: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "solidity/document/malformed_unbalanced_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "solidity/document/malformed_unbalanced_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "solidity/document/empty: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "solidity/document/empty: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "solidity/document/already_formatted: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "solidity/document/already_formatted: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "solidity/range/second_call: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "solidity/range/second_call: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "solidity/range/second_call: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "solidity/range/second_call: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "solidity/range/second_call: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "solidity/range/interior_noop: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "solidity/range/interior_noop: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "solidity/range/interior_noop: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "solidity/range/interior_noop: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "solidity/on_type/newline_on_second_line: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "solidity/on_type/newline_on_second_line: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "solidity/on_type/newline_on_second_line: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "solidity/on_type/newline_on_second_line: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "solidity/on_type/non_trigger_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "solidity/on_type/non_trigger_untouched: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "solidity/on_type/non_trigger_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "sql/document/compact_select: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "sql/document/compact_select: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "sql/document/compact_select: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "sql/document/compact_select: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "sql/document/compact_select: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "sql/document/multiple_statements: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "sql/document/multiple_statements: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "sql/document/multiple_statements: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "sql/document/multiple_statements: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "sql/document/multiple_statements: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "sql/document/comment_preserved: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "sql/document/comment_preserved: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "sql/document/comment_preserved: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "sql/document/comment_preserved: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "sql/document/comment_preserved: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "sql/document/unicode_string: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "sql/document/unicode_string: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "sql/document/unicode_string: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "sql/document/unicode_string: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "sql/document/unicode_string: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "sql/document/crlf_normalized: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "sql/document/crlf_normalized: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "sql/document/crlf_normalized: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "sql/document/crlf_normalized: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "sql/document/crlf_normalized: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "sql/document/malformed_unbalanced_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "sql/document/malformed_unbalanced_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "sql/document/empty: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "sql/document/empty: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "sql/document/already_formatted: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "sql/document/already_formatted: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "sql/range/where_list: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "sql/range/where_list: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "sql/range/where_list: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "sql/range/where_list: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "sql/range/where_list: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "sql/range/interior_noop: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "sql/range/interior_noop: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "sql/range/interior_noop: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "sql/range/interior_noop: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "sql/on_type/newline_on_second_statement: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "sql/on_type/newline_on_second_statement: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "sql/on_type/newline_on_second_statement: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "sql/on_type/newline_on_second_statement: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "sql/on_type/non_trigger_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "sql/on_type/non_trigger_untouched: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "sql/on_type/non_trigger_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "typescript/document/compact_single_statement: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "typescript/document/compact_single_statement: minimal single edit",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "typescript/document/compact_single_statement: edit starts at first difference",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "typescript/document/compact_single_statement: token/trivia preservation",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "typescript/document/compact_single_statement: idempotent",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "typescript/document/already_formatted: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "typescript/document/already_formatted: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "typescript/document/unicode_string: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "typescript/document/unicode_string: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "typescript/document/unicode_string: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "typescript/document/unicode_string: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "typescript/document/unicode_string: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "typescript/document/crlf_normalized: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "typescript/document/crlf_normalized: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "typescript/document/crlf_normalized: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "typescript/document/crlf_normalized: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "typescript/document/crlf_normalized: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "typescript/document/malformed_unbalanced_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "typescript/document/malformed_unbalanced_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "typescript/document/dot_member: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "typescript/document/dot_member: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "typescript/document/dot_member: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "typescript/document/dot_member: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "typescript/document/dot_member: idempotent",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "typescript/range/first_line_only: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "typescript/range/first_line_only: token/trivia preservation",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "typescript/range/first_line_only: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "typescript/range/first_line_only: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "typescript/range/first_line_only: idempotent",
+      "passed": true,
+      "known_issue": false
     },
     {
       "name": "typescript/on_type/newline_on_second_line: formatted",
-      "passed": true
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "typescript/on_type/newline_on_second_line: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "typescript/on_type/newline_on_second_line: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "typescript/on_type/compact_second_line: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "typescript/on_type/compact_second_line: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "typescript/on_type/compact_second_line: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "typescript/on_type/compact_second_line: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "typescript/on_type/non_trigger_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "typescript/on_type/non_trigger_untouched: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "typescript/on_type/non_trigger_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "vhdl/document/compact_entity: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "vhdl/document/compact_entity: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "vhdl/document/compact_entity: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "vhdl/document/compact_entity: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "vhdl/document/compact_entity: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "vhdl/document/architecture: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "vhdl/document/architecture: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "vhdl/document/architecture: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "vhdl/document/architecture: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "vhdl/document/architecture: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "vhdl/document/comment_preserved: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "vhdl/document/comment_preserved: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "vhdl/document/comment_preserved: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "vhdl/document/comment_preserved: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "vhdl/document/comment_preserved: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "vhdl/document/unicode_comment: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "vhdl/document/unicode_comment: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "vhdl/document/crlf_normalized: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "vhdl/document/crlf_normalized: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "vhdl/document/crlf_normalized: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "vhdl/document/crlf_normalized: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "vhdl/document/crlf_normalized: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "vhdl/document/malformed_unbalanced_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "vhdl/document/malformed_unbalanced_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "vhdl/document/empty: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "vhdl/document/empty: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "vhdl/document/already_formatted: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "vhdl/document/already_formatted: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "vhdl/range/second_call: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "vhdl/range/second_call: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "vhdl/range/second_call: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "vhdl/range/second_call: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "vhdl/range/second_call: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "vhdl/range/interior_noop: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "vhdl/range/interior_noop: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "vhdl/range/interior_noop: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "vhdl/range/interior_noop: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "vhdl/on_type/newline_on_second_line: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "vhdl/on_type/newline_on_second_line: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "vhdl/on_type/newline_on_second_line: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "vhdl/on_type/newline_on_second_line: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "vhdl/on_type/non_trigger_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "vhdl/on_type/non_trigger_untouched: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "vhdl/on_type/non_trigger_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "zig/document/compact_statements: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "zig/document/compact_statements: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "zig/document/compact_statements: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "zig/document/compact_statements: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "zig/document/compact_statements: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "zig/document/struct_block: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "zig/document/struct_block: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "zig/document/struct_block: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "zig/document/struct_block: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "zig/document/struct_block: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "zig/document/comment_preserved: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "zig/document/comment_preserved: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "zig/document/comment_preserved: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "zig/document/comment_preserved: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "zig/document/comment_preserved: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "zig/document/unicode_string: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "zig/document/unicode_string: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "zig/document/unicode_string: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "zig/document/unicode_string: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "zig/document/unicode_string: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "zig/document/crlf_normalized: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "zig/document/crlf_normalized: minimal single edit",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "zig/document/crlf_normalized: edit starts at first difference",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "zig/document/crlf_normalized: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "zig/document/crlf_normalized: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "zig/document/malformed_unbalanced_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "zig/document/malformed_unbalanced_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "zig/document/empty: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "zig/document/empty: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "zig/document/already_formatted: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "zig/document/already_formatted: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "zig/range/second_call: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "zig/range/second_call: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "zig/range/second_call: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "zig/range/second_call: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "zig/range/second_call: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "zig/range/interior_noop: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "zig/range/interior_noop: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "zig/range/interior_noop: edits within range",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "zig/range/interior_noop: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "zig/on_type/newline_on_second_line: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "zig/on_type/newline_on_second_line: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "zig/on_type/newline_on_second_line: edit present when changed",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "zig/on_type/newline_on_second_line: idempotent",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "zig/on_type/non_trigger_untouched: formatted",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "zig/on_type/non_trigger_untouched: token/trivia preservation",
+      "passed": true,
+      "known_issue": false
+    },
+    {
+      "name": "zig/on_type/non_trigger_untouched: no edits when unchanged",
+      "passed": true,
+      "known_issue": false
     }
   ]
 }
