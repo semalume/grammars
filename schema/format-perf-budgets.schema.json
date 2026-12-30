@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://semalume.org/schema/format-perf-budgets.schema.json",
+  "title": "Semalume formatting performance budgets",
+  "description": "Per-language fresh-process formatting latency ceilings checked by tools/format_property.rb.",
+  "type": "object",
+  "required": ["kind", "schema_version", "default", "languages"],
+  "properties": {
+    "kind": { "const": "semalume.format-perf-budgets" },
+    "schema_version": { "const": "1.0.0" },
+    "description": { "type": "string" },
+    "default": {
+      "type": "object",
+      "required": ["max_median_ms"],
+      "properties": {
+        "max_median_ms": { "type": "number", "exclusiveMinimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "languages": {
+      "type": "object",
+      "patternProperties": {
+        "^[a-z][a-z0-9_]*$": {
+          "type": "object",
+          "required": ["max_median_ms"],
+          "properties": {
+            "max_median_ms": { "type": "number", "exclusiveMinimum": 0 }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

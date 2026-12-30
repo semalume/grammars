@@ -2,16 +2,76 @@
   "kind": "semalume.formatting-corpus",
   "schema_version": "1.0.0",
   "language": "go",
+  "unsupported_constructs": [
+    "the Go grammar marks function bodies and `:=` statements as recovered/invalid, so such inputs are left untouched",
+    "line comments are left unparsed by the Go grammar"
+  ],
   "document_cases": [
     {
       "name": "compact_single_statement",
       "input": "package main var x=1;",
-      "formatted": "package main var x = 1;\n"
+      "formatted": "package main var x = 1;\n",
+      "tags": [
+        "trivia"
+      ]
     },
     {
       "name": "already_formatted",
       "input": "package main var x = 1;\n",
+      "formatted": "package main var x = 1;\n",
+      "tags": [
+        "idempotence",
+        "trivia"
+      ]
+    },
+    {
+      "name": "unicode_string",
+      "tags": [
+        "group",
+        "unicode",
+        "trivia"
+      ],
+      "input": "package main var x=\"héllo 😀\";\n",
+      "formatted": "package main var x = \"héllo 😀\";\n"
+    },
+    {
+      "name": "crlf_normalized",
+      "tags": [
+        "group",
+        "crlf",
+        "trivia"
+      ],
+      "input": "package main var x=1;\r\n",
       "formatted": "package main var x = 1;\n"
+    },
+    {
+      "name": "multi_statement",
+      "tags": [
+        "group",
+        "multiline",
+        "trivia"
+      ],
+      "input": "package main var x=1;var y=2;\n",
+      "formatted": "package main var x = 1;\nvar y = 2;\n"
+    },
+    {
+      "name": "malformed_unbalanced_untouched",
+      "tags": [
+        "idempotence",
+        "malformed",
+        "trivia"
+      ],
+      "input": "package main var x=[1,2;\n",
+      "formatted": "package main var x=[1,2;\n"
+    },
+    {
+      "name": "dot_member",
+      "tags": [
+        "group",
+        "trivia"
+      ],
+      "input": "package main var x=obj.Field;\n",
+      "formatted": "package main var x = obj.Field;\n"
     }
   ],
   "range_cases": [
@@ -20,6 +80,21 @@
       "input": "package main\nfunc f() { }\n",
       "start": 0,
       "end": 26,
+      "formatted": "package main\nfunc f() {}\n",
+      "tags": [
+        "range",
+        "trivia"
+      ]
+    },
+    {
+      "name": "empty_braces",
+      "tags": [
+        "range",
+        "trivia"
+      ],
+      "input": "package main\nfunc f() { }\n",
+      "start": 22,
+      "end": 25,
       "formatted": "package main\nfunc f() {}\n"
     }
   ],
@@ -29,7 +104,23 @@
       "input": "package main\nfunc f() { }",
       "offset": 25,
       "typed": "\n",
-      "formatted": "package main\nfunc f() {}"
+      "formatted": "package main\nfunc f() {}",
+      "tags": [
+        "on-type",
+        "trivia"
+      ]
+    },
+    {
+      "name": "non_trigger_untouched",
+      "tags": [
+        "on-type",
+        "idempotence",
+        "trivia"
+      ],
+      "input": "package main\nfunc f() { }",
+      "offset": 25,
+      "typed": "x",
+      "formatted": "package main\nfunc f() { }"
     }
   ]
 }

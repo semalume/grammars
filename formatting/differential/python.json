@@ -1,0 +1,51 @@
+{
+  "kind": "semalume.formatting-differential",
+  "schema_version": "1.0.0",
+  "language": "python",
+  "reference": {
+    "name": "black",
+    "version": "26.10.1",
+    "command": [
+      "black",
+      "-q",
+      "{file}"
+    ],
+    "extension": "py",
+    "output": "in_place"
+  },
+  "cases": [
+    {
+      "name": "compact_list",
+      "input": "x=[1,2,3]\n",
+      "reference_output": "x = [1, 2, 3]\n",
+      "semalume_output": "x = [1, 2, 3]\n",
+      "matches": true,
+      "intentional_differences": []
+    },
+    {
+      "name": "unicode_string",
+      "input": "s=\"héllo 😀\"\n",
+      "reference_output": "s = \"héllo 😀\"\n",
+      "semalume_output": "s = \"héllo 😀\"\n",
+      "matches": true,
+      "intentional_differences": []
+    },
+    {
+      "name": "def_body_expands",
+      "input": "def f(x): return x+1\n",
+      "reference_output": "def f(x):\n    return x + 1\n",
+      "semalume_output": "def f(x): return x + 1\n",
+      "matches": false,
+      "intentional_differences": [
+        {
+          "category": "block_layout",
+          "rationale": "Black always expands a def suite onto its own indented lines; the Semalume token formatter only normalizes spacing within the line."
+        },
+        {
+          "category": "line_length",
+          "rationale": "Black's default line length is 88 columns while python.smlf models 79; inputs beyond either width may wrap differently."
+        }
+      ]
+    }
+  ]
+}

@@ -2,36 +2,99 @@
   "kind": "semalume.formatting-corpus",
   "schema_version": "1.0.0",
   "language": "python",
+  "unsupported_constructs": [
+    "`\\r` is tokenized as invalid, so CRLF inputs are left untouched rather than normalized to LF",
+    "newline-delimited statement layout and indentation are not modeled; only whitespace inside a statement is normalized"
+  ],
   "document_cases": [
     {
       "name": "compact_single_statement",
       "input": "x=[1,2,3]\n",
-      "formatted": "x = [1, 2, 3]\n"
+      "formatted": "x = [1, 2, 3]\n",
+      "tags": [
+        "trivia"
+      ]
     },
     {
       "name": "compact_call",
       "input": "print( \"hi\" , 1+2 )\n",
-      "formatted": "print(\"hi\", 1 + 2)\n"
+      "formatted": "print(\"hi\", 1 + 2)\n",
+      "tags": [
+        "trivia"
+      ]
     },
     {
       "name": "compact_dict",
       "input": "d={\"a\":1,\"b\":[2,3]}\n",
-      "formatted": "d = {\"a\": 1, \"b\": [2, 3]}\n"
+      "formatted": "d = {\"a\": 1, \"b\": [2, 3]}\n",
+      "tags": [
+        "trivia"
+      ]
     },
     {
       "name": "one_line_def",
       "input": "def f(x): return x+1\n",
-      "formatted": "def f(x): return x + 1\n"
+      "formatted": "def f(x): return x + 1\n",
+      "tags": [
+        "trivia"
+      ]
     },
     {
       "name": "already_formatted",
       "input": "d = {\"a\": 1, \"b\": [2, 3]}\n",
-      "formatted": "d = {\"a\": 1, \"b\": [2, 3]}\n"
+      "formatted": "d = {\"a\": 1, \"b\": [2, 3]}\n",
+      "tags": [
+        "idempotence",
+        "trivia"
+      ]
     },
     {
       "name": "malformed_unbalanced_untouched",
       "input": "x = [1, 2\n",
-      "formatted": "x = [1, 2\n"
+      "formatted": "x = [1, 2\n",
+      "tags": [
+        "idempotence",
+        "malformed",
+        "trivia"
+      ]
+    },
+    {
+      "name": "comment_preserved",
+      "tags": [
+        "comments",
+        "trivia"
+      ],
+      "input": "# sum\nx=[1,2,3]\n",
+      "formatted": "# sum\nx = [1, 2, 3]\n"
+    },
+    {
+      "name": "unicode_string",
+      "tags": [
+        "group",
+        "unicode",
+        "trivia"
+      ],
+      "input": "s=\"héllo 😀\"\n",
+      "formatted": "s = \"héllo 😀\"\n"
+    },
+    {
+      "name": "crlf_invalid_token_untouched",
+      "tags": [
+        "idempotence",
+        "crlf",
+        "trivia"
+      ],
+      "input": "x=[1,2,3]\r\n",
+      "formatted": "x=[1,2,3]\r\n"
+    },
+    {
+      "name": "dot_member",
+      "tags": [
+        "group",
+        "trivia"
+      ],
+      "input": "x=obj.attr\n",
+      "formatted": "x = obj.attr\n"
     }
   ],
   "range_cases": [
@@ -40,7 +103,11 @@
       "input": "x=[1,2,3]\ny=[4,5,6]\n",
       "start": 0,
       "end": 10,
-      "formatted": "x=[1, 2, 3]\ny=[4,5,6]\n"
+      "formatted": "x=[1, 2, 3]\ny=[4,5,6]\n",
+      "tags": [
+        "range",
+        "trivia"
+      ]
     }
   ],
   "on_type_cases": [
@@ -49,14 +116,23 @@
       "input": "x=[1,2,3]\ny=[4,5,6]\n",
       "offset": 19,
       "typed": "\n",
-      "formatted": "x=[1,2,3]\ny=[4, 5, 6]\n"
+      "formatted": "x=[1,2,3]\ny=[4, 5, 6]\n",
+      "tags": [
+        "on-type",
+        "trivia"
+      ]
     },
     {
       "name": "non_trigger_untouched",
       "input": "x=[1,2,3]\ny=[4,5,6]\n",
       "offset": 19,
       "typed": "x",
-      "formatted": "x=[1,2,3]\ny=[4,5,6]\n"
+      "formatted": "x=[1,2,3]\ny=[4,5,6]\n",
+      "tags": [
+        "on-type",
+        "idempotence",
+        "trivia"
+      ]
     }
   ]
 }

@@ -1,0 +1,60 @@
+{
+  "kind": "semalume.formatting-differential",
+  "schema_version": "1.0.0",
+  "language": "css",
+  "reference": {
+    "name": "prettier",
+    "version": "3.10.3",
+    "command": [
+      "npx",
+      "--yes",
+      "prettier@3.10.3",
+      "--parser",
+      "css",
+      "{file}"
+    ],
+    "extension": "css",
+    "output": "stdout"
+  },
+  "cases": [
+    {
+      "name": "empty_rule",
+      "input": ".a{}\n",
+      "reference_output": ".a {\n}\n",
+      "semalume_output": ".a {}\n",
+      "matches": false,
+      "intentional_differences": [
+        {
+          "category": "block_layout",
+          "rationale": "Prettier keeps the closing brace of an empty rule on its own line; the token/pair formatter renders an empty pair as `{}`."
+        }
+      ]
+    },
+    {
+      "name": "rule_block_expands",
+      "input": ".a{color:red;}\n",
+      "reference_output": ".a {\n  color: red;\n}\n",
+      "semalume_output": ".a { color: red; }\n",
+      "matches": false,
+      "intentional_differences": [
+        {
+          "category": "block_layout",
+          "rationale": "Prettier expands declaration blocks one declaration per line; the token/pair formatter keeps `{ ... }` flat while it fits the line width."
+        }
+      ]
+    },
+    {
+      "name": "unicode_content",
+      "input": ".a{content:\"héllo 😀\";}\n",
+      "reference_output": ".a {\n  content: \"héllo 😀\";\n}\n",
+      "semalume_output": ".a { content: \"héllo 😀\"; }\n",
+      "matches": false,
+      "intentional_differences": [
+        {
+          "category": "block_layout",
+          "rationale": "Prettier expands declaration blocks one declaration per line; Semalume keeps the group flat when it fits."
+        }
+      ]
+    }
+  ]
+}

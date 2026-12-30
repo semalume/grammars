@@ -2,21 +2,64 @@
   "kind": "semalume.formatting-corpus",
   "schema_version": "1.0.0",
   "language": "ladl",
+  "unsupported_constructs": [
+    "only token/pair spacing is normalized; LADL-specific block layout is not modeled"
+  ],
   "document_cases": [
     {
       "name": "compact_instance",
       "input": "instance A < LabelStyle{name=\"A\"}\n",
-      "formatted": "instance A < LabelStyle { name = \"A\" }\n"
+      "formatted": "instance A < LabelStyle { name = \"A\" }\n",
+      "tags": [
+        "trivia"
+      ]
     },
     {
       "name": "already_formatted",
       "input": "instance A < LabelStyle { name = \"A\" }\n",
-      "formatted": "instance A < LabelStyle { name = \"A\" }\n"
+      "formatted": "instance A < LabelStyle { name = \"A\" }\n",
+      "tags": [
+        "idempotence",
+        "trivia"
+      ]
     },
     {
       "name": "inline_block_and_refs",
       "input": "instance A < Labeller {\n  condition = { type = \"element_count_gt\" threshold = 1 }\n  sequences = [ref:(DecimalNumericSequence), AlphaUpperNumericSequence]\n}\n",
-      "formatted": "instance A < Labeller {\n  condition = {\n    type = \"element_count_gt\" threshold = 1\n  } sequences = [ref:(DecimalNumericSequence), AlphaUpperNumericSequence]\n}\n"
+      "formatted": "instance A < Labeller {\n  condition = {\n    type = \"element_count_gt\" threshold = 1\n  } sequences = [ref:(DecimalNumericSequence), AlphaUpperNumericSequence]\n}\n",
+      "tags": [
+        "trivia"
+      ]
+    },
+    {
+      "name": "unicode_string",
+      "tags": [
+        "group",
+        "unicode",
+        "trivia"
+      ],
+      "input": "instance A < LabelStyle{name=\"héllo 😀\"}\n",
+      "formatted": "instance A < LabelStyle { name = \"héllo 😀\" }\n"
+    },
+    {
+      "name": "crlf_normalized",
+      "tags": [
+        "group",
+        "crlf",
+        "trivia"
+      ],
+      "input": "instance A < LabelStyle { name=\"A\" }\r\n",
+      "formatted": "instance A < LabelStyle { name = \"A\" }\n"
+    },
+    {
+      "name": "malformed_unterminated_untouched",
+      "tags": [
+        "idempotence",
+        "malformed",
+        "trivia"
+      ],
+      "input": "instance A < LabelStyle { name = \"A\"\n",
+      "formatted": "instance A < LabelStyle { name = \"A\"\n"
     }
   ],
   "range_cases": [
@@ -25,7 +68,23 @@
       "input": "instance A < LabelStyle { name = \"A\" }\ninstance B < LabelStyle { name = \"B\" }\n",
       "start": 0,
       "end": 38,
-      "formatted": "instance A < LabelStyle { name = \"A\" }\ninstance B < LabelStyle { name = \"B\" }\n"
+      "formatted": "instance A < LabelStyle { name = \"A\" }\ninstance B < LabelStyle { name = \"B\" }\n",
+      "tags": [
+        "range",
+        "idempotence",
+        "trivia"
+      ]
+    },
+    {
+      "name": "second_instance_body",
+      "tags": [
+        "range",
+        "trivia"
+      ],
+      "input": "instance A < LabelStyle{name=\"A\"}\ninstance B < LabelStyle{name=\"B\"}\n",
+      "start": 57,
+      "end": 67,
+      "formatted": "instance A < LabelStyle{name=\"A\"}\ninstance B < LabelStyle{ name = \"B\" }\n"
     }
   ],
   "on_type_cases": [
@@ -34,7 +93,35 @@
       "input": "instance A < LabelStyle { name = \"A\" }\ninstance B < LabelStyle { name = \"B\" }\n",
       "offset": 77,
       "typed": "\n",
-      "formatted": "instance A < LabelStyle { name = \"A\" }\ninstance B < LabelStyle { name = \"B\" }\n"
+      "formatted": "instance A < LabelStyle { name = \"A\" }\ninstance B < LabelStyle { name = \"B\" }\n",
+      "tags": [
+        "on-type",
+        "idempotence",
+        "trivia"
+      ]
+    },
+    {
+      "name": "compact_second_line",
+      "tags": [
+        "on-type",
+        "trivia"
+      ],
+      "input": "instance A < LabelStyle{name=\"A\"}\ninstance B < LabelStyle{name=\"B\"}\n",
+      "offset": 64,
+      "typed": "\n",
+      "formatted": "instance A < LabelStyle{name=\"A\"}\ninstance B < LabelStyle{ name = \"B\" }\n"
+    },
+    {
+      "name": "non_trigger_untouched",
+      "tags": [
+        "on-type",
+        "idempotence",
+        "trivia"
+      ],
+      "input": "instance A < LabelStyle{name=\"A\"}\ninstance B < LabelStyle{name=\"B\"}\n",
+      "offset": 64,
+      "typed": "x",
+      "formatted": "instance A < LabelStyle{name=\"A\"}\ninstance B < LabelStyle{name=\"B\"}\n"
     }
   ]
 }

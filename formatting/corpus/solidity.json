@@ -1,0 +1,122 @@
+{
+  "kind": "semalume.formatting-corpus",
+  "schema_version": "1.0.0",
+  "language": "solidity",
+  "unsupported_constructs": [
+    "mapping arrow `=>` tokenization depends on the grammar and may be spaced as two operators",
+    "keyword-parenthesis spacing is not context-sensitive"
+  ],
+  "document_cases": [
+    {
+      "name": "compact_contract",
+      "tags": [
+        "group"
+      ],
+      "input": "contract A{function f(uint x)public returns(uint){return x+1;}}\n",
+      "formatted": "contract A { function f(uint x) public returns(uint) { return x + 1; } }\n"
+    },
+    {
+      "name": "multi_statement",
+      "tags": [
+        "group"
+      ],
+      "input": "contract A{uint x=1;uint y=2;}\n",
+      "formatted": "contract A { uint x = 1; uint y = 2; }\n"
+    },
+    {
+      "name": "comment_preserved",
+      "tags": [
+        "trivia",
+        "comments"
+      ],
+      "input": "// sol\ncontract A{uint x=1;}\n",
+      "formatted": "// sol\ncontract A { uint x = 1; }\n"
+    },
+    {
+      "name": "unicode_string",
+      "tags": [
+        "unicode",
+        "trivia"
+      ],
+      "input": "contract A{string s=\"héllo 😀\";}\n",
+      "formatted": "contract A { string s = \"héllo 😀\"; }\n"
+    },
+    {
+      "name": "crlf_normalized",
+      "tags": [
+        "crlf",
+        "trivia"
+      ],
+      "input": "contract A{uint x=1;}\r\n",
+      "formatted": "contract A { uint x = 1; }\n"
+    },
+    {
+      "name": "malformed_unbalanced_untouched",
+      "tags": [
+        "malformed"
+      ],
+      "input": "contract A{uint x=1;\n",
+      "formatted": "contract A{uint x=1;\n"
+    },
+    {
+      "name": "empty",
+      "tags": [
+        "empty"
+      ],
+      "input": "",
+      "formatted": ""
+    },
+    {
+      "name": "already_formatted",
+      "tags": [
+        "idempotence"
+      ],
+      "input": "contract A { function f(uint x) public returns(uint) { return x + 1; } }\n",
+      "formatted": "contract A { function f(uint x) public returns(uint) { return x + 1; } }\n"
+    }
+  ],
+  "range_cases": [
+    {
+      "name": "second_call",
+      "tags": [
+        "range"
+      ],
+      "input": "uint a=f(1,2);\nuint b=g(3,4);\n",
+      "start": 23,
+      "end": 28,
+      "formatted": "uint a=f(1,2);\nuint b=g(3, 4);\n"
+    },
+    {
+      "name": "interior_noop",
+      "tags": [
+        "range"
+      ],
+      "input": "uint a=f(1,2);\nuint b=g(3,4);\n",
+      "start": 15,
+      "end": 21,
+      "formatted": "uint a=f(1,2);\nuint b=g(3,4);\n"
+    }
+  ],
+  "on_type_cases": [
+    {
+      "name": "newline_on_second_line",
+      "tags": [
+        "on-type"
+      ],
+      "input": "uint a=f(1,2);\nuint b=g(3,4);\n",
+      "offset": 29,
+      "typed": "\n",
+      "formatted": "uint a=f(1,2);\nuint b=g(3, 4);\n"
+    },
+    {
+      "name": "non_trigger_untouched",
+      "tags": [
+        "on-type"
+      ],
+      "input": "uint a=f(1,2);\nuint b=g(3,4);\n",
+      "offset": 29,
+      "typed": "x",
+      "formatted": "uint a=f(1,2);\nuint b=g(3,4);\n"
+    }
+  ]
+}

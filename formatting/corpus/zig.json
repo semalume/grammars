@@ -1,0 +1,122 @@
+{
+  "kind": "semalume.formatting-corpus",
+  "schema_version": "1.0.0",
+  "language": "zig",
+  "unsupported_constructs": [
+    "keyword-parenthesis spacing (`if (x)`) is not context-sensitive",
+    "compile-time constructs use generic token spacing"
+  ],
+  "document_cases": [
+    {
+      "name": "compact_statements",
+      "tags": [
+        "group"
+      ],
+      "input": "const x=1;const y=[1,2,3];\n",
+      "formatted": "const x = 1;\nconst y = [1, 2, 3];\n"
+    },
+    {
+      "name": "struct_block",
+      "tags": [
+        "group"
+      ],
+      "input": "const S=struct{a:u32,b:u32};const s=S{.a=1,.b=2};\n",
+      "formatted": "const S = struct { a: u32, b: u32 };\nconst s = S { .a = 1, .b = 2 };\n"
+    },
+    {
+      "name": "comment_preserved",
+      "tags": [
+        "trivia",
+        "comments"
+      ],
+      "input": "// zig\nconst x=1;\n",
+      "formatted": "// zig\nconst x = 1;\n"
+    },
+    {
+      "name": "unicode_string",
+      "tags": [
+        "unicode",
+        "trivia"
+      ],
+      "input": "const s=\"héllo 😀\";\n",
+      "formatted": "const s = \"héllo 😀\";\n"
+    },
+    {
+      "name": "crlf_normalized",
+      "tags": [
+        "crlf",
+        "trivia"
+      ],
+      "input": "const x=1;\r\n",
+      "formatted": "const x = 1;\n"
+    },
+    {
+      "name": "malformed_unbalanced_untouched",
+      "tags": [
+        "malformed"
+      ],
+      "input": "const x=[1,2;\n",
+      "formatted": "const x=[1,2;\n"
+    },
+    {
+      "name": "empty",
+      "tags": [
+        "empty"
+      ],
+      "input": "",
+      "formatted": ""
+    },
+    {
+      "name": "already_formatted",
+      "tags": [
+        "idempotence"
+      ],
+      "input": "const x = 1;\nconst y = [1, 2, 3];\n",
+      "formatted": "const x = 1;\nconst y = [1, 2, 3];\n"
+    }
+  ],
+  "range_cases": [
+    {
+      "name": "second_call",
+      "tags": [
+        "range"
+      ],
+      "input": "const a=f(1,2);\nconst b=g(3,4);\n",
+      "start": 25,
+      "end": 30,
+      "formatted": "const a=f(1,2);\nconst b=g(3, 4);\n"
+    },
+    {
+      "name": "interior_noop",
+      "tags": [
+        "range"
+      ],
+      "input": "const a=f(1,2);\nconst b=g(3,4);\n",
+      "start": 16,
+      "end": 23,
+      "formatted": "const a=f(1,2);\nconst b=g(3,4);\n"
+    }
+  ],
+  "on_type_cases": [
+    {
+      "name": "newline_on_second_line",
+      "tags": [
+        "on-type"
+      ],
+      "input": "const a=f(1,2);\nconst b=g(3,4);\n",
+      "offset": 31,
+      "typed": "\n",
+      "formatted": "const a=f(1,2);\nconst b=g(3, 4);\n"
+    },
+    {
+      "name": "non_trigger_untouched",
+      "tags": [
+        "on-type"
+      ],
+      "input": "const a=f(1,2);\nconst b=g(3,4);\n",
+      "offset": 31,
+      "typed": "x",
+      "formatted": "const a=f(1,2);\nconst b=g(3,4);\n"
+    }
+  ]
+}

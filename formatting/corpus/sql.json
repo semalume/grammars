@@ -1,0 +1,124 @@
+{
+  "kind": "semalume.formatting-corpus",
+  "schema_version": "1.0.0",
+  "language": "sql",
+  "unsupported_constructs": [
+    "keyword-parenthesis spacing (`IN (1, 2)` vs `COUNT(*)`) is not context-sensitive",
+    "SELECT list wrapping is not modeled; long select lists stay on one line unless a pair group breaks",
+    "dialect-specific quoting and comment tokens depend on the grammar"
+  ],
+  "document_cases": [
+    {
+      "name": "compact_select",
+      "tags": [
+        "group"
+      ],
+      "input": "SELECT a,b FROM t WHERE x=1;\n",
+      "formatted": "SELECT a, b FROM t WHERE x = 1;\n"
+    },
+    {
+      "name": "multiple_statements",
+      "tags": [
+        "group",
+        "multiline"
+      ],
+      "input": "SELECT a,b FROM t WHERE x=1;SELECT c FROM u;\n",
+      "formatted": "SELECT a, b FROM t WHERE x = 1;\nSELECT c FROM u;\n"
+    },
+    {
+      "name": "comment_preserved",
+      "tags": [
+        "trivia",
+        "comments"
+      ],
+      "input": "SELECT a,b FROM t; -- comment\n",
+      "formatted": "SELECT a, b FROM t;\n-- comment\n"
+    },
+    {
+      "name": "unicode_string",
+      "tags": [
+        "unicode",
+        "trivia"
+      ],
+      "input": "SELECT name FROM t WHERE name='héllo 😀';\n",
+      "formatted": "SELECT name FROM t WHERE name = 'héllo 😀';\n"
+    },
+    {
+      "name": "crlf_normalized",
+      "tags": [
+        "crlf",
+        "trivia"
+      ],
+      "input": "SELECT a,b FROM t WHERE x=1;\r\n",
+      "formatted": "SELECT a, b FROM t WHERE x = 1;\n"
+    },
+    {
+      "name": "malformed_unbalanced_untouched",
+      "tags": [
+        "malformed"
+      ],
+      "input": "SELECT (a FROM t;\n",
+      "formatted": "SELECT (a FROM t;\n"
+    },
+    {
+      "name": "empty",
+      "tags": [
+        "empty"
+      ],
+      "input": "",
+      "formatted": ""
+    },
+    {
+      "name": "already_formatted",
+      "tags": [
+        "idempotence"
+      ],
+      "input": "SELECT a, b FROM t WHERE x = 1;\n",
+      "formatted": "SELECT a, b FROM t WHERE x = 1;\n"
+    }
+  ],
+  "range_cases": [
+    {
+      "name": "where_list",
+      "tags": [
+        "range"
+      ],
+      "input": "SELECT a FROM t WHERE x IN (1,2);\n",
+      "start": 27,
+      "end": 32,
+      "formatted": "SELECT a FROM t WHERE x IN (1, 2);\n"
+    },
+    {
+      "name": "interior_noop",
+      "tags": [
+        "range"
+      ],
+      "input": "SELECT a FROM t WHERE x IN (1,2);\n",
+      "start": 22,
+      "end": 26,
+      "formatted": "SELECT a FROM t WHERE x IN (1,2);\n"
+    }
+  ],
+  "on_type_cases": [
+    {
+      "name": "newline_on_second_statement",
+      "tags": [
+        "on-type"
+      ],
+      "input": "SELECT a FROM t WHERE x IN (1,2);\nSELECT b FROM u WHERE y IN (3,4);\n",
+      "offset": 67,
+      "typed": "\n",
+      "formatted": "SELECT a FROM t WHERE x IN (1,2);\nSELECT b FROM u WHERE y IN (3, 4);\n"
+    },
+    {
+      "name": "non_trigger_untouched",
+      "tags": [
+        "on-type"
+      ],
+      "input": "SELECT a FROM t WHERE x IN (1,2);\nSELECT b FROM u WHERE y IN (3,4);\n",
+      "offset": 67,
+      "typed": "x",
+      "formatted": "SELECT a FROM t WHERE x IN (1,2);\nSELECT b FROM u WHERE y IN (3,4);\n"
+    }
+  ]
+}

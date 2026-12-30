@@ -1,0 +1,40 @@
+{
+  "kind": "semalume.formatting-differential",
+  "schema_version": "1.0.0",
+  "language": "rust",
+  "reference": {
+    "name": "rustfmt",
+    "version": "1.9.0",
+    "command": [
+      "rustfmt",
+      "--edition",
+      "2021",
+      "{file}"
+    ],
+    "extension": "rs",
+    "output": "in_place"
+  },
+  "cases": [
+    {
+      "name": "const_item",
+      "input": "const X: u32 = 1;\n",
+      "reference_output": "const X: u32 = 1;\n",
+      "semalume_output": "const X: u32 = 1;\n",
+      "matches": true,
+      "intentional_differences": []
+    },
+    {
+      "name": "function_body_expands",
+      "input": "fn main(){let x=1;}\n",
+      "reference_output": "fn main() {\n    let x = 1;\n}\n",
+      "semalume_output": "fn main() { let x = 1; }\n",
+      "matches": false,
+      "intentional_differences": [
+        {
+          "category": "block_layout",
+          "rationale": "rustfmt expands function bodies and items onto their own lines; the token/pair formatter keeps braced groups flat while they fit 80 columns."
+        }
+      ]
+    }
+  ]
+}

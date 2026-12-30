@@ -2,21 +2,66 @@
   "kind": "semalume.formatting-corpus",
   "schema_version": "1.0.0",
   "language": "adoc",
+  "unsupported_constructs": [
+    "inline emphasis, links and inline code spans are not reflowed",
+    "listing and fence content is verbatim"
+  ],
   "document_cases": [
     {
       "name": "blocks_and_callouts",
       "input": "=   Title  \n\n* item one\n    continuation\n* item two\n\n----\nx = 1 <1>\nlonger = 22 <2>\n----\n",
-      "formatted": "= Title\n\n* item one\n  continuation\n* item two\n\n----\nx = 1       <1>\nlonger = 22 <2>\n----\n"
+      "formatted": "= Title\n\n* item one\n  continuation\n* item two\n\n----\nx = 1       <1>\nlonger = 22 <2>\n----\n",
+      "tags": [
+        "trivia"
+      ]
     },
     {
       "name": "empty",
       "input": "",
-      "formatted": ""
+      "formatted": "",
+      "tags": [
+        "empty",
+        "idempotence"
+      ]
     },
     {
       "name": "already_formatted",
       "input": "= Title\n\n* item one\n  continuation\n* item two\n\n----\nx = 1       <1>\nlonger = 22 <2>\n----\n",
-      "formatted": "= Title\n\n* item one\n  continuation\n* item two\n\n----\nx = 1       <1>\nlonger = 22 <2>\n----\n"
+      "formatted": "= Title\n\n* item one\n  continuation\n* item two\n\n----\nx = 1       <1>\nlonger = 22 <2>\n----\n",
+      "tags": [
+        "idempotence",
+        "trivia"
+      ]
+    },
+    {
+      "name": "unicode_text",
+      "tags": [
+        "group",
+        "unicode",
+        "trivia"
+      ],
+      "input": "=   Héllo 😀  \n\n*   item 😀\n",
+      "formatted": "= Héllo 😀\n\n* item 😀\n"
+    },
+    {
+      "name": "crlf_normalized",
+      "tags": [
+        "group",
+        "crlf",
+        "trivia"
+      ],
+      "input": "=   Title  \r\n\r\n* item\r\n",
+      "formatted": "= Title\n\n* item\n"
+    },
+    {
+      "name": "malformed_unclosed_fence_untouched",
+      "tags": [
+        "idempotence",
+        "malformed",
+        "trivia"
+      ],
+      "input": "----\n=   Not a heading  \n",
+      "formatted": "----\n=   Not a heading  \n"
     }
   ],
   "range_cases": [
@@ -25,7 +70,11 @@
       "input": "=   A  \n=   B  \n",
       "start": 8,
       "end": 16,
-      "formatted": "=   A  \n= B\n"
+      "formatted": "=   A  \n= B\n",
+      "tags": [
+        "range",
+        "trivia"
+      ]
     }
   ],
   "on_type_cases": [
@@ -34,7 +83,23 @@
       "input": "intro\n=   Title  \n",
       "offset": 18,
       "typed": "\n",
-      "formatted": "intro\n= Title\n"
+      "formatted": "intro\n= Title\n",
+      "tags": [
+        "on-type",
+        "trivia"
+      ]
+    },
+    {
+      "name": "non_trigger_untouched",
+      "tags": [
+        "on-type",
+        "idempotence",
+        "trivia"
+      ],
+      "input": "intro\n=   Title  \n",
+      "offset": 18,
+      "typed": "x",
+      "formatted": "intro\n=   Title  \n"
     }
   ]
 }

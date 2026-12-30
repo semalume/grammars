@@ -1,0 +1,122 @@
+{
+  "kind": "semalume.formatting-corpus",
+  "schema_version": "1.0.0",
+  "language": "protobuf",
+  "unsupported_constructs": [
+    "field/enum table alignment is not modeled",
+    "options with aggregate message literals use generic pair spacing"
+  ],
+  "document_cases": [
+    {
+      "name": "compact_message",
+      "tags": [
+        "group"
+      ],
+      "input": "message A{int32 a=1;repeated string b=2;}\n",
+      "formatted": "message A { int32 a = 1; repeated string b = 2; }\n"
+    },
+    {
+      "name": "nested_message",
+      "tags": [
+        "group"
+      ],
+      "input": "message A{message B{int32 x=1;}string s=2;}\n",
+      "formatted": "message A { message B { int32 x = 1; } string s = 2; }\n"
+    },
+    {
+      "name": "comment_preserved",
+      "tags": [
+        "trivia",
+        "comments"
+      ],
+      "input": "// proto\nmessage A{string s=\"hi\";}\n",
+      "formatted": "// proto\nmessage A { string s = \"hi\"; }\n"
+    },
+    {
+      "name": "unicode_string",
+      "tags": [
+        "unicode",
+        "trivia"
+      ],
+      "input": "message A{string s=\"héllo 😀\";}\n",
+      "formatted": "message A { string s = \"héllo 😀\"; }\n"
+    },
+    {
+      "name": "crlf_normalized",
+      "tags": [
+        "crlf",
+        "trivia"
+      ],
+      "input": "message A{int32 a=1;}\r\n",
+      "formatted": "message A { int32 a = 1; }\n"
+    },
+    {
+      "name": "malformed_unbalanced_untouched",
+      "tags": [
+        "malformed"
+      ],
+      "input": "message A{int32 a=1;\n",
+      "formatted": "message A{int32 a=1;\n"
+    },
+    {
+      "name": "empty",
+      "tags": [
+        "empty"
+      ],
+      "input": "",
+      "formatted": ""
+    },
+    {
+      "name": "already_formatted",
+      "tags": [
+        "idempotence"
+      ],
+      "input": "message A { int32 a = 1; repeated string b = 2; }\n",
+      "formatted": "message A { int32 a = 1; repeated string b = 2; }\n"
+    }
+  ],
+  "range_cases": [
+    {
+      "name": "second_call",
+      "tags": [
+        "range"
+      ],
+      "input": "message A{int32 a=1;}\nmessage B{int32 b=[1,2];}\n",
+      "start": 40,
+      "end": 45,
+      "formatted": "message A{int32 a=1;}\nmessage B{int32 b=[1, 2];}\n"
+    },
+    {
+      "name": "interior_noop",
+      "tags": [
+        "range"
+      ],
+      "input": "message A{int32 a=1;}\nmessage B{int32 b=[1,2];}\n",
+      "start": 22,
+      "end": 31,
+      "formatted": "message A{int32 a=1;}\nmessage B{int32 b=[1,2];}\n"
+    }
+  ],
+  "on_type_cases": [
+    {
+      "name": "newline_on_second_line",
+      "tags": [
+        "on-type"
+      ],
+      "input": "message A{int32 a=1;}\nmessage B{int32 b=2;}\n",
+      "offset": 43,
+      "typed": "\n",
+      "formatted": "message A{int32 a=1;}\nmessage B{ int32 b = 2; }\n"
+    },
+    {
+      "name": "non_trigger_untouched",
+      "tags": [
+        "on-type"
+      ],
+      "input": "message A{int32 a=1;}\nmessage B{int32 b=2;}\n",
+      "offset": 43,
+      "typed": "x",
+      "formatted": "message A{int32 a=1;}\nmessage B{int32 b=2;}\n"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "kind": "semalume.formatting-corpus",
+  "schema_version": "1.0.0",
+  "language": "glsl",
+  "unsupported_constructs": [
+    "preprocessor directives are formatted as generic tokens",
+    "keyword-parenthesis spacing is not context-sensitive"
+  ],
+  "document_cases": [
+    {
+      "name": "compact_main",
+      "tags": [
+        "group"
+      ],
+      "input": "void main(){vec3 x=vec3(1.0,2.0,3.0);gl_FragColor=vec4(x,1.0);}\n",
+      "formatted": "void main() { vec3 x = vec3(1.0, 2.0, 3.0); gl_FragColor = vec4(x, 1.0); }\n"
+    },
+    {
+      "name": "comment_preserved",
+      "tags": [
+        "trivia",
+        "comments"
+      ],
+      "input": "// glsl\nvoid main(){float x=1.0;}\n",
+      "formatted": "// glsl\nvoid main() { float x = 1.0; }\n"
+    },
+    {
+      "name": "unicode_comment",
+      "tags": [
+        "unicode",
+        "trivia"
+      ],
+      "input": "// héllo 😀\nvoid main(){float x=1.0;}\n",
+      "formatted": "// héllo 😀\nvoid main() { float x = 1.0; }\n"
+    },
+    {
+      "name": "crlf_normalized",
+      "tags": [
+        "crlf",
+        "trivia"
+      ],
+      "input": "void main(){vec4 c=vec4(1.0,2.0,3.0,1.0);}\r\n",
+      "formatted": "void main() { vec4 c = vec4(1.0, 2.0, 3.0, 1.0); }\n"
+    },
+    {
+      "name": "malformed_unbalanced_untouched",
+      "tags": [
+        "malformed"
+      ],
+      "input": "void main(){float x=1.0;\n",
+      "formatted": "void main(){float x=1.0;\n"
+    },
+    {
+      "name": "empty",
+      "tags": [
+        "empty"
+      ],
+      "input": "",
+      "formatted": ""
+    },
+    {
+      "name": "already_formatted",
+      "tags": [
+        "idempotence"
+      ],
+      "input": "void main() { vec3 x = vec3(1.0, 2.0, 3.0); gl_FragColor = vec4(x, 1.0); }\n",
+      "formatted": "void main() { vec3 x = vec3(1.0, 2.0, 3.0); gl_FragColor = vec4(x, 1.0); }\n"
+    }
+  ],
+  "range_cases": [
+    {
+      "name": "second_call",
+      "tags": [
+        "range"
+      ],
+      "input": "float a=f(1.0,2.0);\nfloat b=g(3.0,4.0);\n",
+      "start": 29,
+      "end": 38,
+      "formatted": "float a=f(1.0,2.0);\nfloat b=g(3.0, 4.0);\n"
+    },
+    {
+      "name": "interior_noop",
+      "tags": [
+        "range"
+      ],
+      "input": "float a=f(1.0,2.0);\nfloat b=g(3.0,4.0);\n",
+      "start": 20,
+      "end": 27,
+      "formatted": "float a=f(1.0,2.0);\nfloat b=g(3.0,4.0);\n"
+    }
+  ],
+  "on_type_cases": [
+    {
+      "name": "newline_on_second_line",
+      "tags": [
+        "on-type"
+      ],
+      "input": "float a=f(1.0,2.0);\nfloat b=g(3.0,4.0);\n",
+      "offset": 39,
+      "typed": "\n",
+      "formatted": "float a=f(1.0,2.0);\nfloat b=g(3.0, 4.0);\n"
+    },
+    {
+      "name": "non_trigger_untouched",
+      "tags": [
+        "on-type"
+      ],
+      "input": "float a=f(1.0,2.0);\nfloat b=g(3.0,4.0);\n",
+      "offset": 39,
+      "typed": "x",
+      "formatted": "float a=f(1.0,2.0);\nfloat b=g(3.0,4.0);\n"
+    }
+  ]
+}

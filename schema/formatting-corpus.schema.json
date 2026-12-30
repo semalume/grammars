@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://semalume.org/schema/formatting-corpus.schema.json",
+  "title": "Semalume formatting corpus",
+  "description": "Formatting conformance corpus for one language: document, range and on-type cases with expected formatted output, category tags and optional documented known issues.",
+  "type": "object",
+  "required": ["kind", "schema_version", "language", "document_cases"],
+  "properties": {
+    "kind": { "const": "semalume.formatting-corpus" },
+    "schema_version": { "const": "1.0.0" },
+    "language": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+    "unsupported_constructs": {
+      "type": "array",
+      "description": "Constructs the formatting model or its grammar intentionally does not format; recorded so coverage gaps are explicit rather than silent.",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "known_issues": {
+      "type": "array",
+      "description": "Expected failing checks with a rationale. Each entry must name an existing case and check; the conformance gate reports it as a known failure and fails if the check starts passing (stale entry).",
+      "items": {
+        "type": "object",
+        "required": ["case", "check", "reason"],
+        "properties": {
+          "case": { "type": "string", "minLength": 1 },
+          "check": { "type": "string", "minLength": 1 },
+          "reason": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "document_cases": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/document_case" }
+    },
+    "range_cases": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/range_case" }
+    },
+    "on_type_cases": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/on_type_case" }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "tags": {
+      "type": "array",
+      "description": "Lowercase kebab-case category tags. Canonical tags: trivia, comments, crlf, unicode, malformed, empty, idempotence, multiline, group, range, on-type, noop.",
+      "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+      "uniqueItems": true
+    },
+    "document_case": {
+      "type": "object",
+      "required": ["name", "input", "formatted"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "tags": { "$ref": "#/$defs/tags" },
+        "input": { "type": "string" },
+        "formatted": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "range_case": {
+      "type": "object",
+      "required": ["name", "input", "start", "end", "formatted"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "tags": { "$ref": "#/$defs/tags" },
+        "input": { "type": "string" },
+        "start": { "type": "integer", "minimum": 0 },
+        "end": { "type": "integer", "minimum": 0 },
+        "formatted": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "on_type_case": {
+      "type": "object",
+      "required": ["name", "input", "offset", "typed", "formatted"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "tags": { "$ref": "#/$defs/tags" },
+        "input": { "type": "string" },
+        "offset": { "type": "integer", "minimum": 0 },
+        "typed": { "type": "string", "minLength": 1 },
+        "formatted": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

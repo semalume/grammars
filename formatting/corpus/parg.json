@@ -2,21 +2,66 @@
   "kind": "semalume.formatting-corpus",
   "schema_version": "1.0.0",
   "language": "parg",
+  "unsupported_constructs": [
+    "grammar rule bodies are line-oriented; inline expression layout is not reflowed"
+  ],
   "document_cases": [
     {
       "name": "comments_and_whitespace",
       "input": "#comment  \n## Doc comment  \ngrammar Demo version \"1.0.0\" edition 2 {\n  digit = %x30-39   \n}\n\n\n\n# done\n",
-      "formatted": "# comment\n## Doc comment\ngrammar Demo version \"1.0.0\" edition 2 {\n  digit = %x30-39\n}\n\n# done\n"
+      "formatted": "# comment\n## Doc comment\ngrammar Demo version \"1.0.0\" edition 2 {\n  digit = %x30-39\n}\n\n# done\n",
+      "tags": [
+        "comments",
+        "trivia"
+      ]
     },
     {
       "name": "empty",
       "input": "",
-      "formatted": ""
+      "formatted": "",
+      "tags": [
+        "empty",
+        "idempotence"
+      ]
     },
     {
       "name": "already_formatted",
       "input": "# comment\n## Doc comment\ngrammar Demo version \"1.0.0\" edition 2 {\n  digit = %x30-39\n}\n\n# done\n",
-      "formatted": "# comment\n## Doc comment\ngrammar Demo version \"1.0.0\" edition 2 {\n  digit = %x30-39\n}\n\n# done\n"
+      "formatted": "# comment\n## Doc comment\ngrammar Demo version \"1.0.0\" edition 2 {\n  digit = %x30-39\n}\n\n# done\n",
+      "tags": [
+        "idempotence",
+        "trivia"
+      ]
+    },
+    {
+      "name": "unicode_text",
+      "tags": [
+        "group",
+        "unicode",
+        "trivia"
+      ],
+      "input": "# héllo 😀  \ngrammar G version \"1.0.0\" { entry main: \"a\" }\n",
+      "formatted": "# héllo 😀\ngrammar G version \"1.0.0\" { entry main: \"a\" }\n"
+    },
+    {
+      "name": "crlf_normalized",
+      "tags": [
+        "group",
+        "crlf",
+        "trivia"
+      ],
+      "input": "#comment  \r\ngrammar G version \"1.0.0\" { entry main: \"a\" }\r\n",
+      "formatted": "# comment\ngrammar G version \"1.0.0\" { entry main: \"a\" }\n"
+    },
+    {
+      "name": "malformed_unterminated_untouched",
+      "tags": [
+        "idempotence",
+        "malformed",
+        "trivia"
+      ],
+      "input": "grammar G version \"1.0.0\" { entry main: \"a\"\n",
+      "formatted": "grammar G version \"1.0.0\" { entry main: \"a\"\n"
     }
   ],
   "range_cases": [
@@ -25,7 +70,12 @@
       "input": "#comment  \ngrammar Demo version \"1.0.0\" edition 2 {\n}\n",
       "start": 0,
       "end": 11,
-      "formatted": "# comment\ngrammar Demo version \"1.0.0\" edition 2 {\n}\n"
+      "formatted": "# comment\ngrammar Demo version \"1.0.0\" edition 2 {\n}\n",
+      "tags": [
+        "range",
+        "comments",
+        "trivia"
+      ]
     }
   ],
   "on_type_cases": [
@@ -34,14 +84,24 @@
       "input": "grammar Demo version \"1.0.0\" edition 2 {\n}\n#comment  \n",
       "offset": 54,
       "typed": "\n",
-      "formatted": "grammar Demo version \"1.0.0\" edition 2 {\n}\n# comment\n"
+      "formatted": "grammar Demo version \"1.0.0\" edition 2 {\n}\n# comment\n",
+      "tags": [
+        "on-type",
+        "comments",
+        "trivia"
+      ]
     },
     {
       "name": "non_trigger_untouched",
       "input": "grammar Demo version \"1.0.0\" edition 2 {\n}\n#comment  \n",
       "offset": 54,
       "typed": "x",
-      "formatted": "grammar Demo version \"1.0.0\" edition 2 {\n}\n#comment  \n"
+      "formatted": "grammar Demo version \"1.0.0\" edition 2 {\n}\n#comment  \n",
+      "tags": [
+        "on-type",
+        "idempotence",
+        "trivia"
+      ]
     }
   ]
 }

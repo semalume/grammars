@@ -2,16 +2,76 @@
   "kind": "semalume.formatting-corpus",
   "schema_version": "1.0.0",
   "language": "c",
+  "unsupported_constructs": [
+    "bracket attachment is context-free: `int a[]` may become `int a []`",
+    "keyword-parenthesis spacing (`if (x)`) is not context-sensitive",
+    "preprocessor directives are formatted as generic tokens"
+  ],
   "document_cases": [
     {
       "name": "compact_single_statement",
       "input": "int main(){int x=1;return x;}\n",
-      "formatted": "int main() { int x = 1; return x; }\n"
+      "formatted": "int main() { int x = 1; return x; }\n",
+      "tags": [
+        "trivia"
+      ]
     },
     {
       "name": "already_formatted",
       "input": "int main() { int x = 1; return x; }\n",
+      "formatted": "int main() { int x = 1; return x; }\n",
+      "tags": [
+        "idempotence",
+        "trivia"
+      ]
+    },
+    {
+      "name": "comment_preserved",
+      "tags": [
+        "comments",
+        "trivia"
+      ],
+      "input": "// sum\nint main(){int x=1;}\n",
+      "formatted": "// sum\nint main() { int x = 1; }\n"
+    },
+    {
+      "name": "unicode_comment",
+      "tags": [
+        "comments",
+        "unicode",
+        "trivia"
+      ],
+      "input": "// héllo 😀\nint main(){int x=1;}\n",
+      "formatted": "// héllo 😀\nint main() { int x = 1; }\n"
+    },
+    {
+      "name": "crlf_normalized",
+      "tags": [
+        "group",
+        "crlf",
+        "trivia"
+      ],
+      "input": "int main(){\r\nint x=1;\r\nreturn x;\r\n}\r\n",
       "formatted": "int main() { int x = 1; return x; }\n"
+    },
+    {
+      "name": "malformed_unbalanced_untouched",
+      "tags": [
+        "idempotence",
+        "malformed",
+        "trivia"
+      ],
+      "input": "int main(){int x=1;\n",
+      "formatted": "int main(){int x=1;\n"
+    },
+    {
+      "name": "dot_member",
+      "tags": [
+        "group",
+        "trivia"
+      ],
+      "input": "int main(){int x=obj.field;return x;}\n",
+      "formatted": "int main() { int x = obj.field; return x; }\n"
     }
   ],
   "range_cases": [
@@ -20,7 +80,23 @@
       "input": "int main() { int x = 1; return x; }\nvoid g() { }\n",
       "start": 0,
       "end": 36,
-      "formatted": "int main() { int x = 1; return x; }\nvoid g() { }\n"
+      "formatted": "int main() { int x = 1; return x; }\nvoid g() { }\n",
+      "tags": [
+        "range",
+        "idempotence",
+        "trivia"
+      ]
+    },
+    {
+      "name": "second_call",
+      "tags": [
+        "range",
+        "trivia"
+      ],
+      "input": "int a=f(1,2);\nint b=g(3,4);\n",
+      "start": 21,
+      "end": 26,
+      "formatted": "int a=f(1,2);\nint b=g(3, 4);\n"
     }
   ],
   "on_type_cases": [
@@ -29,7 +105,23 @@
       "input": "int main() { int x = 1; return x; }\nvoid g() { }\n",
       "offset": 49,
       "typed": "\n",
-      "formatted": "int main() { int x = 1; return x; }\nvoid g() {}\n"
+      "formatted": "int main() { int x = 1; return x; }\nvoid g() {}\n",
+      "tags": [
+        "on-type",
+        "trivia"
+      ]
+    },
+    {
+      "name": "non_trigger_untouched",
+      "tags": [
+        "on-type",
+        "idempotence",
+        "trivia"
+      ],
+      "input": "int main() { int x = 1; return x; }\nvoid g() { }\n",
+      "offset": 49,
+      "typed": "x",
+      "formatted": "int main() { int x = 1; return x; }\nvoid g() { }\n"
     }
   ]
 }

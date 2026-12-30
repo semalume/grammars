@@ -1,0 +1,122 @@
+{
+  "kind": "semalume.formatting-corpus",
+  "schema_version": "1.0.0",
+  "language": "graphql",
+  "unsupported_constructs": [
+    "selection sets are width-wrapped without field-per-line indentation",
+    "block strings and fragment spreads rely on generic token spacing"
+  ],
+  "document_cases": [
+    {
+      "name": "compact_query",
+      "tags": [
+        "group"
+      ],
+      "input": "query User($id:ID!){user(id:$id){name email}}\n",
+      "formatted": "query User($id: ID!) { user(id: $id) { name email } }\n"
+    },
+    {
+      "name": "mutation_with_variables",
+      "tags": [
+        "group"
+      ],
+      "input": "mutation M($name:String!){create(name:$name){id}}\n",
+      "formatted": "mutation M($name: String!) { create(name: $name) { id } }\n"
+    },
+    {
+      "name": "comment_preserved",
+      "tags": [
+        "trivia",
+        "comments"
+      ],
+      "input": "# gql\nquery{viewer{login}}\n",
+      "formatted": "# gql\nquery { viewer { login } }\n"
+    },
+    {
+      "name": "unicode_string",
+      "tags": [
+        "unicode",
+        "trivia"
+      ],
+      "input": "query{user(name:\"héllo 😀\"){id}}\n",
+      "formatted": "query { user(name: \"héllo 😀\") { id } }\n"
+    },
+    {
+      "name": "crlf_normalized",
+      "tags": [
+        "crlf",
+        "trivia"
+      ],
+      "input": "query User($id:ID!){user(id:$id){name}}\r\n",
+      "formatted": "query User($id: ID!) { user(id: $id) { name } }\n"
+    },
+    {
+      "name": "malformed_unbalanced_untouched",
+      "tags": [
+        "malformed"
+      ],
+      "input": "query User($id:ID!{user(id:$id){name}}\n",
+      "formatted": "query User($id:ID!{user(id:$id){name}}\n"
+    },
+    {
+      "name": "empty",
+      "tags": [
+        "empty"
+      ],
+      "input": "",
+      "formatted": ""
+    },
+    {
+      "name": "already_formatted",
+      "tags": [
+        "idempotence"
+      ],
+      "input": "query User($id: ID!) { user(id: $id) { name email } }\n",
+      "formatted": "query User($id: ID!) { user(id: $id) { name email } }\n"
+    }
+  ],
+  "range_cases": [
+    {
+      "name": "second_selection",
+      "tags": [
+        "range"
+      ],
+      "input": "query A{user{id}}\nquery B{viewer{login}}\n",
+      "start": 32,
+      "end": 39,
+      "formatted": "query A{user{id}}\nquery B{viewer{ login }}\n"
+    },
+    {
+      "name": "interior_noop",
+      "tags": [
+        "range"
+      ],
+      "input": "query A{user{id}}\nquery B{viewer{login}}\n",
+      "start": 18,
+      "end": 25,
+      "formatted": "query A{user{id}}\nquery B{viewer{login}}\n"
+    }
+  ],
+  "on_type_cases": [
+    {
+      "name": "newline_on_second_line",
+      "tags": [
+        "on-type"
+      ],
+      "input": "query A{user{id}}\nquery B{viewer{login}}\n",
+      "offset": 40,
+      "typed": "\n",
+      "formatted": "query A{user{id}}\nquery B{ viewer { login } }\n"
+    },
+    {
+      "name": "non_trigger_untouched",
+      "tags": [
+        "on-type"
+      ],
+      "input": "query A{user{id}}\nquery B{viewer{login}}\n",
+      "offset": 40,
+      "typed": "x",
+      "formatted": "query A{user{id}}\nquery B{viewer{login}}\n"
+    }
+  ]
+}

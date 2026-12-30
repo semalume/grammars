@@ -1,0 +1,412 @@
+{
+  "kind": "semalume.format-parity",
+  "schema_version": "1.0.0",
+  "vectors": [
+    {
+      "name": "json_full_compact",
+      "language": "json",
+      "mode": "full",
+      "input": "{\"a\":1,\"b\":[1,2,3]}",
+      "formatted": "{\"a\": 1, \"b\": [1, 2, 3]}\n",
+      "edits": [
+        {
+          "start": 5,
+          "end": 19,
+          "newText": " 1, \"b\": [1, 2, 3]}\n"
+        }
+      ]
+    },
+    {
+      "name": "json_full_crlf",
+      "language": "json",
+      "mode": "full",
+      "input": "{\"a\":1}\r\n",
+      "formatted": "{\"a\": 1}\n",
+      "edits": [
+        {
+          "start": 5,
+          "end": 8,
+          "newText": " 1}"
+        }
+      ]
+    },
+    {
+      "name": "json_full_unicode",
+      "language": "json",
+      "mode": "full",
+      "input": "{\"name\":\"héllo 😀\"}",
+      "formatted": "{\"name\": \"héllo 😀\"}\n",
+      "edits": [
+        {
+          "start": 8,
+          "end": 22,
+          "newText": " \"héllo 😀\"}\n"
+        }
+      ]
+    },
+    {
+      "name": "json_range_array",
+      "language": "json",
+      "mode": "range",
+      "input": "{\n  \"a\": [1,2,3],\n  \"b\": {\"c\": 5}\n}\n",
+      "start": 9,
+      "end": 16,
+      "formatted": "{\n  \"a\": [1, 2, 3],\n  \"b\": {\"c\": 5}\n}\n",
+      "edits": [
+        {
+          "start": 9,
+          "end": 16,
+          "newText": "[1, 2, 3]"
+        }
+      ]
+    },
+    {
+      "name": "json_on_type_newline",
+      "language": "json",
+      "mode": "on-type",
+      "input": "{\n  \"a\": [1,2,3],\n  \"b\": {\"c\": 5}\n}\n",
+      "offset": 18,
+      "typed": "\n",
+      "formatted": "{\n  \"a\": [1, 2, 3],\n  \"b\": {\"c\": 5}\n}\n",
+      "edits": [
+        {
+          "start": 9,
+          "end": 16,
+          "newText": "[1, 2, 3]"
+        }
+      ]
+    },
+    {
+      "name": "markdown_full_heading",
+      "language": "markdown",
+      "mode": "full",
+      "input": "#   Title  \n\n-    item\n",
+      "formatted": "# Title\n\n- item\n",
+      "edits": [
+        {
+          "start": 2,
+          "end": 17,
+          "newText": "Title\n\n-"
+        }
+      ]
+    },
+    {
+      "name": "markdown_range_second_line",
+      "language": "markdown",
+      "mode": "range",
+      "input": "#   One  \n#   Two  \n",
+      "start": 10,
+      "end": 20,
+      "formatted": "#   One  \n# Two\n",
+      "edits": [
+        {
+          "start": 10,
+          "end": 20,
+          "newText": "# Two\n"
+        }
+      ]
+    },
+    {
+      "name": "markdown_on_type_newline",
+      "language": "markdown",
+      "mode": "on-type",
+      "input": "intro\n#   Title  \n",
+      "offset": 18,
+      "typed": "\n",
+      "formatted": "intro\n# Title\n",
+      "edits": [
+        {
+          "start": 6,
+          "end": 18,
+          "newText": "# Title\n"
+        }
+      ]
+    },
+    {
+      "name": "adoc_full_heading",
+      "language": "adoc",
+      "mode": "full",
+      "input": "=   Title  \n\n* item\n",
+      "formatted": "= Title\n\n* item\n",
+      "edits": [
+        {
+          "start": 2,
+          "end": 11,
+          "newText": "Title"
+        }
+      ]
+    },
+    {
+      "name": "adoc_on_type_newline",
+      "language": "adoc",
+      "mode": "on-type",
+      "input": "intro\n=   Title  \n",
+      "offset": 18,
+      "typed": "\n",
+      "formatted": "intro\n= Title\n",
+      "edits": [
+        {
+          "start": 6,
+          "end": 18,
+          "newText": "= Title\n"
+        }
+      ]
+    },
+    {
+      "name": "c_full_compact",
+      "language": "c",
+      "mode": "full",
+      "input": "int main(){int x=1;}\n",
+      "formatted": "int main() { int x = 1; }\n",
+      "edits": [
+        {
+          "start": 10,
+          "end": 19,
+          "newText": " { int x = 1; "
+        }
+      ]
+    },
+    {
+      "name": "c_full_unicode_comment",
+      "language": "c",
+      "mode": "full",
+      "input": "// héllo 😀\nint main(){int x=1;}\n",
+      "formatted": "// héllo 😀\nint main() { int x = 1; }\n",
+      "edits": [
+        {
+          "start": 25,
+          "end": 34,
+          "newText": " { int x = 1; "
+        }
+      ]
+    },
+    {
+      "name": "c_range_call",
+      "language": "c",
+      "mode": "range",
+      "input": "int a=f(1,2);\nint b=g(3,4);\n",
+      "start": 21,
+      "end": 26,
+      "formatted": "int a=f(1,2);\nint b=g(3, 4);\n",
+      "edits": [
+        {
+          "start": 21,
+          "end": 26,
+          "newText": "(3, 4)"
+        }
+      ]
+    },
+    {
+      "name": "javascript_full_compact",
+      "language": "javascript",
+      "mode": "full",
+      "input": "const a=[1,2,3];\n",
+      "formatted": "const a = [1, 2, 3];\n",
+      "edits": [
+        {
+          "start": 7,
+          "end": 13,
+          "newText": " = [1, 2, "
+        }
+      ]
+    },
+    {
+      "name": "typescript_full_const",
+      "language": "typescript",
+      "mode": "full",
+      "input": "const a: number=[1,2,3];\n",
+      "formatted": "const a: number = [1, 2, 3];\n",
+      "edits": [
+        {
+          "start": 15,
+          "end": 21,
+          "newText": " = [1, 2, "
+        }
+      ]
+    },
+    {
+      "name": "python_full_list",
+      "language": "python",
+      "mode": "full",
+      "input": "x=[1,2,3]\n",
+      "formatted": "x = [1, 2, 3]\n",
+      "edits": [
+        {
+          "start": 1,
+          "end": 7,
+          "newText": " = [1, 2, "
+        }
+      ]
+    },
+    {
+      "name": "ruby_full_array",
+      "language": "ruby",
+      "mode": "full",
+      "input": "x=[1,2,3]\n",
+      "formatted": "x = [1, 2, 3]\n",
+      "edits": [
+        {
+          "start": 1,
+          "end": 7,
+          "newText": " = [1, 2, "
+        }
+      ]
+    },
+    {
+      "name": "rust_full_function",
+      "language": "rust",
+      "mode": "full",
+      "input": "fn main(){let x=1;}\n",
+      "formatted": "fn main() { let x = 1; }\n",
+      "edits": [
+        {
+          "start": 9,
+          "end": 18,
+          "newText": " { let x = 1; "
+        }
+      ]
+    },
+    {
+      "name": "java_full_class",
+      "language": "java",
+      "mode": "full",
+      "input": "class A{int x=1;}\n",
+      "formatted": "class A { int x = 1; }\n",
+      "edits": [
+        {
+          "start": 7,
+          "end": 16,
+          "newText": " { int x = 1; "
+        }
+      ]
+    },
+    {
+      "name": "java_on_type_class_body",
+      "language": "java",
+      "mode": "on-type",
+      "input": "class A{int x=1;}\nclass B{int y=2;}\n",
+      "offset": 34,
+      "typed": "\n",
+      "formatted": "class A{int x=1;}\nclass B{ int y = 2; }\n",
+      "edits": [
+        {
+          "start": 25,
+          "end": 35,
+          "newText": "{ int y = 2; }"
+        }
+      ]
+    },
+    {
+      "name": "go_full_var",
+      "language": "go",
+      "mode": "full",
+      "input": "package main var x=1;",
+      "formatted": "package main var x = 1;\n",
+      "edits": [
+        {
+          "start": 18,
+          "end": 21,
+          "newText": " = 1;\n"
+        }
+      ]
+    },
+    {
+      "name": "css_full_rule",
+      "language": "css",
+      "mode": "full",
+      "input": ".a{color:red;}\n",
+      "formatted": ".a { color: red; }\n",
+      "edits": [
+        {
+          "start": 2,
+          "end": 13,
+          "newText": " { color: red; "
+        }
+      ]
+    },
+    {
+      "name": "css_full_unicode",
+      "language": "css",
+      "mode": "full",
+      "input": ".a{content:\"héllo 😀\";}\n",
+      "formatted": ".a { content: \"héllo 😀\"; }\n",
+      "edits": [
+        {
+          "start": 2,
+          "end": 25,
+          "newText": " { content: \"héllo 😀\"; "
+        }
+      ]
+    },
+    {
+      "name": "csharp_full_class",
+      "language": "csharp",
+      "mode": "full",
+      "input": "class A{int F(int x){return x+1;}}\n",
+      "formatted": "class A { int F(int x) { return x + 1; } }\n",
+      "edits": [
+        {
+          "start": 7,
+          "end": 33,
+          "newText": " { int F(int x) { return x + 1; } "
+        }
+      ]
+    },
+    {
+      "name": "sql_full_select",
+      "language": "sql",
+      "mode": "full",
+      "input": "SELECT a,b FROM t WHERE x=1;",
+      "formatted": "SELECT a, b FROM t WHERE x = 1;\n",
+      "edits": [
+        {
+          "start": 9,
+          "end": 28,
+          "newText": " b FROM t WHERE x = 1;\n"
+        }
+      ]
+    },
+    {
+      "name": "clojure_full_form",
+      "language": "clojure",
+      "mode": "full",
+      "input": "(defn  f [ x ] {:a  1 :b [2 3]})\n",
+      "formatted": "(defn f [x] {:a 1 :b [2 3]})\n",
+      "edits": [
+        {
+          "start": 6,
+          "end": 19,
+          "newText": "f [x] {:a"
+        }
+      ]
+    },
+    {
+      "name": "graphql_full_query",
+      "language": "graphql",
+      "mode": "full",
+      "input": "query User($id:ID!){user(id:$id){name email}}\n",
+      "formatted": "query User($id: ID!) { user(id: $id) { name email } }\n",
+      "edits": [
+        {
+          "start": 15,
+          "end": 44,
+          "newText": " ID!) { user(id: $id) { name email } "
+        }
+      ]
+    },
+    {
+      "name": "zig_full_statements",
+      "language": "zig",
+      "mode": "full",
+      "input": "const x=1;const y=[1,2,3];\n",
+      "formatted": "const x = 1;\nconst y = [1, 2, 3];\n",
+      "edits": [
+        {
+          "start": 7,
+          "end": 23,
+          "newText": " = 1;\nconst y = [1, 2, "
+        }
+      ]
+    }
+  ]
+}

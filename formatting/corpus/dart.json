@@ -1,0 +1,122 @@
+{
+  "kind": "semalume.formatting-corpus",
+  "schema_version": "1.0.0",
+  "language": "dart",
+  "unsupported_constructs": [
+    "generic type arguments are not recognized (`<`/`>` use generic operator spacing)",
+    "newline-delimited statement layout is not modeled when semicolons are omitted"
+  ],
+  "document_cases": [
+    {
+      "name": "compact_main",
+      "tags": [
+        "group"
+      ],
+      "input": "void main(){final x=[1,2,3];print(x);}\n",
+      "formatted": "void main() { final x = [1, 2, 3]; print(x); }\n"
+    },
+    {
+      "name": "map_and_list",
+      "tags": [
+        "group"
+      ],
+      "input": "final m={'a':1,'b':2};final xs=[1,2,3];\n",
+      "formatted": "final m = { 'a': 1, 'b': 2 };\nfinal xs = [1, 2, 3];\n"
+    },
+    {
+      "name": "comment_preserved",
+      "tags": [
+        "trivia",
+        "comments"
+      ],
+      "input": "// hi\nvoid main(){final x=1;}\n",
+      "formatted": "// hi\nvoid main() { final x = 1; }\n"
+    },
+    {
+      "name": "unicode_string",
+      "tags": [
+        "unicode",
+        "trivia"
+      ],
+      "input": "final s='héllo 😀';\n",
+      "formatted": "final s = 'héllo 😀';\n"
+    },
+    {
+      "name": "crlf_normalized",
+      "tags": [
+        "crlf",
+        "trivia"
+      ],
+      "input": "void main(){final x=[1,2,3];print(x);}\r\n",
+      "formatted": "void main() { final x = [1, 2, 3]; print(x); }\n"
+    },
+    {
+      "name": "malformed_unbalanced_untouched",
+      "tags": [
+        "malformed"
+      ],
+      "input": "void main(){final x=[1,2,3];\n",
+      "formatted": "void main(){final x=[1,2,3];\n"
+    },
+    {
+      "name": "empty",
+      "tags": [
+        "empty"
+      ],
+      "input": "",
+      "formatted": ""
+    },
+    {
+      "name": "already_formatted",
+      "tags": [
+        "idempotence"
+      ],
+      "input": "void main() { final x = [1, 2, 3]; print(x); }\n",
+      "formatted": "void main() { final x = [1, 2, 3]; print(x); }\n"
+    }
+  ],
+  "range_cases": [
+    {
+      "name": "second_call",
+      "tags": [
+        "range"
+      ],
+      "input": "int a=f(1,2);\nint b=g(3,4);\n",
+      "start": 21,
+      "end": 26,
+      "formatted": "int a=f(1,2);\nint b=g(3, 4);\n"
+    },
+    {
+      "name": "interior_noop",
+      "tags": [
+        "range"
+      ],
+      "input": "int a=f(1,2);\nint b=g(3,4);\n",
+      "start": 14,
+      "end": 19,
+      "formatted": "int a=f(1,2);\nint b=g(3,4);\n"
+    }
+  ],
+  "on_type_cases": [
+    {
+      "name": "newline_on_second_line",
+      "tags": [
+        "on-type"
+      ],
+      "input": "int a=f(1,2);\nint b=g(3,4);\n",
+      "offset": 27,
+      "typed": "\n",
+      "formatted": "int a=f(1,2);\nint b=g(3, 4);\n"
+    },
+    {
+      "name": "non_trigger_untouched",
+      "tags": [
+        "on-type"
+      ],
+      "input": "int a=f(1,2);\nint b=g(3,4);\n",
+      "offset": 27,
+      "typed": "x",
+      "formatted": "int a=f(1,2);\nint b=g(3,4);\n"
+    }
+  ]
+}

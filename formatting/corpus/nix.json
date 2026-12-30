@@ -1,0 +1,122 @@
+{
+  "kind": "semalume.formatting-corpus",
+  "schema_version": "1.0.0",
+  "language": "nix",
+  "unsupported_constructs": [
+    "idiomatic multi-line attrset/let layout is width-driven rather than Nix-specific",
+    "attribute path layout is not reflowed"
+  ],
+  "document_cases": [
+    {
+      "name": "compact_attrset",
+      "tags": [
+        "group"
+      ],
+      "input": "{a=1;b=\"hi\";}\n",
+      "formatted": "{ a = 1; b = \"hi\"; }\n"
+    },
+    {
+      "name": "let_binding",
+      "tags": [
+        "group"
+      ],
+      "input": "let x={a=1;b=[1 2 3];};in x\n",
+      "formatted": "let x = { a = 1; b = [ 1 2 3 ]; };\nin x\n"
+    },
+    {
+      "name": "comment_preserved",
+      "tags": [
+        "trivia",
+        "comments"
+      ],
+      "input": "# nix\n{ a = 1; b = 2; }\n",
+      "formatted": "# nix\n{ a = 1; b = 2; }\n"
+    },
+    {
+      "name": "unicode_string",
+      "tags": [
+        "unicode",
+        "trivia"
+      ],
+      "input": "{ a = \"héllo 😀\"; }\n",
+      "formatted": "{ a = \"héllo 😀\"; }\n"
+    },
+    {
+      "name": "crlf_normalized",
+      "tags": [
+        "crlf",
+        "trivia"
+      ],
+      "input": "{ a = 1; b = 2; }\r\n",
+      "formatted": "{ a = 1; b = 2; }\n"
+    },
+    {
+      "name": "malformed_unbalanced_untouched",
+      "tags": [
+        "malformed"
+      ],
+      "input": "{ a = 1;\n",
+      "formatted": "{ a = 1;\n"
+    },
+    {
+      "name": "empty",
+      "tags": [
+        "empty"
+      ],
+      "input": "",
+      "formatted": ""
+    },
+    {
+      "name": "already_formatted",
+      "tags": [
+        "idempotence"
+      ],
+      "input": "{ a = 1; b = 2; }\n",
+      "formatted": "{ a = 1; b = 2; }\n"
+    }
+  ],
+  "range_cases": [
+    {
+      "name": "second_list",
+      "tags": [
+        "range"
+      ],
+      "input": "let a = [1 2];\nlet b = [3 4];\nin b\n",
+      "start": 23,
+      "end": 28,
+      "formatted": "let a = [1 2];\nlet b = [ 3 4 ];\nin b\n"
+    },
+    {
+      "name": "interior_noop",
+      "tags": [
+        "range"
+      ],
+      "input": "let a = [1 2];\nlet b = [3 4];\nin b\n",
+      "start": 15,
+      "end": 20,
+      "formatted": "let a = [1 2];\nlet b = [3 4];\nin b\n"
+    }
+  ],
+  "on_type_cases": [
+    {
+      "name": "newline_on_second_line",
+      "tags": [
+        "on-type"
+      ],
+      "input": "let a = [1 2];\nlet b = [3 4];\n",
+      "offset": 29,
+      "typed": "\n",
+      "formatted": "let a = [1 2];\nlet b = [ 3 4 ];\n"
+    },
+    {
+      "name": "non_trigger_untouched",
+      "tags": [
+        "on-type"
+      ],
+      "input": "let a = [1 2];\nlet b = [3 4];\n",
+      "offset": 29,
+      "typed": "x",
+      "formatted": "let a = [1 2];\nlet b = [3 4];\n"
+    }
+  ]
+}

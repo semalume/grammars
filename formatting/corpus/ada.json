@@ -1,0 +1,114 @@
+{
+  "kind": "semalume.formatting-corpus",
+  "schema_version": "1.0.0",
+  "language": "ada",
+  "unsupported_constructs": [
+    "case/record alignment and keyword layout are not modeled",
+    "semicolon-separated statements break lines at top level"
+  ],
+  "document_cases": [
+    {
+      "name": "compact_procedure",
+      "tags": [
+        "group"
+      ],
+      "input": "procedure P(X:Integer)is begin X:=X+1; end P;\n",
+      "formatted": "procedure P(X: Integer) is begin X := X + 1;\nend P;\n"
+    },
+    {
+      "name": "comment_preserved",
+      "tags": [
+        "trivia",
+        "comments"
+      ],
+      "input": "-- ada\nprocedure P(X:Integer)is begin X:=X+1; end P;\n",
+      "formatted": "-- ada\nprocedure P(X: Integer) is begin X := X + 1;\nend P;\n"
+    },
+    {
+      "name": "unicode_string",
+      "tags": [
+        "unicode",
+        "trivia"
+      ],
+      "input": "procedure P is S : String := \"héllo 😀\"; begin null; end P;\n",
+      "formatted": "procedure P is S: String := \"héllo 😀\";\nbegin null;\nend P;\n"
+    },
+    {
+      "name": "crlf_normalized",
+      "tags": [
+        "crlf",
+        "trivia"
+      ],
+      "input": "procedure P(X:Integer)is begin X:=X+1; end P;\r\n",
+      "formatted": "procedure P(X: Integer) is begin X := X + 1;\nend P;\n"
+    },
+    {
+      "name": "malformed_unbalanced_untouched",
+      "tags": [
+        "malformed"
+      ],
+      "input": "procedure P(X:Integer)is begin X:=X+1;\n",
+      "formatted": "procedure P(X: Integer) is begin X := X + 1;\n"
+    },
+    {
+      "name": "empty",
+      "tags": [
+        "empty"
+      ],
+      "input": "",
+      "formatted": ""
+    },
+    {
+      "name": "already_formatted",
+      "tags": [
+        "idempotence"
+      ],
+      "input": "procedure P(X: Integer) is begin X := X + 1;\nend P;\n",
+      "formatted": "procedure P(X: Integer) is begin X := X + 1;\nend P;\n"
+    }
+  ],
+  "range_cases": [
+    {
+      "name": "second_call",
+      "tags": [
+        "range"
+      ],
+      "input": "A : Integer := f(1,2);\nB : Integer := g(3,4);\n",
+      "start": 39,
+      "end": 44,
+      "formatted": "A : Integer := f(1,2);\nB : Integer := g(3, 4);\n"
+    },
+    {
+      "name": "interior_noop",
+      "tags": [
+        "range"
+      ],
+      "input": "A : Integer := f(1,2);\nB : Integer := g(3,4);\n",
+      "start": 23,
+      "end": 34,
+      "formatted": "A : Integer := f(1,2);\nB : Integer := g(3,4);\n"
+    }
+  ],
+  "on_type_cases": [
+    {
+      "name": "newline_on_second_line",
+      "tags": [
+        "on-type"
+      ],
+      "input": "A : Integer := f(1,2);\nB : Integer := g(3,4);\n",
+      "offset": 45,
+      "typed": "\n",
+      "formatted": "A : Integer := f(1,2);\nB : Integer := g(3, 4);\n"
+    },
+    {
+      "name": "non_trigger_untouched",
+      "tags": [
+        "on-type"
+      ],
+      "input": "A : Integer := f(1,2);\nB : Integer := g(3,4);\n",
+      "offset": 45,
+      "typed": "x",
+      "formatted": "A : Integer := f(1,2);\nB : Integer := g(3,4);\n"
+    }
+  ]
+}

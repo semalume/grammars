@@ -1,0 +1,122 @@
+{
+  "kind": "semalume.formatting-corpus",
+  "schema_version": "1.0.0",
+  "language": "scss",
+  "unsupported_constructs": [
+    "selector tokens that include the leading dot are not re-attached to the preceding selector",
+    "mixin/at-rule layout is width-driven, not block-structure-aware"
+  ],
+  "document_cases": [
+    {
+      "name": "compact_rule",
+      "tags": [
+        "group"
+      ],
+      "input": ".a{color:red;}\n",
+      "formatted": ".a { color: red; }\n"
+    },
+    {
+      "name": "nested_rule",
+      "tags": [
+        "group"
+      ],
+      "input": ".a{color:red;.b{margin:0;padding:1px;}}\n",
+      "formatted": ".a { color: red; .b { margin: 0; padding: 1px; } }\n"
+    },
+    {
+      "name": "comment_preserved",
+      "tags": [
+        "trivia",
+        "comments"
+      ],
+      "input": "// scss\n.a{color:red;}\n",
+      "formatted": "// scss\n.a { color: red; }\n"
+    },
+    {
+      "name": "unicode_string",
+      "tags": [
+        "unicode",
+        "trivia"
+      ],
+      "input": ".a{content:\"héllo 😀\";}\n",
+      "formatted": ".a { content: \"héllo 😀\"; }\n"
+    },
+    {
+      "name": "crlf_normalized",
+      "tags": [
+        "crlf",
+        "trivia"
+      ],
+      "input": ".a{color:red;}\r\n",
+      "formatted": ".a { color: red; }\n"
+    },
+    {
+      "name": "malformed_unbalanced_untouched",
+      "tags": [
+        "malformed"
+      ],
+      "input": ".a{color:red;\n",
+      "formatted": ".a{color:red;\n"
+    },
+    {
+      "name": "empty",
+      "tags": [
+        "empty"
+      ],
+      "input": "",
+      "formatted": ""
+    },
+    {
+      "name": "already_formatted",
+      "tags": [
+        "idempotence"
+      ],
+      "input": ".a { color: red; }\n",
+      "formatted": ".a { color: red; }\n"
+    }
+  ],
+  "range_cases": [
+    {
+      "name": "second_rule",
+      "tags": [
+        "range"
+      ],
+      "input": ".a{color:red;}\n.b{margin:0;padding:1px;}\n",
+      "start": 17,
+      "end": 40,
+      "formatted": ".a{color:red;}\n.b{ margin: 0; padding: 1px; }\n"
+    },
+    {
+      "name": "interior_noop",
+      "tags": [
+        "range"
+      ],
+      "input": ".a{color:red;}\n.b{margin:0;padding:1px;}\n",
+      "start": 3,
+      "end": 12,
+      "formatted": ".a{color:red;}\n.b{margin:0;padding:1px;}\n"
+    }
+  ],
+  "on_type_cases": [
+    {
+      "name": "newline_on_second_line",
+      "tags": [
+        "on-type"
+      ],
+      "input": ".a{color:red;}\n.b{margin:0;}\n",
+      "offset": 28,
+      "typed": "\n",
+      "formatted": ".a{color:red;}\n.b{ margin: 0; }\n"
+    },
+    {
+      "name": "non_trigger_untouched",
+      "tags": [
+        "on-type"
+      ],
+      "input": ".a{color:red;}\n.b{margin:0;}\n",
+      "offset": 28,
+      "typed": "x",
+      "formatted": ".a{color:red;}\n.b{margin:0;}\n"
+    }
+  ]
+}

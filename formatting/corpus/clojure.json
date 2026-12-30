@@ -1,0 +1,122 @@
+{
+  "kind": "semalume.formatting-corpus",
+  "schema_version": "1.0.0",
+  "language": "clojure",
+  "unsupported_constructs": [
+    "indentation for special forms (`defn`, `let`, `cond`) is not modeled",
+    "commas are not required and are preserved as token text"
+  ],
+  "document_cases": [
+    {
+      "name": "compact_defn",
+      "tags": [
+        "group"
+      ],
+      "input": "(defn  f [ x ] {:a  1 :b [2 3]})\n",
+      "formatted": "(defn f [x] {:a 1 :b [2 3]})\n"
+    },
+    {
+      "name": "nested_forms",
+      "tags": [
+        "group"
+      ],
+      "input": "(defn f [x] (let [y (+ x 1)] {:y y :xs [1 2 3]}))\n",
+      "formatted": "(defn f [x] (let [y (+ x 1)] {:y y :xs [1 2 3]}))\n"
+    },
+    {
+      "name": "comment_preserved",
+      "tags": [
+        "trivia",
+        "comments"
+      ],
+      "input": ";; comment\n(defn f [x] (inc x))\n",
+      "formatted": ";; comment\n(defn f [x] (inc x))\n"
+    },
+    {
+      "name": "unicode_string",
+      "tags": [
+        "unicode",
+        "trivia"
+      ],
+      "input": "(defn f [x] (str \"héllo 😀\" x))\n",
+      "formatted": "(defn f [x] (str \"héllo 😀\" x))\n"
+    },
+    {
+      "name": "crlf_normalized",
+      "tags": [
+        "crlf",
+        "trivia"
+      ],
+      "input": "(defn f [x] (+ x 1))\r\n",
+      "formatted": "(defn f [x] (+ x 1))\n"
+    },
+    {
+      "name": "malformed_unbalanced_untouched",
+      "tags": [
+        "malformed"
+      ],
+      "input": "(defn f [x] (+ x 1)\n",
+      "formatted": "(defn f [x] (+ x 1)\n"
+    },
+    {
+      "name": "empty",
+      "tags": [
+        "empty"
+      ],
+      "input": "",
+      "formatted": ""
+    },
+    {
+      "name": "already_formatted",
+      "tags": [
+        "idempotence"
+      ],
+      "input": "(defn f [x] {:a 1 :b [2 3]})\n",
+      "formatted": "(defn f [x] {:a 1 :b [2 3]})\n"
+    }
+  ],
+  "range_cases": [
+    {
+      "name": "second_call",
+      "tags": [
+        "range"
+      ],
+      "input": "(defn a [x] (+ x 1))\n(defn b [y] (*  y  2))\n",
+      "start": 33,
+      "end": 42,
+      "formatted": "(defn a [x] (+ x 1))\n(defn b [y] (* y 2))\n"
+    },
+    {
+      "name": "interior_noop",
+      "tags": [
+        "range"
+      ],
+      "input": "(defn a [x] (+ x 1))\n(defn b [y] (* y 2))\n",
+      "start": 22,
+      "end": 28,
+      "formatted": "(defn a [x] (+ x 1))\n(defn b [y] (* y 2))\n"
+    }
+  ],
+  "on_type_cases": [
+    {
+      "name": "newline_on_second_line",
+      "tags": [
+        "on-type"
+      ],
+      "input": "(defn a [x] (+ x 1))\n(defn b [ y ] (*  y  2))\n",
+      "offset": 45,
+      "typed": "\n",
+      "formatted": "(defn a [x] (+ x 1))\n(defn b [y] (* y 2))\n"
+    },
+    {
+      "name": "non_trigger_untouched",
+      "tags": [
+        "on-type"
+      ],
+      "input": "(defn a [x] (+ x 1))\n(defn b [ y ] (*  y  2))\n",
+      "offset": 45,
+      "typed": "x",
+      "formatted": "(defn a [x] (+ x 1))\n(defn b [ y ] (*  y  2))\n"
+    }
+  ]
+}

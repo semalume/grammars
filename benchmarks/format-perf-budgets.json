@@ -1,0 +1,18 @@
+{
+  "kind": "semalume.format-perf-budgets",
+  "schema_version": "1.0.0",
+  "description": "Per-language child-process CPU ceilings (median ms) for fresh-process Semalume formatting of a >=16KB input built by repeating a valid corpus case. Measured as waited-children CPU time (utime+stime) so host load does not distort the budget; budgets sit roughly 2-3x above local medians to catch pathological regressions.",
+  "default": { "max_median_ms": 3000 },
+  "languages": {
+    "json": { "max_median_ms": 1500 },
+    "markdown": { "max_median_ms": 1500 },
+    "adoc": { "max_median_ms": 1500 },
+    "c": { "max_median_ms": 1500 },
+    "cpp": { "max_median_ms": 2000 },
+    "java": { "max_median_ms": 1500 },
+    "python": { "max_median_ms": 2500 },
+    "ruby": { "max_median_ms": 5000 },
+    "javascript": { "max_median_ms": 3000 },
+    "typescript": { "max_median_ms": 3000 }
+  }
+}

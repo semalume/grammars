@@ -1,0 +1,123 @@
+{
+  "kind": "semalume.formatting-corpus",
+  "schema_version": "1.0.0",
+  "language": "vhdl",
+  "unsupported_constructs": [
+    "case/record alignment and keyword layout are not modeled",
+    "semicolon-separated statements break lines at top level"
+  ],
+  "document_cases": [
+    {
+      "name": "compact_entity",
+      "tags": [
+        "group"
+      ],
+      "input": "entity e is port(a: in bit; b: out bit); end entity;\n",
+      "formatted": "entity e is port(a: in bit; b: out bit);\nend entity;\n"
+    },
+    {
+      "name": "architecture",
+      "tags": [
+        "group",
+        "multiline"
+      ],
+      "input": "architecture rtl of e is begin y <= a and b; end architecture;\n",
+      "formatted": "architecture rtl of e is begin y <= a and b;\nend architecture;\n"
+    },
+    {
+      "name": "comment_preserved",
+      "tags": [
+        "trivia",
+        "comments"
+      ],
+      "input": "-- vhdl\nentity e is port(a: in bit); end entity;\n",
+      "formatted": "-- vhdl\nentity e is port(a: in bit);\nend entity;\n"
+    },
+    {
+      "name": "unicode_comment",
+      "tags": [
+        "unicode",
+        "trivia"
+      ],
+      "input": "-- héllo 😀\nentity e is end entity;\n",
+      "formatted": "-- héllo 😀\nentity e is end entity;\n"
+    },
+    {
+      "name": "crlf_normalized",
+      "tags": [
+        "crlf",
+        "trivia"
+      ],
+      "input": "entity e is port(a: in bit); end entity;\r\n",
+      "formatted": "entity e is port(a: in bit);\nend entity;\n"
+    },
+    {
+      "name": "malformed_unbalanced_untouched",
+      "tags": [
+        "malformed"
+      ],
+      "input": "entity e is port(a: in bit;\n",
+      "formatted": "entity e is port(a: in bit;\n"
+    },
+    {
+      "name": "empty",
+      "tags": [
+        "empty"
+      ],
+      "input": "",
+      "formatted": ""
+    },
+    {
+      "name": "already_formatted",
+      "tags": [
+        "idempotence"
+      ],
+      "input": "entity e is port(a: in bit; b: out bit);\nend entity;\n",
+      "formatted": "entity e is port(a: in bit; b: out bit);\nend entity;\n"
+    }
+  ],
+  "range_cases": [
+    {
+      "name": "second_call",
+      "tags": [
+        "range"
+      ],
+      "input": "constant a : integer := f(1,2);\nconstant b : integer := g(3,4);\n",
+      "start": 57,
+      "end": 62,
+      "formatted": "constant a : integer := f(1,2);\nconstant b : integer := g(3, 4);\n"
+    },
+    {
+      "name": "interior_noop",
+      "tags": [
+        "range"
+      ],
+      "input": "constant a : integer := f(1,2);\nconstant b : integer := g(3,4);\n",
+      "start": 32,
+      "end": 42,
+      "formatted": "constant a : integer := f(1,2);\nconstant b : integer := g(3,4);\n"
+    }
+  ],
+  "on_type_cases": [
+    {
+      "name": "newline_on_second_line",
+      "tags": [
+        "on-type"
+      ],
+      "input": "constant a : integer := f(1,2);\nconstant b : integer := g(3,4);\n",
+      "offset": 63,
+      "typed": "\n",
+      "formatted": "constant a : integer := f(1,2);\nconstant b : integer := g(3, 4);\n"
+    },
+    {
+      "name": "non_trigger_untouched",
+      "tags": [
+        "on-type"
+      ],
+      "input": "constant a : integer := f(1,2);\nconstant b : integer := g(3,4);\n",
+      "offset": 63,
+      "typed": "x",
+      "formatted": "constant a : integer := f(1,2);\nconstant b : integer := g(3,4);\n"
+    }
+  ]
+}

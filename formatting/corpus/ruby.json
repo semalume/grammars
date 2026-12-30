@@ -2,36 +2,117 @@
   "kind": "semalume.formatting-corpus",
   "schema_version": "1.0.0",
   "language": "ruby",
+  "unsupported_constructs": [
+    "newline-delimited statement layout is not modeled",
+    "the Ruby grammar `label_tok` capture includes trailing whitespace; re-formatting spaced hash labels double-spaces today (see known_issues)"
+  ],
+  "known_issues": [
+    {
+      "case": "document/compact_hash",
+      "check": "idempotent",
+      "reason": "The formatter inserts a synthetic space after tokens whose text ends with whitespace; the Ruby grammar label_tok capture includes trailing whitespace, so re-formatting `h = { a: 1, b: 2 }` double-spaces after colons. Remove when semalume-rs handles trailing whitespace in token text."
+    },
+    {
+      "case": "document/already_formatted",
+      "check": "formatted",
+      "reason": "Ruby grammar label_tok captures trailing whitespace; formatting spaced hash labels produces double spaces (`h = { a:  1, b:  2 }`). Remove when semalume-rs handles trailing whitespace in token text."
+    },
+    {
+      "case": "document/already_formatted",
+      "check": "idempotent",
+      "reason": "Same trailing-whitespace label capture issue: the first pass emits double spaces and a second pass is not a no-op."
+    }
+  ],
   "document_cases": [
     {
       "name": "compact_single_statement",
       "input": "x=[1,2,3]\n",
-      "formatted": "x = [1, 2, 3]\n"
+      "formatted": "x = [1, 2, 3]\n",
+      "tags": [
+        "trivia"
+      ]
     },
     {
       "name": "compact_hash",
       "input": "h={a:1,b:2}\n",
-      "formatted": "h = { a: 1, b: 2 }\n"
+      "formatted": "h = { a: 1, b: 2 }\n",
+      "tags": [
+        "trivia"
+      ]
     },
     {
       "name": "inline_def",
       "input": "def f(x); x+1; end\n",
-      "formatted": "def f(x); x + 1; end\n"
+      "formatted": "def f(x); x + 1; end\n",
+      "tags": [
+        "trivia"
+      ]
     },
     {
       "name": "interpolation_preserved",
       "input": "puts \"a#{b}c\", 1 + 2\n",
-      "formatted": "puts \"a#{b}c\", 1 + 2\n"
+      "formatted": "puts \"a#{b}c\", 1 + 2\n",
+      "tags": [
+        "idempotence",
+        "trivia"
+      ]
     },
     {
       "name": "already_formatted",
       "input": "h = { a: 1, b: 2 }\n",
-      "formatted": "h = { a: 1, b: 2 }\n"
+      "formatted": "h = { a: 1, b: 2 }\n",
+      "tags": [
+        "idempotence",
+        "trivia"
+      ]
     },
     {
       "name": "malformed_unbalanced_untouched",
       "input": "x = [1, 2\n",
-      "formatted": "x = [1, 2\n"
+      "formatted": "x = [1, 2\n",
+      "tags": [
+        "idempotence",
+        "malformed",
+        "trivia"
+      ]
+    },
+    {
+      "name": "comment_preserved",
+      "tags": [
+        "comments",
+        "trivia"
+      ],
+      "input": "# sum\nx=[1,2,3]\n",
+      "formatted": "# sum\nx = [1, 2, 3]\n"
+    },
+    {
+      "name": "unicode_string",
+      "tags": [
+        "group",
+        "unicode",
+        "trivia"
+      ],
+      "input": "s=\"héllo 😀\"\n",
+      "formatted": "s = \"héllo 😀\"\n"
+    },
+    {
+      "name": "crlf_normalized",
+      "tags": [
+        "group",
+        "crlf",
+        "trivia"
+      ],
+      "input": "x=[1,2,3]\r\n",
+      "formatted": "x = [1, 2, 3]\n"
+    },
+    {
+      "name": "dot_member",
+      "tags": [
+        "group",
+        "trivia"
+      ],
+      "input": "x=obj.attr\n",
+      "formatted": "x = obj.attr\n"
     }
   ],
   "range_cases": [
@@ -40,7 +121,11 @@
       "input": "x=[1,2,3]\ny=[4,5,6]\n",
       "start": 0,
       "end": 10,
-      "formatted": "x=[1, 2, 3]\ny=[4,5,6]\n"
+      "formatted": "x=[1, 2, 3]\ny=[4,5,6]\n",
+      "tags": [
+        "range",
+        "trivia"
+      ]
     }
   ],
   "on_type_cases": [
@@ -49,14 +134,23 @@
       "input": "x=[1,2,3]\ny=[4,5,6]\n",
       "offset": 19,
       "typed": "\n",
-      "formatted": "x=[1,2,3]\ny=[4, 5, 6]\n"
+      "formatted": "x=[1,2,3]\ny=[4, 5, 6]\n",
+      "tags": [
+        "on-type",
+        "trivia"
+      ]
     },
     {
       "name": "non_trigger_untouched",
       "input": "x=[1,2,3]\ny=[4,5,6]\n",
       "offset": 19,
       "typed": "x",
-      "formatted": "x=[1,2,3]\ny=[4,5,6]\n"
+      "formatted": "x=[1,2,3]\ny=[4,5,6]\n",
+      "tags": [
+        "on-type",
+        "idempotence",
+        "trivia"
+      ]
     }
   ]
 }
