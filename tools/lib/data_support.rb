@@ -27,7 +27,9 @@ module Semalume
       "semalume.parsanol-grammars" => "parsanol-grammars.schema.json",
       "semalume.compiled-plan" => "compiled-plan.schema.json",
       "semalume.perf-budgets" => "perf-budgets.schema.json",
-      "semalume.competitive-benchmark-receipt" => "benchmark-competitive.schema.json"
+      "semalume.competitive-benchmark-receipt" => "benchmark-competitive.schema.json",
+      "semalume.capability-matrix" => "capability-matrix.schema.json",
+      "semalume.priority-languages" => "priority-languages.schema.json"
     }.freeze
 
     module_function

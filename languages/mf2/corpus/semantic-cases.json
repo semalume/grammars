@@ -1,0 +1,89 @@
+{
+  "kind": "semalume.semantic-lint-cases",
+  "schema_version": "1.0.0",
+  "language": "mf2",
+  "profile": "mf2.smll",
+  "cases": [
+    {
+      "name": "clean_complex_message",
+      "tags": ["clean"],
+      "input": ".input {$name :string}\n.local $greet = {$name}\n{{Hello {$greet}!}}\n",
+      "expect": []
+    },
+    {
+      "name": "clean_locals",
+      "tags": ["clean"],
+      "input": ".local $x = {|one|}\n.local $y = {|two|}\n{{{$x} {$y}}}\n",
+      "expect": []
+    },
+    {
+      "name": "clean_simple_message",
+      "tags": ["clean", "simple"],
+      "input": "Hello, {$name}!\n",
+      "expect": []
+    },
+    {
+      "name": "clean_similar_variable_names",
+      "tags": ["clean"],
+      "input": ".input {$name}\n.local $names = {$name}\n{{{$names}}}\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_input",
+      "tags": ["duplicate-declaration"],
+      "input": ".input {$foo} .input {$foo} {{_}}",
+      "expect": [
+        {"code": "check_duplicate_declaration", "severity": "error"}
+      ]
+    },
+    {
+      "name": "duplicate_input_local",
+      "tags": ["duplicate-declaration"],
+      "input": ".input {$foo} .local $foo = {|x|} {{_}}",
+      "expect": [
+        {"code": "check_duplicate_declaration", "severity": "error"}
+      ]
+    },
+    {
+      "name": "duplicate_local_input",
+      "tags": ["duplicate-declaration"],
+      "input": ".local $foo = {|x|} .input {$foo} {{_}}",
+      "expect": [
+        {"code": "check_duplicate_declaration", "severity": "error"}
+      ]
+    },
+    {
+      "name": "duplicate_locals",
+      "tags": ["duplicate-declaration"],
+      "input": ".local $x = {|one|}\n.local $y = {|two|}\n.local $x = {|three|}\n{{{$x} {$y}}}\n",
+      "expect": [
+        {"code": "check_duplicate_declaration", "severity": "error"}
+      ]
+    },
+    {
+      "name": "duplicate_locals_unicode",
+      "tags": ["duplicate-declaration", "unicode"],
+      "input": ".local $x = {|Привет|}\n.local $x = {|😀|}\n{{{$x}}}\n",
+      "expect": [
+        {"code": "check_duplicate_declaration", "severity": "error"}
+      ]
+    },
+    {
+      "name": "duplicate_local_triple",
+      "tags": ["duplicate-declaration"],
+      "input": ".local $a = {|1|} .local $a = {|2|} .local $a = {|3|} {{$a}}",
+      "expect": [
+        {"code": "check_duplicate_declaration", "severity": "error"},
+        {"code": "check_duplicate_declaration", "severity": "error"}
+      ]
+    },
+    {
+      "name": "duplicate_input_crlf",
+      "tags": ["duplicate-declaration", "crlf"],
+      "input": ".input {$name :string}\r\n.input {$name :number}\r\n{{Hi {$name}}}\r\n",
+      "expect": [
+        {"code": "check_duplicate_declaration", "severity": "error"}
+      ]
+    }
+  ]
+}

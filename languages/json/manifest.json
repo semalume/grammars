@@ -32,20 +32,40 @@
     "semantics": {
       "path": "json.smls",
       "source_hash": "sha256:3b4371c7aa5fff2357156272454a579dead1382d7194cf29e7a2b69ef46c2ebd"
+    },
+    "semantic_lint": {
+      "path": "json.smll",
+      "source_hash": "sha256:5840d08c4a87a17294daf21955258b9ccc5420f55bb940699c24bf1b0191eab4"
     }
   },
   "vocabulary_version": "1.0.0",
+  "capability_tier": "semantic",
   "service_model": {
     "capabilities": {
       "highlighting": {
         "status": "available",
         "component": "syntax+classification"
       },
+      "parser": {
+        "status": "available",
+        "component": "parser"
+      },
+      "semantic_overlay": {
+        "status": "deferred"
+      },
+      "semantic_lint": {
+        "status": "available",
+        "component": "semantic_lint"
+      },
       "semantic_tokens": {
         "status": "deferred"
       },
       "diagnostics": {
         "status": "available"
+      },
+      "navigation": {
+        "status": "available",
+        "component": "lsp+smp:generic"
       },
       "recovery": {
         "status": "available"
@@ -72,6 +92,13 @@
         "version": "1.0.0",
         "capabilities": [
           "highlighting"
+        ]
+      },
+      {
+        "name": "semantic_lint",
+        "version": "1.0.0",
+        "capabilities": [
+          "diagnostics"
         ]
       }
     ]

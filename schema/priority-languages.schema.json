@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://semalume.org/schema/priority-languages-1.0.0.json",
+  "title": "Semalume priority language set",
+  "description": "semalume.priority-languages: curated top-language set used by the capability matrix (tools/capability_matrix.rb) to report semantic-depth coverage. The set is unranked; every member targets the tier named by tier_target. Member ids must exist in the language registry.",
+  "type": "object",
+  "required": ["kind", "schema_version", "selection", "tier_target", "languages"],
+  "properties": {
+    "kind": { "const": "semalume.priority-languages" },
+    "schema_version": { "const": "1.0.0" },
+    "title": { "type": "string" },
+    "description": { "type": "string" },
+    "selection": { "type": "string", "minLength": 1 },
+    "sources": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "tier_target": {
+      "enum": ["tokenizer", "parser", "lint", "semantic"],
+      "description": "Capability tier every priority language is expected to reach."
+    },
+    "languages": {
+      "type": "array",
+      "minItems": 50,
+      "items": {
+        "type": "object",
+        "required": ["id", "group"],
+        "properties": {
+          "id": { "$ref": "#/$defs/languageId" },
+          "group": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "languageId": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" }
+  }
+}

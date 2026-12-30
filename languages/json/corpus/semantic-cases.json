@@ -1,0 +1,82 @@
+{
+  "kind": "semalume.semantic-lint-cases",
+  "schema_version": "1.0.0",
+  "language": "json",
+  "profile": "json.smll",
+  "cases": [
+    {
+      "name": "clean_document",
+      "tags": ["clean", "nested"],
+      "input": "{\n  \"schema\": \"https://example.test/s\",\n  \"items\": [\n    {\"id\": 1, \"name\": \"one\"},\n    {\"id\": 2, \"name\": \"two\", \"nested\": {\"id\": 3, \"id2\": 4}}\n  ],\n  \"meta\": {\"id\": 99}\n}\n",
+      "expect": []
+    },
+    {
+      "name": "same_key_different_objects",
+      "tags": ["clean", "nested"],
+      "input": "{\"left\": {\"id\": 1}, \"right\": {\"id\": 2}, \"list\": [{\"id\": 3}, {\"id\": 4}]}\n",
+      "expect": []
+    },
+    {
+      "name": "unicode_keys",
+      "tags": ["clean", "unicode"],
+      "input": "{\"名前\": \"値\", \"emoji\": \"😀\", \"ключ\": {\"имя\": 1}}\n",
+      "expect": []
+    },
+    {
+      "name": "string_escape_values",
+      "tags": ["clean", "escape"],
+      "input": "{\"a\": \"\\u0061\", \"b\": \"a\"}\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_key_root",
+      "tags": ["duplicate-declaration"],
+      "input": "{\"a\": 1, \"b\": 2, \"a\": 3}\n",
+      "expect": [
+        {"code": "check_duplicate_key", "severity": "error"}
+      ]
+    },
+    {
+      "name": "duplicate_key_nested",
+      "tags": ["duplicate-declaration", "nested"],
+      "input": "{\"outer\": {\"id\": 1, \"id\": 2}}\n",
+      "expect": [
+        {"code": "check_duplicate_key", "severity": "error"}
+      ]
+    },
+    {
+      "name": "duplicate_key_sibling_objects",
+      "tags": ["duplicate-declaration", "nested"],
+      "input": "[{\"id\": 1, \"id\": 2}, {\"id\": 3, \"id\": 4}]\n",
+      "expect": [
+        {"code": "check_duplicate_key", "severity": "error"},
+        {"code": "check_duplicate_key", "severity": "error"}
+      ]
+    },
+    {
+      "name": "duplicate_key_triple",
+      "tags": ["duplicate-declaration"],
+      "input": "{\"x\": 1, \"x\": 2, \"x\": 3}\n",
+      "expect": [
+        {"code": "check_duplicate_key", "severity": "error"},
+        {"code": "check_duplicate_key", "severity": "error"}
+      ]
+    },
+    {
+      "name": "duplicate_key_unicode",
+      "tags": ["duplicate-declaration", "unicode"],
+      "input": "{\"ключ\": 1, \"ключ\": 2}\n",
+      "expect": [
+        {"code": "check_duplicate_key", "severity": "error"}
+      ]
+    },
+    {
+      "name": "duplicate_key_crlf",
+      "tags": ["duplicate-declaration", "crlf"],
+      "input": "{\r\n  \"a\": 1,\r\n  \"a\": 2\r\n}\r\n",
+      "expect": [
+        {"code": "check_duplicate_key", "severity": "error"}
+      ]
+    }
+  ]
+}

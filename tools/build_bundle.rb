@@ -198,6 +198,17 @@ module BuildBundle
         "file_sha256" => file_sha256,
         "urls" => urls
       }
+      capability_tier = source_manifest["capability_tier"]
+      entry["capability_tier"] = capability_tier if %w[tokenizer parser lint semantic].include?(capability_tier)
+      manifest_capabilities = source_manifest.dig("service_model", "capabilities")
+      if manifest_capabilities.is_a?(Hash)
+        capabilities = {}
+        manifest_capabilities.each do |name, value|
+          status = value.is_a?(Hash) ? value["status"] : nil
+          capabilities[name] = status if %w[available deferred not-applicable].include?(status)
+        end
+        entry["capabilities"] = capabilities.sort.to_h unless capabilities.empty?
+      end
       provenance = source_manifest.key?("provenance") ? source_manifest["provenance"] : package["provenance"]
       entry["provenance"] = provenance if provenance.is_a?(Hash)
       license = source_manifest.key?("license") ? source_manifest["license"] : package["license"]

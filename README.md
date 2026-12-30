@@ -41,7 +41,10 @@ compiled packages are build outputs under `../build/artifacts/`.
   - `intentional-differences.json` — documented semantic deviations vs Rouge (when any)
 - `vocabulary/semalume-vocabulary.json` — canonical semantic roles + modifiers.
 - `schema/` — manifest, semantics package, semantic-lint package, corpus, formatting
-  schemas, plus the data distribution schemas: `bundle.schema.json` (`semalume.bundle`),
+  schemas, the language capability matrix (`capability-matrix.schema.json`,
+  `semalume.capability-matrix`) and priority set (`priority-languages.schema.json`,
+  `semalume.priority-languages`), plus the data distribution schemas:
+  `bundle.schema.json` (`semalume.bundle`),
   `collection.schema.json` (`semalume.collection`), `lockfile.schema.json` (`semalume.lock`),
   `registry.schema.json` (`semalume.registry`), `register.schema.json` (`semalume.register`)
   and `cache-index.schema.json` (`semalume.cache-index`).
@@ -52,6 +55,9 @@ compiled packages are build outputs under `../build/artifacts/`.
   `conformance/{format-result,engine-errors}.json`, while `--check` gates schema and
   fixture-profile drift against the model in CI. The Rust/Python/TypeScript/Ruby runtime
   tests exercise the same fixtures.
+- `mapping/priority-languages.json` — curated top-language set (50 registry ids grouped by
+  ecosystem role) used by the capability matrix to report semantic-depth coverage; every
+  member targets the `semantic` tier.
 - `mapping/ecosystem/` — external token-taxonomy mappings (`textmate-scopes.tsv`,
   `prism-tokens.tsv`, `lezer-tags.tsv`, `treesitter-captures.tsv`,
   `antlr-token-roles.tsv`) onto canonical Semalume semantic roles.
@@ -71,13 +77,14 @@ compiled packages are build outputs under `../build/artifacts/`.
 - `receipts/` — stored receipts: `benchmark-json.json`, `benchmark-competitive.json`,
   `benchmark-warm.json`, `lsp-conformance.json`, `smp-conformance.json`,
   `semantic-lint-conformance.json`, `format-conformance.json`, `load-budget.json`,
-  `incremental-benchmark.json`.
+  `incremental-benchmark.json`, `language-capability-matrix.json`.
 - `benchmarks/perf-budgets.json` — per-language latency (median/p95/p99), throughput
   (MB/s and tokens/s) and peak-RSS budgets for in-process warm tokenization and the nested
   `cli` fresh-process path, checked by `tools/check_perf_budget.rb` (blocking in CI).
 - `tools/` — inventory/analyzer/golden harness, corpus builder, validators, runtime replay,
   end-to-end Rouge HTML+CSS equivalence comparator, semantic-lint compiler + conformance suite,
-  LSP + SMP conformance suites, benchmark harness (fresh-process competitive and warm
+  language capability matrix builder/gate (`capability_matrix.rb`), LSP + SMP conformance
+  suites, benchmark harness (fresh-process competitive and warm
   in-process engines), performance budget gate, load-budget and incremental-reparse
   benchmark drivers.
 
@@ -203,6 +210,12 @@ ruby -I ../semalume-ruby/lib ../semalume-ruby/exe/semalume validate languages/<i
 ruby tools/compile_semantic_lint.rb --source languages/express/express.smll \
   --output ../build/artifacts/languages/express/express.smll.json
 ruby tools/semantic_lint_conformance.rb --bin ../semalume-rs/target/release/semalume-rs
+ruby tools/semantic_lint_conformance.rb --all --bin ../semalume-rs/target/release/semalume-rs \
+  --receipt receipts/semantic-lint-conformance.json --check
+ruby tools/capability_matrix.rb --write      # regenerate receipts/language-capability-matrix.json
+ruby tools/capability_matrix.rb --write-manifests
+ruby tools/capability_matrix.rb --check      # gate manifest claims, tiers and the receipt
+ruby tools/test_capability_matrix.rb
 ruby tools/replay_runtimes.rb --language <id> --semalume-rs ../semalume-rs/target/release/semalume-rs
 ruby tools/validate_render_e2e.rb --themes-dir ../build/artifacts --language <id> \
   --semalume-bin ../semalume-rs/target/release/semalume-rs
@@ -227,7 +240,51 @@ the same modes, diagnostic codes and messages, as do `semalume validate --classi
 pairs. `validate_render_e2e.rb` is the Rouge-vs-Semalume rendered-style equivalence harness, and
 `validate_manifests.rb` is the JSON-Schema validator for data-distribution manifests.
 
+### Language capability matrix, tiers and semantic-lint conformance
 
+Every language manifest declares its capabilities at `service_model.capabilities` and carries
+the derived `capability_tier`. The machine-readable matrix lives in
+`receipts/language-capability-matrix.json` (`semalume.capability-matrix`, schema
+`schema/capability-matrix.schema.json`) and is always re-derived from sources, manifests and
+conformance receipts by `tools/capability_matrix.rb` — capability claims are never accepted on
+trust:
+
+- `highlighting` — corpus and compiled semantics source present.
+- `parser` — `grammar_source.profile == "parser"` with a `projection` block (deep parser
+  profile: deterministic tailored projection of the canonical deep grammar, lossless CST);
+  otherwise `deferred` (tokenizer profile).
+- `semantic_overlay` — declarative scope/definition/reference overlay artifact; currently
+  `deferred` for every language (navigation runs the generic token/role behavior).
+- `semantic_lint` — `<id>.smll` + `corpus/semantic-cases.json` + static profile validation +
+  a passing semantic-lint conformance receipt entry covering every fixture case.
+- `diagnostics` — syntax diagnostics; semantic diagnostics accompany `semantic_lint`.
+- `navigation` — LSP/SMP navigation (`lsp+smp:generic`, or `lsp+smp:overlay` once a semantic
+  overlay exists).
+- `recovery` — declared syntax recovery capability.
+- `embedded_languages` — `embed`, `delegate` or `literate` declarations in `<id>.smls`.
+- `formatting` — `formatting/<id>.smlf` plus a passing per-language format-conformance receipt.
+
+Derived tiers: `tokenizer` (neither deep parser profile nor semantic-lint profile), `parser`
+(deep parser profile only), `lint` (semantic-lint profile over a tokenizer profile) and
+`semantic` (deep parser profile plus a validated semantic-lint profile).
+`mapping/priority-languages.json` lists the curated top-50 target set (`tier_target:
+semantic`), and the matrix receipt reports priority coverage under `counts.priority`.
+
+```sh
+ruby tools/capability_matrix.rb --write-manifests  # sync claims/tier into every manifest
+ruby tools/capability_matrix.rb --write            # regenerate the published matrix receipt
+ruby tools/capability_matrix.rb --check            # gate manifests, claims and receipt (CI)
+ruby tools/test_capability_matrix.rb               # self-test on a synthetic registry fixture
+```
+
+`tools/semantic_lint_conformance.rb --all` runs every `languages/<id>/<id>.smll` profile
+through the static checks, the semalume-rs `lint` CLI and the LSP/SMP adapters against the
+language's `corpus/semantic-cases.json` fixtures and writes the aggregate receipt
+`receipts/semantic-lint-conformance.json`; `--check` verifies the committed receipt matches a
+fresh run. CI runs this in the dedicated `semantic-lint` job.
+
+Language refs in `semalume.bundle` and `semalume.registry` may carry the optional
+`capability_tier` and `capabilities` status map copied from the language manifest.
 
 ### SML4 block formatting models
 

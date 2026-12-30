@@ -136,7 +136,14 @@ module TestDataDistribution
       "inner" => { version: "1.0.0", embedded: ["core"], license: ["MIT", "BSD-2-Clause"] },
       "outer" => { version: "1.2.0", embedded: ["inner", "inner", "outer"], license: ["BSD-2-Clause"],
                    omit_package_version: true },
-      "json" => { version: "1.0.0", embedded: [], license: "BSD-2-Clause" }
+      "json" => { version: "1.0.0", embedded: [], license: "BSD-2-Clause",
+                  capability_tier: "semantic",
+                  capabilities: {
+                    "highlighting" => { "status" => "available" },
+                    "parser" => { "status" => "available" },
+                    "semantic_lint" => { "status" => "available" },
+                    "formatting" => { "status" => "deferred" }
+                  } }
     }
 
     language_specs.each do |id, spec|
@@ -213,14 +220,19 @@ module TestDataDistribution
 
       manifest_dir = File.join(grammars, "languages", id)
       FileUtils.mkdir_p(manifest_dir)
-      write_json_file(File.join(manifest_dir, "manifest.json"), {
+      source_manifest = {
         "kind" => "semalume.language",
         "schema_version" => "1.0.0",
         "id" => id,
         "version" => spec[:version],
         "provenance" => provenance,
         "license" => spec[:license]
-      })
+      }
+      if spec[:capability_tier]
+        source_manifest["capability_tier"] = spec[:capability_tier]
+        source_manifest["service_model"] = { "capabilities" => spec[:capabilities] }
+      end
+      write_json_file(File.join(manifest_dir, "manifest.json"), source_manifest)
 
       expected[:languages][id] = {
         version: spec[:version],
@@ -507,6 +519,10 @@ module TestDataDistribution
     assert_equal ["core"], by_id["inner"]["embedded"]
     assert_equal ["core", "inner"], by_id["outer"]["embedded"], "transitive embedded closure sorted, self excluded"
     assert_equal [], by_id["json"]["embedded"]
+    assert_equal "semantic", by_id["json"]["capability_tier"], "language capability tier copied from manifest"
+    assert_equal({ "formatting" => "deferred", "highlighting" => "available",
+                   "parser" => "available", "semantic_lint" => "available" },
+                 by_id["json"]["capabilities"], "language capability statuses copied from manifest")
     assert_equal "1.2.0", by_id["outer"]["version"], "version falls back to source manifest when package lacks it"
 
     themes.each do |entry|

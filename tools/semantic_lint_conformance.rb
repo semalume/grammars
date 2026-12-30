@@ -213,30 +213,47 @@ module SemanticLintConformance
 
   def main(argv)
     options = {
-      language_dir: File.expand_path("../languages/express", __dir__),
+      languages_dir: File.expand_path("../languages", __dir__),
+      language_dir: nil,
       build_dir: ENV["SEMALUME_BUILD_DIR"] || File.expand_path("../../build/artifacts/languages", __dir__),
       bin: ENV["SEMALUME_RS"] || File.expand_path("../../semalume-rs/target/release/semalume-rs", __dir__),
       static_only: false,
+      all: false,
+      check: false,
     }
     OptionParser.new do |parser|
       parser.on("--bin PATH") { |value| options[:bin] = value }
       parser.on("--build-dir DIR") { |value| options[:build_dir] = value }
       parser.on("--language-dir DIR") { |value| options[:language_dir] = value }
+      parser.on("--languages-dir DIR") { |value| options[:languages_dir] = value }
+      parser.on("--all", "run every languages/<id>/<id>.smll profile and write an aggregate receipt") { options[:all] = true }
       parser.on("--receipt PATH") { |value| options[:receipt] = value }
       parser.on("--report PATH") { |value| options[:report] = value }
       parser.on("--static-only") { options[:static_only] = true }
+      parser.on("--check", "verify the committed receipt matches a fresh run") { options[:check] = true }
     end.parse!(argv)
+    raise "--check requires --receipt PATH" if options[:check] && options[:receipt].nil?
+    raise "--all cannot be combined with --language-dir" if options[:all] && options[:language_dir]
 
+    if options[:all]
+      run_all(options)
+    else
+      options[:language_dir] ||= File.join(options[:languages_dir], "express")
+      run_single(options)
+    end
+  end
+
+  def run_profile(options, language_dir)
     results = []
     expect = lambda do |name, condition, detail = nil|
       results << { "name" => name, "passed" => condition ? true : false }
       warn "FAIL: #{name}#{detail ? " — #{detail}" : ''}" unless condition
     end
 
-    language = File.basename(options[:language_dir].chomp("/"))
-    source_path = File.join(options[:language_dir], "#{language}.smll")
-    manifest_path = File.join(options[:language_dir], "manifest.json")
-    cases_path = File.join(options[:language_dir], "corpus", "semantic-cases.json")
+    language = File.basename(language_dir.chomp("/"))
+    source_path = File.join(language_dir, "#{language}.smll")
+    manifest_path = File.join(language_dir, "manifest.json")
+    cases_path = File.join(language_dir, "corpus", "semantic-cases.json")
     source_text = File.read(source_path)
     manifest = JSON.parse(File.read(manifest_path))
     cases = JSON.parse(File.read(cases_path))
@@ -251,12 +268,12 @@ module SemanticLintConformance
                 cases["cases"].any? { |c| Array(c["tags"]).include?("clean") && Array(c["expect"]).empty? } &&
                   cases["cases"].any? { |c| !Array(c["expect"]).empty? })
 
-    return finish(results, options, language) if options[:static_only] || static_errors.any?
+    return results if options[:static_only] || static_errors.any?
 
     bin = options[:bin]
     unless File.executable?(bin)
       expect.call("semalume-rs binary available", false, "#{bin} is not executable")
-      return finish(results, options, language)
+      return results
     end
 
     Dir.mktmpdir("semalume-lint") do |dir|
@@ -265,7 +282,7 @@ module SemanticLintConformance
       grammar = File.join(options[:build_dir], language, "#{language}.parg.json")
       classification = File.join(options[:build_dir], language, "#{language}.smls.json")
       expect.call("compiled grammar and semantics present", File.file?(grammar) && File.file?(classification), "#{grammar} / #{classification}")
-      return finish(results, options, language) unless File.file?(grammar) && File.file?(classification)
+      return results unless File.file?(grammar) && File.file?(classification)
 
       # --- CLI (`semalume-rs lint`) ---
       cases["cases"].each_with_index do |test_case, index|
@@ -355,37 +372,102 @@ module SemanticLintConformance
       smp.close
     end
 
-    finish(results, options, language)
+    results
   end
 
-  def finish(results, options, language)
-    failures = results.reject { |result| result["passed"] }
+  def profile_receipt(language, results)
+    failures = results.reject { |result| result["passed"] }.map { |result| result["name"] }
+    {
+      "language" => language,
+      "profile" => "#{language}.smll",
+      "checks" => results.length,
+      "passed" => results.length - failures.length,
+      "failures" => failures,
+      "results" => results
+    }
+  end
+
+  def conformance_language_dirs(options)
+    Dir.children(options[:languages_dir]).sort.filter_map do |id|
+      dir = File.join(options[:languages_dir], id)
+      next unless File.directory?(dir) && File.file?(File.join(dir, "#{id}.smll"))
+
+      dir
+    end
+  end
+
+  def run_single(options)
+    language = File.basename(options[:language_dir].chomp("/"))
+    entry = profile_receipt(language, run_profile(options, options[:language_dir]))
     receipt = {
       "kind" => "semalume.semantic-lint-conformance-receipt",
       "schema_version" => "1.0.0",
       "tool" => "grammars/tools/semantic_lint_conformance.rb",
       "language" => language,
       "profile" => "#{language}.smll",
-      "checks" => results.length,
-      "passed" => results.length - failures.length,
-      "failures" => failures.map { |failure| failure["name"] },
-      "results" => results,
+      "checks" => entry["checks"],
+      "passed" => entry["passed"],
+      "failures" => entry["failures"],
+      "results" => entry["results"],
     }
-    if options[:receipt]
-      File.write(options[:receipt], JSON.pretty_generate(receipt) + "\n")
+    failures = entry["failures"]
+    line = if failures.empty?
+             "Semantic-lint conformance: #{entry['checks']} checks passed"
+           else
+             "Semantic-lint conformance failures: #{failures.join(', ')}"
+           end
+    emit_receipt(receipt, options, failures, line)
+  end
+
+  def run_all(options)
+    dirs = conformance_language_dirs(options)
+    raise "no semantic-lint profiles found under #{options[:languages_dir]}" if dirs.empty?
+
+    entries = dirs.map do |dir|
+      language = File.basename(dir)
+      profile_receipt(language, run_profile(options, dir))
+    end
+    total_checks = entries.sum { |entry| entry["checks"] }
+    total_passed = entries.sum { |entry| entry["passed"] }
+    failures = entries.flat_map do |entry|
+      entry["failures"].map { |name| "#{entry['language']}: #{name}" }
+    end
+    receipt = {
+      "kind" => "semalume.semantic-lint-conformance-receipt",
+      "schema_version" => "1.0.0",
+      "tool" => "grammars/tools/semantic_lint_conformance.rb",
+      "profiles" => entries.length,
+      "checks" => total_checks,
+      "passed" => total_passed,
+      "failures" => failures,
+      "languages" => entries,
+    }
+    line = if failures.empty?
+             "Semantic-lint conformance: #{entries.length} profiles, #{total_checks} checks passed"
+           else
+             "Semantic-lint conformance failures: #{failures.join(', ')}"
+           end
+    emit_receipt(receipt, options, failures, line)
+  end
+
+  def emit_receipt(receipt, options, failures, line)
+    rendered = JSON.pretty_generate(receipt) + "\n"
+    drift = false
+    if options[:check]
+      current = options[:receipt] && File.file?(options[:receipt]) ? File.read(options[:receipt]) : ""
+      drift = current != rendered
+      warn "semantic-lint conformance receipt drift: run ruby tools/semantic_lint_conformance.rb --all --receipt #{options[:receipt]}" if drift
+    elsif options[:receipt]
+      File.write(options[:receipt], rendered)
     end
     if options[:report]
-      File.write(options[:report], if failures.empty?
-        "Semantic-lint conformance: #{results.length} checks passed\n"
-      else
-        "Semantic-lint conformance failures: #{failures.map { |f| f['name'] }.join(', ')}\n"
-      end)
+      File.write(options[:report], "#{line}\n")
     end
-    if failures.empty?
-      puts "Semantic-lint conformance: #{results.length} checks passed"
+    if failures.empty? && !drift
+      puts line
       exit 0
     else
-      warn "Semantic-lint conformance failures: #{failures.map { |f| f['name'] }.join(', ')}"
+      warn(line) unless failures.empty?
       exit 1
     end
   end

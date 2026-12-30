@@ -5,6 +5,9 @@ name: ci
 # - The data-distribution tooling self-test runs on synthetic fixtures
 #   (the optional real-artifact smoke is skipped when build/artifacts is
 #   absent from this machine).
+# - The language capability matrix is re-derived from sources, manifests and
+#   committed conformance receipts (`tools/capability_matrix.rb --check`);
+#   manifest capability claims and tiers are gated against it.
 # - Changed language directories are validated with `semalume validate`
 #   (semalume-ruby LanguageValidator) after building their compiled artifacts
 #   from the embedded-language closure using the semalume-ruby compiler
@@ -15,8 +18,10 @@ name: ci
 #
 # Language directories that are still work-in-progress (missing manifest.json,
 # <id>.parg or <id>.smls) are reported and skipped. Snapshot/conformance
-# suites that need the semalume-rs binary and full 500+ language builds are
-# intentionally out of scope here to keep the job fast.
+# suites that need the full 500+ language builds are intentionally out of
+# scope here to keep the job fast; the dedicated `semantic-lint` job below
+# exercises every `.smll` profile against the Rust runtime and verifies the
+# published receipt.
 
 on:
   pull_request:
@@ -55,7 +60,18 @@ jobs:
         run: ruby tools/tailoring_wave.rb --parsanol "$RUNNER_TEMP/parsanol-grammars" --check
 
       - name: Validate language manifests and grammar mapping against their schemas
-        run: ruby tools/validate_manifests.rb languages/*/manifest.json mapping/parsanol-grammars.json > /dev/null
+        run: >-
+          ruby tools/validate_manifests.rb
+          languages/*/manifest.json
+          mapping/parsanol-grammars.json
+          mapping/priority-languages.json
+          receipts/language-capability-matrix.json > /dev/null
+
+      - name: Language capability matrix self-test
+        run: ruby tools/test_capability_matrix.rb
+
+      - name: Gate capability claims, tiers and published matrix receipt
+        run: ruby tools/capability_matrix.rb --check
 
       - name: Validate corpora (schema, cases.json sync, token streams)
         run: ruby tools/validate_corpora.rb
@@ -280,3 +296,58 @@ jobs:
               --artifacts-dir "$ROOTS/build/artifacts" \
               --check
           done < "$RUNNER_TEMP/tailored.txt"
+
+  semantic-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Materialize grammar sources from parsanol/grammars
+        run: ruby tools/parsanol_sync.rb --fetch-pin "$RUNNER_TEMP/parsanol-grammars" --materialize --check
+
+      - name: Build semalume-rs
+        run: |
+          set -euo pipefail
+          git clone --depth 1 https://github.com/semalume/semalume-rs.git "$RUNNER_TEMP/semalume-rs"
+          cargo build --release --manifest-path "$RUNNER_TEMP/semalume-rs/Cargo.toml"
+
+      - name: Build artifacts and compile semantic-lint profiles
+        run: |
+          set -euo pipefail
+          ROOTS="$RUNNER_TEMP/semalume-roots"
+          mkdir -p "$ROOTS/grammars/languages"
+          ls languages/*/*.smll | xargs -n1 basename | sed 's/\.smll$//' | sort -u > "$RUNNER_TEMP/semantic-lint-languages.txt"
+          cat "$RUNNER_TEMP/semantic-lint-languages.txt"
+          ruby -Itools/lib -rlanguage_closure -e 'puts LanguageClosure.source_closure(".", File.readlines(ARGV[0]).map(&:strip).reject(&:empty?))' "$RUNNER_TEMP/semantic-lint-languages.txt" > "$RUNNER_TEMP/semantic-lint-closure.txt"
+          while IFS= read -r id; do
+            [ -n "$id" ] || continue
+            [ -d "languages/$id" ] || { echo "missing language $id" >&2; exit 1; }
+            ln -s "$GITHUB_WORKSPACE/languages/$id" "$ROOTS/grammars/languages/$id"
+          done < "$RUNNER_TEMP/semantic-lint-closure.txt"
+          git clone --depth 1 https://github.com/semalume/semalume-ruby.git "$RUNNER_TEMP/semalume-ruby"
+          gem install parsanol --no-document
+          ruby -I "$RUNNER_TEMP/semalume-ruby/lib" "$RUNNER_TEMP/semalume-ruby/exe/semalume" build \
+            --only languages \
+            --roots "$ROOTS" \
+            --vocabulary "$GITHUB_WORKSPACE/vocabulary/semalume-vocabulary.json"
+          while IFS= read -r id; do
+            [ -n "$id" ] || continue
+            ruby tools/compile_semantic_lint.rb \
+              --source "languages/$id/$id.smll" \
+              --output "$ROOTS/build/artifacts/languages/$id/$id.smll.json"
+          done < "$RUNNER_TEMP/semantic-lint-languages.txt"
+
+      - name: Semantic-lint conformance and published receipt gate
+        run: |
+          set -euo pipefail
+          ROOTS="$RUNNER_TEMP/semalume-roots"
+          ruby tools/semantic_lint_conformance.rb --all \
+            --bin "$RUNNER_TEMP/semalume-rs/target/release/semalume-rs" \
+            --build-dir "$ROOTS/build/artifacts/languages" \
+            --receipt receipts/semantic-lint-conformance.json --check
