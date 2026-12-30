@@ -164,7 +164,7 @@ jobs:
           echo "semalume build cache key: $key"
 
       - name: Restore incremental build cache
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: ${{ runner.temp }}/semalume-build-cache
           key: semalume-build-${{ steps.build-cache.outputs.key }}
@@ -308,7 +308,7 @@ jobs:
           echo "checksum=$CHECKSUM" >> "$GITHUB_OUTPUT"
 
       - name: Upload canonical data artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: semalume-data
           path: canonical/semalume-data/
@@ -325,7 +325,7 @@ jobs:
       attestations: write
     steps:
       - name: Download canonical data artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: semalume-data
           path: semalume-data
@@ -334,6 +334,6 @@ jobs:
         run: (cd semalume-data && sha256sum -c SHA256SUMS)
 
       - name: Attest manifest provenance
-        uses: actions/attest-build-provenance@v2
+        uses: actions/attest-build-provenance@96b4a1ef7235a096b17240c259729fdd70c83d45 # v2
         with:
           subject-path: semalume-data/manifest.json
