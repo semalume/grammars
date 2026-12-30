@@ -1,0 +1,41 @@
+# MF2 (Unicode MessageFormat 2, LDML 36) semantic-lint profile.
+#
+# Selectors address leaves of the lossless CST produced from the tailored
+# mf2.parg projection: `decl_variable` captures the declared variable name of
+# an `.input` or `.local` declaration (with its leading `$`). Duplicate
+# declaration grouping uses the message node as the scope anchor.
+
+semalume_semantic_lint "1.0" language mf2 {
+  title "MF2 semantic-lint profile"
+  description "Declarative semantic checks for Unicode MessageFormat 2 (LDML 36) messages over the tailored mf2.parg CST: duplicate variable declarations."
+
+  rule check_duplicate_declaration {
+    severity error
+    title "Duplicate variable declaration"
+    message "variable '{name}' is declared more than once in the message"
+    description "Two .input or .local declarations in the same message declare the same variable name (MF2 data-model error duplicate-declaration)."
+    kind duplicate-declaration
+    normalize exact
+    declarations {
+      selector capture decl_variable
+    }
+    scope {
+      selector capture decl_variable
+    }
+  }
+
+  catalogue {
+    entry check_duplicate_declaration {
+      status implemented
+      severity error
+      title "Duplicate variable declaration"
+      notes "MF2 data-model error duplicate-declaration: a variable declared twice in the same message. Every declaration is collected document-wide and grouped by the enclosing message node."
+    }
+    entry check_declaration_self_reference {
+      status planned
+      severity error
+      title "Variable referenced by its own declaration"
+      notes "MF2 data-model error duplicate-declaration also covers a .local declaration whose expression references the variable it declares (.local $x = {$x}); requires declaration-reference linking beyond CST selectors."
+    }
+  }
+}

@@ -84,6 +84,15 @@
           "uniqueItems": true,
           "description": "Transitive embedded-language closure (sorted ids, excluding the language itself), computed by following embedded[].language in the compiled semantics package."
         },
+        "capability_tier": {
+          "enum": ["tokenizer", "parser", "lint", "semantic"],
+          "description": "Derived semantic-depth tier copied from the language manifest (capability_tier); gated by tools/capability_matrix.rb."
+        },
+        "capabilities": {
+          "type": "object",
+          "description": "Language capability statuses copied from the language manifest (service_model.capabilities); claims are gated against artifacts and conformance receipts by tools/capability_matrix.rb.",
+          "additionalProperties": { "enum": ["available", "deferred", "not-applicable"] }
+        },
         "files": {
           "type": "object",
           "description": "Paths relative to the bundle root.",

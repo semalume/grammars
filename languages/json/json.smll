@@ -1,0 +1,42 @@
+# JSON (RFC 8259) semantic-lint profile.
+#
+# Selectors address leaves of the lossless CST produced from the tailored
+# json.parg deep-grammar projection. `scope` selects the opening brace leaf
+# of the enclosing object node (the document root for a top-level object, the
+# captured member_value/array_value node for a nested object), so duplicate
+# declarations group per object by their CST anchor rather than by name alone.
+
+semalume_semantic_lint "1.0" language json {
+  title "JSON semantic-lint profile"
+  description "Declarative semantic checks for JSON (RFC 8259) over the tailored json.parg CST: duplicate object member names."
+
+  rule check_duplicate_key {
+    severity error
+    title "Duplicate object key"
+    message "duplicate object key {name}"
+    description "Two members of the same JSON object share a member name. RFC 8259 section 4 states that the names within an object SHOULD be unique."
+    kind duplicate-declaration
+    normalize unquoted
+    declarations {
+      selector capture key_string
+    }
+    scope {
+      selector capture lbrace
+    }
+  }
+
+  catalogue {
+    entry check_duplicate_key {
+      status implemented
+      severity error
+      title "Duplicate object key"
+      notes "RFC 8259 section 4: the names within an object SHOULD be unique. Names compare after stripping the surrounding quotes; grouping anchors on the enclosing object's opening brace leaf so equally named keys in different objects never collide."
+    }
+    entry check_duplicate_key_escaped {
+      status planned
+      severity error
+      title "Duplicate object key (escape-normalized)"
+      notes "Requires decoding JSON string escapes before comparison: \"a\" and \"\\u0061\" denote the same member name. The implemented rule compares the lexical spelling after quote stripping."
+    }
+  }
+}

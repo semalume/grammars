@@ -12,6 +12,7 @@
     "version",
     "entries",
     "artifacts",
+    "capability_tier",
     "service_model",
     "provenance",
     "license",
@@ -88,23 +89,63 @@
       "additionalProperties": false
     },
     "vocabulary_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "capability_tier": {
+      "$ref": "#/$defs/capabilityTier",
+      "description": "Derived semantic-depth tier of the language, kept in sync with the capability entries by tools/capability_matrix.rb: tokenizer (highlighting only), parser (deep parser profile), lint (semantic-lint profile without a deep parser profile) or semantic (deep parser profile plus a validated semantic-lint profile)."
+    },
     "service_model": {
       "type": "object",
       "required": ["capabilities"],
       "properties": {
         "capabilities": {
           "type": "object",
-          "required": ["highlighting"],
-          "additionalProperties": {
-            "type": "object",
-            "required": ["status"],
-            "properties": {
-              "status": { "enum": ["available", "deferred", "not-applicable"] },
-              "component": { "type": "string" },
-              "notes": { "type": "string" }
+          "description": "Canonical language capabilities. Every capability is declared explicitly; status and tier are gated against real artifacts, sources and conformance receipts by tools/capability_matrix.rb (semalume/grammars#209).",
+          "required": [
+            "highlighting",
+            "parser",
+            "semantic_tokens",
+            "semantic_overlay",
+            "semantic_lint",
+            "diagnostics",
+            "navigation",
+            "recovery",
+            "embedded_languages",
+            "formatting"
+          ],
+          "properties": {
+            "highlighting": {
+              "$ref": "#/$defs/capability",
+              "description": "Token-level highlighting from the compiled grammar and classification bindings."
             },
-            "additionalProperties": false
-          }
+            "parser": {
+              "$ref": "#/$defs/capability",
+              "description": "Deep parser profile: the language grammar is the deterministic tailored projection of the canonical deep grammar and exposes a lossless CST (grammar_source.profile == parser)."
+            },
+            "semantic_tokens": { "$ref": "#/$defs/capability" },
+            "semantic_overlay": {
+              "$ref": "#/$defs/capability",
+              "description": "Declarative per-language scope/definition/reference overlay for navigation. deferred while navigation runs on the generic token/role behavior."
+            },
+            "semantic_lint": {
+              "$ref": "#/$defs/capability",
+              "description": "Declarative semantic-lint profile (<id>.smll) with conformance fixtures (corpus/semantic-cases.json) and a passing semantic-lint conformance receipt."
+            },
+            "diagnostics": { "$ref": "#/$defs/capability" },
+            "navigation": {
+              "$ref": "#/$defs/capability",
+              "description": "LSP/SMP navigation (hover, definition, declaration, references, rename, symbols). The component records the behavior source: lsp+smp:generic (token/role) or lsp+smp:overlay (semantic overlay)."
+            },
+            "recovery": { "$ref": "#/$defs/capability" },
+            "embedded_languages": {
+              "$ref": "#/$defs/capability",
+              "description": "available when the semantics source declares embed, delegate or literate regions."
+            },
+            "formatting": {
+              "$ref": "#/$defs/capability",
+              "description": "Formatting model with a formatting corpus and a passing format-conformance receipt for the language."
+            }
+          },
+          "additionalProperties": { "$ref": "#/$defs/capability" }
         },
         "components": {
           "type": "array",
@@ -166,6 +207,20 @@
     }
   ],
   "$defs": {
+    "capability": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": { "enum": ["available", "deferred", "not-applicable"] },
+        "component": { "type": "string", "minLength": 1 },
+        "notes": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "capabilityTier": {
+      "enum": ["tokenizer", "parser", "lint", "semantic"],
+      "description": "tokenizer: no deep parser profile and no semantic-lint profile; parser: deep parser profile only; lint: semantic-lint profile over a tokenizer profile; semantic: deep parser profile plus a validated semantic-lint profile."
+    },
     "projectionProvenance": {
       "type": "object",
       "description": "Provenance of the deterministic lite extraction for parser-profile grammars, verified by tools/tailor_lite_grammar.rb against a fresh semalume-rs tailor run. report_digest = sha256 of the canonical JSON payload {bindings_sha256, deep_grammar_sha256, derived_grammar_sha256, embed_count, kept_captures, selector_count, selected_captures, selectors}.",

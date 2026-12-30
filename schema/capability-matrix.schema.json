@@ -1,0 +1,258 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://semalume.org/schema/capability-matrix-1.0.0.json",
+  "title": "Semalume language capability matrix",
+  "description": "semalume.capability-matrix: published per-language capability matrix and derived semantic-depth tier. Every status is derived by tools/capability_matrix.rb from committed sources, manifests and conformance receipts (never declared by hand) and re-derived in CI (--check); language manifests carry the same claims and are gated against this matrix.",
+  "type": "object",
+  "required": [
+    "kind",
+    "schema_version",
+    "tool",
+    "source",
+    "capability_keys",
+    "tier_definitions",
+    "counts",
+    "languages"
+  ],
+  "properties": {
+    "kind": { "const": "semalume.capability-matrix" },
+    "schema_version": { "const": "1.0.0" },
+    "tool": { "const": "grammars/tools/capability_matrix.rb" },
+    "source": {
+      "type": "object",
+      "required": ["registry", "priority", "semantic_lint_receipt", "format_conformance_receipt"],
+      "properties": {
+        "registry": { "type": "string", "minLength": 1 },
+        "priority": { "type": "string", "minLength": 1 },
+        "semantic_lint_receipt": { "type": "string", "minLength": 1 },
+        "format_conformance_receipt": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "capability_keys": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/capabilityName" },
+      "minItems": 9,
+      "uniqueItems": true
+    },
+    "tier_definitions": {
+      "type": "object",
+      "required": ["tokenizer", "parser", "lint", "semantic"],
+      "properties": {
+        "tokenizer": { "type": "string", "minLength": 1 },
+        "parser": { "type": "string", "minLength": 1 },
+        "lint": { "type": "string", "minLength": 1 },
+        "semantic": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "counts": {
+      "type": "object",
+      "required": ["languages", "tiers", "capabilities", "priority"],
+      "properties": {
+        "languages": { "type": "integer", "minimum": 1 },
+        "tiers": { "$ref": "#/$defs/tierCounts" },
+        "capabilities": { "$ref": "#/$defs/capabilityCounts" },
+        "priority": {
+          "type": "object",
+          "required": ["total", "tier_target", "tiers", "target_met", "capabilities"],
+          "properties": {
+            "total": { "type": "integer", "minimum": 1 },
+            "tier_target": { "$ref": "#/$defs/tier" },
+            "tiers": { "$ref": "#/$defs/tierCounts" },
+            "target_met": { "type": "integer", "minimum": 0 },
+            "capabilities": { "$ref": "#/$defs/capabilityCounts" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "languages": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/languageEntry" }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "languageId": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+    "capabilityName": {
+      "enum": [
+        "highlighting",
+        "parser",
+        "semantic_overlay",
+        "semantic_lint",
+        "diagnostics",
+        "navigation",
+        "recovery",
+        "embedded_languages",
+        "formatting"
+      ]
+    },
+    "capabilityStatus": { "enum": ["available", "deferred", "not-applicable"] },
+    "tier": { "enum": ["tokenizer", "parser", "lint", "semantic"] },
+    "tierCounts": {
+      "type": "object",
+      "required": ["tokenizer", "parser", "lint", "semantic"],
+      "properties": {
+        "tokenizer": { "type": "integer", "minimum": 0 },
+        "parser": { "type": "integer", "minimum": 0 },
+        "lint": { "type": "integer", "minimum": 0 },
+        "semantic": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "capabilityCounts": {
+      "type": "object",
+      "required": [
+        "highlighting",
+        "parser",
+        "semantic_overlay",
+        "semantic_lint",
+        "diagnostics",
+        "navigation",
+        "recovery",
+        "embedded_languages",
+        "formatting"
+      ],
+      "properties": {
+        "highlighting": { "$ref": "#/$defs/statusCounts" },
+        "parser": { "$ref": "#/$defs/statusCounts" },
+        "semantic_overlay": { "$ref": "#/$defs/statusCounts" },
+        "semantic_lint": { "$ref": "#/$defs/statusCounts" },
+        "diagnostics": { "$ref": "#/$defs/statusCounts" },
+        "navigation": { "$ref": "#/$defs/statusCounts" },
+        "recovery": { "$ref": "#/$defs/statusCounts" },
+        "embedded_languages": { "$ref": "#/$defs/statusCounts" },
+        "formatting": { "$ref": "#/$defs/statusCounts" }
+      },
+      "additionalProperties": false
+    },
+    "statusCounts": {
+      "type": "object",
+      "required": ["available", "deferred", "not-applicable"],
+      "properties": {
+        "available": { "type": "integer", "minimum": 0 },
+        "deferred": { "type": "integer", "minimum": 0 },
+        "not-applicable": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "priorityMembership": {
+      "type": "object",
+      "required": ["member", "group", "target_tier"],
+      "properties": {
+        "member": { "const": true },
+        "group": { "type": "string", "minLength": 1 },
+        "target_tier": { "$ref": "#/$defs/tier" }
+      },
+      "additionalProperties": false
+    },
+    "languageEntry": {
+      "type": "object",
+      "required": [
+        "id",
+        "tier",
+        "priority",
+        "grammar_profile",
+        "navigation_mode",
+        "capabilities",
+        "evidence"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/languageId" },
+        "tier": { "$ref": "#/$defs/tier" },
+        "priority": {
+          "anyOf": [
+            { "type": "null" },
+            { "$ref": "#/$defs/priorityMembership" }
+          ]
+        },
+        "grammar_profile": { "enum": ["tokenizer", "parser"] },
+        "navigation_mode": { "enum": ["generic", "overlay"] },
+        "capabilities": {
+          "type": "object",
+          "required": [
+            "highlighting",
+            "parser",
+            "semantic_overlay",
+            "semantic_lint",
+            "diagnostics",
+            "navigation",
+            "recovery",
+            "embedded_languages",
+            "formatting"
+          ],
+          "properties": {
+            "highlighting": { "$ref": "#/$defs/capabilityStatus" },
+            "parser": { "$ref": "#/$defs/capabilityStatus" },
+            "semantic_overlay": { "$ref": "#/$defs/capabilityStatus" },
+            "semantic_lint": { "$ref": "#/$defs/capabilityStatus" },
+            "diagnostics": { "$ref": "#/$defs/capabilityStatus" },
+            "navigation": { "$ref": "#/$defs/capabilityStatus" },
+            "recovery": { "$ref": "#/$defs/capabilityStatus" },
+            "embedded_languages": { "$ref": "#/$defs/capabilityStatus" },
+            "formatting": { "$ref": "#/$defs/capabilityStatus" }
+          },
+          "additionalProperties": false
+        },
+        "evidence": {
+          "type": "object",
+          "properties": {
+            "parser": { "$ref": "#/$defs/parserEvidence" },
+            "semantic_lint": { "$ref": "#/$defs/semanticLintEvidence" },
+            "formatting": { "$ref": "#/$defs/formattingEvidence" },
+            "embedded": { "$ref": "#/$defs/embeddedEvidence" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "parserEvidence": {
+      "type": "object",
+      "required": ["profile", "deep", "projection"],
+      "properties": {
+        "profile": { "enum": ["tokenizer", "parser"] },
+        "deep": { "type": "boolean" },
+        "projection": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "semanticLintEvidence": {
+      "type": "object",
+      "required": ["profile", "rules", "cases", "checks", "passed"],
+      "properties": {
+        "profile": { "type": "string", "minLength": 1 },
+        "rules": { "type": "integer", "minimum": 1 },
+        "cases": { "type": "integer", "minimum": 1 },
+        "checks": { "type": "integer", "minimum": 1 },
+        "passed": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "formattingEvidence": {
+      "type": "object",
+      "required": ["model", "checks"],
+      "properties": {
+        "model": { "type": "string", "minLength": 1 },
+        "checks": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": false
+    },
+    "embeddedEvidence": {
+      "type": "object",
+      "required": ["constructs"],
+      "properties": {
+        "constructs": {
+          "type": "array",
+          "items": { "enum": ["embed", "delegate", "literate"] },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
