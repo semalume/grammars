@@ -25,7 +25,9 @@ module Semalume
       "semalume.formatting" => "formatting-model.schema.json",
       "semalume.semantic-lint" => "semantic-lint.schema.json",
       "semalume.parsanol-grammars" => "parsanol-grammars.schema.json",
-      "semalume.compiled-plan" => "compiled-plan.schema.json"
+      "semalume.compiled-plan" => "compiled-plan.schema.json",
+      "semalume.perf-budgets" => "perf-budgets.schema.json",
+      "semalume.competitive-benchmark-receipt" => "benchmark-competitive.schema.json"
     }.freeze
 
     module_function

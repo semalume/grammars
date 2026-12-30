@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://semalume.org/schema/benchmark-competitive-1.2.0.json",
+  "title": "Semalume competitive benchmark receipt",
+  "description": "semalume.competitive-benchmark-receipt: per-language competitive benchmark measurements with method labels, latency percentiles, throughput, memory, load averages and a quiet-host verdict. Accepts 1.1.x receipts without the newer instrumentation fields and 1.2.x receipts.",
+  "type": "object",
+  "required": [
+    "kind",
+    "schema_version",
+    "tool",
+    "generated_at",
+    "machine",
+    "host",
+    "config",
+    "inputs",
+    "measurements",
+    "speedups",
+    "skipped",
+    "note",
+    "limitations",
+    "waiver_or_plan"
+  ],
+  "properties": {
+    "kind": { "const": "semalume.competitive-benchmark-receipt" },
+    "schema_version": { "type": "string", "pattern": "^1\\.[0-9]+\\.[0-9]+$" },
+    "tool": { "type": "string", "minLength": 1 },
+    "generated_at": { "type": "string", "minLength": 1 },
+    "machine": {
+      "type": "object",
+      "required": [
+        "os",
+        "platform",
+        "cpu_count",
+        "quiet_host",
+        "quiet_threshold",
+        "load_average_start",
+        "load_average_end"
+      ],
+      "properties": {
+        "os": { "type": "string" },
+        "platform": { "type": "string" },
+        "cpu_count": { "type": "integer", "minimum": 1 },
+        "quiet_host": { "type": "boolean" },
+        "quiet_threshold": { "type": "number", "minimum": 1 },
+        "load_average": { "type": ["array", "null"] },
+        "load_average_start": { "type": ["array", "null"] },
+        "load_average_mid": { "type": ["array", "null"] },
+        "load_average_end": { "type": ["array", "null"] },
+        "load_average_peak": { "type": ["number", "null"] },
+        "load_average_samples": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["phase", "load_average"],
+            "properties": {
+              "phase": { "type": "string", "minLength": 1 },
+              "load_average": { "type": ["array", "null"] }
+            }
+          }
+        }
+      }
+    },
+    "host": { "type": "object" },
+    "artifacts": { "type": "object" },
+    "methodology": {
+      "type": "object",
+      "properties": {
+        "version": { "type": "string" },
+        "method_classes": { "type": "object" },
+        "speedup_policy": { "type": "string" },
+        "percentiles": { "type": "string" },
+        "throughput": { "type": "string" },
+        "memory": { "type": "string" }
+      }
+    },
+    "config": { "type": "object" },
+    "inputs": { "type": "object" },
+    "plans": { "type": "object" },
+    "measurements": {
+      "type": "object",
+      "required": ["tokenize"],
+      "properties": {
+        "tokenize": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": { "type": "object" }
+          }
+        },
+        "concurrency": { "type": "object" },
+        "cold_vs_warm": { "type": ["object", "null"] },
+        "formatting": { "type": ["object", "null"] },
+        "runtimes_json": { "type": ["object", "null"] }
+      }
+    },
+    "speedups": { "type": "object" },
+    "speedup_basis": { "type": "object" },
+    "skipped": { "type": "object" },
+    "note": { "type": "string" },
+    "limitations": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "waiver_or_plan": {
+      "type": "object",
+      "required": ["status", "details"],
+      "properties": {
+        "status": { "type": "string", "minLength": 1 },
+        "quiet_host": { "type": "boolean" },
+        "details": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

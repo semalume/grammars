@@ -87,8 +87,18 @@ jobs:
           ruby tools/test_adversarial_benchmark.rb
           ruby tools/adversarial_benchmark.rb --check receipts/adversarial-tokens.json
 
+      - name: Validate performance budgets and competitive receipt schema
+        run: ruby tools/validate_manifests.rb benchmarks/perf-budgets.json receipts/benchmark-competitive.json
+
       - name: Competitive benchmark helper self-test
-        run: ruby tools/test_benchmark_competitive.rb
+        run: |
+          ruby tools/test_benchmark_competitive.rb
+          ruby tools/test_check_perf_budget.rb
+
+      - name: Performance budget gate
+        run: |
+          ruby tools/check_perf_budget.rb --receipt receipts/benchmark-warm.json
+          ruby tools/check_perf_budget.rb --receipt receipts/benchmark-competitive.json --strict-metrics
 
       - name: Language closure self-test
         run: ruby tools/test_language_closure.rb
