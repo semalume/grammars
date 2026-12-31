@@ -1,0 +1,82 @@
+{
+  "kind": "semalume.semantic-lint-cases",
+  "schema_version": "1.0.0",
+  "language": "markdown",
+  "profile": "markdown.smll",
+  "cases": [
+    {
+      "name": "clean_reference_links",
+      "tags": ["clean"],
+      "input": "# Title\nSee [docs][ref] and [inline](https://example.test).\n\n[ref]: https://example.test/docs\n",
+      "expect": []
+    },
+    {
+      "name": "clean_case_insensitive_label",
+      "tags": ["clean"],
+      "input": "See [Docs][REF].\n\n[ref]: https://example.test/docs\n",
+      "expect": []
+    },
+    {
+      "name": "clean_code_regions",
+      "tags": ["clean", "embedded"],
+      "input": "See [docs][ref].\n\n`[x][missing]`\n\n```text\n[x][missing]\n[ref]: https://ignored\n```\n\n[ref]: https://example.test/docs\n",
+      "expect": []
+    },
+    {
+      "name": "clean_unicode",
+      "tags": ["clean", "unicode"],
+      "input": "См [текст][метка] 😀\n\n[метка]: https://example.test\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_definition",
+      "tags": ["duplicate-declaration"],
+      "input": "See [text][ref].\n\n[ref]: https://a.test\n[ref]: https://b.test\n",
+      "expect": [
+        {"code": "check_duplicate_link_reference_definition", "severity": "warning"}
+      ]
+    },
+    {
+      "name": "duplicate_definition_case_insensitive",
+      "tags": ["duplicate-declaration"],
+      "input": "See [text][ref].\n\n[Ref]: https://a.test\n[ref]: https://b.test\n",
+      "expect": [
+        {"code": "check_duplicate_link_reference_definition", "severity": "warning"}
+      ]
+    },
+    {
+      "name": "unresolved_reference",
+      "tags": ["unresolved-reference"],
+      "input": "See [text][missing] and [docs][ref].\n\n[ref]: https://example.test/docs\n",
+      "expect": [
+        {"code": "check_unresolved_reference", "severity": "error"}
+      ]
+    },
+    {
+      "name": "duplicate_and_unresolved",
+      "tags": ["duplicate-declaration", "unresolved-reference"],
+      "input": "See [text][missing] and [docs][other].\n[ref]: https://a.test\n[ref]: https://b.test\n[other]: https://c.test\n",
+      "expect": [
+        {"code": "check_unresolved_reference", "severity": "error"},
+        {"code": "check_duplicate_link_reference_definition", "severity": "warning"}
+      ]
+    },
+    {
+      "name": "duplicate_definition_crlf",
+      "tags": ["duplicate-declaration", "crlf"],
+      "input": "See [text][ref].\r\n\r\n[ref]: https://a.test\r\n[ref]: https://b.test\r\n",
+      "expect": [
+        {"code": "check_duplicate_link_reference_definition", "severity": "warning"}
+      ]
+    },
+    {
+      "name": "malformed_unclosed_reference",
+      "tags": ["malformed", "duplicate-declaration", "unresolved-reference"],
+      "input": "See [text][missing and [ref][\n[ref]: https://a.test\n[ref]: https://b.test\n",
+      "expect": [
+        {"code": "check_unresolved_reference", "severity": "error"},
+        {"code": "check_duplicate_link_reference_definition", "severity": "warning"}
+      ]
+    }
+  ]
+}

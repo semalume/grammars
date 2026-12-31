@@ -1,0 +1,40 @@
+# INI semantic-lint profile.
+#
+# Selectors address leaves of the lossless CST produced from the INI
+# tokenizer grammar (`section_header`, `key`, `eq`, `value_*`, `comment_line`,
+# `standalone_word`). The grammar emits flat leaves with no enclosing section
+# node, so the profile checks document-scoped uniqueness of section headers;
+# section-scoped key uniqueness needs structural captures in the grammar
+# source and is recorded as planned.
+
+semalume_semantic_lint "1.0" language ini {
+  title "INI semantic-lint profile"
+  description "Declarative semantic checks for INI configuration files over the ini.parg CST: duplicate section headers."
+
+  rule check_duplicate_section {
+    severity error
+    title "Duplicate section header"
+    message "duplicate section header '{name}'"
+    description "Two section headers in the same document declare the same section."
+    kind duplicate-declaration
+    normalize exact
+    declarations {
+      selector capture section_header
+    }
+  }
+
+  catalogue {
+    entry check_duplicate_section {
+      status implemented
+      severity error
+      title "Duplicate section header"
+      notes "Two [section] headers whose bracketed spelling is identical declare the same section; section names compare exactly (case-sensitive), matching INI section semantics."
+    }
+    entry check_duplicate_key_in_section {
+      status planned
+      severity error
+      title "Duplicate key within a section"
+      notes "Requires section-scoped CST structure: the ini.parg tokenizer grammar emits flat section_header/key leaves with no enclosing section node, so a duplicate key in [core] cannot be distinguished from the same key in [other]. Needs structural section/setting captures in the grammar source."
+    }
+  }
+}

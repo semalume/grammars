@@ -32,10 +32,14 @@
     "semantics": {
       "path": "markdown.smls",
       "source_hash": "sha256:88ee2a23d074c1e19aa0429ee196c32a1754b5d08dd68827c3b9db506c88c2cb"
+    },
+    "semantic_lint": {
+      "path": "markdown.smll",
+      "source_hash": "sha256:713b97d83593a1de63b773359a7d365836872a48d551822f9470fb2d90322028"
     }
   },
   "vocabulary_version": "1.0.0",
-  "capability_tier": "tokenizer",
+  "capability_tier": "lint",
   "service_model": {
     "capabilities": {
       "highlighting": {
@@ -49,7 +53,8 @@
         "status": "deferred"
       },
       "semantic_lint": {
-        "status": "deferred"
+        "status": "available",
+        "component": "semantic_lint"
       },
       "semantic_tokens": {
         "status": "deferred"
@@ -88,6 +93,13 @@
         "version": "1.0.0",
         "capabilities": [
           "highlighting"
+        ]
+      },
+      {
+        "name": "semantic_lint",
+        "version": "1.0.0",
+        "capabilities": [
+          "diagnostics"
         ]
       }
     ]

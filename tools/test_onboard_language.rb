@@ -155,6 +155,28 @@ module TestOnboardLanguage
 
     write_json(File.join(root, "mapping", "parsanol-grammars.json"), mapping)
     write_json(File.join(root, "mapping", "priority-languages.json"), priority)
+    write_json(File.join(root, "mapping", "semantic-depth-blockers.json"), {
+      "kind" => "semalume.semantic-depth-blockers",
+      "schema_version" => "1.0.0",
+      "blocker_catalogue" => {
+        "fixture-parser-blocker" => {
+          "capability" => "parser", "owner" => "test",
+          "title" => "Parser blocker", "detail" => "Synthetic parser blocker."
+        },
+        "fixture-lint-blocker" => {
+          "capability" => "semantic_lint", "owner" => "test",
+          "title" => "Lint blocker", "detail" => "Synthetic semantic-lint blocker."
+        },
+        "fixture-overlay-blocker" => {
+          "capability" => "semantic_overlay", "owner" => "test",
+          "title" => "Overlay blocker", "detail" => "Synthetic overlay blocker."
+        }
+      },
+      "defaults" => ["fixture-overlay-blocker"],
+      "languages" => priority["languages"].to_h do |entry|
+        [entry["id"], { "blockers" => %w[fixture-parser-blocker fixture-lint-blocker] }]
+      end
+    })
     write_json(File.join(root, "receipts", "semantic-lint-conformance.json"), {
       "kind" => "semalume.semantic-lint-conformance-receipt", "schema_version" => "1.0.0",
       "tool" => "grammars/tools/semantic_lint_conformance.rb",

@@ -1,0 +1,69 @@
+{
+  "kind": "semalume.semantic-lint-cases",
+  "schema_version": "1.0.0",
+  "language": "protobuf",
+  "profile": "protobuf.smll",
+  "cases": [
+    {
+      "name": "clean_proto3",
+      "tags": ["clean"],
+      "input": "syntax = \"proto3\";\npackage demo;\nmessage M {\n  string name = 1;\n}\nextend M {\n  optional int32 x = 100;\n}\nenum Status { UNKNOWN = 0; }\nservice People { rpc Get(M) returns (M); }\n",
+      "expect": []
+    },
+    {
+      "name": "clean_unicode",
+      "tags": ["clean", "unicode"],
+      "input": "syntax = \"proto3\";\npackage demo;\n// Комментарий 😀\nmessage M {\n  string name = 1;\n}\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_enum",
+      "tags": ["duplicate-declaration"],
+      "input": "enum Status { UNKNOWN = 0; }\nenum Status { ACTIVE = 1; }\n",
+      "expect": [
+        {"code": "check_duplicate_type_name", "severity": "error"}
+      ]
+    },
+    {
+      "name": "duplicate_service",
+      "tags": ["duplicate-declaration"],
+      "input": "service S {}\nservice S {}\n",
+      "expect": [
+        {"code": "check_duplicate_type_name", "severity": "error"}
+      ]
+    },
+    {
+      "name": "duplicate_cross_kind",
+      "tags": ["duplicate-declaration"],
+      "input": "enum Shared { A = 0; }\nservice Shared {}\n",
+      "expect": [
+        {"code": "check_duplicate_type_name", "severity": "error"}
+      ]
+    },
+    {
+      "name": "duplicate_triple",
+      "tags": ["duplicate-declaration"],
+      "input": "enum E { A = 0; }\nenum E { B = 1; }\nenum E { C = 2; }\n",
+      "expect": [
+        {"code": "check_duplicate_type_name", "severity": "error"},
+        {"code": "check_duplicate_type_name", "severity": "error"}
+      ]
+    },
+    {
+      "name": "duplicate_crlf",
+      "tags": ["duplicate-declaration", "crlf"],
+      "input": "enum E { A = 0; }\r\nenum E { B = 1; }\r\n",
+      "expect": [
+        {"code": "check_duplicate_type_name", "severity": "error"}
+      ]
+    },
+    {
+      "name": "malformed_duplicate",
+      "tags": ["malformed", "duplicate-declaration"],
+      "input": "enum E { A = 0; }\nenum E { B = 1;\n",
+      "expect": [
+        {"code": "check_duplicate_type_name", "severity": "error"}
+      ]
+    }
+  ]
+}

@@ -30,7 +30,11 @@
 #   tokenizer neither
 #
 # The priority language set (mapping/priority-languages.json) is the curated
-# top-50 target whose coverage is reported in counts.priority.
+# top-50 target whose coverage is reported in counts.priority. Per-language
+# blockers for deferred priority capabilities come from
+# mapping/semantic-depth-blockers.json and are validated against the derived
+# capability status: every deferred priority capability must name a matching
+# blocker code, and a blocker must be removed once its capability is available.
 #
 # Usage:
 #   ruby tools/capability_matrix.rb --write            # write the receipt
@@ -51,8 +55,10 @@ module CapabilityMatrix
   ROOT = File.expand_path("..", __dir__)
   RECEIPT_PATH = "receipts/language-capability-matrix.json"
   PRIORITY_PATH = "mapping/priority-languages.json"
+  BLOCKERS_PATH = "mapping/semantic-depth-blockers.json"
   SEMANTIC_LINT_RECEIPT = "receipts/semantic-lint-conformance.json"
   FORMAT_RECEIPT = "receipts/format-conformance.json"
+  BLOCKABLE_CAPABILITIES = %w[parser semantic_lint semantic_overlay].freeze
 
   CAPABILITY_KEYS = %w[
     highlighting parser semantic_overlay semantic_lint diagnostics navigation
@@ -112,6 +118,30 @@ module CapabilityMatrix
       map[id] = entry
     end
     [map, { "tier_target" => data["tier_target"] }, errors]
+  end
+
+  def load_blockers(root, schema_dir, priority)
+    path = File.join(root, BLOCKERS_PATH)
+    return [{}, [], {}, ["#{BLOCKERS_PATH}: file not found"]] unless File.file?(path)
+
+    data = Semalume::DataSupport.load_json(path)
+    errors = Semalume::DataSupport.schema_errors(data, File.join(schema_dir, "semantic-depth-blockers.schema.json"))
+      .map { |error| "#{BLOCKERS_PATH}: #{error}" }
+    catalogue = data["blocker_catalogue"].is_a?(Hash) ? data["blocker_catalogue"] : {}
+    defaults = Array(data["defaults"]).map(&:to_s)
+    languages = data["languages"].is_a?(Hash) ? data["languages"] : {}
+    defaults.each do |code|
+      errors << "#{BLOCKERS_PATH}: default blocker #{code.inspect} is not in blocker_catalogue" unless catalogue.key?(code)
+    end
+    errors << "#{BLOCKERS_PATH}: duplicate default blocker #{defaults.inspect}" unless defaults.uniq == defaults
+    languages.each do |id, entry|
+      errors << "#{BLOCKERS_PATH}: language #{id} is not in #{PRIORITY_PATH}" unless priority.key?(id)
+      codes = entry.is_a?(Hash) ? Array(entry["blockers"]) : []
+      codes.each do |code|
+        errors << "#{BLOCKERS_PATH}: #{id}: blocker #{code.inspect} is not in blocker_catalogue" unless catalogue.key?(code)
+      end
+    end
+    [catalogue, defaults, languages, errors]
   end
 
   def embedded_constructs(source)
@@ -263,6 +293,8 @@ module CapabilityMatrix
     errors = []
     priority, priority_meta, priority_errors = load_priority(root, schema_dir)
     errors.concat(priority_errors)
+    blocker_catalogue, blocker_defaults, blocker_languages, blocker_errors = load_blockers(root, schema_dir, priority)
+    errors.concat(blocker_errors)
     format_by_lang, format_errors = load_format_receipt(root)
     errors.concat(format_errors)
     semantic_by_lang, semantic_errors = load_semantic_lint_receipt(root)
@@ -387,17 +419,41 @@ module CapabilityMatrix
                            "target_tier" => priority_meta["tier_target"]
                          }
                        end
+      blocker_codes = []
+      blocker_note = nil
+      if priority_entry
+        blocker_entry = blocker_languages[id]
+        blocker_codes = (blocker_defaults + (blocker_entry.is_a?(Hash) ? Array(blocker_entry["blockers"]) : [])).uniq
+        blocker_note = blocker_entry["note"] if blocker_entry.is_a?(Hash)
+        BLOCKABLE_CAPABILITIES.each do |capability|
+          matching = blocker_codes.select do |code|
+            catalogue_entry = blocker_catalogue[code]
+            catalogue_entry.is_a?(Hash) && catalogue_entry["capability"] == capability
+          end
+          status = capabilities[capability]
+          if status == "deferred" && matching.empty?
+            errors << "#{id}: priority #{capability} is deferred but has no matching blocker in #{BLOCKERS_PATH}"
+          elsif status != "deferred" && !matching.empty?
+            errors << "#{id}: priority #{capability} is #{status} but blocker(s) remain in #{BLOCKERS_PATH}: #{matching.join(', ')}"
+          end
+        end
+      end
 
-      {
+      entry = {
         "id" => id,
         "tier" => tier,
         "priority" => priority_field,
         "grammar_profile" => parser_available ? "parser" : "tokenizer",
         "navigation_mode" => navigation_mode,
         "capabilities" => capabilities,
-        "evidence" => evidence,
-        "manifest" => manifest
+        "evidence" => evidence
       }
+      unless blocker_codes.empty?
+        entry["blockers"] = blocker_codes
+        entry["blocker_note"] = blocker_note if blocker_note
+      end
+      entry["manifest"] = manifest
+      entry
     end
 
     counts = build_counts(entries, priority, priority_meta)
@@ -408,11 +464,14 @@ module CapabilityMatrix
       "source" => {
         "registry" => "languages/",
         "priority" => PRIORITY_PATH,
+        "blockers" => BLOCKERS_PATH,
         "semantic_lint_receipt" => SEMANTIC_LINT_RECEIPT,
         "format_conformance_receipt" => FORMAT_RECEIPT
       },
       "capability_keys" => CAPABILITY_KEYS,
       "tier_definitions" => TIER_DEFINITIONS,
+      "blocker_catalogue" => blocker_catalogue,
+      "blocker_defaults" => blocker_defaults,
       "counts" => counts,
       "languages" => entries.map { |entry| entry.reject { |key, _value| key == "manifest" } }
     }
@@ -426,6 +485,8 @@ module CapabilityMatrix
     priority_caps = CAPABILITY_KEYS.to_h { |key| [key, STATUSES.to_h { |status| [status, 0] }] }
     target_met = 0
     target_tier = priority_meta["tier_target"]
+    blockers_by_code = Hash.new(0)
+    blocked_languages = 0
     entries.each do |entry|
       tier_counts[entry["tier"]] += 1
       CAPABILITY_KEYS.each { |key| capability_counts[key][entry["capabilities"][key]] += 1 }
@@ -434,6 +495,9 @@ module CapabilityMatrix
       priority_tiers[entry["tier"]] += 1
       target_met += 1 if entry["tier"] == target_tier
       CAPABILITY_KEYS.each { |key| priority_caps[key][entry["capabilities"][key]] += 1 }
+      codes = Array(entry["blockers"])
+      blocked_languages += 1 unless codes.empty?
+      codes.each { |code| blockers_by_code[code] += 1 }
     end
     {
       "languages" => entries.length,
@@ -444,7 +508,9 @@ module CapabilityMatrix
         "tier_target" => target_tier,
         "tiers" => priority_tiers,
         "target_met" => target_met,
-        "capabilities" => priority_caps
+        "capabilities" => priority_caps,
+        "blocked_languages" => blocked_languages,
+        "blockers_by_code" => blockers_by_code.sort.to_h
       }
     }
   end

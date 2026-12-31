@@ -1,0 +1,67 @@
+{
+  "kind": "semalume.semantic-lint-cases",
+  "schema_version": "1.0.0",
+  "language": "ini",
+  "profile": "ini.smll",
+  "cases": [
+    {
+      "name": "clean_sections_and_values",
+      "tags": ["clean"],
+      "input": "[core]\nname = value\n[other]\nname = other value\n",
+      "expect": []
+    },
+    {
+      "name": "clean_case_sensitive_sections",
+      "tags": ["clean"],
+      "input": "[Core]\nname = one\n[core]\nname = two\n",
+      "expect": []
+    },
+    {
+      "name": "clean_unicode",
+      "tags": ["clean", "unicode"],
+      "input": "[ключи]\nname = значение\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_section",
+      "tags": ["duplicate-declaration"],
+      "input": "[core]\nname = one\n[core]\nname = two\n",
+      "expect": [
+        {"code": "check_duplicate_section", "severity": "error"}
+      ]
+    },
+    {
+      "name": "duplicate_section_triple",
+      "tags": ["duplicate-declaration"],
+      "input": "[core]\na = 1\n[core]\na = 2\n[core]\na = 3\n",
+      "expect": [
+        {"code": "check_duplicate_section", "severity": "error"},
+        {"code": "check_duplicate_section", "severity": "error"}
+      ]
+    },
+    {
+      "name": "duplicate_section_crlf",
+      "tags": ["duplicate-declaration", "crlf"],
+      "input": "[core]\r\nname = one\r\n[core]\r\nname = two\r\n",
+      "expect": [
+        {"code": "check_duplicate_section", "severity": "error"}
+      ]
+    },
+    {
+      "name": "duplicate_section_unicode",
+      "tags": ["duplicate-declaration", "unicode"],
+      "input": "[ключи]\na = одно\n[ключи]\nb = два\n",
+      "expect": [
+        {"code": "check_duplicate_section", "severity": "error"}
+      ]
+    },
+    {
+      "name": "malformed_unterminated_value",
+      "tags": ["malformed", "duplicate-declaration"],
+      "input": "[core]\nkey = \"unterminated\n[core]\n",
+      "expect": [
+        {"code": "check_duplicate_section", "severity": "error"}
+      ]
+    }
+  ]
+}
