@@ -361,6 +361,14 @@ module CheckPerfBudget
     failures << format("%s: peak RSS %d bytes exceeds budget %d bytes", label, value.to_i, limit.to_i) if value.to_f > limit.to_f
   end
 
+  # Optional max metric: only checked when the engine reports it (native
+  # engines have no WASM linear memory).
+  def check_optional_max(failures, label, name, value, limit, unit)
+    return if limit.nil? || value.nil?
+
+    failures << format("%s: %s %.2f%s exceeds budget %.2f%s", label, name, value, unit, limit, unit) if value.to_f > limit.to_f
+  end
+
   def evaluate(candidate, budget, strict_metrics: false)
     failures = []
     notes = []
@@ -375,8 +383,8 @@ module CheckPerfBudget
     check_min(failures, notes, label, "throughput", metrics["mb_per_second"], budget["min_mb_per_second"], " MB/s", strict_metrics)
     check_min(failures, notes, label, "tokens/s", metrics["tokens_per_second"], budget["min_tokens_per_second"], " tokens/s", strict_metrics)
     check_memory(failures, notes, label, metrics["peak_rss_bytes"], budget["max_peak_rss_bytes"], strict_metrics)
-    check_max(failures, notes, label, "wasm linear memory", metrics["wasm_linear_memory_bytes"],
-              budget["max_wasm_linear_memory_bytes"], " bytes", strict_metrics)
+    check_optional_max(failures, label, "wasm linear memory", metrics["wasm_linear_memory_bytes"],
+                       budget["max_wasm_linear_memory_bytes"], " bytes")
     [failures, notes, metrics]
   end
 
@@ -394,8 +402,8 @@ module CheckPerfBudget
     check_min(failures, notes, label, "tokens/s", metrics["tokens_per_second"], budget["min_tokens_per_second"],
               " tokens/s", strict_metrics)
     check_memory(failures, notes, label, metrics["peak_rss_bytes"], budget["max_peak_rss_bytes"], strict_metrics)
-    check_max(failures, notes, label, "wasm linear memory", metrics["wasm_linear_memory_bytes"],
-              budget["max_wasm_linear_memory_bytes"], " bytes", strict_metrics)
+    check_optional_max(failures, label, "wasm linear memory", metrics["wasm_linear_memory_bytes"],
+                       budget["max_wasm_linear_memory_bytes"], " bytes")
     [failures, notes, metrics]
   end
 
