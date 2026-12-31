@@ -1050,6 +1050,8 @@ module TestDataDistribution
                  manifest.dig("provenance", "attestation", "predicate_type")
     assert_includes manifest.dig("provenance", "attestation", "subjects"),
                     "registry/bundles/1.0.0.tar.gz"
+    assert_includes manifest.dig("provenance", "attestation", "verify"),
+                    "--signer-workflow semalume/grammars/.github/workflows/data-build.yml"
     sums = File.read(File.join(root, "SHA256SUMS"))
     assert_equal 2, sums.lines.length
     assert sums.lines.all? { |line| line.match?(/\A[0-9a-f]{64}  \S/) }

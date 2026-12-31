@@ -32,7 +32,7 @@ module DataManifest
   MANIFEST_NAME = "manifest.json"
   CHECKSUMS_NAME = "SHA256SUMS"
   ATTESTATION_PREDICATE = "https://slsa.dev/provenance/v1"
-  ATTESTATION_VERIFY = "gh attestation verify <file> --repo <repository that ran the data-build workflow>"
+  ATTESTATION_VERIFY = "gh attestation verify <file> --repo <repository that ran the data-build workflow> --signer-workflow semalume/grammars/.github/workflows/data-build.yml"
 
   class Error < StandardError; end
 

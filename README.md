@@ -635,9 +635,14 @@ artifact before use:
 
 ```sh
 (cd semalume-data && sha256sum -c SHA256SUMS)
-gh attestation verify semalume-data/manifest.json --repo semalume/grammars
-gh attestation verify semalume-data/registry/index.json --repo semalume/grammars
-gh attestation verify semalume-data/registry/bundles/<bundle_version>.tar.gz --repo semalume/grammars
+# --signer-workflow names the reusable workflow that signed the attestation
+# (required when the build ran in a caller repository such as semalume-ruby).
+gh attestation verify semalume-data/manifest.json --repo semalume/grammars \
+  --signer-workflow semalume/grammars/.github/workflows/data-build.yml
+gh attestation verify semalume-data/registry/index.json --repo semalume/grammars \
+  --signer-workflow semalume/grammars/.github/workflows/data-build.yml
+gh attestation verify semalume-data/registry/bundles/<bundle_version>.tar.gz --repo semalume/grammars \
+  --signer-workflow semalume/grammars/.github/workflows/data-build.yml
 ```
 
 The canonical data build is reproducible: sources are pinned to commits, the

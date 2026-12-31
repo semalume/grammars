@@ -19,7 +19,8 @@ name: Canonical data build
 # artifact attestations (Sigstore) and verified by the verify-attestation job.
 # Consumers verify the artifact with
 #   (cd semalume-data && sha256sum -c SHA256SUMS)
-#   gh attestation verify manifest.json --repo semalume/grammars
+#   gh attestation verify manifest.json --repo semalume/grammars \
+#     --signer-workflow semalume/grammars/.github/workflows/data-build.yml
 
 on:
   workflow_call:
@@ -400,12 +401,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          # Attestations are issued by this reusable workflow, so the signer
+          # identity is the leaf workflow in semalume/grammars even when a
+          # caller repository (e.g. semalume-ruby) ran the build.
           for file in \
             semalume-data/manifest.json \
             semalume-data/SHA256SUMS \
             semalume-data/registry/index.json \
             semalume-data/registry/bundles/*/semalume.bundle.json \
             semalume-data/registry/bundles/*.tar.gz; do
-            gh attestation verify "$file" --repo "$GITHUB_REPOSITORY"
+            gh attestation verify "$file" \
+              --repo "$GITHUB_REPOSITORY" \
+              --signer-workflow semalume/grammars/.github/workflows/data-build.yml
           done
           echo "Verified attestations for manifest, checksums, registry index, bundle manifest, and bundle tarball of $GITHUB_REPOSITORY@$GITHUB_SHA"
