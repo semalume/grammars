@@ -85,7 +85,7 @@ on:
         description: "Quiet-host threshold = max(cpu_count * factor, 1.0)"
         required: false
         type: string
-        default: "0.75"
+        default: "1.0"
 
 permissions:
   contents: read
@@ -112,7 +112,7 @@ jobs:
       STREAM_WARMUP: ${{ inputs.stream_warmup || '1' }}
       QUIET_RETRIES: ${{ inputs.quiet_retries || '3' }}
       QUIET_RETRY_DELAY: ${{ inputs.quiet_retry_delay || '30' }}
-      MAX_LOAD_FACTOR: ${{ inputs.max_load_factor || '0.75' }}
+      MAX_LOAD_FACTOR: ${{ inputs.max_load_factor || '1.0' }}
       PIERRE_HIGHLIGHTS_VERSION: "0.7.0"
       RILL_HIGHLIGHT_VERSION: "0.1.0"
       SHIKI_VERSION: "4.8.2"
