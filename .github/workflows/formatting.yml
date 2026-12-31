@@ -8,7 +8,7 @@ name: formatting
 #
 # The Rust-only gates run on every pull request and push to main. The
 # cross-runtime parity job builds the four runtimes against the same pinned
-# semalume-rs release used by the Ruby native extension (v0.1.29) so every
+# semalume-rs release used by the Ruby native extension (v0.1.47) so every
 # runtime exercises the same engine. The nightly schedule re-runs the full
 # gate as a fuzz/performance regression tripwire.
 
@@ -56,10 +56,10 @@ jobs:
             conformance/format-parity.json \
             benchmarks/format-perf-budgets.json
 
-      - name: Build semalume-rs (v0.1.29)
+      - name: Build semalume-rs (v0.1.47)
         run: |
           set -euo pipefail
-          git clone --depth 1 --branch v0.1.29 https://github.com/semalume/semalume-rs.git "$RUNNER_TEMP/semalume-rs"
+          git clone --depth 1 --branch v0.1.47 https://github.com/semalume/semalume-rs.git "$RUNNER_TEMP/semalume-rs"
           cargo build --release --manifest-path "$RUNNER_TEMP/semalume-rs/Cargo.toml"
 
       - name: Build formatting artifacts
@@ -127,7 +127,7 @@ jobs:
       - name: Checkout sibling runtime repositories at the shared engine pin
         run: |
           set -euo pipefail
-          git clone --depth 1 --branch v0.1.29 https://github.com/semalume/semalume-rs.git "$GITHUB_WORKSPACE/semalume-rs"
+          git clone --depth 1 --branch v0.1.47 https://github.com/semalume/semalume-rs.git "$GITHUB_WORKSPACE/semalume-rs"
           git clone --depth 1 https://github.com/semalume/semalume-ruby.git "$GITHUB_WORKSPACE/semalume-ruby"
           git clone --depth 1 https://github.com/semalume/semalume-py.git "$GITHUB_WORKSPACE/semalume-py"
           git clone --depth 1 https://github.com/semalume/semalume-ts.git "$GITHUB_WORKSPACE/semalume-ts"
