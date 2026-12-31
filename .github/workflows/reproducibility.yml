@@ -37,8 +37,13 @@ on:
         type: string
         default: "main"
 
+# data-build.yml declares id-token/attestations write on its attest jobs;
+# GitHub validates called-workflow permissions statically even when the attest
+# jobs are skipped (attest: false), so grant them here.
 permissions:
   contents: read
+  id-token: write
+  attestations: write
 
 jobs:
   resolve:
@@ -99,6 +104,8 @@ jobs:
       attest: false
     permissions:
       contents: read
+      id-token: write
+      attestations: write
 
   build-b:
     name: Build B (clean)
@@ -117,6 +124,8 @@ jobs:
       attest: false
     permissions:
       contents: read
+      id-token: write
+      attestations: write
 
   compare:
     name: Compare clean rebuilds
