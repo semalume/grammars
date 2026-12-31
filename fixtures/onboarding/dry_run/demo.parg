@@ -1,0 +1,19 @@
+# ANTLR lexer scaffold generated from MiniExpr.g4 by tools/ecosystem/antlr_lexer.rb.
+# Deviation: ANTLR lexers use longest-match; PARG ordered choice is first-match.
+grammar Demo version "1.0.0" edition 2 {
+  r_let = ( "let" ) as t_let
+  r_print = ( "print" ) as t_print
+  r_number = ( 1*( %x30-39 ) [ "." 1*( %x30-39 ) ] ) as t_number
+  r_string = ( "'" *( ( ( !( ( %x27 / %x5C / %x0D / %x0A ) ) ANY ) / "\\" ANY ) ) "'" ) as t_string
+  r_ident = ( ( %x61-7A / %x41-5A / %x5F ) *( ( %x61-7A / %x41-5A / %x30-39 / %x5F ) ) ) as t_ident
+  r_plus = ( "+" ) as t_plus
+  r_minus = ( "-" ) as t_minus
+  r_eq = ( "=" ) as t_eq
+  r_lparen = ( "(" ) as t_lparen
+  r_rparen = ( ")" ) as t_rparen
+  r_semi = ( ";" ) as t_semi
+  r_line_comment = ( "//" *( ( !( ( %x0D / %x0A ) ) ANY ) ) ) as t_line_comment
+  r_ws = ( 1*( ( %x20 / %x09 / %x0D / %x0A ) ) ) as t_ws
+  document = *( r_let / r_print / r_number / r_string / r_ident / r_plus / r_minus / r_eq / r_lparen / r_rparen / r_semi / r_line_comment / r_ws )
+  entry main: document
+}

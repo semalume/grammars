@@ -33,6 +33,7 @@ module Semalume
       "semalume.perf-budgets" => "perf-budgets.schema.json",
       "semalume.competitive-benchmark-receipt" => "benchmark-competitive.schema.json",
       "semalume.capability-matrix" => "capability-matrix.schema.json",
+      "semalume.conformance-badges" => "conformance-badges.schema.json",
       "semalume.priority-languages" => "priority-languages.schema.json"
     }.freeze
 
@@ -82,9 +83,13 @@ module Semalume
       SCHEMA_FOR_KIND[kind]
     end
 
+    def load_schema(schema_path)
+      @schema_cache ||= {}
+      @schema_cache[schema_path] ||= load_json(schema_path, what: "schema #{schema_path}")
+    end
+
     def schema_errors(instance, schema_path)
-      schema = load_json(schema_path, what: "schema #{schema_path}")
-      Semalume::JsonSchema.validate(instance, schema)
+      Semalume::JsonSchema.validate(instance, load_schema(schema_path))
     end
 
     def validate_instance(instance, schema_filename, schema_dir: default_schema_dir)

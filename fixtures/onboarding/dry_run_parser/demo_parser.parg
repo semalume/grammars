@@ -1,0 +1,11 @@
+# Derived lite tokenizer grammar fixture for the Semalume onboarding dry-run:
+# a deterministic projection of the deep grammar under the .smls bindings.
+# In a live parser-profile contribution this file is produced by
+# `semalume-rs tailor` and gated by tools/tailor_lite_grammar.rb --check.
+grammar DemoParser version "1.0.0" edition 2 {
+  let_keyword = ( "let" ) as let_keyword
+  identifier_token = ( %x61-7A + ) as identifier_token
+  space_token = ( %x20 ) as space_token
+  document = *( let_keyword / identifier_token / space_token )
+  entry main: document
+}
