@@ -40,17 +40,17 @@ on:
         description: "Timed iterations per measurement"
         required: false
         type: string
-        default: "1"
+        default: "3"
       warmup:
         description: "Warmup iterations for in-process engines"
         required: false
         type: string
-        default: "0"
+        default: "2"
       languages:
         description: "Comma-separated languages (default: harness default set)"
         required: false
         type: string
-        default: "json,yaml"
+        default: ""
       stream_input_bytes:
         description: "Streaming (LLM fence body) input size in bytes"
         required: false
@@ -65,17 +65,17 @@ on:
         description: "Measured streaming rounds per strategy"
         required: false
         type: string
-        default: "1"
+        default: "2"
       stream_warmup:
         description: "Warmup streaming rounds per strategy"
         required: false
         type: string
-        default: "0"
+        default: "1"
       quiet_retries:
         description: "Quiet-host retry attempts"
         required: false
         type: string
-        default: "2"
+        default: "3"
       quiet_retry_delay:
         description: "Seconds between quiet-host retries"
         required: false
@@ -85,7 +85,7 @@ on:
         description: "Quiet-host threshold = max(cpu_count * factor, 1.0)"
         required: false
         type: string
-        default: "0.5"
+        default: "0.75"
 
 permissions:
   contents: read
@@ -103,16 +103,16 @@ jobs:
       RUBY_REF: ${{ inputs.ruby_ref || 'main' }}
       PY_REF: ${{ inputs.py_ref || 'main' }}
       TS_REF: ${{ inputs.ts_ref || 'main' }}
-      BENCH_ITERATIONS: ${{ inputs.iterations || '1' }}
-      BENCH_WARMUP: ${{ inputs.warmup || '0' }}
-      BENCH_LANGUAGES: ${{ inputs.languages || 'json,yaml' }}
+      BENCH_ITERATIONS: ${{ inputs.iterations || '3' }}
+      BENCH_WARMUP: ${{ inputs.warmup || '2' }}
+      BENCH_LANGUAGES: ${{ inputs.languages || '' }}
       STREAM_INPUT_BYTES: ${{ inputs.stream_input_bytes || '8192' }}
       STREAM_CHUNK_BYTES: ${{ inputs.stream_chunk_bytes || '512' }}
-      STREAM_ROUNDS: ${{ inputs.stream_rounds || '1' }}
-      STREAM_WARMUP: ${{ inputs.stream_warmup || '0' }}
-      QUIET_RETRIES: ${{ inputs.quiet_retries || '2' }}
+      STREAM_ROUNDS: ${{ inputs.stream_rounds || '2' }}
+      STREAM_WARMUP: ${{ inputs.stream_warmup || '1' }}
+      QUIET_RETRIES: ${{ inputs.quiet_retries || '3' }}
       QUIET_RETRY_DELAY: ${{ inputs.quiet_retry_delay || '30' }}
-      MAX_LOAD_FACTOR: ${{ inputs.max_load_factor || '0.5' }}
+      MAX_LOAD_FACTOR: ${{ inputs.max_load_factor || '0.75' }}
       PIERRE_HIGHLIGHTS_VERSION: "0.7.0"
       RILL_HIGHLIGHT_VERSION: "0.1.0"
       SHIKI_VERSION: "4.8.2"
@@ -251,16 +251,16 @@ jobs:
           fi
           ruby tools/benchmark_competitive.rb "${ARGS[@]}"
 
-      - name: Verify generated receipt against budgets
-        working-directory: ws/grammars
-        run: |
-          ruby tools/check_perf_budget.rb \
-            --receipt "$RUNNER_TEMP/benchmark-receipt/benchmark-competitive.json" \
-            --strict-metrics --all-input-kinds --verify-aggregation --require-quiet
-
       - name: Upload receipt
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: benchmark-competitive-receipt
           path: ${{ runner.temp }}/benchmark-receipt/benchmark-competitive.json
           if-no-files-found: error
+
+      - name: Verify generated receipt against budgets
+        working-directory: ws/grammars
+        run: |
+          ruby tools/check_perf_budget.rb \
+            --receipt "$RUNNER_TEMP/benchmark-receipt/benchmark-competitive.json" \
+            --strict-metrics --all-input-kinds --verify-aggregation --require-quiet
