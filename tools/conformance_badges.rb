@@ -164,7 +164,7 @@ module ConformanceBadges
       "badge_base_url" => base,
       "source" => source,
       "tier_colors" => TIER_COLORS,
-      "counts" => matrix["counts"],
+      "counts" => badge_counts(matrix["counts"]),
       "summary_badge" => summary_badge(matrix["counts"]),
       "languages" => languages
     }
@@ -224,6 +224,11 @@ module ConformanceBadges
   # ------------------------------------------------------------------
   # Artifact verification (consumer-facing)
   # ------------------------------------------------------------------
+
+  def badge_counts(counts)
+    priority = counts["priority"].reject { |key, _value| %w[blocked_languages blockers_by_code].include?(key) }
+    counts.merge("priority" => priority)
+  end
 
   def recompute_counts(entries, tier_target)
     tier_counts = TIERS.to_h { |tier| [tier, 0] }

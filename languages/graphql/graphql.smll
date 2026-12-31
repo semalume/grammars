@@ -1,0 +1,62 @@
+# GraphQL semantic-lint profile.
+#
+# Selectors address leaves of the lossless CST produced from the GraphQL
+# tokenizer grammar. Named type references (field/argument/variable types,
+# list-nested types, union members) are checked against type definitions:
+# `typedef_name_tok` (type/interface/enum/input/schema definitions),
+# `union_name_tok` (union definitions) and `value_name_token` (scalar names;
+# enum value literals also use this capture, so a scalar declaration check is
+# deliberately conservative). Built-in scalars use distinct
+# `tn_builtin_tok`/`tnl_builtin_tok` captures and never enter the reference
+# selector.
+
+semalume_semantic_lint "1.0" language graphql {
+  title "GraphQL semantic-lint profile"
+  description "Declarative semantic checks for GraphQL type references over the graphql.parg CST: named type references that do not resolve to a type definition in the document."
+
+  rule check_unresolved_type_reference {
+    severity error
+    title "Unresolved type reference"
+    message "type '{name}' is not defined in this document"
+    description "A named type reference (field type, argument type, variable type, schema root type, or union member) does not name a type defined in the document."
+    kind unresolved-reference
+    normalize exact
+    declarations {
+      selector capture typedef_name_tok
+      selector capture union_name_tok
+      selector capture value_name_token
+    }
+    references {
+      selector capture tn_name_tok
+      selector capture tnl_name_tok
+      selector capture union_variant_name_tok
+    }
+  }
+
+  catalogue {
+    entry check_unresolved_type_reference {
+      status implemented
+      severity error
+      title "Unresolved type reference"
+      notes "tn_name_tok (named type in type position), tnl_name_tok (list-nested type) and union_variant_name_tok (union member) must match a type declaration captured as typedef_name_tok (type/interface/enum/input/schema), union_name_tok (union) or value_name_token (scalar). Built-in scalars use tn_builtin_tok/tnl_builtin_tok and need no allow list. Enum value literals also match value_name_token, which can mask an unresolved reference that reuses an enum value name."
+    }
+    entry check_duplicate_type_definition {
+      status planned
+      severity error
+      title "Duplicate type definition"
+      notes "The graphql.parg grammar captures implements-clause references and extend targets with the same typedef_name_tok capture as type definitions, so duplicate grouping cannot distinguish declarations from references; requires a declaration-only capture in the grammar source."
+    }
+    entry check_unresolved_implements_reference {
+      status planned
+      severity error
+      title "Unresolved implements reference"
+      notes "An implements-clause interface name is captured as typedef_name_tok, the same capture used for definitions, so it is counted as a declaration rather than a checked reference; requires a dedicated implements-reference capture in the grammar source."
+    }
+    entry check_duplicate_operation_name {
+      status planned
+      severity error
+      title "Duplicate operation or fragment name"
+      notes "qdef_name_tok captures operation names, fragment names and fragment type conditions with no way to separate them in the flat tokenizer CST; requires structural captures in the grammar source."
+    }
+  }
+}

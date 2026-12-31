@@ -234,6 +234,28 @@ module TestConformanceBadges
       "tier_target" => "semantic",
       "languages" => priority_ids.map { |id| { "id" => id, "group" => "test" } }
     })
+    write_json(File.join(root, "mapping", "semantic-depth-blockers.json"), {
+      "kind" => "semalume.semantic-depth-blockers",
+      "schema_version" => "1.0.0",
+      "blocker_catalogue" => {
+        "fixture-parser-blocker" => {
+          "capability" => "parser", "owner" => "test",
+          "title" => "Parser blocker", "detail" => "Synthetic parser blocker."
+        },
+        "fixture-lint-blocker" => {
+          "capability" => "semantic_lint", "owner" => "test",
+          "title" => "Lint blocker", "detail" => "Synthetic semantic-lint blocker."
+        },
+        "fixture-overlay-blocker" => {
+          "capability" => "semantic_overlay", "owner" => "test",
+          "title" => "Overlay blocker", "detail" => "Synthetic overlay blocker."
+        }
+      },
+      "defaults" => ["fixture-overlay-blocker"],
+      "languages" => (priority_ids - ["sem"]).to_h do |id|
+        [id, { "blockers" => %w[fixture-parser-blocker fixture-lint-blocker] }]
+      end
+    })
 
     changed, errors = CapabilityMatrix.write_manifests(root)
     raise "fixture sync failed: #{errors.join('; ')}" unless errors.empty?

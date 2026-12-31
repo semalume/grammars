@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://semalume.org/schema/semantic-depth-blockers-1.0.0.json",
+  "title": "Semalume priority semantic-depth blockers",
+  "description": "semalume.semantic-depth-blockers: per-language blockers explaining why priority languages have not reached the semantic capability tier. Read by tools/capability_matrix.rb, which validates that every deferred priority capability matches a blocker from the catalogue and publishes the codes in the capability matrix receipt.",
+  "type": "object",
+  "required": [
+    "kind",
+    "schema_version",
+    "blocker_catalogue",
+    "defaults",
+    "languages"
+  ],
+  "properties": {
+    "kind": { "const": "semalume.semantic-depth-blockers" },
+    "schema_version": { "const": "1.0.0" },
+    "description": { "type": "string" },
+    "blocker_catalogue": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "$ref": "#/$defs/blocker" }
+    },
+    "defaults": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "languages": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/languageId" },
+      "additionalProperties": { "$ref": "#/$defs/languageEntry" }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "languageId": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+    "blocker": {
+      "type": "object",
+      "required": ["capability", "owner", "title", "detail"],
+      "properties": {
+        "capability": { "enum": ["parser", "semantic_lint", "semantic_overlay"] },
+        "owner": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "detail": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "languageEntry": {
+      "type": "object",
+      "required": ["blockers"],
+      "properties": {
+        "blockers": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "note": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    }
+  }
+}

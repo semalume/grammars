@@ -29,10 +29,14 @@
     "semantics": {
       "path": "protobuf.smls",
       "source_hash": "sha256:e96a61d695b4b994f535eb9732c31426c1c40e7c480bdc2e32644b7ec89eb979"
+    },
+    "semantic_lint": {
+      "path": "protobuf.smll",
+      "source_hash": "sha256:dc48ab9131e91923ba22593ec4aef1b74e9c4466641c15f533fbffc2112c0773"
     }
   },
   "vocabulary_version": "1.0.0",
-  "capability_tier": "tokenizer",
+  "capability_tier": "lint",
   "service_model": {
     "capabilities": {
       "highlighting": {
@@ -46,7 +50,8 @@
         "status": "deferred"
       },
       "semantic_lint": {
-        "status": "deferred"
+        "status": "available",
+        "component": "semantic_lint"
       },
       "semantic_tokens": {
         "status": "deferred"
@@ -84,6 +89,13 @@
         "version": "1.0.0",
         "capabilities": [
           "highlighting"
+        ]
+      },
+      {
+        "name": "semantic_lint",
+        "version": "1.0.0",
+        "capabilities": [
+          "diagnostics"
         ]
       }
     ]

@@ -42,8 +42,10 @@ compiled packages are build outputs under `../build/artifacts/`.
 - `vocabulary/semalume-vocabulary.json` — canonical semantic roles + modifiers.
 - `schema/` — manifest, semantics package, semantic-lint package, corpus, formatting
   schemas, the language capability matrix (`capability-matrix.schema.json`,
-  `semalume.capability-matrix`) and priority set (`priority-languages.schema.json`,
-  `semalume.priority-languages`), plus the data distribution schemas:
+  `semalume.capability-matrix`), priority set (`priority-languages.schema.json`,
+  `semalume.priority-languages`) and semantic-depth blockers
+  (`semantic-depth-blockers.schema.json`, `semalume.semantic-depth-blockers`), plus the
+  data distribution schemas:
   `bundle.schema.json` (`semalume.bundle`),
   `collection.schema.json` (`semalume.collection`), `lockfile.schema.json` (`semalume.lock`),
   `registry.schema.json` (`semalume.registry`), `register.schema.json` (`semalume.register`)
@@ -58,6 +60,12 @@ compiled packages are build outputs under `../build/artifacts/`.
 - `mapping/priority-languages.json` — curated top-language set (50 registry ids grouped by
   ecosystem role) used by the capability matrix to report semantic-depth coverage; every
   member targets the `semantic` tier.
+- `mapping/semantic-depth-blockers.json` — per-language blockers for deferred priority
+  capabilities (catalogue of blocker codes with capability, owner and detail, plus
+  per-language notes). The capability matrix validates that every deferred priority
+  capability names a matching blocker and that blockers disappear once a capability becomes
+  available; the receipt publishes the catalogue, defaults, per-language `blockers` and
+  `counts.priority.blockers_by_code`.
 - `mapping/ecosystem/` — external token-taxonomy mappings (`textmate-scopes.tsv`,
   `prism-tokens.tsv`, `lezer-tags.tsv`, `treesitter-captures.tsv`,
   `antlr-token-roles.tsv`) onto canonical Semalume semantic roles.
@@ -295,7 +303,9 @@ trust:
   profile: deterministic tailored projection of the canonical deep grammar, lossless CST);
   otherwise `deferred` (tokenizer profile).
 - `semantic_overlay` — declarative scope/definition/reference overlay artifact; currently
-  `deferred` for every language (navigation runs the generic token/role behavior).
+  `deferred` for every language (navigation runs the generic token/role behavior) with the
+  `semantic-overlay-runtime` blocker in `mapping/semantic-depth-blockers.json` until
+  semalume-rs loads overlay artifacts through its CLI/LSP/SMP adapters.
 - `semantic_lint` — `<id>.smll` + `corpus/semantic-cases.json` + static profile validation +
   a passing semantic-lint conformance receipt entry covering every fixture case.
 - `diagnostics` — syntax diagnostics; semantic diagnostics accompany `semantic_lint`.
@@ -310,6 +320,14 @@ Derived tiers: `tokenizer` (neither deep parser profile nor semantic-lint profil
 `semantic` (deep parser profile plus a validated semantic-lint profile).
 `mapping/priority-languages.json` lists the curated top-50 target set (`tier_target:
 semantic`), and the matrix receipt reports priority coverage under `counts.priority`.
+`mapping/semantic-depth-blockers.json` publishes why each remaining priority capability is
+`deferred` (`parser`, `semantic_lint`, `semantic_overlay`) with its owner (for example
+missing upstream deep grammars, deep-grammar entry/capture/skip defects, token-layer capture
+gaps, embedded compiled plans in semalume-rs, flat CSTs without declaration/scope captures,
+and the unwired semantic-overlay runtime); `tools/capability_matrix.rb --check` fails if a
+deferred priority capability has no matching blocker or a blocker remains for an available
+capability. Priority semantic-lint profiles are present for `json`, `ini`, `markdown`,
+`graphql`, `protobuf` and `dart`.
 
 ```sh
 ruby tools/capability_matrix.rb --write-manifests  # sync claims/tier into every manifest

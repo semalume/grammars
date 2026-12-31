@@ -1,0 +1,46 @@
+# Dart semantic-lint profile.
+#
+# Selectors address leaves of the lossless CST produced from the Dart
+# tokenizer grammar. `class_ident` captures the declared name after the
+# `class`/`mixin` keyword only; type references in extends/with/implements
+# clauses and expressions use `ident`, and enum/typedef/extension names are
+# captured as generic `ident` leaves. Dart forbids nested class declarations,
+# so document-wide grouping matches library scope for class and mixin names.
+
+semalume_semantic_lint "1.0" language dart {
+  title "Dart semantic-lint profile"
+  description "Declarative semantic checks for Dart over the dart.parg CST: duplicate class and mixin declarations."
+
+  rule check_duplicate_class_declaration {
+    severity error
+    title "Duplicate class or mixin declaration"
+    message "duplicate class or mixin declaration '{name}'"
+    description "Two class or mixin declarations in the same Dart library document share a name; Dart declares classes and mixins in one type namespace and allows no nested type declarations."
+    kind duplicate-declaration
+    normalize exact
+    declarations {
+      selector capture class_ident
+    }
+  }
+
+  catalogue {
+    entry check_duplicate_class_declaration {
+      status implemented
+      severity error
+      title "Duplicate class or mixin declaration"
+      notes "class_ident captures the declared name after the class/mixin keyword only. Dart has no nested class declarations, so document-wide grouping matches library scope; class and mixin declarations share the same type namespace."
+    }
+    entry check_duplicate_enum_definition {
+      status planned
+      severity error
+      title "Duplicate enum definition"
+      notes "enum names are captured as generic ident leaves with no declaration-only capture; requires an enum-name capture in the grammar source."
+    }
+    entry check_duplicate_top_level_function {
+      status planned
+      severity error
+      title "Duplicate top-level function"
+      notes "method_name captures both top-level functions and line-start class members, so document-wide grouping cannot distinguish them; requires scoped structural captures in the grammar source."
+    }
+  }
+}

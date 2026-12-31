@@ -34,7 +34,8 @@ module Semalume
       "semalume.competitive-benchmark-receipt" => "benchmark-competitive.schema.json",
       "semalume.capability-matrix" => "capability-matrix.schema.json",
       "semalume.conformance-badges" => "conformance-badges.schema.json",
-      "semalume.priority-languages" => "priority-languages.schema.json"
+      "semalume.priority-languages" => "priority-languages.schema.json",
+      "semalume.semantic-depth-blockers" => "semantic-depth-blockers.schema.json"
     }.freeze
 
     module_function

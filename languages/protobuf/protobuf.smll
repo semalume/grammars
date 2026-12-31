@@ -1,0 +1,52 @@
+# Protocol Buffers (proto3) semantic-lint profile.
+#
+# Selectors address leaves of the lossless CST produced from the protobuf
+# tokenizer grammar. `type_name` captures the declared name after `type_kw`
+# (service, group, enum) only; field types and rpc signatures use `datatype`
+# and `ident`. `message_name` is deliberately not selected: `message_kw`
+# conflates `message` and `extend`, so the same capture names both a message
+# declaration and an extend target.
+
+semalume_semantic_lint "1.0" language protobuf {
+  title "Protobuf semantic-lint profile"
+  description "Declarative semantic checks for Protocol Buffers over the protobuf.parg CST: duplicate enum, group, and service declarations."
+
+  rule check_duplicate_type_name {
+    severity error
+    title "Duplicate type declaration"
+    message "duplicate type declaration '{name}'"
+    description "Two enum, group, or service declarations in the same document share a name."
+    kind duplicate-declaration
+    normalize exact
+    declarations {
+      selector capture type_name
+    }
+  }
+
+  catalogue {
+    entry check_duplicate_type_name {
+      status implemented
+      severity error
+      title "Duplicate type declaration"
+      notes "type_name captures the declared name after type_kw (service/group/enum); these share the top-level type namespace in a proto file."
+    }
+    entry check_duplicate_message_name {
+      status planned
+      severity error
+      title "Duplicate message declaration"
+      notes "message_kw conflates message and extend declarations while message_name captures both the declared message name and the extend target, so the CST cannot distinguish a duplicate message definition from an extend of an existing message; requires a declaration-only capture in the grammar source."
+    }
+    entry check_duplicate_field_name {
+      status planned
+      severity error
+      title "Duplicate field name in a message"
+      notes "field_name leaves are emitted flat with no enclosing message node, so duplicate field names cannot be scoped to their message; requires structural message captures in the grammar source."
+    }
+    entry check_unresolved_type_reference {
+      status planned
+      severity error
+      title "Unresolved type reference"
+      notes "Custom field and rpc type names are captured as generic ident leaves alongside rpc names and message references with no declaration/reference distinction; requires dedicated type-reference captures in the grammar source."
+    }
+  }
+}
