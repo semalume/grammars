@@ -27,10 +27,14 @@
     "semantics": {
       "path": "dart.smls",
       "source_hash": "sha256:0dc29313c2c6ef2fd7935bdd7438c9e16917cc0466bdcd6dfbabb9905ae196f3"
+    },
+    "semantic_lint": {
+      "path": "dart.smll",
+      "source_hash": "sha256:cc447023e83a2dc8fe69da667363bcdf5efbcf16257677fcfb9fee024e960b25"
     }
   },
   "vocabulary_version": "1.0.0",
-  "capability_tier": "tokenizer",
+  "capability_tier": "lint",
   "service_model": {
     "capabilities": {
       "highlighting": {
@@ -44,7 +48,8 @@
         "status": "deferred"
       },
       "semantic_lint": {
-        "status": "deferred"
+        "status": "available",
+        "component": "semantic_lint"
       },
       "semantic_tokens": {
         "status": "deferred"
@@ -82,6 +87,13 @@
         "version": "1.0.0",
         "capabilities": [
           "highlighting"
+        ]
+      },
+      {
+        "name": "semantic_lint",
+        "version": "1.0.0",
+        "capabilities": [
+          "diagnostics"
         ]
       }
     ]

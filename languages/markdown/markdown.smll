@@ -1,0 +1,67 @@
+# Markdown semantic-lint profile.
+#
+# Selectors address leaves of the lossless CST produced from the Markdown
+# tokenizer grammar: link reference definitions capture their label as
+# `ref_content`, and full/collapsed reference link targets capture the label
+# as `link_ref_text`. Labels are matched case-insensitively (normalize
+# lowercase); CommonMark 0.31.2 section 4.7 additionally collapses internal
+# whitespace, which is recorded as a planned normalization extension.
+
+semalume_semantic_lint "1.0" language markdown {
+  title "Markdown semantic-lint profile"
+  description "Declarative semantic checks for Markdown link reference labels over the markdown.parg CST: duplicate link reference definitions and unresolved full/collapsed reference links."
+
+  rule check_duplicate_link_reference_definition {
+    severity warning
+    title "Duplicate link reference definition"
+    message "duplicate link reference definition for label '{name}'"
+    description "Two link reference definitions use the same label (case-insensitive). CommonMark keeps the first definition and ignores later ones."
+    kind duplicate-declaration
+    normalize lowercase
+    declarations {
+      selector capture ref_content
+    }
+  }
+
+  rule check_unresolved_reference {
+    severity error
+    title "Unresolved link reference"
+    message "link reference label '{name}' has no definition"
+    description "A full or collapsed link reference target ([text][label]) has no matching link reference definition ([label]: url) in the document."
+    kind unresolved-reference
+    normalize lowercase
+    declarations {
+      selector capture ref_content
+    }
+    references {
+      selector capture link_ref_text
+    }
+  }
+
+  catalogue {
+    entry check_duplicate_link_reference_definition {
+      status implemented
+      severity warning
+      title "Duplicate link reference definition"
+      notes "CommonMark 0.31.2 section 4.7: if there are several matching definitions, the first one takes precedence. Labels compare case-insensitively; Unicode case folding is approximated by lowercase and internal whitespace collapsing is not yet applied."
+    }
+    entry check_unresolved_reference {
+      status implemented
+      severity error
+      title "Unresolved link reference"
+      notes "Checks full/collapsed reference links [text][label] (link_ref_text capture) against link reference definitions (ref_content capture). Image references use the same label namespace and are covered."
+    }
+    entry check_unresolved_shortcut_reference {
+      status planned
+      severity error
+      title "Unresolved shortcut/collapsed link reference"
+      notes "Shortcut [label] and collapsed [label][] references are tokenized by the markdown.parg grammar as fallback_lbracket/md_text and link_ref_open/link_ref_close without a link_ref_text capture, so they cannot be selected; requires a link_ref_text capture for those forms in the grammar source."
+    }
+    entry check_duplicate_link_reference_definition_whitespace {
+      status planned
+      severity warning
+      title "Duplicate link reference definition (whitespace-normalized labels)"
+      notes "CommonMark collapses runs of spaces, tabs and line endings in labels to a single space before matching. The compiler normalize modes (exact/lowercase/uppercase/unquoted) do not express whitespace folding."
+    }
+  }
+}

@@ -1,0 +1,170 @@
+---
+name: Reproducibility verification
+
+# Rebuilds the canonical data bundle twice from identical pinned source
+# commits in clean, cache-free jobs and fails unless every file —
+# manifest.json, SHA256SUMS, artifacts/, registry/ and the bundle tarball —
+# is byte-identical. Scheduled weekly and dispatchable on demand. See
+# semalume/.github PROVENANCE.md.
+on:
+  schedule:
+    - cron: "43 3 * * 0"
+  workflow_dispatch:
+    inputs:
+      grammars_ref:
+        description: "Grammar registry commit/ref (default main)"
+        required: false
+        type: string
+        default: "main"
+      themes_ref:
+        description: "Theme registry commit/ref (default main)"
+        required: false
+        type: string
+        default: "main"
+      ruby_ref:
+        description: "semalume-ruby commit/ref used as the compiler (default main)"
+        required: false
+        type: string
+        default: "main"
+      rs_ref:
+        description: "semalume-rs commit/ref recorded in provenance (default main)"
+        required: false
+        type: string
+        default: "main"
+      codegen_ref:
+        description: "semalume-codegen commit/ref used to generate compiled plans (default main)"
+        required: false
+        type: string
+        default: "main"
+
+# data-build.yml declares id-token/attestations write on its attest jobs;
+# GitHub validates called-workflow permissions statically even when the attest
+# jobs are skipped (attest: false), so grant them here.
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+
+jobs:
+  resolve:
+    name: Resolve source commits
+    runs-on: ubuntu-22.04
+    outputs:
+      grammars: ${{ steps.refs.outputs.grammars }}
+      themes: ${{ steps.refs.outputs.themes }}
+      ruby: ${{ steps.refs.outputs.ruby }}
+      rs: ${{ steps.refs.outputs.rs }}
+      codegen: ${{ steps.refs.outputs.codegen }}
+    steps:
+      - name: Resolve repository refs to commits
+        id: refs
+        env:
+          GRAMMARS_REF: ${{ github.event.inputs.grammars_ref || 'main' }}
+          THEMES_REF: ${{ github.event.inputs.themes_ref || 'main' }}
+          RUBY_REF: ${{ github.event.inputs.ruby_ref || 'main' }}
+          RS_REF: ${{ github.event.inputs.rs_ref || 'main' }}
+          CODEGEN_REF: ${{ github.event.inputs.codegen_ref || 'main' }}
+        run: |
+          set -euo pipefail
+          resolve() {
+            local repository="$1" ref="$2" sha
+            if [[ "$ref" =~ ^[0-9a-f]{40}$ ]]; then
+              printf '%s' "$ref"
+              return 0
+            fi
+            sha="$(git ls-remote "https://github.com/${repository}.git" "$ref" | awk 'NR == 1 { print $1 }')"
+            if [ -z "$sha" ]; then
+              echo "::error::could not resolve $repository@$ref" >&2
+              return 1
+            fi
+            printf '%s' "$sha"
+          }
+          {
+            echo "grammars=$(resolve semalume/grammars "$GRAMMARS_REF")"
+            echo "themes=$(resolve semalume/themes "$THEMES_REF")"
+            echo "ruby=$(resolve semalume/semalume-ruby "$RUBY_REF")"
+            echo "rs=$(resolve semalume/semalume-rs "$RS_REF")"
+            echo "codegen=$(resolve semalume/semalume-codegen "$CODEGEN_REF")"
+          } >> "$GITHUB_OUTPUT"
+
+  build-a:
+    name: Build A (clean)
+    needs: resolve
+    uses: ./.github/workflows/data-build.yml
+    with:
+      grammars_ref: ${{ needs.resolve.outputs.grammars }}
+      themes_ref: ${{ needs.resolve.outputs.themes }}
+      ruby_ref: ${{ needs.resolve.outputs.ruby }}
+      rs_ref: ${{ needs.resolve.outputs.rs }}
+      codegen_ref: ${{ needs.resolve.outputs.codegen }}
+      bundle_version: "1.0.0"
+      registry_version: "1.0.0"
+      artifact_name: semalume-data-repro-a
+      use_cache: false
+      attest: false
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+
+  build-b:
+    name: Build B (clean)
+    needs: resolve
+    uses: ./.github/workflows/data-build.yml
+    with:
+      grammars_ref: ${{ needs.resolve.outputs.grammars }}
+      themes_ref: ${{ needs.resolve.outputs.themes }}
+      ruby_ref: ${{ needs.resolve.outputs.ruby }}
+      rs_ref: ${{ needs.resolve.outputs.rs }}
+      codegen_ref: ${{ needs.resolve.outputs.codegen }}
+      bundle_version: "1.0.0"
+      registry_version: "1.0.0"
+      artifact_name: semalume-data-repro-b
+      use_cache: false
+      attest: false
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+
+  compare:
+    name: Compare clean rebuilds
+    needs: [resolve, build-a, build-b]
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: semalume-data-repro-a
+          path: rebuild-a
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: semalume-data-repro-b
+          path: rebuild-b
+
+      - name: Compare rebuild trees byte-for-byte
+        run: |
+          set -euo pipefail
+          (cd rebuild-a && sha256sum -c SHA256SUMS >/dev/null)
+          (cd rebuild-b && sha256sum -c SHA256SUMS >/dev/null)
+          manifest_sha="$(sha256sum rebuild-a/manifest.json | awk '{print $1}')"
+          tarball="$(find rebuild-a/registry/bundles -maxdepth 1 -name '*.tar.gz' -print -quit)"
+          tarball_sha="$(sha256sum "$tarball" | awk '{print $1}')"
+          if ! diff -rq rebuild-a rebuild-b; then
+            {
+              echo "### Canonical data bundle reproducibility"
+              echo
+              echo "- result: FAILED — clean rebuilds differ"
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::clean canonical data rebuilds differ (see diff above)"
+            exit 1
+          fi
+          {
+            echo "### Canonical data bundle reproducibility"
+            echo
+            echo "- sources: grammars@${{ needs.resolve.outputs.grammars }}, themes@${{ needs.resolve.outputs.themes }}, semalume-ruby@${{ needs.resolve.outputs.ruby }}, semalume-rs@${{ needs.resolve.outputs.rs }}, semalume-codegen@${{ needs.resolve.outputs.codegen }}"
+            echo "- manifest.json sha256: $manifest_sha"
+            echo "- bundle tarball sha256: $tarball_sha"
+            echo "- result: two clean rebuilds are byte-identical"
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "two clean canonical data rebuilds are byte-identical (manifest sha256:$manifest_sha, tarball sha256:$tarball_sha)"

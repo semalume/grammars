@@ -5,6 +5,7 @@
   "source": {
     "registry": "languages/",
     "priority": "mapping/priority-languages.json",
+    "blockers": "mapping/semantic-depth-blockers.json",
     "semantic_lint_receipt": "receipts/semantic-lint-conformance.json",
     "format_conformance_receipt": "receipts/format-conformance.json"
   },
@@ -25,12 +26,95 @@
     "lint": "Semantic-lint profile over a tokenizer grammar: source-grounded semantic diagnostics without a deep parser profile.",
     "semantic": "Deep parser profile plus a validated semantic-lint profile with conformance fixtures."
   },
+  "blocker_catalogue": {
+    "semantic-overlay-artifact-missing": {
+      "capability": "semantic_overlay",
+      "owner": "semalume/grammars",
+      "title": "No tailored semantic overlay artifact",
+      "detail": "semalume-rs loads semantic overlay artifacts (.smlo.json through --overlay, sibling discovery, CLI/LSP/SMP), but this priority language has no authored overlay artifact in the grammar registry yet, so navigation runs the generic token/role index; add a validated overlay with scope, definition/reference and symbol-kind rules plus a navigation conformance receipt."
+    },
+    "no-upstream-deep-grammar": {
+      "capability": "parser",
+      "owner": "parsanol/grammars",
+      "title": "No upstream deep grammar",
+      "detail": "mapping/parsanol-grammars.json records no primary deep grammar unit for this language (no matching parsanol/grammars unit); a deep grammar must be added to parsanol/grammars and mapped before parser-profile tailoring."
+    },
+    "deep-grammar-unselected": {
+      "capability": "parser",
+      "owner": "semalume/grammars",
+      "title": "No primary deep grammar selected",
+      "detail": "Deep candidate units exist in the mapping, but no primary is selected because the dialect candidates diverge; choose and validate a primary unit in tools/lib/parsanol_grammars.rb before tailoring."
+    },
+    "deep-grammar-no-captures": {
+      "capability": "parser",
+      "owner": "parsanol/grammars",
+      "title": "Deep grammar exposes no captures",
+      "detail": "The pinned deep grammar declares no `as` captures, so tailor rule/path selectors cannot bind any token; the ANTLR-to-PARG port needs a capture profile before projection is possible."
+    },
+    "deep-grammar-entry-mismatch": {
+      "capability": "parser",
+      "owner": "parsanol/grammars",
+      "title": "Deep grammar entry point rejects documents",
+      "detail": "The pinned deep grammar's main entry is a sub-rule (single expression/statement/literal), not a whole-document entry, so multi-statement documents parse-recover; the grammar needs a document-level entry."
+    },
+    "deep-grammar-parse-failure": {
+      "capability": "parser",
+      "owner": "parsanol/grammars",
+      "title": "Deep grammar rejects ordinary corpus constructs",
+      "detail": "The pinned deep grammar fails to parse ordinary corpus constructs and falls into parse-recovery; token-stream equivalence with the projection gate cannot hold until the grammar accepts them."
+    },
+    "deep-grammar-skips-tokens": {
+      "capability": "parser",
+      "owner": "parsanol/grammars",
+      "title": "Deep grammar skips required token classes",
+      "detail": "The deep grammar's skip/trivia rule consumes comments and/or punctuation that the tokenizer contract emits as tokens; projection would leave non-whitespace unparsed gaps or lose comment/role tokens."
+    },
+    "deep-grammar-missing-token-captures": {
+      "capability": "parser",
+      "owner": "parsanol/grammars",
+      "title": "Deep grammar lacks token captures",
+      "detail": "The deep grammar parses whole documents but does not capture punctuation/value tokens (or wraps them too coarsely); uncaptured non-whitespace spans become unparsed gaps, and whole-line captures would collapse highlighting granularity."
+    },
+    "deep-grammar-coarse-embedded-regions": {
+      "capability": "parser",
+      "owner": "parsanol/grammars",
+      "title": "Deep grammar collapses embedded regions",
+      "detail": "The deep grammar captures script/style bodies as one atomic token including the closing tag instead of exposing embedded-language regions; the HTML tokenizer's embed boundaries and separate close tags cannot be projected."
+    },
+    "token-layer-no-parser-captures": {
+      "capability": "parser",
+      "owner": "parsanol/grammars",
+      "title": "Token-layer deep grammar has no parser-rule captures",
+      "detail": "The deep grammar uses the additive token-layer format (`tokens { ... }`, rs#1105): token captures live inside the token layer while parser rules emit no captures (ruby/verilog declare tokens without `as` captures), so no structural parser-rule captures exist to bind and token-layer projection has not been validated through the tailor gate."
+    },
+    "embedded-plan-blocks-retailoring": {
+      "capability": "parser",
+      "owner": "semalume-rs",
+      "title": "Embedded compiled plan pins tokenization",
+      "detail": "semalume-rs embeds a compiled tokenizer plan for this language (compiled::LANGUAGES) that the CLI Auto backend prefers over supplied artifacts; re-tailoring the corpus/digest gate requires regenerating the embedded plan in semalume-rs."
+    },
+    "no-declaration-captures": {
+      "capability": "semantic_lint",
+      "owner": "parsanol/grammars",
+      "title": "CST has no declaration or reference captures",
+      "detail": "The lossless CST exposes flat token leaves with no declaration-only or reference-only captures and no scope nodes, so no sound duplicate-declaration, unresolved-reference or cycle rule can be expressed; structural captures are needed in the grammar source."
+    },
+    "cst-scopes-unavailable": {
+      "capability": "semantic_lint",
+      "owner": "parsanol/grammars",
+      "title": "Declaration captures lack sound scope structure",
+      "detail": "Declaration-like captures exist, but the lossless CST is flat: document-wide grouping false-positives across classes, functions, namespaces, modules, prototypes, overloads or redefinitions, and no scope selector can anchor them; grammar scope captures or a scope-aware selector model are needed."
+    }
+  },
+  "blocker_defaults": [
+    "semantic-overlay-artifact-missing"
+  ],
   "counts": {
     "languages": 733,
     "tiers": {
-      "tokenizer": 685,
+      "tokenizer": 680,
       "parser": 44,
-      "lint": 1,
+      "lint": 6,
       "semantic": 3
     },
     "capabilities": {
@@ -50,8 +134,8 @@
         "not-applicable": 0
       },
       "semantic_lint": {
-        "available": 4,
-        "deferred": 729,
+        "available": 9,
+        "deferred": 724,
         "not-applicable": 0
       },
       "diagnostics": {
@@ -84,9 +168,9 @@
       "total": 50,
       "tier_target": "semantic",
       "tiers": {
-        "tokenizer": 38,
+        "tokenizer": 33,
         "parser": 11,
-        "lint": 0,
+        "lint": 5,
         "semantic": 1
       },
       "target_met": 1,
@@ -107,8 +191,8 @@
           "not-applicable": 0
         },
         "semantic_lint": {
-          "available": 1,
-          "deferred": 49,
+          "available": 6,
+          "deferred": 44,
           "not-applicable": 0
         },
         "diagnostics": {
@@ -136,6 +220,22 @@
           "deferred": 29,
           "not-applicable": 0
         }
+      },
+      "blocked_languages": 50,
+      "blockers_by_code": {
+        "cst-scopes-unavailable": 22,
+        "deep-grammar-coarse-embedded-regions": 1,
+        "deep-grammar-entry-mismatch": 5,
+        "deep-grammar-missing-token-captures": 2,
+        "deep-grammar-no-captures": 5,
+        "deep-grammar-parse-failure": 2,
+        "deep-grammar-skips-tokens": 14,
+        "deep-grammar-unselected": 1,
+        "embedded-plan-blocks-retailoring": 4,
+        "no-declaration-captures": 22,
+        "no-upstream-deep-grammar": 9,
+        "semantic-overlay-artifact-missing": 50,
+        "token-layer-no-parser-captures": 4
       }
     }
   },
@@ -1682,7 +1782,13 @@
           "model": "formatting/c.smlf",
           "checks": 45
         }
-      }
+      },
+      "blockers": [
+        "semantic-overlay-artifact-missing",
+        "deep-grammar-parse-failure",
+        "cst-scopes-unavailable"
+      ],
+      "blocker_note": "Deep c grammar rejects corpus C (e.g. `static int counter = 0;` at line 4) with parse-recovery; coverage ledger records parg_accepted 0/20. Lite func_name also captures prototypes, so duplicate/unresolved rules would false-positive."
     },
     {
       "id": "c_objdump",
@@ -2170,7 +2276,12 @@
           "model": "formatting/clojure.smlf",
           "checks": 38
         }
-      }
+      },
+      "blockers": [
+        "semantic-overlay-artifact-missing",
+        "no-declaration-captures"
+      ],
+      "blocker_note": "Parser-profile CST is flat terminal leaves (SYMBOL/STRING/punctuation); the deep grammar captures no declaration structure."
     },
     {
       "id": "cmake",
@@ -2199,7 +2310,12 @@
           "deep": true,
           "projection": true
         }
-      }
+      },
+      "blockers": [
+        "semantic-overlay-artifact-missing",
+        "no-declaration-captures"
+      ],
+      "blocker_note": "Parser-profile CST is flat Identifier/Space/Newline leaves; the deep grammar captures only lexical tokens."
     },
     {
       "id": "cmhg",
@@ -2486,7 +2602,13 @@
           "model": "formatting/cpp.smlf",
           "checks": 46
         }
-      }
+      },
+      "blockers": [
+        "semantic-overlay-artifact-missing",
+        "deep-grammar-parse-failure",
+        "cst-scopes-unavailable"
+      ],
+      "blocker_note": "Deep cpp grammar rejects corpus C++ (e.g. `public:` class access specifier at line 6) with parse-recovery; coverage ledger records 1/19 accepted. func_name/class_name captures have no scope/overload distinction."
     },
     {
       "id": "cpp_objdump",
@@ -2653,7 +2775,14 @@
           "model": "formatting/csharp.smlf",
           "checks": 47
         }
-      }
+      },
+      "blockers": [
+        "semantic-overlay-artifact-missing",
+        "deep-grammar-no-captures",
+        "deep-grammar-skips-tokens",
+        "cst-scopes-unavailable"
+      ],
+      "blocker_note": "Deep csharp_v15 grammar exposes zero `as` captures and skips doc/delimiter comments. Lite csharp_class_name/namespace_name/function_name are flat with nested namespace/class scopes."
     },
     {
       "id": "csharp_pygments",
@@ -2757,7 +2886,14 @@
           "model": "formatting/css.smlf",
           "checks": 39
         }
-      }
+      },
+      "blockers": [
+        "semantic-overlay-artifact-missing",
+        "deep-grammar-no-captures",
+        "embedded-plan-blocks-retailoring",
+        "no-declaration-captures"
+      ],
+      "blocker_note": "Deep css3 grammar exposes zero captures; css is also an embedded compiled-plan language in semalume-rs. Lite CSS captures are selector/property tokens with no declaration structure."
     },
     {
       "id": "css_django",
@@ -3188,7 +3324,7 @@
     },
     {
       "id": "dart",
-      "tier": "tokenizer",
+      "tier": "lint",
       "priority": {
         "member": true,
         "group": "general-purpose",
@@ -3200,7 +3336,7 @@
         "highlighting": "available",
         "parser": "deferred",
         "semantic_overlay": "deferred",
-        "semantic_lint": "deferred",
+        "semantic_lint": "available",
         "diagnostics": "available",
         "navigation": "available",
         "recovery": "available",
@@ -3208,11 +3344,23 @@
         "formatting": "available"
       },
       "evidence": {
+        "semantic_lint": {
+          "profile": "dart.smll",
+          "rules": 1,
+          "cases": 8,
+          "checks": 46,
+          "passed": 46
+        },
         "formatting": {
           "model": "formatting/dart.smlf",
           "checks": 47
         }
-      }
+      },
+      "blockers": [
+        "semantic-overlay-artifact-missing",
+        "deep-grammar-entry-mismatch"
+      ],
+      "blocker_note": "Deep dart grammar main entry is additiveExpression, not a whole-document rule; trivia also skips comments."
     },
     {
       "id": "dasm16",
@@ -3865,7 +4013,13 @@
         "embedded_languages": "not-applicable",
         "formatting": "deferred"
       },
-      "evidence": {}
+      "evidence": {},
+      "blockers": [
+        "semantic-overlay-artifact-missing",
+        "deep-grammar-skips-tokens",
+        "no-declaration-captures"
+      ],
+      "blocker_note": "Deep elixir grammar skip=trivia consumes COMMENT and SPACES. Lite name captures split identifiers per character and expose no declaration/reference split."
     },
     {
       "id": "elixir_pygments",
@@ -4469,7 +4623,13 @@
         "embedded_languages": "not-applicable",
         "formatting": "deferred"
       },
-      "evidence": {}
+      "evidence": {},
+      "blockers": [
+        "semantic-overlay-artifact-missing",
+        "no-upstream-deep-grammar",
+        "cst-scopes-unavailable"
+      ],
+      "blocker_note": "No deep grammar unit; lite fsharp_class_name/namespace_name captures are flat across modules/namespaces."
     },
     {
       "id": "fstar",
@@ -4936,7 +5096,12 @@
           "model": "formatting/go.smlf",
           "checks": 46
         }
-      }
+      },
+      "blockers": [
+        "semantic-overlay-artifact-missing",
+        "no-declaration-captures"
+      ],
+      "blocker_note": "Parser-profile CST is flat sourceFile.* terminal leaves; the deep grammar captures lexer tokens only."
     },
     {
       "id": "golo",
@@ -5054,7 +5219,7 @@
     },
     {
       "id": "graphql",
-      "tier": "tokenizer",
+      "tier": "lint",
       "priority": {
         "member": true,
         "group": "data-and-serialization",
@@ -5066,7 +5231,7 @@
         "highlighting": "available",
         "parser": "deferred",
         "semantic_overlay": "deferred",
-        "semantic_lint": "deferred",
+        "semantic_lint": "available",
         "diagnostics": "available",
         "navigation": "available",
         "recovery": "available",
@@ -5074,11 +5239,23 @@
         "formatting": "available"
       },
       "evidence": {
+        "semantic_lint": {
+          "profile": "graphql.smll",
+          "rules": 1,
+          "cases": 10,
+          "checks": 56,
+          "passed": 56
+        },
         "formatting": {
           "model": "formatting/graphql.smlf",
           "checks": 47
         }
-      }
+      },
+      "blockers": [
+        "semantic-overlay-artifact-missing",
+        "deep-grammar-skips-tokens"
+      ],
+      "blocker_note": "Deep graphql grammar skip=trivia consumes COMMA and LineComment, which the tokenizer must emit as punctuation/comment tokens."
     },
     {
       "id": "groff",
@@ -5120,7 +5297,13 @@
         "embedded_languages": "not-applicable",
         "formatting": "deferred"
       },
-      "evidence": {}
+      "evidence": {},
+      "blockers": [
+        "semantic-overlay-artifact-missing",
+        "no-upstream-deep-grammar",
+        "cst-scopes-unavailable"
+      ],
+      "blocker_note": "No deep grammar unit; lite class_name/method_name captures are flat across classes/namespaces."
     },
     {
       "id": "gsql",
@@ -5282,7 +5465,13 @@
         "embedded_languages": "not-applicable",
         "formatting": "deferred"
       },
-      "evidence": {}
+      "evidence": {},
+      "blockers": [
+        "semantic-overlay-artifact-missing",
+        "deep-grammar-skips-tokens",
+        "cst-scopes-unavailable"
+      ],
+      "blocker_note": "Deep haskell grammar skips COMMENT/NCOMMENT via trivia; multiple equations per function repeat func_name_word, so document-wide duplicates are unsound."
     },
     {
       "id": "haxe",
@@ -5463,7 +5652,14 @@
             "embed"
           ]
         }
-      }
+      },
+      "blockers": [
+        "semantic-overlay-artifact-missing",
+        "embedded-plan-blocks-retailoring",
+        "deep-grammar-coarse-embedded-regions",
+        "no-declaration-captures"
+      ],
+      "blocker_note": "html is an embedded compiled-plan language in semalume-rs; the deep grammar collapses script/style bodies into atomic SCRIPT_BODY/STYLE_BODY tokens covering the closing tag, losing embedded JS/CSS regions. Lite tag/attribute captures are flat with no tag/attribute scope."
     },
     {
       "id": "html_cheetah",
@@ -6158,7 +6354,7 @@
     },
     {
       "id": "ini",
-      "tier": "tokenizer",
+      "tier": "lint",
       "priority": {
         "member": true,
         "group": "data-and-serialization",
@@ -6170,14 +6366,27 @@
         "highlighting": "available",
         "parser": "deferred",
         "semantic_overlay": "deferred",
-        "semantic_lint": "deferred",
+        "semantic_lint": "available",
         "diagnostics": "available",
         "navigation": "available",
         "recovery": "available",
         "embedded_languages": "not-applicable",
         "formatting": "deferred"
       },
-      "evidence": {}
+      "evidence": {
+        "semantic_lint": {
+          "profile": "ini.smll",
+          "rules": 1,
+          "cases": 8,
+          "checks": 46,
+          "passed": 46
+        }
+      },
+      "blockers": [
+        "semantic-overlay-artifact-missing",
+        "deep-grammar-missing-token-captures"
+      ],
+      "blocker_note": "Deep ini grammar captures only blank/comment/section/name/setting/key; brackets, separators and values are uncaptured literals, so projection leaves unparsed gaps."
     },
     {
       "id": "io",
@@ -6419,7 +6628,12 @@
           "model": "formatting/java.smlf",
           "checks": 43
         }
-      }
+      },
+      "blockers": [
+        "semantic-overlay-artifact-missing",
+        "no-declaration-captures"
+      ],
+      "blocker_note": "Parser-profile CST is flat compilationunit.* terminal leaves; the deep grammar captures lexer tokens only."
     },
     {
       "id": "java_pygments",
@@ -6471,7 +6685,12 @@
           "model": "formatting/javascript.smlf",
           "checks": 45
         }
-      }
+      },
+      "blockers": [
+        "semantic-overlay-artifact-missing",
+        "no-declaration-captures"
+      ],
+      "blocker_note": "Parser-profile CST is flat program.* terminal leaves; the deep grammar captures lexer tokens only."
     },
     {
       "id": "javascript_cheetah",
@@ -6969,7 +7188,10 @@
           "model": "formatting/json.smlf",
           "checks": 49
         }
-      }
+      },
+      "blockers": [
+        "semantic-overlay-artifact-missing"
+      ]
     },
     {
       "id": "json5",
@@ -7175,7 +7397,13 @@
         "embedded_languages": "not-applicable",
         "formatting": "deferred"
       },
-      "evidence": {}
+      "evidence": {},
+      "blockers": [
+        "semantic-overlay-artifact-missing",
+        "no-upstream-deep-grammar",
+        "cst-scopes-unavailable"
+      ],
+      "blocker_note": "No deep grammar unit; lite class_name (struct) and name_tok captures are flat across modules."
     },
     {
       "id": "julia_pygments",
@@ -7350,7 +7578,13 @@
         "embedded_languages": "not-applicable",
         "formatting": "deferred"
       },
-      "evidence": {}
+      "evidence": {},
+      "blockers": [
+        "semantic-overlay-artifact-missing",
+        "token-layer-no-parser-captures",
+        "cst-scopes-unavailable"
+      ],
+      "blocker_note": "Deep kotlin_kotlin grammar is token-layer with 539 token captures inside `tokens { ... }` and no parser-rule captures; class_name/function_name in the lite grammar are flat across nested classes/overloads."
     },
     {
       "id": "kql",
@@ -7944,7 +8178,12 @@
           "deep": true,
           "projection": true
         }
-      }
+      },
+      "blockers": [
+        "semantic-overlay-artifact-missing",
+        "no-declaration-captures"
+      ],
+      "blocker_note": "Parser-profile CST is flat start_.* terminal leaves; the deep grammar captures lexer tokens only."
     },
     {
       "id": "luau",
@@ -8087,7 +8326,12 @@
           "deep": true,
           "projection": true
         }
-      }
+      },
+      "blockers": [
+        "semantic-overlay-artifact-missing",
+        "no-declaration-captures"
+      ],
+      "blocker_note": "Parser-profile CST exposes WORD/COMMAND/NEWLINE/colon leaves with no target/recipe structure."
     },
     {
       "id": "mako",
@@ -8148,7 +8392,7 @@
     },
     {
       "id": "markdown",
-      "tier": "tokenizer",
+      "tier": "lint",
       "priority": {
         "member": true,
         "group": "markup-and-docs",
@@ -8160,7 +8404,7 @@
         "highlighting": "available",
         "parser": "deferred",
         "semantic_overlay": "deferred",
-        "semantic_lint": "deferred",
+        "semantic_lint": "available",
         "diagnostics": "available",
         "navigation": "available",
         "recovery": "available",
@@ -8168,6 +8412,13 @@
         "formatting": "available"
       },
       "evidence": {
+        "semantic_lint": {
+          "profile": "markdown.smll",
+          "rules": 2,
+          "cases": 10,
+          "checks": 56,
+          "passed": 56
+        },
         "formatting": {
           "model": "formatting/markdown.smlf",
           "checks": 38
@@ -8177,7 +8428,12 @@
             "embed"
           ]
         }
-      }
+      },
+      "blockers": [
+        "semantic-overlay-artifact-missing",
+        "no-upstream-deep-grammar"
+      ],
+      "blocker_note": "No deep grammar unit exists in parsanol/grammars; lint profile itself is implemented (full/collapsed reference links)."
     },
     {
       "id": "mask",
@@ -8269,7 +8525,12 @@
           "deep": true,
           "projection": true
         }
-      }
+      },
+      "blockers": [
+        "semantic-overlay-artifact-missing",
+        "no-declaration-captures"
+      ],
+      "blocker_note": "Parser-profile CST exposes flat IDENTIFIER/CONSTANT/operator leaves."
     },
     {
       "id": "matlab_pygments",
@@ -8918,7 +9179,13 @@
         "embedded_languages": "not-applicable",
         "formatting": "deferred"
       },
-      "evidence": {}
+      "evidence": {},
+      "blockers": [
+        "semantic-overlay-artifact-missing",
+        "token-layer-no-parser-captures",
+        "cst-scopes-unavailable"
+      ],
+      "blocker_note": "Deep asm_nasm grammar is token-layer with 2626 token captures and no parser-rule captures; local labels repeat per section and lite label captures carry the trailing colon."
     },
     {
       "id": "ncl",
@@ -9370,7 +9637,13 @@
         "embedded_languages": "not-applicable",
         "formatting": "deferred"
       },
-      "evidence": {}
+      "evidence": {},
+      "blockers": [
+        "semantic-overlay-artifact-missing",
+        "deep-grammar-no-captures",
+        "cst-scopes-unavailable"
+      ],
+      "blocker_note": "Deep objc grammar exposes zero `as` captures; lite objc_class_name and objc_class_name_b capture both @interface and @implementation names, so duplicate grouping would flag every class."
     },
     {
       "id": "objective_c_pygments",
@@ -9450,7 +9723,13 @@
         "embedded_languages": "not-applicable",
         "formatting": "deferred"
       },
-      "evidence": {}
+      "evidence": {},
+      "blockers": [
+        "semantic-overlay-artifact-missing",
+        "no-upstream-deep-grammar",
+        "no-declaration-captures"
+      ],
+      "blocker_note": "No deep grammar unit; oc_name_tok captures all identifiers with no declaration/reference distinction."
     },
     {
       "id": "ocl",
@@ -9877,7 +10156,13 @@
         "embedded_languages": "not-applicable",
         "formatting": "deferred"
       },
-      "evidence": {}
+      "evidence": {},
+      "blockers": [
+        "semantic-overlay-artifact-missing",
+        "no-upstream-deep-grammar",
+        "cst-scopes-unavailable"
+      ],
+      "blocker_note": "No deep grammar unit; sub redefinition and package reopening make document-wide duplicate rules unsound."
     },
     {
       "id": "perl6",
@@ -9986,7 +10271,13 @@
             "embed"
           ]
         }
-      }
+      },
+      "blockers": [
+        "semantic-overlay-artifact-missing",
+        "deep-grammar-skips-tokens",
+        "cst-scopes-unavailable"
+      ],
+      "blocker_note": "Deep php grammar skip=trivia consumes PHPStart and HtmlComment (unparsed gaps/lost tokens). Lite p_name_class is declaration-only but conditional class declarations and multiple namespace blocks make document-wide duplicates unsound."
     },
     {
       "id": "php_pygments",
@@ -10319,7 +10610,13 @@
         "embedded_languages": "not-applicable",
         "formatting": "deferred"
       },
-      "evidence": {}
+      "evidence": {},
+      "blockers": [
+        "semantic-overlay-artifact-missing",
+        "no-upstream-deep-grammar",
+        "cst-scopes-unavailable"
+      ],
+      "blocker_note": "No deep grammar unit; function/class redefinition is allowed and scopes are dynamic."
     },
     {
       "id": "powershell_pygments",
@@ -10493,11 +10790,16 @@
           "deep": true,
           "projection": true
         }
-      }
+      },
+      "blockers": [
+        "semantic-overlay-artifact-missing",
+        "no-declaration-captures"
+      ],
+      "blocker_note": "Parser-profile CST is character-level CHARACTER/DELIMITER leaves; no key grouping or scope."
     },
     {
       "id": "protobuf",
-      "tier": "tokenizer",
+      "tier": "lint",
       "priority": {
         "member": true,
         "group": "data-and-serialization",
@@ -10509,7 +10811,7 @@
         "highlighting": "available",
         "parser": "deferred",
         "semantic_overlay": "deferred",
-        "semantic_lint": "deferred",
+        "semantic_lint": "available",
         "diagnostics": "available",
         "navigation": "available",
         "recovery": "available",
@@ -10517,11 +10819,23 @@
         "formatting": "available"
       },
       "evidence": {
+        "semantic_lint": {
+          "profile": "protobuf.smll",
+          "rules": 1,
+          "cases": 8,
+          "checks": 46,
+          "passed": 46
+        },
         "formatting": {
           "model": "formatting/protobuf.smlf",
           "checks": 47
         }
-      }
+      },
+      "blockers": [
+        "semantic-overlay-artifact-missing",
+        "deep-grammar-no-captures"
+      ],
+      "blocker_note": "Deep protobuf deep grammar exposes zero `as` captures (ANTLR combined grammar without captures)."
     },
     {
       "id": "prql",
@@ -10908,7 +11222,15 @@
           "model": "formatting/python.smlf",
           "checks": 53
         }
-      }
+      },
+      "blockers": [
+        "semantic-overlay-artifact-missing",
+        "deep-grammar-entry-mismatch",
+        "embedded-plan-blocks-retailoring",
+        "deep-grammar-skips-tokens",
+        "cst-scopes-unavailable"
+      ],
+      "blocker_note": "Deep python grammar entry is single_input (interactive single statement) and skips SKIP_ trivia including comments; python is also an embedded compiled-plan language. Lite function_name_token/class_name_token repeat legally across classes/redefinitions."
     },
     {
       "id": "python2",
@@ -11114,7 +11436,12 @@
           "deep": true,
           "projection": true
         }
-      }
+      },
+      "blockers": [
+        "semantic-overlay-artifact-missing",
+        "no-declaration-captures"
+      ],
+      "blocker_note": "Parser-profile CST exposes flat ID/operator/literal leaves."
     },
     {
       "id": "racket",
@@ -11862,7 +12189,14 @@
         "embedded_languages": "not-applicable",
         "formatting": "deferred"
       },
-      "evidence": {}
+      "evidence": {},
+      "blockers": [
+        "semantic-overlay-artifact-missing",
+        "token-layer-no-parser-captures",
+        "embedded-plan-blocks-retailoring",
+        "cst-scopes-unavailable"
+      ],
+      "blocker_note": "Deep ruby grammar is token-layer with 0 `as` captures; ruby is also an embedded compiled-plan language. Lite fname_tok/class_name_tok repeat across classes and redefinition is legal."
     },
     {
       "id": "ruby_pygments",
@@ -11909,7 +12243,13 @@
           "model": "formatting/rust.smlf",
           "checks": 43
         }
-      }
+      },
+      "blockers": [
+        "semantic-overlay-artifact-missing",
+        "deep-grammar-skips-tokens",
+        "cst-scopes-unavailable"
+      ],
+      "blocker_note": "Deep rust grammar skip=trivia consumes LINE_COMMENT/BLOCK_COMMENT/doc comments. Lite function_name_token_tok captures both definitions and calls; no scope captures."
     },
     {
       "id": "s_pygments",
@@ -12027,7 +12367,14 @@
         "embedded_languages": "not-applicable",
         "formatting": "deferred"
       },
-      "evidence": {}
+      "evidence": {},
+      "blockers": [
+        "semantic-overlay-artifact-missing",
+        "deep-grammar-entry-mismatch",
+        "deep-grammar-skips-tokens",
+        "cst-scopes-unavailable"
+      ],
+      "blocker_note": "Deep scala grammar entry is colonBraceBlockOpen and skips comments; lite class_decl_name/def_name are flat across nested scopes/overloads."
     },
     {
       "id": "scaml",
@@ -12131,7 +12478,13 @@
           "model": "formatting/scss.smlf",
           "checks": 47
         }
-      }
+      },
+      "blockers": [
+        "semantic-overlay-artifact-missing",
+        "deep-grammar-skips-tokens",
+        "no-declaration-captures"
+      ],
+      "blocker_note": "Deep scss grammar skip=trivia consumes Comment/Space; lite variable_token mixes declarations and references."
     },
     {
       "id": "sed",
@@ -12192,7 +12545,13 @@
         "embedded_languages": "not-applicable",
         "formatting": "deferred"
       },
-      "evidence": {}
+      "evidence": {},
+      "blockers": [
+        "semantic-overlay-artifact-missing",
+        "no-upstream-deep-grammar",
+        "no-declaration-captures"
+      ],
+      "blocker_note": "No deep grammar unit; lite var_word/interp_variable captures have no declaration/reference split."
     },
     {
       "id": "shen",
@@ -12792,7 +13151,13 @@
           "model": "formatting/sql.smlf",
           "checks": 47
         }
-      }
+      },
+      "blockers": [
+        "semantic-overlay-artifact-missing",
+        "deep-grammar-unselected",
+        "no-declaration-captures"
+      ],
+      "blocker_note": "30 dialect deep candidates exist (sql_sqlite, sql_trino, ...) but PRIMARY_OVERRIDES selects none; lite sql grammar captures only keyword tokens (no identifiers)."
     },
     {
       "id": "sql_jinja",
@@ -13067,7 +13432,13 @@
         "embedded_languages": "not-applicable",
         "formatting": "deferred"
       },
-      "evidence": {}
+      "evidence": {},
+      "blockers": [
+        "semantic-overlay-artifact-missing",
+        "deep-grammar-skips-tokens",
+        "cst-scopes-unavailable"
+      ],
+      "blocker_note": "Deep swift grammar skip=trivia consumes Block_comment/Line_comment; lite func_name also captures calls and identifier_type covers nested types/overloads."
     },
     {
       "id": "swig",
@@ -13128,7 +13499,13 @@
         "embedded_languages": "not-applicable",
         "formatting": "deferred"
       },
-      "evidence": {}
+      "evidence": {},
+      "blockers": [
+        "semantic-overlay-artifact-missing",
+        "deep-grammar-skips-tokens",
+        "cst-scopes-unavailable"
+      ],
+      "blocker_note": "Deep systemverilog grammar skips BLOCK_COMMENT/LINE_COMMENT; lite sv_name_tok is generic and class/label captures have no package/module scope."
     },
     {
       "id": "syzlang",
@@ -13542,7 +13919,12 @@
           "deep": true,
           "projection": true
         }
-      }
+      },
+      "blockers": [
+        "semantic-overlay-artifact-missing",
+        "no-declaration-captures"
+      ],
+      "blocker_note": "Parser-profile CST exposes flat IDENTIFIER/STRING/keyword leaves; resource/variable declarations are not captured."
     },
     {
       "id": "tex",
@@ -13748,7 +14130,13 @@
         "embedded_languages": "not-applicable",
         "formatting": "deferred"
       },
-      "evidence": {}
+      "evidence": {},
+      "blockers": [
+        "semantic-overlay-artifact-missing",
+        "deep-grammar-missing-token-captures",
+        "no-declaration-captures"
+      ],
+      "blocker_note": "Deep toml grammar does not capture punctuation (`=`, `.`, `[`, `]`, `,`, `{`, `}`) or string delimiters/date separators, so projection leaves unparsed gaps; lite `name` conflates table headers and keys with no table scope."
     },
     {
       "id": "trafficscript",
@@ -13978,7 +14366,14 @@
           "model": "formatting/typescript.smlf",
           "checks": 39
         }
-      }
+      },
+      "blockers": [
+        "semantic-overlay-artifact-missing",
+        "deep-grammar-entry-mismatch",
+        "deep-grammar-skips-tokens",
+        "cst-scopes-unavailable"
+      ],
+      "blocker_note": "Deep typescript grammar entry is initializer and skips comments; lite function_decl_name/class_decl_name are flat across nested scopes/overloads."
     },
     {
       "id": "typoscript",
@@ -14412,7 +14807,13 @@
         "embedded_languages": "not-applicable",
         "formatting": "deferred"
       },
-      "evidence": {}
+      "evidence": {},
+      "blockers": [
+        "semantic-overlay-artifact-missing",
+        "token-layer-no-parser-captures",
+        "no-declaration-captures"
+      ],
+      "blocker_note": "Deep verilog grammar is token-layer with 0 `as` captures; lite ident_word is generic with no declaration-only captures."
     },
     {
       "id": "veryl",
@@ -14478,7 +14879,14 @@
           "model": "formatting/vhdl.smlf",
           "checks": 44
         }
-      }
+      },
+      "blockers": [
+        "semantic-overlay-artifact-missing",
+        "deep-grammar-entry-mismatch",
+        "deep-grammar-skips-tokens",
+        "no-declaration-captures"
+      ],
+      "blocker_note": "Deep vhdl grammar entry is abstract_literal and skips COMMENT; lite vhdl captures only keyword/type/attribute tokens with no identifier declarations."
     },
     {
       "id": "viml",
@@ -14786,7 +15194,13 @@
         "embedded_languages": "not-applicable",
         "formatting": "deferred"
       },
-      "evidence": {}
+      "evidence": {},
+      "blockers": [
+        "semantic-overlay-artifact-missing",
+        "deep-grammar-no-captures",
+        "no-declaration-captures"
+      ],
+      "blocker_note": "Deep xml grammar exposes zero `as` captures; lite open_tag/close_tag/attribute leaves are flat with no tag/attribute scope."
     },
     {
       "id": "xml_cheetah",
@@ -15261,7 +15675,13 @@
         "embedded_languages": "not-applicable",
         "formatting": "deferred"
       },
-      "evidence": {}
+      "evidence": {},
+      "blockers": [
+        "semantic-overlay-artifact-missing",
+        "no-upstream-deep-grammar",
+        "cst-scopes-unavailable"
+      ],
+      "blocker_note": "No deep grammar unit; lite key captures exist but block-mapping scope anchors are asymmetric across nested lines and flow mappings carry no key captures, so duplicate-key grouping false-positives across sibling mappings."
     },
     {
       "id": "yaml_jinja",
@@ -15409,7 +15829,13 @@
           "model": "formatting/zig.smlf",
           "checks": 47
         }
-      }
+      },
+      "blockers": [
+        "semantic-overlay-artifact-missing",
+        "deep-grammar-skips-tokens",
+        "cst-scopes-unavailable"
+      ],
+      "blocker_note": "Deep zig grammar skip=trivia consumes Line_comment; lite function_name/variable_name captures are flat across nested containers."
     },
     {
       "id": "zone",

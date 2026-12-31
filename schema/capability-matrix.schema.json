@@ -11,6 +11,8 @@
     "source",
     "capability_keys",
     "tier_definitions",
+    "blocker_catalogue",
+    "blocker_defaults",
     "counts",
     "languages"
   ],
@@ -20,10 +22,11 @@
     "tool": { "const": "grammars/tools/capability_matrix.rb" },
     "source": {
       "type": "object",
-      "required": ["registry", "priority", "semantic_lint_receipt", "format_conformance_receipt"],
+      "required": ["registry", "priority", "blockers", "semantic_lint_receipt", "format_conformance_receipt"],
       "properties": {
         "registry": { "type": "string", "minLength": 1 },
         "priority": { "type": "string", "minLength": 1 },
+        "blockers": { "type": "string", "minLength": 1 },
         "semantic_lint_receipt": { "type": "string", "minLength": 1 },
         "format_conformance_receipt": { "type": "string", "minLength": 1 }
       },
@@ -46,6 +49,12 @@
       },
       "additionalProperties": false
     },
+    "blocker_catalogue": { "$ref": "#/$defs/blockerCatalogue" },
+    "blocker_defaults": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
     "counts": {
       "type": "object",
       "required": ["languages", "tiers", "capabilities", "priority"],
@@ -55,13 +64,18 @@
         "capabilities": { "$ref": "#/$defs/capabilityCounts" },
         "priority": {
           "type": "object",
-          "required": ["total", "tier_target", "tiers", "target_met", "capabilities"],
+          "required": ["total", "tier_target", "tiers", "target_met", "capabilities", "blocked_languages", "blockers_by_code"],
           "properties": {
             "total": { "type": "integer", "minimum": 1 },
             "tier_target": { "$ref": "#/$defs/tier" },
             "tiers": { "$ref": "#/$defs/tierCounts" },
             "target_met": { "type": "integer", "minimum": 0 },
-            "capabilities": { "$ref": "#/$defs/capabilityCounts" }
+            "capabilities": { "$ref": "#/$defs/capabilityCounts" },
+            "blocked_languages": { "type": "integer", "minimum": 0 },
+            "blockers_by_code": {
+              "type": "object",
+              "additionalProperties": { "type": "integer", "minimum": 0 }
+            }
           },
           "additionalProperties": false
         }
@@ -206,9 +220,32 @@
             "embedded": { "$ref": "#/$defs/embeddedEvidence" }
           },
           "additionalProperties": false
-        }
+        },
+        "blockers": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "blocker_note": { "type": "string", "minLength": 1 }
       },
       "additionalProperties": false
+    },
+    "blockerCatalogueEntry": {
+      "type": "object",
+      "required": ["capability", "owner", "title", "detail"],
+      "properties": {
+        "capability": { "enum": ["parser", "semantic_lint", "semantic_overlay"] },
+        "owner": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "detail": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "blockerCatalogue": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "$ref": "#/$defs/blockerCatalogueEntry" }
     },
     "parserEvidence": {
       "type": "object",

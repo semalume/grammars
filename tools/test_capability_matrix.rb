@@ -225,6 +225,34 @@ module TestCapabilityMatrix
                  "tier_target" => "semantic",
                  "languages" => ids.map { |id| { "id" => id, "group" => "test" } }
                })
+    blockers = {}
+    ids.each do |id|
+      codes = []
+      codes << "fixture-parser-blocker" unless %w[prs sem].include?(id)
+      codes << "fixture-lint-blocker" unless %w[lnt sem].include?(id)
+      blockers[id] = { "blockers" => codes } unless codes.empty?
+    end
+    write_json(File.join(root, "mapping", "semantic-depth-blockers.json"),
+               {
+                 "kind" => "semalume.semantic-depth-blockers",
+                 "schema_version" => "1.0.0",
+                 "blocker_catalogue" => {
+                   "fixture-parser-blocker" => {
+                     "capability" => "parser", "owner" => "test",
+                     "title" => "Parser blocker", "detail" => "Synthetic parser blocker."
+                   },
+                   "fixture-lint-blocker" => {
+                     "capability" => "semantic_lint", "owner" => "test",
+                     "title" => "Lint blocker", "detail" => "Synthetic semantic-lint blocker."
+                   },
+                   "fixture-overlay-blocker" => {
+                     "capability" => "semantic_overlay", "owner" => "test",
+                     "title" => "Overlay blocker", "detail" => "Synthetic overlay blocker."
+                   }
+                 },
+                 "defaults" => ["fixture-overlay-blocker"],
+                 "languages" => blockers
+               })
   end
 
   def mutate_manifest(root, id)
@@ -290,6 +318,17 @@ module TestCapabilityMatrix
     assert_equal 16, by_id["lnt"]["evidence"]["semantic_lint"]["checks"], "lnt conformance checks"
     assert_equal "generic", by_id["sem"]["navigation_mode"], "navigation mode"
     assert_equal "deferred", by_id["sem"]["capabilities"]["semantic_overlay"], "overlay deferred"
+    assert_equal "mapping/semantic-depth-blockers.json", matrix["source"]["blockers"], "blockers source"
+    assert_equal ["fixture-overlay-blocker"], matrix["blocker_defaults"], "blocker defaults"
+    assert_equal "Parser blocker", matrix.dig("blocker_catalogue", "fixture-parser-blocker", "title"), "blocker catalogue"
+    assert_equal ["fixture-overlay-blocker"], by_id["sem"]["blockers"], "sem blockers"
+    assert_equal %w[fixture-lint-blocker fixture-overlay-blocker], by_id["prs"]["blockers"].sort, "prs blockers"
+    assert_equal %w[fixture-overlay-blocker fixture-parser-blocker], by_id["lnt"]["blockers"].sort, "lnt blockers"
+    assert_equal %w[fixture-lint-blocker fixture-overlay-blocker fixture-parser-blocker],
+                 by_id["tok_00"]["blockers"].sort, "tok blocker set"
+    assert_equal 50, matrix["counts"]["priority"]["blocked_languages"], "blocked priority languages"
+    assert_equal({ "fixture-lint-blocker" => 48, "fixture-overlay-blocker" => 50, "fixture-parser-blocker" => 48 },
+                 matrix["counts"]["priority"]["blockers_by_code"], "priority blocker counts")
 
     sem_manifest = JSON.parse(File.read(File.join(root, "languages", "sem", "manifest.json")))
     assert_equal "semantic", sem_manifest["capability_tier"], "synced tier"
@@ -445,6 +484,34 @@ module TestCapabilityMatrix
     _matrix, _entries, errors = CapabilityMatrix.validate(root)
     assert errors.any? { |error| error.include?("entry for tok_02 has no languages/tok_02/tok_02.smll") }, "stale receipt entry detection"
     write_text(receipt_path, original_receipt)
+
+    # 13. Deferred priority capability without a blocker.
+    blockers_path = File.join(root, "mapping", "semantic-depth-blockers.json")
+    blockers_data = JSON.parse(File.read(blockers_path))
+    original_blockers = JSON.pretty_generate(blockers_data) + "\n"
+    blockers_data["languages"].delete("lnt")
+    write_json(blockers_path, blockers_data)
+    _matrix, _entries, errors = CapabilityMatrix.validate(root)
+    assert errors.any? { |error| error.include?("lnt: priority parser is deferred but has no matching blocker") }, "missing blocker detection"
+    write_text(blockers_path, original_blockers)
+
+    # 14. Blocker still listed for an available priority capability.
+    blockers_data = JSON.parse(original_blockers)
+    blockers_data["languages"]["sem"] = { "blockers" => ["fixture-parser-blocker"] }
+    write_json(blockers_path, blockers_data)
+    _matrix, _entries, errors = CapabilityMatrix.validate(root)
+    assert errors.any? { |error| error.include?("sem: priority parser is available but blocker(s) remain") }, "stale blocker detection"
+    write_text(blockers_path, original_blockers)
+
+    # 15. Unknown blocker code and non-priority language entry.
+    blockers_data = JSON.parse(original_blockers)
+    blockers_data["languages"]["lnt"]["blockers"] << "ghost-blocker"
+    blockers_data["languages"]["ghost_language"] = { "blockers" => ["fixture-lint-blocker"] }
+    write_json(blockers_path, blockers_data)
+    _matrix, _entries, errors = CapabilityMatrix.validate(root)
+    assert errors.any? { |error| error.include?("blocker \"ghost-blocker\" is not in blocker_catalogue") }, "unknown blocker code detection"
+    assert errors.any? { |error| error.include?("language ghost_language is not in mapping/priority-languages.json") }, "non-priority blocker detection"
+    write_text(blockers_path, original_blockers)
 
     # Final clean state.
     _matrix, _entries, errors = CapabilityMatrix.validate(root)

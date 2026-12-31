@@ -28,10 +28,14 @@
     "semantics": {
       "path": "graphql.smls",
       "source_hash": "sha256:0ee0698dcf127738d0d00a8396caaa24daa45a0925e6e7489cde7dc6f890ec41"
+    },
+    "semantic_lint": {
+      "path": "graphql.smll",
+      "source_hash": "sha256:92c534d6025798babc05d9c775a802f8c816607d0a65f0a23579f59cb9c475fd"
     }
   },
   "vocabulary_version": "1.0.0",
-  "capability_tier": "tokenizer",
+  "capability_tier": "lint",
   "service_model": {
     "capabilities": {
       "highlighting": {
@@ -45,7 +49,8 @@
         "status": "deferred"
       },
       "semantic_lint": {
-        "status": "deferred"
+        "status": "available",
+        "component": "semantic_lint"
       },
       "semantic_tokens": {
         "status": "deferred"
@@ -83,6 +88,13 @@
         "version": "1.0.0",
         "capabilities": [
           "highlighting"
+        ]
+      },
+      {
+        "name": "semantic_lint",
+        "version": "1.0.0",
+        "capabilities": [
+          "diagnostics"
         ]
       }
     ]

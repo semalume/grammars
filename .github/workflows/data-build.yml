@@ -12,10 +12,15 @@ name: Canonical data build
 #     artifacts/...   compiled artifacts packaged into the Ruby gem
 #     registry/...    bundle manifest, tarball and registry index for the site
 #
-# The manifest binds all source commits, tool versions and every file digest.
-# With `attest: true` the manifest is also signed with a GitHub artifact
-# attestation (Sigstore), verifiable with
-#   gh attestation verify manifest.json --repo semalume/grammars
+# The manifest binds all source commits, tool versions and every file digest,
+# and records the provenance pointers (attestation subjects and the
+# reproducibility workflow). With `attest: true` the manifest, SHA256SUMS,
+# registry index, bundle manifest and bundle tarball are signed with GitHub
+# artifact attestations (Sigstore) and verified by the verify-attestation job.
+# Consumers verify the artifact with
+#   (cd semalume-data && sha256sum -c SHA256SUMS)
+#   gh attestation verify manifest.json --repo semalume/grammars \
+#     --signer-workflow semalume/grammars/.github/workflows/data-build.yml
 
 on:
   workflow_call:
@@ -71,14 +76,24 @@ on:
         type: string
         default: "1.0.0"
       attest:
-        description: "Create a signed GitHub artifact attestation for the manifest"
+        description: "Create signed GitHub artifact attestations for the canonical data artifact"
         required: false
         type: boolean
         default: false
+      artifact_name:
+        description: "Name of the uploaded canonical data artifact"
+        required: false
+        type: string
+        default: semalume-data
+      use_cache:
+        description: "Restore the incremental build cache (disable for clean rebuild verification)"
+        required: false
+        type: boolean
+        default: true
     outputs:
       artifact_name:
         description: "Name of the canonical data artifact"
-        value: semalume-data
+        value: ${{ jobs.build.outputs.artifact_name }}
       checksum:
         description: "Canonical manifest checksum (sha256:...)"
         value: ${{ jobs.build.outputs.checksum }}
@@ -99,6 +114,7 @@ jobs:
       PARSANOL_VERSION: 1.8.39.0
     outputs:
       checksum: ${{ steps.manifest.outputs.checksum }}
+      artifact_name: ${{ steps.manifest.outputs.artifact_name }}
     steps:
       - name: Check out sources
         env:
@@ -164,6 +180,7 @@ jobs:
           echo "semalume build cache key: $key"
 
       - name: Restore incremental build cache
+        if: ${{ inputs.use_cache }}
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: ${{ runner.temp }}/semalume-build-cache
@@ -288,6 +305,8 @@ jobs:
       - name: Write canonical manifest and checksums
         id: manifest
         working-directory: sources/grammars
+        env:
+          ARTIFACT_NAME: ${{ inputs.artifact_name }}
         run: |
           set -euo pipefail
           DATA="$GITHUB_WORKSPACE/canonical/semalume-data"
@@ -315,16 +334,17 @@ jobs:
           ruby tools/data_manifest.rb verify --root "$DATA"
           CHECKSUM=$(ruby -rjson -e 'print JSON.parse(File.read(ARGV[0]))["checksum"]' "$DATA/manifest.json")
           echo "checksum=$CHECKSUM" >> "$GITHUB_OUTPUT"
+          echo "artifact_name=${ARTIFACT_NAME}" >> "$GITHUB_OUTPUT"
 
       - name: Upload canonical data artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: semalume-data
+          name: ${{ inputs.artifact_name }}
           path: canonical/semalume-data/
           if-no-files-found: error
 
   attest:
-    name: Sign canonical data manifest
+    name: Sign canonical data artifacts
     if: ${{ inputs.attest }}
     needs: build
     runs-on: ubuntu-22.04
@@ -336,13 +356,62 @@ jobs:
       - name: Download canonical data artifact
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
-          name: semalume-data
+          name: ${{ inputs.artifact_name }}
           path: semalume-data
 
       - name: Verify checksums before signing
         run: (cd semalume-data && sha256sum -c SHA256SUMS)
 
-      - name: Attest manifest provenance
+      - name: Attest canonical data provenance
         uses: actions/attest-build-provenance@96b4a1ef7235a096b17240c259729fdd70c83d45 # v2
         with:
-          subject-path: semalume-data/manifest.json
+          subject-path: |
+            semalume-data/manifest.json
+            semalume-data/SHA256SUMS
+            semalume-data/registry/index.json
+            semalume-data/registry/bundles/*/semalume.bundle.json
+            semalume-data/registry/bundles/*.tar.gz
+
+  # CI gate for the canonical data bundle: re-download the attested artifact,
+  # verify every payload checksum, and verify the attestations on the manifest,
+  # checksums, registry index, bundle manifest, and bundle tarball.
+  verify-attestation:
+    name: Verify canonical data attestations and checksums
+    if: ${{ inputs.attest }}
+    needs: [build, attest]
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: read
+      attestations: read
+    steps:
+      - name: Download canonical data artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: ${{ inputs.artifact_name }}
+          path: semalume-data
+
+      - name: Verify checksums
+        working-directory: semalume-data
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+
+      - name: Verify artifact attestations
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # Attestations are issued by this reusable workflow, so the signer
+          # identity is the leaf workflow in semalume/grammars even when a
+          # caller repository (e.g. semalume-ruby) ran the build.
+          for file in \
+            semalume-data/manifest.json \
+            semalume-data/SHA256SUMS \
+            semalume-data/registry/index.json \
+            semalume-data/registry/bundles/*/semalume.bundle.json \
+            semalume-data/registry/bundles/*.tar.gz; do
+            gh attestation verify "$file" \
+              --repo "$GITHUB_REPOSITORY" \
+              --signer-workflow semalume/grammars/.github/workflows/data-build.yml
+          done
+          echo "Verified attestations for manifest, checksums, registry index, bundle manifest, and bundle tarball of $GITHUB_REPOSITORY@$GITHUB_SHA"
