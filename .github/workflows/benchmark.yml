@@ -59,6 +59,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     env:
+      RS_REF: ${{ inputs.rs_ref || 'feat/stream-bench-example' }}
+      RUBY_REF: ${{ inputs.ruby_ref || 'main' }}
+      PY_REF: ${{ inputs.py_ref || 'main' }}
+      TS_REF: ${{ inputs.ts_ref || 'main' }}
+      BENCH_ITERATIONS: ${{ inputs.iterations || '10' }}
+      BENCH_WARMUP: ${{ inputs.warmup || '3' }}
       PIERRE_HIGHLIGHTS_VERSION: "0.7.0"
       RILL_HIGHLIGHT_VERSION: "0.1.0"
       SHIKI_VERSION: "4.8.2"
@@ -89,10 +95,10 @@ jobs:
       - name: Checkout sibling repositories
         run: |
           set -euo pipefail
-          git clone --depth 1 --branch "${{ inputs.rs_ref }}" https://github.com/semalume/semalume-rs.git ws/semalume-rs
-          git clone --depth 1 --branch "${{ inputs.ruby_ref }}" https://github.com/semalume/semalume-ruby.git ws/semalume-ruby
-          git clone --depth 1 --branch "${{ inputs.py_ref }}" https://github.com/semalume/semalume-py.git ws/semalume-py
-          git clone --depth 1 --branch "${{ inputs.ts_ref }}" https://github.com/semalume/semalume-ts.git ws/semalume-ts
+          git clone --depth 1 --branch "$RS_REF" https://github.com/semalume/semalume-rs.git ws/semalume-rs
+          git clone --depth 1 --branch "$RUBY_REF" https://github.com/semalume/semalume-ruby.git ws/semalume-ruby
+          git clone --depth 1 --branch "$PY_REF" https://github.com/semalume/semalume-py.git ws/semalume-py
+          git clone --depth 1 --branch "$TS_REF" https://github.com/semalume/semalume-ts.git ws/semalume-ts
           git clone --depth 1 https://github.com/semalume/themes.git ws/themes
 
       - name: Materialize grammar sources from parsanol/grammars
@@ -175,8 +181,8 @@ jobs:
         run: |
           set -euo pipefail
           ruby tools/benchmark_competitive.rb \
-            --iterations "${{ inputs.iterations }}" \
-            --warmup "${{ inputs.warmup }}" \
+            --iterations "$BENCH_ITERATIONS" \
+            --warmup "$BENCH_WARMUP" \
             --require-quiet --quiet-retries 10 --quiet-retry-delay 30 \
             --pierre-module "$RUNNER_TEMP/peers/node_modules/@pierre/highlights" \
             --rill-module "$RUNNER_TEMP/peers/node_modules/@2018kguo/rill-highlight" \
