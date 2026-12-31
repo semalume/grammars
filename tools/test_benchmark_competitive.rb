@@ -360,6 +360,38 @@ Dir.mktmpdir do |dir|
 end
 assert(CompetitiveBenchmark.module_package("/nonexistent/path").nil?, "missing module package should be nil")
 
+# stream_bench output parsing (stateful append + restart per chunk)
+Dir.mktmpdir do |dir|
+  fake = File.join(dir, "fake_stream_bench.rb")
+  File.write(fake, <<~'FAKE')
+    #!/usr/bin/env ruby
+    require "json"
+    puts JSON.generate({
+      "chunk_bytes" => 512, "chunks" => 2, "rounds" => 2, "warmup" => 0, "input_bytes" => 100,
+      "parity_verified" => true,
+      "stateful_append" => { "chunk_samples_ms" => [1.0, 2.0, 1.5, 2.5],
+                             "round_total_ms" => [3.0, 4.0], "ttft_samples_ms" => [1.0, 1.5], "tokens" => 50 },
+      "restart_per_chunk" => { "chunk_samples_ms" => [2.0, 3.0, 2.5, 3.5],
+                               "round_total_ms" => [5.0, 6.0], "ttft_samples_ms" => [2.0, 2.5], "tokens" => 50 },
+    })
+  FAKE
+  File.chmod(0o755, fake)
+  records = CompetitiveBenchmark.measure_stream_bench(
+    fake, "g", "c", "json", "i",
+    { stream_chunk_bytes: 512, stream_rounds: 2, stream_warmup: 0 },
+    { language: "json", stream_warmup: 0 }
+  )
+  assert(records.keys == %w[semalume_rs_stateful_append semalume_rs_restart_per_chunk],
+         "stream_bench record keys wrong: #{records.keys.inspect}")
+  stateful = records["semalume_rs_stateful_append"]
+  assert(stateful["chunks"] == 2 && stateful["input_bytes"] == 100, "stream_bench input metadata missing")
+  assert(stateful["total_ms"] == 3.5 && stateful["ttft_ms"] == 1.25, "stream_bench totals wrong")
+  assert(stateful["mb_per_second"] == 0.0286, "stream_bench throughput wrong: #{stateful['mb_per_second']}")
+  assert(stateful["token_parity_verified"] == true, "stream_bench parity flag missing")
+  assert(records["semalume_rs_restart_per_chunk"]["strategy"] == "restart_per_chunk",
+         "stream_bench restart strategy wrong")
+end
+
 python_error = "Traceback (most recent call last):\n  File \"x.py\", line 1\nTypeError: bad arguments\n"
 assert(CompetitiveBenchmark.first_line(python_error).include?("TypeError"), "python error line selection failed")
 assert(CompetitiveBenchmark.first_line("first\nsecond") == "first", "first_line fallback failed")

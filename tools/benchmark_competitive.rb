@@ -1714,11 +1714,17 @@ module CompetitiveBenchmark
 
     parsed = JSON.parse(stdout)
     records = {}
+    shared = {
+      "chunk_bytes" => parsed["chunk_bytes"],
+      "chunks" => parsed["chunks"],
+      "rounds" => parsed["rounds"],
+      "input_bytes" => parsed["input_bytes"],
+    }
     %w[stateful_append restart_per_chunk].each do |strategy_name|
       raw = parsed[strategy_name]
       next unless raw.is_a?(Hash)
 
-      strategy = raw.merge("strategy" => strategy_name)
+      strategy = shared.merge(raw).merge("strategy" => strategy_name)
       container = normalize_record!({ "engine" => "semalume-rs-streaming", "kind" => "streaming_tokenizer" })
       attach_resources(container, resources)
       container["resource_scope"] = "whole stream_bench process (all streaming strategies)"

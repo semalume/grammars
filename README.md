@@ -564,6 +564,14 @@ ruby tools/benchmark_competitive.rb --iterations 10 --warmup 3 \
   --receipt receipts/benchmark-competitive.json
 ```
 
+Quiet-host receipts on GitHub-hosted runners: dispatch the `benchmark`
+workflow (`.github/workflows/benchmark.yml`, `workflow_dispatch`). It builds the
+benchmark-language artifacts, the semalume-rs CLI and examples (including
+`stream_bench`), the Ruby/Python/TypeScript runtimes and the Node peers, runs
+the harness with `--require-quiet --quiet-retries 10`, re-verifies the receipt
+with `tools/check_perf_budget.rb --strict-metrics --all-input-kinds
+--verify-aggregation --require-quiet`, and uploads the receipt artifact.
+
 Absent optional binaries/modules are skipped with reasons (`--tokenize-bench`,
 `--compiled-bench`, `--parallel-bench`, `--stream-bench`, `--plan-dir`,
 `--compiled-dir`, `--tsbench`, `--syntect-bench`, `--shiki-module`,
