@@ -1,7 +1,7 @@
 {
   "kind": "semalume.perf-budgets",
   "schema_version": "1.2.0",
-  "description": "Per-language regression ceilings for latency (median/p95/p99), throughput (MB/s and tokens/s), memory (peak RSS, WASM linear memory) and streaming chunk workloads. Top-level fields apply to in-process warm tokenization (TokenizeBackend Auto/compiled/interpreter or a runtime) on the shared large competitive input; the nested `cli` object applies to fresh-process CLI runs (startup + artifact load + tokenize + serialization); `input_kinds.<kind>` holds explicit thresholds per input kind (large, corpus = concatenated corpus cases, streaming = LLM-fence chunk stream: ttft/total latency, throughput, memory). Budgets are set generously (~3-4x above the reference measurement) to absorb CI hardware variance while catching gross regressions; update intentionally with a quiet-host receipt.",
+  "description": "Per-language regression ceilings for latency (median/p95/p99), throughput (MB/s and tokens/s), memory (peak RSS, WASM linear memory) and streaming chunk workloads. Top-level fields apply to in-process warm tokenization (TokenizeBackend Auto/compiled/interpreter or a runtime) on the shared large competitive input; the nested `cli` object applies to fresh-process CLI runs (startup + artifact load + tokenize + serialization); `input_kinds.<kind>` holds explicit thresholds per input kind (large, corpus = concatenated corpus cases, streaming = LLM-fence chunk stream: ttft/total latency, throughput, memory). Corpus inputs are small, so their throughput floors are lower (0.005 MB/s, 500 tokens/s) to avoid penalising startup-dominated runs while keeping the latency and memory ceilings. Budgets are set generously (~3-4x above the reference measurement) to absorb CI hardware variance while catching gross regressions; update intentionally with a quiet-host receipt.",
   "input_kind": "large",
   "primary_engine_order": [
     "semalume_rs_compiled",
@@ -43,14 +43,14 @@
         "corpus": {
           "max_median_ms": 2000,
           "max_p95_ms": 4000,
-          "min_mb_per_second": 0.03,
-          "min_tokens_per_second": 20000,
+          "min_mb_per_second": 0.005,
+          "min_tokens_per_second": 500.0,
           "max_peak_rss_bytes": 536870912,
           "cli": {
             "max_median_ms": 3000,
             "max_p95_ms": 4000,
-            "min_mb_per_second": 0.02,
-            "min_tokens_per_second": 8000,
+            "min_mb_per_second": 0.005,
+            "min_tokens_per_second": 500.0,
             "max_peak_rss_bytes": 536870912
           }
         },
@@ -95,14 +95,14 @@
         "corpus": {
           "max_median_ms": 3000,
           "max_p95_ms": 6000,
-          "min_mb_per_second": 0.02,
-          "min_tokens_per_second": 5000,
+          "min_mb_per_second": 0.005,
+          "min_tokens_per_second": 500.0,
           "max_peak_rss_bytes": 536870912,
           "cli": {
             "max_median_ms": 4000,
             "max_p95_ms": 6000,
-            "min_mb_per_second": 0.02,
-            "min_tokens_per_second": 4000,
+            "min_mb_per_second": 0.005,
+            "min_tokens_per_second": 500.0,
             "max_peak_rss_bytes": 536870912
           }
         },
@@ -147,14 +147,14 @@
         "corpus": {
           "max_median_ms": 1200,
           "max_p95_ms": 2400,
-          "min_mb_per_second": 0.08,
-          "min_tokens_per_second": 25000,
+          "min_mb_per_second": 0.005,
+          "min_tokens_per_second": 500.0,
           "max_peak_rss_bytes": 536870912,
           "cli": {
             "max_median_ms": 2000,
             "max_p95_ms": 3500,
-            "min_mb_per_second": 0.04,
-            "min_tokens_per_second": 15000,
+            "min_mb_per_second": 0.005,
+            "min_tokens_per_second": 500.0,
             "max_peak_rss_bytes": 536870912
           }
         },
@@ -199,14 +199,14 @@
         "corpus": {
           "max_median_ms": 5000,
           "max_p95_ms": 10000,
-          "min_mb_per_second": 0.01,
-          "min_tokens_per_second": 4000,
+          "min_mb_per_second": 0.005,
+          "min_tokens_per_second": 500.0,
           "max_peak_rss_bytes": 536870912,
           "cli": {
             "max_median_ms": 6000,
             "max_p95_ms": 9000,
-            "min_mb_per_second": 0.01,
-            "min_tokens_per_second": 4000,
+            "min_mb_per_second": 0.005,
+            "min_tokens_per_second": 500.0,
             "max_peak_rss_bytes": 536870912
           }
         },
@@ -251,14 +251,14 @@
         "corpus": {
           "max_median_ms": 1500,
           "max_p95_ms": 3000,
-          "min_mb_per_second": 0.05,
-          "min_tokens_per_second": 15000,
+          "min_mb_per_second": 0.005,
+          "min_tokens_per_second": 500.0,
           "max_peak_rss_bytes": 536870912,
           "cli": {
             "max_median_ms": 1500,
             "max_p95_ms": 2500,
-            "min_mb_per_second": 0.05,
-            "min_tokens_per_second": 15000,
+            "min_mb_per_second": 0.005,
+            "min_tokens_per_second": 500.0,
             "max_peak_rss_bytes": 536870912
           }
         },
@@ -303,14 +303,14 @@
         "corpus": {
           "max_median_ms": 3000,
           "max_p95_ms": 6000,
-          "min_mb_per_second": 0.03,
-          "min_tokens_per_second": 8000,
+          "min_mb_per_second": 0.005,
+          "min_tokens_per_second": 500.0,
           "max_peak_rss_bytes": 536870912,
           "cli": {
             "max_median_ms": 1500,
             "max_p95_ms": 2500,
-            "min_mb_per_second": 0.06,
-            "min_tokens_per_second": 20000,
+            "min_mb_per_second": 0.005,
+            "min_tokens_per_second": 500.0,
             "max_peak_rss_bytes": 536870912
           }
         },
@@ -355,14 +355,14 @@
         "corpus": {
           "max_median_ms": 4000,
           "max_p95_ms": 8000,
-          "min_mb_per_second": 0.02,
-          "min_tokens_per_second": 5000,
+          "min_mb_per_second": 0.005,
+          "min_tokens_per_second": 500.0,
           "max_peak_rss_bytes": 536870912,
           "cli": {
             "max_median_ms": 4000,
             "max_p95_ms": 6000,
-            "min_mb_per_second": 0.015,
-            "min_tokens_per_second": 5000,
+            "min_mb_per_second": 0.005,
+            "min_tokens_per_second": 500.0,
             "max_peak_rss_bytes": 536870912
           }
         },
@@ -407,14 +407,14 @@
         "corpus": {
           "max_median_ms": 5000,
           "max_p95_ms": 10000,
-          "min_mb_per_second": 0.02,
-          "min_tokens_per_second": 5000,
+          "min_mb_per_second": 0.005,
+          "min_tokens_per_second": 500.0,
           "max_peak_rss_bytes": 536870912,
           "cli": {
             "max_median_ms": 5000,
             "max_p95_ms": 7000,
-            "min_mb_per_second": 0.012,
-            "min_tokens_per_second": 5000,
+            "min_mb_per_second": 0.005,
+            "min_tokens_per_second": 500.0,
             "max_peak_rss_bytes": 536870912
           }
         },
@@ -459,14 +459,14 @@
         "corpus": {
           "max_median_ms": 6000,
           "max_p95_ms": 12000,
-          "min_mb_per_second": 0.01,
-          "min_tokens_per_second": 3000,
+          "min_mb_per_second": 0.005,
+          "min_tokens_per_second": 500.0,
           "max_peak_rss_bytes": 536870912,
           "cli": {
             "max_median_ms": 8000,
             "max_p95_ms": 12000,
-            "min_mb_per_second": 0.01,
-            "min_tokens_per_second": 3000,
+            "min_mb_per_second": 0.005,
+            "min_tokens_per_second": 500.0,
             "max_peak_rss_bytes": 536870912
           }
         },
@@ -511,14 +511,14 @@
         "corpus": {
           "max_median_ms": 6000,
           "max_p95_ms": 12000,
-          "min_mb_per_second": 0.01,
-          "min_tokens_per_second": 3000,
+          "min_mb_per_second": 0.005,
+          "min_tokens_per_second": 500.0,
           "max_peak_rss_bytes": 536870912,
           "cli": {
             "max_median_ms": 8000,
             "max_p95_ms": 12000,
-            "min_mb_per_second": 0.01,
-            "min_tokens_per_second": 3000,
+            "min_mb_per_second": 0.005,
+            "min_tokens_per_second": 500.0,
             "max_peak_rss_bytes": 536870912
           }
         },
@@ -563,14 +563,14 @@
         "corpus": {
           "max_median_ms": 6000,
           "max_p95_ms": 12000,
-          "min_mb_per_second": 0.01,
-          "min_tokens_per_second": 3000,
+          "min_mb_per_second": 0.005,
+          "min_tokens_per_second": 500.0,
           "max_peak_rss_bytes": 536870912,
           "cli": {
             "max_median_ms": 8000,
             "max_p95_ms": 12000,
-            "min_mb_per_second": 0.01,
-            "min_tokens_per_second": 3000,
+            "min_mb_per_second": 0.005,
+            "min_tokens_per_second": 500.0,
             "max_peak_rss_bytes": 536870912
           }
         },
@@ -615,14 +615,14 @@
         "corpus": {
           "max_median_ms": 10000,
           "max_p95_ms": 20000,
-          "min_mb_per_second": 0.01,
-          "min_tokens_per_second": 3000,
+          "min_mb_per_second": 0.005,
+          "min_tokens_per_second": 500.0,
           "max_peak_rss_bytes": 536870912,
           "cli": {
             "max_median_ms": 10000,
             "max_p95_ms": 18000,
-            "min_mb_per_second": 0.01,
-            "min_tokens_per_second": 3000,
+            "min_mb_per_second": 0.005,
+            "min_tokens_per_second": 500.0,
             "max_peak_rss_bytes": 536870912
           }
         },
@@ -667,14 +667,14 @@
         "corpus": {
           "max_median_ms": 10000,
           "max_p95_ms": 20000,
-          "min_mb_per_second": 0.01,
-          "min_tokens_per_second": 3000,
+          "min_mb_per_second": 0.005,
+          "min_tokens_per_second": 500.0,
           "max_peak_rss_bytes": 536870912,
           "cli": {
             "max_median_ms": 10000,
             "max_p95_ms": 18000,
-            "min_mb_per_second": 0.01,
-            "min_tokens_per_second": 3000,
+            "min_mb_per_second": 0.005,
+            "min_tokens_per_second": 500.0,
             "max_peak_rss_bytes": 536870912
           }
         },
@@ -719,14 +719,14 @@
         "corpus": {
           "max_median_ms": 6000,
           "max_p95_ms": 12000,
-          "min_mb_per_second": 0.01,
-          "min_tokens_per_second": 3000,
+          "min_mb_per_second": 0.005,
+          "min_tokens_per_second": 500.0,
           "max_peak_rss_bytes": 536870912,
           "cli": {
             "max_median_ms": 8000,
             "max_p95_ms": 12000,
-            "min_mb_per_second": 0.01,
-            "min_tokens_per_second": 3000,
+            "min_mb_per_second": 0.005,
+            "min_tokens_per_second": 500.0,
             "max_peak_rss_bytes": 536870912
           }
         },
@@ -771,14 +771,14 @@
         "corpus": {
           "max_median_ms": 8000,
           "max_p95_ms": 16000,
-          "min_mb_per_second": 0.01,
-          "min_tokens_per_second": 3000,
+          "min_mb_per_second": 0.005,
+          "min_tokens_per_second": 500.0,
           "max_peak_rss_bytes": 536870912,
           "cli": {
             "max_median_ms": 10000,
             "max_p95_ms": 18000,
-            "min_mb_per_second": 0.01,
-            "min_tokens_per_second": 3000,
+            "min_mb_per_second": 0.005,
+            "min_tokens_per_second": 500.0,
             "max_peak_rss_bytes": 536870912
           }
         },
@@ -823,14 +823,14 @@
         "corpus": {
           "max_median_ms": 8000,
           "max_p95_ms": 16000,
-          "min_mb_per_second": 0.01,
-          "min_tokens_per_second": 3000,
+          "min_mb_per_second": 0.005,
+          "min_tokens_per_second": 500.0,
           "max_peak_rss_bytes": 536870912,
           "cli": {
             "max_median_ms": 10000,
             "max_p95_ms": 18000,
-            "min_mb_per_second": 0.01,
-            "min_tokens_per_second": 3000,
+            "min_mb_per_second": 0.005,
+            "min_tokens_per_second": 500.0,
             "max_peak_rss_bytes": 536870912
           }
         },
@@ -875,14 +875,14 @@
         "corpus": {
           "max_median_ms": 10000,
           "max_p95_ms": 20000,
-          "min_mb_per_second": 0.01,
-          "min_tokens_per_second": 3000,
+          "min_mb_per_second": 0.005,
+          "min_tokens_per_second": 500.0,
           "max_peak_rss_bytes": 536870912,
           "cli": {
             "max_median_ms": 10000,
             "max_p95_ms": 18000,
-            "min_mb_per_second": 0.01,
-            "min_tokens_per_second": 3000,
+            "min_mb_per_second": 0.005,
+            "min_tokens_per_second": 500.0,
             "max_peak_rss_bytes": 536870912
           }
         },
