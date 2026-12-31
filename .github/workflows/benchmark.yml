@@ -12,8 +12,6 @@ name: benchmark
 # produces an uploadable receipt.
 
 on:
-  push:
-    branches: [feat/quiet-host-competitive-benchmarks]
   workflow_dispatch:
     inputs:
       rs_ref:
@@ -154,7 +152,10 @@ jobs:
         run: ruby tools/parsanol_sync.rb --fetch-pin "$RUNNER_TEMP/parsanol-grammars" --materialize --check
 
       - name: Install build gems
-        run: gem install --no-document parsanol rb_sys rake rake-compiler
+        run: gem install --no-document parsanol rb_sys rake rake-compiler rouge
+
+      - name: Install Pygments baseline
+        run: python3 -m pip install --no-cache-dir pygments
 
       - name: Build artifacts for the benchmark languages
         run: |
