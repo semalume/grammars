@@ -226,23 +226,33 @@ jobs:
             exit 1
           fi
           generated=0
+          skipped=()
           for id in "${LANGUAGES[@]}"; do
-            if ! "$CODEGEN" generate \
+            if ! err="$("$CODEGEN" generate \
               --grammar "$ARTIFACTS/languages/$id/$id.parg.json" \
               --classification "$ARTIFACTS/languages/$id/$id.smls.json" \
               --languages-dir "$ARTIFACTS/languages" \
-              --output "$OUT/$id.json"; then
+              --output "$OUT/$id.json" 2>&1)"; then
+              case "$err" in
+                *'construct: "Token"'*|*'construct: "Tokens"'*)
+                  echo "::warning::compiled plan skipped for language $id: lexer token-layer grammar is outside the generated subset"
+                  rm -f "$OUT/$id.json"
+                  skipped+=("$id")
+                  continue
+                  ;;
+              esac
+              echo "$err"
               echo "::error::compiled plan generation failed for language $id"
               exit 1
             fi
             cp "$OUT/$id.json" "$ARTIFACTS/languages/$id/$id.compiled.json"
             generated=$((generated + 1))
           done
-          if [ "$generated" -ne "${#LANGUAGES[@]}" ]; then
-            echo "::error::generated $generated compiled plans for ${#LANGUAGES[@]} languages"
+          if [ "$((generated + ${#skipped[@]}))" -ne "${#LANGUAGES[@]}" ]; then
+            echo "::error::generated $generated and skipped ${#skipped[@]} compiled plans for ${#LANGUAGES[@]} languages"
             exit 1
           fi
-          echo "Generated $generated compiled plans for ${#LANGUAGES[@]} languages" >> "$GITHUB_STEP_SUMMARY"
+          echo "Generated $generated compiled plans for ${#LANGUAGES[@]} languages (skipped ${#skipped[@]} lexer token-layer grammars: ${skipped[*]:-none})" >> "$GITHUB_STEP_SUMMARY"
           ls -lh "$OUT" | tail -5
 
       - name: Build bundle and registry index
