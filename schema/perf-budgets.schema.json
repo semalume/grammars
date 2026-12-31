@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://semalume.org/schema/perf-budgets-1.1.0.json",
+  "$id": "https://semalume.org/schema/perf-budgets-1.2.0.json",
   "title": "Semalume performance SLO budgets",
-  "description": "semalume.perf-budgets: per-language latency, throughput and memory budgets checked by tools/check_perf_budget.rb. Top-level fields apply to in-process warm tokenization; the nested cli object applies to fresh-process CLI runs.",
+  "description": "semalume.perf-budgets: per-language latency, throughput, memory and streaming budgets checked by tools/check_perf_budget.rb. Top-level fields apply to in-process warm tokenization; the nested cli object applies to fresh-process CLI runs; input_kinds.<kind> holds explicit per-input-kind thresholds (large, corpus, streaming) and falls back to the top-level fields when absent.",
   "type": "object",
   "required": ["kind", "schema_version", "description", "languages"],
   "properties": {
@@ -30,17 +30,35 @@
         "max_p99_ms": { "type": "number", "exclusiveMinimum": 0 },
         "min_mb_per_second": { "type": "number", "minimum": 0 },
         "min_tokens_per_second": { "type": "number", "minimum": 0 },
-        "max_peak_rss_bytes": { "type": "integer", "minimum": 1 }
+        "max_peak_rss_bytes": { "type": "integer", "minimum": 1 },
+        "max_wasm_linear_memory_bytes": { "type": "integer", "minimum": 1 },
+        "max_ttft_ms": { "type": "number", "exclusiveMinimum": 0 },
+        "max_total_ms": { "type": "number", "exclusiveMinimum": 0 }
       },
       "additionalProperties": true
     },
-    "language_budget": {
+    "kind_budget": {
       "allOf": [
         { "$ref": "#/$defs/budget_metrics" },
         {
           "type": "object",
           "properties": {
-            "cli": { "$ref": "#/$defs/budget_metrics" }
+            "cli": { "$ref": "#/$defs/budget_metrics" },
+            "streaming": { "$ref": "#/$defs/budget_metrics" }
+          }
+        }
+      ]
+    },
+    "language_budget": {
+      "allOf": [
+        { "$ref": "#/$defs/kind_budget" },
+        {
+          "type": "object",
+          "properties": {
+            "input_kinds": {
+              "type": "object",
+              "additionalProperties": { "$ref": "#/$defs/kind_budget" }
+            }
           }
         }
       ]
