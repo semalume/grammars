@@ -27,11 +27,11 @@
     "semantic": "Deep parser profile plus a validated semantic-lint profile with conformance fixtures."
   },
   "blocker_catalogue": {
-    "semantic-overlay-runtime": {
+    "semantic-overlay-artifact-missing": {
       "capability": "semantic_overlay",
-      "owner": "semalume-rs",
-      "title": "Semantic overlay artifact runtime not wired",
-      "detail": "SemanticIndex::SemanticOverlay (scope pairs plus extra definition/reference role prefixes) exists only as a Rust library type; no overlay artifact schema, file loader, CLI/LSP/SMP wiring or navigation conformance suite exists in semalume-rs yet, so the capability stays deferred and navigation runs the generic token/role index."
+      "owner": "semalume/grammars",
+      "title": "No tailored semantic overlay artifact",
+      "detail": "semalume-rs loads semantic overlay artifacts (.smlo.json through --overlay, sibling discovery, CLI/LSP/SMP), but this priority language has no authored overlay artifact in the grammar registry yet, so navigation runs the generic token/role index; add a validated overlay with scope, definition/reference and symbol-kind rules plus a navigation conformance receipt."
     },
     "no-upstream-deep-grammar": {
       "capability": "parser",
@@ -107,7 +107,7 @@
     }
   },
   "blocker_defaults": [
-    "semantic-overlay-runtime"
+    "semantic-overlay-artifact-missing"
   ],
   "counts": {
     "languages": 733,
@@ -234,7 +234,7 @@
         "embedded-plan-blocks-retailoring": 4,
         "no-declaration-captures": 22,
         "no-upstream-deep-grammar": 9,
-        "semantic-overlay-runtime": 50,
+        "semantic-overlay-artifact-missing": 50,
         "token-layer-no-parser-captures": 4
       }
     }
@@ -1784,7 +1784,7 @@
         }
       },
       "blockers": [
-        "semantic-overlay-runtime",
+        "semantic-overlay-artifact-missing",
         "deep-grammar-parse-failure",
         "cst-scopes-unavailable"
       ],
@@ -2278,7 +2278,7 @@
         }
       },
       "blockers": [
-        "semantic-overlay-runtime",
+        "semantic-overlay-artifact-missing",
         "no-declaration-captures"
       ],
       "blocker_note": "Parser-profile CST is flat terminal leaves (SYMBOL/STRING/punctuation); the deep grammar captures no declaration structure."
@@ -2312,7 +2312,7 @@
         }
       },
       "blockers": [
-        "semantic-overlay-runtime",
+        "semantic-overlay-artifact-missing",
         "no-declaration-captures"
       ],
       "blocker_note": "Parser-profile CST is flat Identifier/Space/Newline leaves; the deep grammar captures only lexical tokens."
@@ -2604,7 +2604,7 @@
         }
       },
       "blockers": [
-        "semantic-overlay-runtime",
+        "semantic-overlay-artifact-missing",
         "deep-grammar-parse-failure",
         "cst-scopes-unavailable"
       ],
@@ -2777,7 +2777,7 @@
         }
       },
       "blockers": [
-        "semantic-overlay-runtime",
+        "semantic-overlay-artifact-missing",
         "deep-grammar-no-captures",
         "deep-grammar-skips-tokens",
         "cst-scopes-unavailable"
@@ -2888,7 +2888,7 @@
         }
       },
       "blockers": [
-        "semantic-overlay-runtime",
+        "semantic-overlay-artifact-missing",
         "deep-grammar-no-captures",
         "embedded-plan-blocks-retailoring",
         "no-declaration-captures"
@@ -3357,7 +3357,7 @@
         }
       },
       "blockers": [
-        "semantic-overlay-runtime",
+        "semantic-overlay-artifact-missing",
         "deep-grammar-entry-mismatch"
       ],
       "blocker_note": "Deep dart grammar main entry is additiveExpression, not a whole-document rule; trivia also skips comments."
@@ -4015,7 +4015,7 @@
       },
       "evidence": {},
       "blockers": [
-        "semantic-overlay-runtime",
+        "semantic-overlay-artifact-missing",
         "deep-grammar-skips-tokens",
         "no-declaration-captures"
       ],
@@ -4625,7 +4625,7 @@
       },
       "evidence": {},
       "blockers": [
-        "semantic-overlay-runtime",
+        "semantic-overlay-artifact-missing",
         "no-upstream-deep-grammar",
         "cst-scopes-unavailable"
       ],
@@ -5098,7 +5098,7 @@
         }
       },
       "blockers": [
-        "semantic-overlay-runtime",
+        "semantic-overlay-artifact-missing",
         "no-declaration-captures"
       ],
       "blocker_note": "Parser-profile CST is flat sourceFile.* terminal leaves; the deep grammar captures lexer tokens only."
@@ -5252,7 +5252,7 @@
         }
       },
       "blockers": [
-        "semantic-overlay-runtime",
+        "semantic-overlay-artifact-missing",
         "deep-grammar-skips-tokens"
       ],
       "blocker_note": "Deep graphql grammar skip=trivia consumes COMMA and LineComment, which the tokenizer must emit as punctuation/comment tokens."
@@ -5299,7 +5299,7 @@
       },
       "evidence": {},
       "blockers": [
-        "semantic-overlay-runtime",
+        "semantic-overlay-artifact-missing",
         "no-upstream-deep-grammar",
         "cst-scopes-unavailable"
       ],
@@ -5467,7 +5467,7 @@
       },
       "evidence": {},
       "blockers": [
-        "semantic-overlay-runtime",
+        "semantic-overlay-artifact-missing",
         "deep-grammar-skips-tokens",
         "cst-scopes-unavailable"
       ],
@@ -5654,7 +5654,7 @@
         }
       },
       "blockers": [
-        "semantic-overlay-runtime",
+        "semantic-overlay-artifact-missing",
         "embedded-plan-blocks-retailoring",
         "deep-grammar-coarse-embedded-regions",
         "no-declaration-captures"
@@ -6383,7 +6383,7 @@
         }
       },
       "blockers": [
-        "semantic-overlay-runtime",
+        "semantic-overlay-artifact-missing",
         "deep-grammar-missing-token-captures"
       ],
       "blocker_note": "Deep ini grammar captures only blank/comment/section/name/setting/key; brackets, separators and values are uncaptured literals, so projection leaves unparsed gaps."
@@ -6630,7 +6630,7 @@
         }
       },
       "blockers": [
-        "semantic-overlay-runtime",
+        "semantic-overlay-artifact-missing",
         "no-declaration-captures"
       ],
       "blocker_note": "Parser-profile CST is flat compilationunit.* terminal leaves; the deep grammar captures lexer tokens only."
@@ -6687,7 +6687,7 @@
         }
       },
       "blockers": [
-        "semantic-overlay-runtime",
+        "semantic-overlay-artifact-missing",
         "no-declaration-captures"
       ],
       "blocker_note": "Parser-profile CST is flat program.* terminal leaves; the deep grammar captures lexer tokens only."
@@ -7190,7 +7190,7 @@
         }
       },
       "blockers": [
-        "semantic-overlay-runtime"
+        "semantic-overlay-artifact-missing"
       ]
     },
     {
@@ -7399,7 +7399,7 @@
       },
       "evidence": {},
       "blockers": [
-        "semantic-overlay-runtime",
+        "semantic-overlay-artifact-missing",
         "no-upstream-deep-grammar",
         "cst-scopes-unavailable"
       ],
@@ -7580,7 +7580,7 @@
       },
       "evidence": {},
       "blockers": [
-        "semantic-overlay-runtime",
+        "semantic-overlay-artifact-missing",
         "token-layer-no-parser-captures",
         "cst-scopes-unavailable"
       ],
@@ -8180,7 +8180,7 @@
         }
       },
       "blockers": [
-        "semantic-overlay-runtime",
+        "semantic-overlay-artifact-missing",
         "no-declaration-captures"
       ],
       "blocker_note": "Parser-profile CST is flat start_.* terminal leaves; the deep grammar captures lexer tokens only."
@@ -8328,7 +8328,7 @@
         }
       },
       "blockers": [
-        "semantic-overlay-runtime",
+        "semantic-overlay-artifact-missing",
         "no-declaration-captures"
       ],
       "blocker_note": "Parser-profile CST exposes WORD/COMMAND/NEWLINE/colon leaves with no target/recipe structure."
@@ -8430,7 +8430,7 @@
         }
       },
       "blockers": [
-        "semantic-overlay-runtime",
+        "semantic-overlay-artifact-missing",
         "no-upstream-deep-grammar"
       ],
       "blocker_note": "No deep grammar unit exists in parsanol/grammars; lint profile itself is implemented (full/collapsed reference links)."
@@ -8527,7 +8527,7 @@
         }
       },
       "blockers": [
-        "semantic-overlay-runtime",
+        "semantic-overlay-artifact-missing",
         "no-declaration-captures"
       ],
       "blocker_note": "Parser-profile CST exposes flat IDENTIFIER/CONSTANT/operator leaves."
@@ -9181,7 +9181,7 @@
       },
       "evidence": {},
       "blockers": [
-        "semantic-overlay-runtime",
+        "semantic-overlay-artifact-missing",
         "token-layer-no-parser-captures",
         "cst-scopes-unavailable"
       ],
@@ -9639,7 +9639,7 @@
       },
       "evidence": {},
       "blockers": [
-        "semantic-overlay-runtime",
+        "semantic-overlay-artifact-missing",
         "deep-grammar-no-captures",
         "cst-scopes-unavailable"
       ],
@@ -9725,7 +9725,7 @@
       },
       "evidence": {},
       "blockers": [
-        "semantic-overlay-runtime",
+        "semantic-overlay-artifact-missing",
         "no-upstream-deep-grammar",
         "no-declaration-captures"
       ],
@@ -10158,7 +10158,7 @@
       },
       "evidence": {},
       "blockers": [
-        "semantic-overlay-runtime",
+        "semantic-overlay-artifact-missing",
         "no-upstream-deep-grammar",
         "cst-scopes-unavailable"
       ],
@@ -10273,7 +10273,7 @@
         }
       },
       "blockers": [
-        "semantic-overlay-runtime",
+        "semantic-overlay-artifact-missing",
         "deep-grammar-skips-tokens",
         "cst-scopes-unavailable"
       ],
@@ -10612,7 +10612,7 @@
       },
       "evidence": {},
       "blockers": [
-        "semantic-overlay-runtime",
+        "semantic-overlay-artifact-missing",
         "no-upstream-deep-grammar",
         "cst-scopes-unavailable"
       ],
@@ -10792,7 +10792,7 @@
         }
       },
       "blockers": [
-        "semantic-overlay-runtime",
+        "semantic-overlay-artifact-missing",
         "no-declaration-captures"
       ],
       "blocker_note": "Parser-profile CST is character-level CHARACTER/DELIMITER leaves; no key grouping or scope."
@@ -10832,7 +10832,7 @@
         }
       },
       "blockers": [
-        "semantic-overlay-runtime",
+        "semantic-overlay-artifact-missing",
         "deep-grammar-no-captures"
       ],
       "blocker_note": "Deep protobuf deep grammar exposes zero `as` captures (ANTLR combined grammar without captures)."
@@ -11224,7 +11224,7 @@
         }
       },
       "blockers": [
-        "semantic-overlay-runtime",
+        "semantic-overlay-artifact-missing",
         "deep-grammar-entry-mismatch",
         "embedded-plan-blocks-retailoring",
         "deep-grammar-skips-tokens",
@@ -11438,7 +11438,7 @@
         }
       },
       "blockers": [
-        "semantic-overlay-runtime",
+        "semantic-overlay-artifact-missing",
         "no-declaration-captures"
       ],
       "blocker_note": "Parser-profile CST exposes flat ID/operator/literal leaves."
@@ -12191,7 +12191,7 @@
       },
       "evidence": {},
       "blockers": [
-        "semantic-overlay-runtime",
+        "semantic-overlay-artifact-missing",
         "token-layer-no-parser-captures",
         "embedded-plan-blocks-retailoring",
         "cst-scopes-unavailable"
@@ -12245,7 +12245,7 @@
         }
       },
       "blockers": [
-        "semantic-overlay-runtime",
+        "semantic-overlay-artifact-missing",
         "deep-grammar-skips-tokens",
         "cst-scopes-unavailable"
       ],
@@ -12369,7 +12369,7 @@
       },
       "evidence": {},
       "blockers": [
-        "semantic-overlay-runtime",
+        "semantic-overlay-artifact-missing",
         "deep-grammar-entry-mismatch",
         "deep-grammar-skips-tokens",
         "cst-scopes-unavailable"
@@ -12480,7 +12480,7 @@
         }
       },
       "blockers": [
-        "semantic-overlay-runtime",
+        "semantic-overlay-artifact-missing",
         "deep-grammar-skips-tokens",
         "no-declaration-captures"
       ],
@@ -12547,7 +12547,7 @@
       },
       "evidence": {},
       "blockers": [
-        "semantic-overlay-runtime",
+        "semantic-overlay-artifact-missing",
         "no-upstream-deep-grammar",
         "no-declaration-captures"
       ],
@@ -13153,7 +13153,7 @@
         }
       },
       "blockers": [
-        "semantic-overlay-runtime",
+        "semantic-overlay-artifact-missing",
         "deep-grammar-unselected",
         "no-declaration-captures"
       ],
@@ -13434,7 +13434,7 @@
       },
       "evidence": {},
       "blockers": [
-        "semantic-overlay-runtime",
+        "semantic-overlay-artifact-missing",
         "deep-grammar-skips-tokens",
         "cst-scopes-unavailable"
       ],
@@ -13501,7 +13501,7 @@
       },
       "evidence": {},
       "blockers": [
-        "semantic-overlay-runtime",
+        "semantic-overlay-artifact-missing",
         "deep-grammar-skips-tokens",
         "cst-scopes-unavailable"
       ],
@@ -13921,7 +13921,7 @@
         }
       },
       "blockers": [
-        "semantic-overlay-runtime",
+        "semantic-overlay-artifact-missing",
         "no-declaration-captures"
       ],
       "blocker_note": "Parser-profile CST exposes flat IDENTIFIER/STRING/keyword leaves; resource/variable declarations are not captured."
@@ -14132,7 +14132,7 @@
       },
       "evidence": {},
       "blockers": [
-        "semantic-overlay-runtime",
+        "semantic-overlay-artifact-missing",
         "deep-grammar-missing-token-captures",
         "no-declaration-captures"
       ],
@@ -14368,7 +14368,7 @@
         }
       },
       "blockers": [
-        "semantic-overlay-runtime",
+        "semantic-overlay-artifact-missing",
         "deep-grammar-entry-mismatch",
         "deep-grammar-skips-tokens",
         "cst-scopes-unavailable"
@@ -14809,7 +14809,7 @@
       },
       "evidence": {},
       "blockers": [
-        "semantic-overlay-runtime",
+        "semantic-overlay-artifact-missing",
         "token-layer-no-parser-captures",
         "no-declaration-captures"
       ],
@@ -14881,7 +14881,7 @@
         }
       },
       "blockers": [
-        "semantic-overlay-runtime",
+        "semantic-overlay-artifact-missing",
         "deep-grammar-entry-mismatch",
         "deep-grammar-skips-tokens",
         "no-declaration-captures"
@@ -15196,7 +15196,7 @@
       },
       "evidence": {},
       "blockers": [
-        "semantic-overlay-runtime",
+        "semantic-overlay-artifact-missing",
         "deep-grammar-no-captures",
         "no-declaration-captures"
       ],
@@ -15677,7 +15677,7 @@
       },
       "evidence": {},
       "blockers": [
-        "semantic-overlay-runtime",
+        "semantic-overlay-artifact-missing",
         "no-upstream-deep-grammar",
         "cst-scopes-unavailable"
       ],
@@ -15831,7 +15831,7 @@
         }
       },
       "blockers": [
-        "semantic-overlay-runtime",
+        "semantic-overlay-artifact-missing",
         "deep-grammar-skips-tokens",
         "cst-scopes-unavailable"
       ],

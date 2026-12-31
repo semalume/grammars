@@ -3,11 +3,11 @@
   "schema_version": "1.0.0",
   "description": "Per-language blockers that keep priority languages below the semantic capability tier. Derived capability status is gated by tools/capability_matrix.rb: every deferred priority capability must name a matching blocker from this catalogue, and blockers must be removed when the capability becomes available.",
   "blocker_catalogue": {
-    "semantic-overlay-runtime": {
+    "semantic-overlay-artifact-missing": {
       "capability": "semantic_overlay",
-      "owner": "semalume-rs",
-      "title": "Semantic overlay artifact runtime not wired",
-      "detail": "SemanticIndex::SemanticOverlay (scope pairs plus extra definition/reference role prefixes) exists only as a Rust library type; no overlay artifact schema, file loader, CLI/LSP/SMP wiring or navigation conformance suite exists in semalume-rs yet, so the capability stays deferred and navigation runs the generic token/role index."
+      "owner": "semalume/grammars",
+      "title": "No tailored semantic overlay artifact",
+      "detail": "semalume-rs loads semantic overlay artifacts (.smlo.json through --overlay, sibling discovery, CLI/LSP/SMP), but this priority language has no authored overlay artifact in the grammar registry yet, so navigation runs the generic token/role index; add a validated overlay with scope, definition/reference and symbol-kind rules plus a navigation conformance receipt."
     },
     "no-upstream-deep-grammar": {
       "capability": "parser",
@@ -83,7 +83,7 @@
     }
   },
   "defaults": [
-    "semantic-overlay-runtime"
+    "semantic-overlay-artifact-missing"
   ],
   "languages": {
     "clojure": {

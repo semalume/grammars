@@ -304,8 +304,9 @@ trust:
   otherwise `deferred` (tokenizer profile).
 - `semantic_overlay` — declarative scope/definition/reference overlay artifact; currently
   `deferred` for every language (navigation runs the generic token/role behavior) with the
-  `semantic-overlay-runtime` blocker in `mapping/semantic-depth-blockers.json` until
-  semalume-rs loads overlay artifacts through its CLI/LSP/SMP adapters.
+  `semantic-overlay-artifact-missing` blocker in `mapping/semantic-depth-blockers.json`
+  until an authored overlay artifact and navigation conformance receipt are added; the
+  semalume-rs runtime already supports `.smlo.json` overlays through its CLI/LSP/SMP adapters.
 - `semantic_lint` — `<id>.smll` + `corpus/semantic-cases.json` + static profile validation +
   a passing semantic-lint conformance receipt entry covering every fixture case.
 - `diagnostics` — syntax diagnostics; semantic diagnostics accompany `semantic_lint`.
