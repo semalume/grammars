@@ -9,492 +9,82 @@
   "cases": [
     {
       "name": "valid_query",
-      "input": "T | where x > 1 and name = 'a'\n",
+      "input": "status:200 AND response_time >= 10\n",
       "tags": [
         "valid"
       ],
       "tokens": [
         {
           "column": 1,
-          "length": 1,
+          "length": 6,
           "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
+          "modifiers": [],
           "offset": 0,
-          "role": "invalid"
+          "role": "entity.name.attribute"
         },
         {
-          "column": 2,
+          "column": 7,
           "length": 1,
           "line": 1,
           "modifiers": [],
-          "offset": 1,
-          "role": "whitespace"
+          "offset": 6,
+          "role": "operator"
         },
         {
-          "column": 3,
-          "length": 1,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 2,
-          "role": "invalid"
-        },
-        {
-          "column": 4,
-          "length": 1,
+          "column": 8,
+          "length": 3,
           "line": 1,
           "modifiers": [],
-          "offset": 3,
-          "role": "whitespace"
-        },
-        {
-          "column": 5,
-          "length": 5,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 4,
-          "role": "invalid"
-        },
-        {
-          "column": 10,
-          "length": 1,
-          "line": 1,
-          "modifiers": [],
-          "offset": 9,
-          "role": "whitespace"
+          "offset": 7,
+          "role": "number.integer"
         },
         {
           "column": 11,
           "length": 1,
           "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
+          "modifiers": [],
           "offset": 10,
-          "role": "invalid"
+          "role": "whitespace"
         },
         {
           "column": 12,
-          "length": 1,
+          "length": 3,
           "line": 1,
           "modifiers": [],
           "offset": 11,
-          "role": "whitespace"
-        },
-        {
-          "column": 13,
-          "length": 1,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 12,
-          "role": "invalid"
-        },
-        {
-          "column": 14,
-          "length": 1,
-          "line": 1,
-          "modifiers": [],
-          "offset": 13,
-          "role": "whitespace"
+          "role": "operator.word"
         },
         {
           "column": 15,
           "length": 1,
           "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
+          "modifiers": [],
           "offset": 14,
-          "role": "invalid"
+          "role": "whitespace"
         },
         {
           "column": 16,
-          "length": 1,
+          "length": 13,
           "line": 1,
           "modifiers": [],
           "offset": 15,
-          "role": "whitespace"
-        },
-        {
-          "column": 17,
-          "length": 3,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 16,
-          "role": "invalid"
-        },
-        {
-          "column": 20,
-          "length": 1,
-          "line": 1,
-          "modifiers": [],
-          "offset": 19,
-          "role": "whitespace"
-        },
-        {
-          "column": 21,
-          "length": 4,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 20,
-          "role": "invalid"
-        },
-        {
-          "column": 25,
-          "length": 1,
-          "line": 1,
-          "modifiers": [],
-          "offset": 24,
-          "role": "whitespace"
-        },
-        {
-          "column": 26,
-          "length": 1,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 25,
-          "role": "invalid"
-        },
-        {
-          "column": 27,
-          "length": 1,
-          "line": 1,
-          "modifiers": [],
-          "offset": 26,
-          "role": "whitespace"
-        },
-        {
-          "column": 28,
-          "length": 3,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 27,
-          "role": "invalid"
-        },
-        {
-          "column": 31,
-          "length": 1,
-          "line": 1,
-          "modifiers": [],
-          "offset": 30,
-          "role": "whitespace"
-        }
-      ],
-      "diagnostics": [
-        {
-          "code": "parse-recovery",
-          "column": 3,
-          "line": 1,
-          "message": "Parse failed at offset 2 (line 1, column 3): expected EOF, PROPERTY_OPERATOR, PROPERTY_TOKEN, QUALIFICATION, QUOTED_STRING_VALUE, UNQUOTED_STRING_VALUE, [A], [NO], [X], keyword_ALL, keyword_AND, keyword_ANY, keyword_NEAR, keyword_NONE, keyword_NOT, keyword_ONEAR, keyword_OR, keyword_WORDS, keyword_XRANK, lparen",
-          "offset": 2,
-          "severity": "warning",
-          "start": 2
-        }
-      ]
-    },
-    {
-      "name": "valid_keywords",
-      "input": "project-away a, b\n| summarize count() by bin\n",
-      "tags": [
-        "valid"
-      ],
-      "tokens": [
-        {
-          "column": 1,
-          "length": 12,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 0,
-          "role": "invalid"
-        },
-        {
-          "column": 13,
-          "length": 1,
-          "line": 1,
-          "modifiers": [],
-          "offset": 12,
-          "role": "whitespace"
-        },
-        {
-          "column": 14,
-          "length": 2,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 13,
-          "role": "invalid"
-        },
-        {
-          "column": 16,
-          "length": 1,
-          "line": 1,
-          "modifiers": [],
-          "offset": 15,
-          "role": "whitespace"
-        },
-        {
-          "column": 17,
-          "length": 1,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 16,
-          "role": "invalid"
-        },
-        {
-          "column": 18,
-          "length": 1,
-          "line": 1,
-          "modifiers": [],
-          "offset": 17,
-          "role": "whitespace"
-        },
-        {
-          "column": 1,
-          "length": 1,
-          "line": 2,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 18,
-          "role": "invalid"
-        },
-        {
-          "column": 2,
-          "length": 1,
-          "line": 2,
-          "modifiers": [],
-          "offset": 19,
-          "role": "whitespace"
-        },
-        {
-          "column": 3,
-          "length": 9,
-          "line": 2,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 20,
-          "role": "invalid"
-        },
-        {
-          "column": 12,
-          "length": 1,
-          "line": 2,
-          "modifiers": [],
-          "offset": 29,
-          "role": "whitespace"
-        },
-        {
-          "column": 13,
-          "length": 7,
-          "line": 2,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 30,
-          "role": "invalid"
-        },
-        {
-          "column": 20,
-          "length": 1,
-          "line": 2,
-          "modifiers": [],
-          "offset": 37,
-          "role": "whitespace"
-        },
-        {
-          "column": 21,
-          "length": 2,
-          "line": 2,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 38,
-          "role": "invalid"
-        },
-        {
-          "column": 23,
-          "length": 1,
-          "line": 2,
-          "modifiers": [],
-          "offset": 40,
-          "role": "whitespace"
-        },
-        {
-          "column": 24,
-          "length": 3,
-          "line": 2,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 41,
-          "role": "invalid"
-        },
-        {
-          "column": 27,
-          "length": 1,
-          "line": 2,
-          "modifiers": [],
-          "offset": 44,
-          "role": "whitespace"
-        }
-      ],
-      "diagnostics": [
-        {
-          "code": "parse-recovery",
-          "column": 1,
-          "line": 1,
-          "message": "Parse failed at offset 0 (line 1, column 1): expected PROPERTY_TOKEN, QUALIFICATION, QUOTED_STRING_VALUE, UNQUOTED_STRING_VALUE, keyword_ALL, keyword_ANY, keyword_NONE, keyword_NOT, keyword_WORDS, lparen",
-          "offset": 0,
-          "severity": "warning",
-          "start": 0
-        }
-      ]
-    },
-    {
-      "name": "valid_keyword_phrases",
-      "input": "T | where msg matches regex \"x\" | make-series s = count()\n",
-      "tags": [
-        "valid"
-      ],
-      "tokens": [
-        {
-          "column": 1,
-          "length": 1,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 0,
-          "role": "invalid"
-        },
-        {
-          "column": 2,
-          "length": 1,
-          "line": 1,
-          "modifiers": [],
-          "offset": 1,
-          "role": "whitespace"
-        },
-        {
-          "column": 3,
-          "length": 1,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 2,
-          "role": "invalid"
-        },
-        {
-          "column": 4,
-          "length": 1,
-          "line": 1,
-          "modifiers": [],
-          "offset": 3,
-          "role": "whitespace"
-        },
-        {
-          "column": 5,
-          "length": 5,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 4,
-          "role": "invalid"
-        },
-        {
-          "column": 10,
-          "length": 1,
-          "line": 1,
-          "modifiers": [],
-          "offset": 9,
-          "role": "whitespace"
-        },
-        {
-          "column": 11,
-          "length": 3,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 10,
-          "role": "invalid"
-        },
-        {
-          "column": 14,
-          "length": 1,
-          "line": 1,
-          "modifiers": [],
-          "offset": 13,
-          "role": "whitespace"
-        },
-        {
-          "column": 15,
-          "length": 7,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 14,
-          "role": "invalid"
-        },
-        {
-          "column": 22,
-          "length": 1,
-          "line": 1,
-          "modifiers": [],
-          "offset": 21,
-          "role": "whitespace"
-        },
-        {
-          "column": 23,
-          "length": 5,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 22,
-          "role": "invalid"
-        },
-        {
-          "column": 28,
-          "length": 1,
-          "line": 1,
-          "modifiers": [],
-          "offset": 27,
-          "role": "whitespace"
+          "role": "entity.name.attribute"
         },
         {
           "column": 29,
-          "length": 3,
+          "length": 1,
           "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
+          "modifiers": [],
           "offset": 28,
-          "role": "invalid"
+          "role": "whitespace"
+        },
+        {
+          "column": 30,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 29,
+          "role": "operator"
         },
         {
           "column": 32,
@@ -506,110 +96,66 @@
         },
         {
           "column": 33,
-          "length": 1,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 32,
-          "role": "invalid"
-        },
-        {
-          "column": 34,
-          "length": 1,
+          "length": 2,
           "line": 1,
           "modifiers": [],
-          "offset": 33,
-          "role": "whitespace"
+          "offset": 32,
+          "role": "number.integer"
         },
         {
           "column": 35,
-          "length": 11,
+          "length": 1,
           "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
+          "modifiers": [],
           "offset": 34,
-          "role": "invalid"
-        },
-        {
-          "column": 46,
-          "length": 1,
-          "line": 1,
-          "modifiers": [],
-          "offset": 45,
           "role": "whitespace"
-        },
-        {
-          "column": 47,
-          "length": 1,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 46,
-          "role": "invalid"
-        },
-        {
-          "column": 48,
-          "length": 1,
-          "line": 1,
-          "modifiers": [],
-          "offset": 47,
-          "role": "whitespace"
-        },
-        {
-          "column": 49,
-          "length": 1,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 48,
-          "role": "invalid"
-        },
-        {
-          "column": 50,
-          "length": 1,
-          "line": 1,
-          "modifiers": [],
-          "offset": 49,
-          "role": "whitespace"
-        },
-        {
-          "column": 51,
-          "length": 7,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 50,
-          "role": "invalid"
-        },
-        {
-          "column": 58,
-          "length": 1,
-          "line": 1,
-          "modifiers": [],
-          "offset": 57,
-          "role": "whitespace"
-        }
-      ],
-      "diagnostics": [
-        {
-          "code": "parse-recovery",
-          "column": 3,
-          "line": 1,
-          "message": "Parse failed at offset 2 (line 1, column 3): expected EOF, PROPERTY_OPERATOR, PROPERTY_TOKEN, QUALIFICATION, QUOTED_STRING_VALUE, UNQUOTED_STRING_VALUE, [A], [NO], [X], keyword_ALL, keyword_AND, keyword_ANY, keyword_NEAR, keyword_NONE, keyword_NOT, keyword_ONEAR, keyword_OR, keyword_WORDS, keyword_XRANK, lparen",
-          "offset": 2,
-          "severity": "warning",
-          "start": 2
         }
       ]
     },
     {
-      "name": "valid_numbers",
-      "input": "1 1.5 .5 1. 12; 1..2\n",
+      "name": "valid_keywords",
+      "input": "NOT contoso\n",
+      "tags": [
+        "valid"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 3,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "operator.word"
+        },
+        {
+          "column": 4,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 3,
+          "role": "whitespace"
+        },
+        {
+          "column": 5,
+          "length": 7,
+          "line": 1,
+          "modifiers": [],
+          "offset": 4,
+          "role": "entity.name.attribute"
+        },
+        {
+          "column": 12,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 11,
+          "role": "whitespace"
+        }
+      ]
+    },
+    {
+      "name": "valid_keyword_phrases",
+      "input": "a NEAR(5) b\n",
       "tags": [
         "valid"
       ],
@@ -618,11 +164,9 @@
           "column": 1,
           "length": 1,
           "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
+          "modifiers": [],
           "offset": 0,
-          "role": "invalid"
+          "role": "entity.name.attribute"
         },
         {
           "column": 2,
@@ -634,31 +178,27 @@
         },
         {
           "column": 3,
-          "length": 3,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 2,
-          "role": "invalid"
-        },
-        {
-          "column": 6,
-          "length": 1,
+          "length": 4,
           "line": 1,
           "modifiers": [],
-          "offset": 5,
-          "role": "whitespace"
+          "offset": 2,
+          "role": "keyword"
         },
         {
           "column": 7,
-          "length": 2,
+          "length": 1,
           "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
+          "modifiers": [],
           "offset": 6,
-          "role": "invalid"
+          "role": "punctuation"
+        },
+        {
+          "column": 8,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 7,
+          "role": "number.integer"
         },
         {
           "column": 9,
@@ -666,17 +206,178 @@
           "line": 1,
           "modifiers": [],
           "offset": 8,
-          "role": "whitespace"
+          "role": "punctuation"
         },
         {
           "column": 10,
-          "length": 2,
+          "length": 1,
           "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
+          "modifiers": [],
           "offset": 9,
-          "role": "invalid"
+          "role": "whitespace"
+        },
+        {
+          "column": 11,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 10,
+          "role": "entity.name.attribute"
+        },
+        {
+          "column": 12,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 11,
+          "role": "whitespace"
+        }
+      ]
+    },
+    {
+      "name": "valid_numbers",
+      "input": "status:200 score:1.5..2.5\n",
+      "tags": [
+        "valid"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "entity.name.attribute"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 6,
+          "role": "operator"
+        },
+        {
+          "column": 8,
+          "length": 3,
+          "line": 1,
+          "modifiers": [],
+          "offset": 7,
+          "role": "number.integer"
+        },
+        {
+          "column": 11,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 10,
+          "role": "whitespace"
+        },
+        {
+          "column": 12,
+          "length": 5,
+          "line": 1,
+          "modifiers": [],
+          "offset": 11,
+          "role": "entity.name.attribute"
+        },
+        {
+          "column": 17,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 16,
+          "role": "operator"
+        },
+        {
+          "column": 18,
+          "length": 8,
+          "line": 1,
+          "modifiers": [],
+          "offset": 17,
+          "role": "entity.name.attribute"
+        },
+        {
+          "column": 26,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 25,
+          "role": "whitespace"
+        }
+      ]
+    },
+    {
+      "name": "valid_escapes",
+      "input": "path:foo\\bar\n",
+      "tags": [
+        "valid"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "entity.name.attribute"
+        },
+        {
+          "column": 5,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 4,
+          "role": "operator"
+        },
+        {
+          "column": 6,
+          "length": 7,
+          "line": 1,
+          "modifiers": [],
+          "offset": 5,
+          "role": "entity.name.attribute"
+        },
+        {
+          "column": 13,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 12,
+          "role": "whitespace"
+        }
+      ]
+    },
+    {
+      "name": "valid_verbatim",
+      "input": "status:true AND created:today\n",
+      "tags": [
+        "valid"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "entity.name.attribute"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 6,
+          "role": "operator"
+        },
+        {
+          "column": 8,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 7,
+          "role": "keyword.constant"
         },
         {
           "column": 12,
@@ -690,11 +391,196 @@
           "column": 13,
           "length": 3,
           "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
+          "modifiers": [],
           "offset": 12,
-          "role": "invalid"
+          "role": "operator.word"
+        },
+        {
+          "column": 16,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 15,
+          "role": "whitespace"
+        },
+        {
+          "column": 17,
+          "length": 7,
+          "line": 1,
+          "modifiers": [],
+          "offset": 16,
+          "role": "entity.name.attribute"
+        },
+        {
+          "column": 24,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 23,
+          "role": "operator"
+        },
+        {
+          "column": 25,
+          "length": 5,
+          "line": 1,
+          "modifiers": [],
+          "offset": 24,
+          "role": "keyword"
+        },
+        {
+          "column": 30,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 29,
+          "role": "whitespace"
+        }
+      ]
+    },
+    {
+      "name": "valid_multi",
+      "input": "hello world foo_bar\n",
+      "tags": [
+        "valid"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 5,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "entity.name.attribute"
+        },
+        {
+          "column": 6,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 5,
+          "role": "whitespace"
+        },
+        {
+          "column": 7,
+          "length": 5,
+          "line": 1,
+          "modifiers": [],
+          "offset": 6,
+          "role": "entity.name.attribute"
+        },
+        {
+          "column": 12,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 11,
+          "role": "whitespace"
+        },
+        {
+          "column": 13,
+          "length": 7,
+          "line": 1,
+          "modifiers": [],
+          "offset": 12,
+          "role": "entity.name.attribute"
+        },
+        {
+          "column": 20,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 19,
+          "role": "whitespace"
+        }
+      ]
+    },
+    {
+      "name": "valid_comment",
+      "input": "status:ok\n",
+      "tags": [
+        "valid"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 6,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "entity.name.attribute"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 6,
+          "role": "operator"
+        },
+        {
+          "column": 8,
+          "length": 2,
+          "line": 1,
+          "modifiers": [],
+          "offset": 7,
+          "role": "entity.name.attribute"
+        },
+        {
+          "column": 10,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 9,
+          "role": "whitespace"
+        }
+      ]
+    },
+    {
+      "name": "valid_names",
+      "input": "title:hello AND body:world\n",
+      "tags": [
+        "valid"
+      ],
+      "tokens": [
+        {
+          "column": 1,
+          "length": 5,
+          "line": 1,
+          "modifiers": [],
+          "offset": 0,
+          "role": "entity.name.attribute"
+        },
+        {
+          "column": 6,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 5,
+          "role": "operator"
+        },
+        {
+          "column": 7,
+          "length": 5,
+          "line": 1,
+          "modifiers": [],
+          "offset": 6,
+          "role": "entity.name.attribute"
+        },
+        {
+          "column": 12,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 11,
+          "role": "whitespace"
+        },
+        {
+          "column": 13,
+          "length": 3,
+          "line": 1,
+          "modifiers": [],
+          "offset": 12,
+          "role": "operator.word"
         },
         {
           "column": 16,
@@ -708,11 +594,9 @@
           "column": 17,
           "length": 4,
           "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
+          "modifiers": [],
           "offset": 16,
-          "role": "invalid"
+          "role": "entity.name.attribute"
         },
         {
           "column": 21,
@@ -720,401 +604,36 @@
           "line": 1,
           "modifiers": [],
           "offset": 20,
-          "role": "whitespace"
-        }
-      ],
-      "diagnostics": [
-        {
-          "code": "parse-recovery",
-          "column": 1,
-          "line": 1,
-          "message": "Parse failed at offset 0 (line 1, column 1): expected PROPERTY_TOKEN, QUALIFICATION, QUOTED_STRING_VALUE, UNQUOTED_STRING_VALUE, keyword_ALL, keyword_ANY, keyword_NONE, keyword_NOT, keyword_WORDS, lparen",
-          "offset": 0,
-          "severity": "warning",
-          "start": 0
-        }
-      ]
-    },
-    {
-      "name": "valid_escapes",
-      "input": "\"a\\'b\" 'c\\'d'\n",
-      "tags": [
-        "valid"
-      ],
-      "tokens": [
-        {
-          "column": 1,
-          "length": 6,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 0,
-          "role": "invalid"
+          "role": "operator"
         },
         {
-          "column": 7,
+          "column": 22,
+          "length": 5,
+          "line": 1,
+          "modifiers": [],
+          "offset": 21,
+          "role": "entity.name.attribute"
+        },
+        {
+          "column": 27,
           "length": 1,
           "line": 1,
           "modifiers": [],
-          "offset": 6,
+          "offset": 26,
           "role": "whitespace"
-        },
-        {
-          "column": 8,
-          "length": 6,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 7,
-          "role": "invalid"
-        },
-        {
-          "column": 14,
-          "length": 1,
-          "line": 1,
-          "modifiers": [],
-          "offset": 13,
-          "role": "whitespace"
-        }
-      ],
-      "diagnostics": [
-        {
-          "code": "parse-recovery",
-          "column": 8,
-          "line": 1,
-          "message": "Parse failed at offset 7 (line 1, column 8): expected EOF, PROPERTY_OPERATOR, PROPERTY_TOKEN, QUALIFICATION, QUOTED_STRING_VALUE, UNQUOTED_STRING_VALUE, [A], [NO], [X], keyword_ALL, keyword_AND, keyword_ANY, keyword_NEAR, keyword_NONE, keyword_NOT, keyword_ONEAR, keyword_OR, keyword_WORDS, keyword_XRANK, lparen",
-          "offset": 7,
-          "severity": "warning",
-          "start": 7
-        }
-      ]
-    },
-    {
-      "name": "valid_verbatim",
-      "input": "@'raw\\path' @\"raw\\x\"\n",
-      "tags": [
-        "valid"
-      ],
-      "tokens": [
-        {
-          "column": 1,
-          "length": 11,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 0,
-          "role": "invalid"
-        },
-        {
-          "column": 12,
-          "length": 1,
-          "line": 1,
-          "modifiers": [],
-          "offset": 11,
-          "role": "whitespace"
-        },
-        {
-          "column": 13,
-          "length": 8,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 12,
-          "role": "invalid"
-        },
-        {
-          "column": 21,
-          "length": 1,
-          "line": 1,
-          "modifiers": [],
-          "offset": 20,
-          "role": "whitespace"
-        }
-      ],
-      "diagnostics": [
-        {
-          "code": "parse-recovery",
-          "column": 1,
-          "line": 1,
-          "message": "Parse failed at offset 0 (line 1, column 1): expected PROPERTY_TOKEN, QUALIFICATION, QUOTED_STRING_VALUE, UNQUOTED_STRING_VALUE, keyword_ALL, keyword_ANY, keyword_NONE, keyword_NOT, keyword_WORDS, lparen",
-          "offset": 0,
-          "severity": "warning",
-          "start": 0
-        }
-      ]
-    },
-    {
-      "name": "valid_multi",
-      "input": "```multi `x` line```\n",
-      "tags": [
-        "valid"
-      ],
-      "tokens": [
-        {
-          "column": 1,
-          "length": 8,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 0,
-          "role": "invalid"
-        },
-        {
-          "column": 9,
-          "length": 1,
-          "line": 1,
-          "modifiers": [],
-          "offset": 8,
-          "role": "whitespace"
-        },
-        {
-          "column": 10,
-          "length": 3,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 9,
-          "role": "invalid"
-        },
-        {
-          "column": 13,
-          "length": 1,
-          "line": 1,
-          "modifiers": [],
-          "offset": 12,
-          "role": "whitespace"
-        },
-        {
-          "column": 14,
-          "length": 7,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 13,
-          "role": "invalid"
-        },
-        {
-          "column": 21,
-          "length": 1,
-          "line": 1,
-          "modifiers": [],
-          "offset": 20,
-          "role": "whitespace"
-        }
-      ],
-      "diagnostics": [
-        {
-          "code": "parse-recovery",
-          "column": 1,
-          "line": 1,
-          "message": "Parse failed at offset 0 (line 1, column 1): expected PROPERTY_TOKEN, QUALIFICATION, QUOTED_STRING_VALUE, UNQUOTED_STRING_VALUE, keyword_ALL, keyword_ANY, keyword_NONE, keyword_NOT, keyword_WORDS, lparen",
-          "offset": 0,
-          "severity": "warning",
-          "start": 0
-        }
-      ]
-    },
-    {
-      "name": "valid_comment",
-      "input": "// comment here\nx\n",
-      "tags": [
-        "valid"
-      ],
-      "tokens": [
-        {
-          "column": 1,
-          "length": 2,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 0,
-          "role": "invalid"
-        },
-        {
-          "column": 3,
-          "length": 1,
-          "line": 1,
-          "modifiers": [],
-          "offset": 2,
-          "role": "whitespace"
-        },
-        {
-          "column": 4,
-          "length": 7,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 3,
-          "role": "invalid"
-        },
-        {
-          "column": 11,
-          "length": 1,
-          "line": 1,
-          "modifiers": [],
-          "offset": 10,
-          "role": "whitespace"
-        },
-        {
-          "column": 12,
-          "length": 4,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 11,
-          "role": "invalid"
-        },
-        {
-          "column": 16,
-          "length": 1,
-          "line": 1,
-          "modifiers": [],
-          "offset": 15,
-          "role": "whitespace"
-        },
-        {
-          "column": 1,
-          "length": 1,
-          "line": 2,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 16,
-          "role": "invalid"
-        },
-        {
-          "column": 2,
-          "length": 1,
-          "line": 2,
-          "modifiers": [],
-          "offset": 17,
-          "role": "whitespace"
-        }
-      ],
-      "diagnostics": [
-        {
-          "code": "parse-recovery",
-          "column": 1,
-          "line": 1,
-          "message": "Parse failed at offset 0 (line 1, column 1): expected PROPERTY_TOKEN, QUALIFICATION, QUOTED_STRING_VALUE, UNQUOTED_STRING_VALUE, keyword_ALL, keyword_ANY, keyword_NONE, keyword_NOT, keyword_WORDS, lparen",
-          "offset": 0,
-          "severity": "warning",
-          "start": 0
-        }
-      ]
-    },
-    {
-      "name": "valid_names",
-      "input": "let x = datatable(a:int)[1];\n",
-      "tags": [
-        "valid"
-      ],
-      "tokens": [
-        {
-          "column": 1,
-          "length": 3,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 0,
-          "role": "invalid"
-        },
-        {
-          "column": 4,
-          "length": 1,
-          "line": 1,
-          "modifiers": [],
-          "offset": 3,
-          "role": "whitespace"
-        },
-        {
-          "column": 5,
-          "length": 1,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 4,
-          "role": "invalid"
-        },
-        {
-          "column": 6,
-          "length": 1,
-          "line": 1,
-          "modifiers": [],
-          "offset": 5,
-          "role": "whitespace"
-        },
-        {
-          "column": 7,
-          "length": 1,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 6,
-          "role": "invalid"
-        },
-        {
-          "column": 8,
-          "length": 1,
-          "line": 1,
-          "modifiers": [],
-          "offset": 7,
-          "role": "whitespace"
-        },
-        {
-          "column": 9,
-          "length": 20,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 8,
-          "role": "invalid"
-        },
-        {
-          "column": 29,
-          "length": 1,
-          "line": 1,
-          "modifiers": [],
-          "offset": 28,
-          "role": "whitespace"
-        }
-      ],
-      "diagnostics": [
-        {
-          "code": "parse-recovery",
-          "column": 7,
-          "line": 1,
-          "message": "Parse failed at offset 6 (line 1, column 7): expected EOF, PROPERTY_OPERATOR, PROPERTY_TOKEN, QUALIFICATION, QUOTED_STRING_VALUE, UNQUOTED_STRING_VALUE, [A], [NO], [X], keyword_ALL, keyword_AND, keyword_ANY, keyword_NEAR, keyword_NONE, keyword_NOT, keyword_ONEAR, keyword_OR, keyword_WORDS, keyword_XRANK, lparen",
-          "offset": 6,
-          "severity": "warning",
-          "start": 6
         }
       ]
     },
     {
       "name": "edge_unterminated_single",
-      "input": "'abc\n",
+      "input": "status:\n",
       "tags": [
         "edge"
       ],
       "tokens": [
         {
           "column": 1,
-          "length": 4,
+          "length": 7,
           "line": 1,
           "modifiers": [
             "recovered"
@@ -1123,11 +642,11 @@
           "role": "invalid"
         },
         {
-          "column": 5,
+          "column": 8,
           "length": 1,
           "line": 1,
           "modifiers": [],
-          "offset": 4,
+          "offset": 7,
           "role": "whitespace"
         }
       ],
@@ -1135,11 +654,11 @@
         {
           "code": "parse-recovery",
           "column": 1,
-          "line": 1,
-          "message": "Parse failed at offset 0 (line 1, column 1): expected PROPERTY_TOKEN, QUALIFICATION, QUOTED_STRING_VALUE, UNQUOTED_STRING_VALUE, keyword_ALL, keyword_ANY, keyword_NONE, keyword_NOT, keyword_WORDS, lparen",
-          "offset": 0,
+          "line": 2,
+          "message": "Parse failed at offset 8 (line 2, column 1): expected DQUOTE, FLOAT_VALUE, INTEGER_VALUE, PROPERTY_TOKEN, QUOTED_STRING_VALUE, UNQUOTED_PROPERTY_TOKEN, keyword_false, keyword_today, keyword_true, keyword_yesterday",
+          "offset": 8,
           "severity": "warning",
-          "start": 0
+          "start": 8
         }
       ]
     },
@@ -1183,63 +702,104 @@
     },
     {
       "name": "edge_escape_newline",
-      "input": "'\\\n'\n",
+      "input": "a NEAR(N=5) b\n",
       "tags": [
         "edge"
       ],
       "tokens": [
         {
           "column": 1,
-          "length": 2,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 0,
-          "role": "invalid"
-        },
-        {
-          "column": 3,
           "length": 1,
           "line": 1,
           "modifiers": [],
-          "offset": 2,
-          "role": "whitespace"
-        },
-        {
-          "column": 1,
-          "length": 1,
-          "line": 2,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 3,
-          "role": "invalid"
+          "offset": 0,
+          "role": "entity.name.attribute"
         },
         {
           "column": 2,
           "length": 1,
-          "line": 2,
-          "modifiers": [],
-          "offset": 4,
-          "role": "whitespace"
-        }
-      ],
-      "diagnostics": [
-        {
-          "code": "parse-recovery",
-          "column": 1,
           "line": 1,
-          "message": "Parse failed at offset 0 (line 1, column 1): expected PROPERTY_TOKEN, QUALIFICATION, QUOTED_STRING_VALUE, UNQUOTED_STRING_VALUE, keyword_ALL, keyword_ANY, keyword_NONE, keyword_NOT, keyword_WORDS, lparen",
-          "offset": 0,
-          "severity": "warning",
-          "start": 0
+          "modifiers": [],
+          "offset": 1,
+          "role": "whitespace"
+        },
+        {
+          "column": 3,
+          "length": 4,
+          "line": 1,
+          "modifiers": [],
+          "offset": 2,
+          "role": "keyword"
+        },
+        {
+          "column": 7,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 6,
+          "role": "punctuation"
+        },
+        {
+          "column": 8,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 7,
+          "role": "keyword"
+        },
+        {
+          "column": 9,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 8,
+          "role": "operator"
+        },
+        {
+          "column": 10,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 9,
+          "role": "number.integer"
+        },
+        {
+          "column": 11,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 10,
+          "role": "punctuation"
+        },
+        {
+          "column": 12,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 11,
+          "role": "whitespace"
+        },
+        {
+          "column": 13,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 12,
+          "role": "entity.name.attribute"
+        },
+        {
+          "column": 14,
+          "length": 1,
+          "line": 1,
+          "modifiers": [],
+          "offset": 13,
+          "role": "whitespace"
         }
       ]
     },
     {
       "name": "edge_unterminated_multi",
-      "input": "```abc\n",
+      "input": "title:\n",
       "tags": [
         "edge"
       ],
@@ -1267,11 +827,11 @@
         {
           "code": "parse-recovery",
           "column": 1,
-          "line": 1,
-          "message": "Parse failed at offset 0 (line 1, column 1): expected PROPERTY_TOKEN, QUALIFICATION, QUOTED_STRING_VALUE, UNQUOTED_STRING_VALUE, keyword_ALL, keyword_ANY, keyword_NONE, keyword_NOT, keyword_WORDS, lparen",
-          "offset": 0,
+          "line": 2,
+          "message": "Parse failed at offset 7 (line 2, column 1): expected DQUOTE, FLOAT_VALUE, INTEGER_VALUE, PROPERTY_TOKEN, QUOTED_STRING_VALUE, UNQUOTED_PROPERTY_TOKEN, keyword_false, keyword_today, keyword_true, keyword_yesterday",
+          "offset": 7,
           "severity": "warning",
-          "start": 0
+          "start": 7
         }
       ]
     },
@@ -1296,14 +856,14 @@
     },
     {
       "name": "recovery_punct_errors",
-      "input": "!x .. ..! a.b\n",
+      "input": "}\n",
       "tags": [
         "recovery"
       ],
       "tokens": [
         {
           "column": 1,
-          "length": 2,
+          "length": 1,
           "line": 1,
           "modifiers": [
             "recovered"
@@ -1312,65 +872,11 @@
           "role": "invalid"
         },
         {
-          "column": 3,
+          "column": 2,
           "length": 1,
           "line": 1,
           "modifiers": [],
-          "offset": 2,
-          "role": "whitespace"
-        },
-        {
-          "column": 4,
-          "length": 2,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 3,
-          "role": "invalid"
-        },
-        {
-          "column": 6,
-          "length": 1,
-          "line": 1,
-          "modifiers": [],
-          "offset": 5,
-          "role": "whitespace"
-        },
-        {
-          "column": 7,
-          "length": 3,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 6,
-          "role": "invalid"
-        },
-        {
-          "column": 10,
-          "length": 1,
-          "line": 1,
-          "modifiers": [],
-          "offset": 9,
-          "role": "whitespace"
-        },
-        {
-          "column": 11,
-          "length": 3,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 10,
-          "role": "invalid"
-        },
-        {
-          "column": 14,
-          "length": 1,
-          "line": 1,
-          "modifiers": [],
-          "offset": 13,
+          "offset": 1,
           "role": "whitespace"
         }
       ],
@@ -1388,7 +894,7 @@
     },
     {
       "name": "utf8",
-      "input": "café = ١٢ + ²x\n",
+      "input": "café 日本語\n",
       "tags": [
         "utf8"
       ],
@@ -1397,11 +903,9 @@
           "column": 1,
           "length": 5,
           "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
+          "modifiers": [],
           "offset": 0,
-          "role": "invalid"
+          "role": "entity.name.attribute"
         },
         {
           "column": 5,
@@ -1413,214 +917,76 @@
         },
         {
           "column": 6,
-          "length": 1,
+          "length": 9,
           "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
+          "modifiers": [],
           "offset": 6,
-          "role": "invalid"
+          "role": "entity.name.attribute"
         },
         {
-          "column": 7,
+          "column": 9,
           "length": 1,
           "line": 1,
           "modifiers": [],
-          "offset": 7,
-          "role": "whitespace"
-        },
-        {
-          "column": 8,
-          "length": 4,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 8,
-          "role": "invalid"
-        },
-        {
-          "column": 10,
-          "length": 1,
-          "line": 1,
-          "modifiers": [],
-          "offset": 12,
-          "role": "whitespace"
-        },
-        {
-          "column": 11,
-          "length": 1,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 13,
-          "role": "invalid"
-        },
-        {
-          "column": 12,
-          "length": 1,
-          "line": 1,
-          "modifiers": [],
-          "offset": 14,
-          "role": "whitespace"
-        },
-        {
-          "column": 13,
-          "length": 3,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
           "offset": 15,
-          "role": "invalid"
-        },
-        {
-          "column": 15,
-          "length": 1,
-          "line": 1,
-          "modifiers": [],
-          "offset": 18,
           "role": "whitespace"
-        }
-      ],
-      "diagnostics": [
-        {
-          "code": "parse-recovery",
-          "column": 6,
-          "line": 1,
-          "message": "Parse failed at offset 6 (line 1, column 6): expected EOF, PROPERTY_OPERATOR, PROPERTY_TOKEN, QUALIFICATION, QUOTED_STRING_VALUE, UNQUOTED_STRING_VALUE, [A], [NO], [X], keyword_ALL, keyword_AND, keyword_ANY, keyword_NEAR, keyword_NONE, keyword_NOT, keyword_ONEAR, keyword_OR, keyword_WORDS, keyword_XRANK, lparen",
-          "offset": 6,
-          "severity": "warning",
-          "start": 6
         }
       ]
     },
     {
       "name": "crlf",
-      "input": "where x == 1 // c\r\n",
+      "input": "status:200\r\nhello\r\n",
       "tags": [
         "crlf"
       ],
       "tokens": [
         {
           "column": 1,
-          "length": 5,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 0,
-          "role": "invalid"
-        },
-        {
-          "column": 6,
-          "length": 1,
+          "length": 6,
           "line": 1,
           "modifiers": [],
-          "offset": 5,
-          "role": "whitespace"
+          "offset": 0,
+          "role": "entity.name.attribute"
         },
         {
           "column": 7,
           "length": 1,
           "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
+          "modifiers": [],
           "offset": 6,
-          "role": "invalid"
+          "role": "operator"
         },
         {
           "column": 8,
-          "length": 1,
+          "length": 3,
           "line": 1,
           "modifiers": [],
           "offset": 7,
-          "role": "whitespace"
-        },
-        {
-          "column": 9,
-          "length": 2,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 8,
-          "role": "invalid"
+          "role": "number.integer"
         },
         {
           "column": 11,
-          "length": 1,
+          "length": 2,
           "line": 1,
           "modifiers": [],
           "offset": 10,
           "role": "whitespace"
         },
         {
-          "column": 12,
-          "length": 1,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 11,
-          "role": "invalid"
-        },
-        {
-          "column": 13,
-          "length": 1,
-          "line": 1,
+          "column": 1,
+          "length": 5,
+          "line": 2,
           "modifiers": [],
           "offset": 12,
-          "role": "whitespace"
+          "role": "entity.name.attribute"
         },
         {
-          "column": 14,
+          "column": 6,
           "length": 2,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 13,
-          "role": "invalid"
-        },
-        {
-          "column": 16,
-          "length": 1,
-          "line": 1,
-          "modifiers": [],
-          "offset": 15,
-          "role": "whitespace"
-        },
-        {
-          "column": 17,
-          "length": 1,
-          "line": 1,
-          "modifiers": [
-            "recovered"
-          ],
-          "offset": 16,
-          "role": "invalid"
-        },
-        {
-          "column": 18,
-          "length": 2,
-          "line": 1,
+          "line": 2,
           "modifiers": [],
           "offset": 17,
           "role": "whitespace"
-        }
-      ],
-      "diagnostics": [
-        {
-          "code": "parse-recovery",
-          "column": 9,
-          "line": 1,
-          "message": "Parse failed at offset 8 (line 1, column 9): expected EOF, PROPERTY_OPERATOR, PROPERTY_TOKEN, QUALIFICATION, QUOTED_STRING_VALUE, UNQUOTED_STRING_VALUE, [A], [NO], [X], keyword_ALL, keyword_AND, keyword_ANY, keyword_NEAR, keyword_NONE, keyword_NOT, keyword_ONEAR, keyword_OR, keyword_WORDS, keyword_XRANK, lparen",
-          "offset": 8,
-          "severity": "warning",
-          "start": 8
         }
       ]
     }

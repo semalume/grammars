@@ -2,52 +2,52 @@
   {
     "name": "valid_query",
     "tags": ["valid"],
-    "input": "T | where x > 1 and name = 'a'\n"
+    "input": "status:200 AND response_time >= 10\n"
   },
   {
     "name": "valid_keywords",
     "tags": ["valid"],
-    "input": "project-away a, b\n| summarize count() by bin\n"
+    "input": "NOT contoso\n"
   },
   {
     "name": "valid_keyword_phrases",
     "tags": ["valid"],
-    "input": "T | where msg matches regex \"x\" | make-series s = count()\n"
+    "input": "a NEAR(5) b\n"
   },
   {
     "name": "valid_numbers",
     "tags": ["valid"],
-    "input": "1 1.5 .5 1. 12; 1..2\n"
+    "input": "status:200 score:1.5..2.5\n"
   },
   {
     "name": "valid_escapes",
     "tags": ["valid"],
-    "input": "\"a\\'b\" 'c\\'d'\n"
+    "input": "path:foo\\bar\n"
   },
   {
     "name": "valid_verbatim",
     "tags": ["valid"],
-    "input": "@'raw\\path' @\"raw\\x\"\n"
+    "input": "status:true AND created:today\n"
   },
   {
     "name": "valid_multi",
     "tags": ["valid"],
-    "input": "```multi `x` line```\n"
+    "input": "hello world foo_bar\n"
   },
   {
     "name": "valid_comment",
     "tags": ["valid"],
-    "input": "// comment here\nx\n"
+    "input": "status:ok\n"
   },
   {
     "name": "valid_names",
     "tags": ["valid"],
-    "input": "let x = datatable(a:int)[1];\n"
+    "input": "title:hello AND body:world\n"
   },
   {
     "name": "edge_unterminated_single",
     "tags": ["edge"],
-    "input": "'abc\n"
+    "input": "status:\n"
   },
   {
     "name": "edge_unterminated_double",
@@ -57,12 +57,12 @@
   {
     "name": "edge_escape_newline",
     "tags": ["edge"],
-    "input": "'\\\n'\n"
+    "input": "a NEAR(N=5) b\n"
   },
   {
     "name": "edge_unterminated_multi",
     "tags": ["edge"],
-    "input": "```abc\n"
+    "input": "title:\n"
   },
   {
     "name": "edge_empty",
@@ -72,16 +72,16 @@
   {
     "name": "recovery_punct_errors",
     "tags": ["recovery"],
-    "input": "!x .. ..! a.b\n"
+    "input": "}\n"
   },
   {
     "name": "utf8",
     "tags": ["utf8"],
-    "input": "café = ١٢ + ²x\n"
+    "input": "café 日本語\n"
   },
   {
     "name": "crlf",
     "tags": ["crlf"],
-    "input": "where x == 1 // c\r\n"
+    "input": "status:200\r\nhello\r\n"
   }
 ]
