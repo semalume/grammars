@@ -2,8 +2,8 @@
   "kind": "semalume.incremental-benchmark-receipt",
   "schema_version": "1.1.0",
   "tool": "grammars/tools/incremental_benchmark.rb",
-  "measured_at": "2026-12-30",
-  "methodology": "median wall-clock over repeated trials on synthetic JSON documents with a single mid-document edit; full-tokenize excludes artifact loading, while full-open constructs an engine (including lexicon loading) + tokenize + CST shape parse per trial; incremental change/CST/delta reuse the already-open engine. tree-sitter-json full/incremental parse on the same text and edit is a parser baseline (not a tokenizer) and is labelled accordingly.",
+  "measured_at": "2026-12-31",
+  "methodology": "median wall-clock over repeated trials on synthetic JSON documents with a single mid-document edit; full-tokenize excludes artifact loading, while full-open constructs an engine (including lexicon loading) + tokenize + CST shape parse per trial; incremental change and delta reuse the already-open engine, and the retained-CST splice is materialized lazily in the separate incremental_cst measurement. tree-sitter-json full/incremental parse on the same text and edit is a parser baseline (not a tokenizer) and is labelled accordingly.",
   "methodology_labels": {
     "full_tokenize_ms": {
       "method": "in_process_warm",
@@ -24,14 +24,14 @@
       "statistic": "median",
       "includes_process_startup": false,
       "includes_artifact_load": false,
-      "note": "engine opened before the timed single-edit change; measures windowed tokenization and retained CST update"
+      "note": "engine opened before the timed single-edit change; measures windowed tokenization and the token-stream splice; the retained-CST splice is deferred until ensure_cst"
     },
     "incremental_cst_ms": {
       "method": "in_process_warm",
       "statistic": "median",
       "includes_process_startup": false,
       "includes_artifact_load": false,
-      "note": "ensure_cst after the edit on the already-open engine"
+      "note": "ensure_cst after the edit on the already-open engine; materializes the deferred retained-CST splice when available"
     },
     "semantic_delta_ms": {
       "method": "in_process_warm",
@@ -60,99 +60,99 @@
   "language": "json",
   "trials": 7,
   "machine": {
-    "os": "Darwin 23.1.0 arm64",
-    "cpu_count": 10,
-    "ruby_version": "4.0.7",
+    "os": "Linux 7.0.0-1024-azure x86_64",
+    "cpu_count": 4,
+    "ruby_version": "3.4.13",
     "load_average_start": [
-      32.34,
-      64.45,
-      79.13
+      1.24,
+      1.02,
+      0.43
     ],
     "load_average_end": [
-      30.95,
-      63.62,
-      78.76
+      1.24,
+      1.02,
+      0.43
     ],
-    "load_average_peak": 32.34,
+    "load_average_peak": 1.24,
     "load_average_samples": [
       {
         "phase": "start",
         "load_average": [
-          32.34,
-          64.45,
-          79.13
+          1.24,
+          1.02,
+          0.43
         ]
       },
       {
         "phase": "end",
         "load_average": [
-          30.95,
-          63.62,
-          78.76
+          1.24,
+          1.02,
+          0.43
         ]
       }
     ],
-    "quiet_host": false,
-    "quiet_threshold": 5.0
+    "quiet_host": true,
+    "quiet_threshold": 2.0
   },
   "workloads": [
     {
-      "items": 300,
+      "items": 700,
       "input": {
-        "bytes": 21550,
-        "lines": 304,
-        "sha256": "0caadd0da4e8b06d408dd77d25b3e2c6cd5865ff25e9aead1318d3803925259a",
-        "recipe": "synthetic JSON document with 300 items and a single mid-document edit replacing a quoted value"
+        "bytes": 50550,
+        "lines": 704,
+        "sha256": "0c8f2591a56a6b366e398362888c5f23f81fa84fd9f9316dae5bc5b4d8bc8f01",
+        "recipe": "synthetic JSON document with 700 items and a single mid-document edit replacing a quoted value"
       },
       "result": {
         "language": "json",
-        "input_bytes": 21550,
-        "input_lines": 304,
+        "input_bytes": 50550,
+        "input_lines": 704,
         "trials": 7,
-        "full_tokenize_ms": 2.1991,
-        "full_open_ms": 78.203,
-        "incremental_change_ms": 1.7771,
-        "incremental_cst_ms": 0.0011,
-        "change_speedup_vs_full_tokenize": 1.24,
-        "change_speedup_vs_full_open": 44.01,
-        "diagnostics_miss_ms": 0.0137,
-        "diagnostics_hit_ms": 0.0014,
-        "semantic_delta_ms": 5.378,
+        "full_tokenize_ms": 0.3896,
+        "full_open_ms": 83.6104,
+        "incremental_change_ms": 0.1127,
+        "incremental_cst_ms": 1.8172,
+        "change_speedup_vs_full_tokenize": 3.46,
+        "change_speedup_vs_full_open": 741.64,
+        "diagnostics_miss_ms": 0.0074,
+        "diagnostics_hit_ms": 0.0013,
+        "semantic_delta_ms": 7.2941,
         "latency_ms": {
           "full_tokenize": {
-            "p50": 2.1991,
-            "p95": 2.7677,
-            "p99": 2.7677,
-            "min": 1.9789,
-            "max": 2.7677
+            "p50": 0.3896,
+            "p95": 1.7761,
+            "p99": 1.7761,
+            "min": 0.3726,
+            "max": 1.7761
           },
           "full_open": {
-            "p50": 78.203,
-            "p95": 80.1264,
-            "p99": 80.1264,
-            "min": 77.0966,
-            "max": 80.1264
+            "p50": 83.6104,
+            "p95": 120.1706,
+            "p99": 120.1706,
+            "min": 80.4631,
+            "max": 120.1706
           },
           "incremental_change": {
-            "p50": 1.7771,
-            "p95": 1.9655,
-            "p99": 1.9655,
-            "min": 1.6538,
-            "max": 1.9655
+            "p50": 0.1127,
+            "p95": 0.1223,
+            "p99": 0.1223,
+            "min": 0.1073,
+            "max": 0.1223
           },
           "incremental_cst": {
-            "p50": 0.0011,
-            "p95": 0.0012,
-            "p99": 0.0012,
-            "min": 0.001,
-            "max": 0.0012
+            "p50": 1.8172,
+            "p95": 1.8862,
+            "p99": 1.8862,
+            "min": 1.7369,
+            "max": 1.8862
           },
           "semantic_delta": {
-            "p50": 5.378,
-            "p95": 5.53,
-            "p99": 5.53,
-            "min": 5.3186,
-            "max": 5.53
+            "p50": 7.2941,
+            "p95": 7.3331,
+            "p99": 7.3331,
+            "min": 7.2632,
+            "max": 7.3331
           }
         },
         "engine_stats": {
@@ -171,16 +171,16 @@
           "diagnostic_memo_hits": 0
         },
         "tree_sitter_baseline": {
-          "full_parse_ms": 1.8264,
-          "incremental_parse_ms": 0.0759
+          "full_parse_ms": 5.1673,
+          "incremental_parse_ms": 0.2011
         },
-        "peak_rss_bytes": 109346816,
-        "cpu_ms": 1870.0,
+        "peak_rss_bytes": 75681792,
+        "cpu_ms": 2110.0,
         "resource_method": "usr_bin_time",
         "resource_scope": "whole incremental_bench process across all trials",
-        "full_tokenize_mb_per_second": 9.7995,
-        "full_open_mb_per_second": 0.2756,
-        "incremental_change_mb_per_second": 12.1265,
+        "full_tokenize_mb_per_second": 129.7485,
+        "full_open_mb_per_second": 0.6046,
+        "incremental_change_mb_per_second": 448.5359,
         "methodology_labels": {
           "full_tokenize_ms": {
             "method": "in_process_warm",
@@ -201,14 +201,14 @@
             "statistic": "median",
             "includes_process_startup": false,
             "includes_artifact_load": false,
-            "note": "engine opened before the timed single-edit change; measures windowed tokenization and retained CST update"
+            "note": "engine opened before the timed single-edit change; measures windowed tokenization and the token-stream splice; the retained-CST splice is deferred until ensure_cst"
           },
           "incremental_cst_ms": {
             "method": "in_process_warm",
             "statistic": "median",
             "includes_process_startup": false,
             "includes_artifact_load": false,
-            "note": "ensure_cst after the edit on the already-open engine"
+            "note": "ensure_cst after the edit on the already-open engine; materializes the deferred retained-CST splice when available"
           },
           "semantic_delta_ms": {
             "method": "in_process_warm",
@@ -239,53 +239,53 @@
   ],
   "result": {
     "language": "json",
-    "input_bytes": 21550,
-    "input_lines": 304,
+    "input_bytes": 50550,
+    "input_lines": 704,
     "trials": 7,
-    "full_tokenize_ms": 2.1991,
-    "full_open_ms": 78.203,
-    "incremental_change_ms": 1.7771,
-    "incremental_cst_ms": 0.0011,
-    "change_speedup_vs_full_tokenize": 1.24,
-    "change_speedup_vs_full_open": 44.01,
-    "diagnostics_miss_ms": 0.0137,
-    "diagnostics_hit_ms": 0.0014,
-    "semantic_delta_ms": 5.378,
+    "full_tokenize_ms": 0.3896,
+    "full_open_ms": 83.6104,
+    "incremental_change_ms": 0.1127,
+    "incremental_cst_ms": 1.8172,
+    "change_speedup_vs_full_tokenize": 3.46,
+    "change_speedup_vs_full_open": 741.64,
+    "diagnostics_miss_ms": 0.0074,
+    "diagnostics_hit_ms": 0.0013,
+    "semantic_delta_ms": 7.2941,
     "latency_ms": {
       "full_tokenize": {
-        "p50": 2.1991,
-        "p95": 2.7677,
-        "p99": 2.7677,
-        "min": 1.9789,
-        "max": 2.7677
+        "p50": 0.3896,
+        "p95": 1.7761,
+        "p99": 1.7761,
+        "min": 0.3726,
+        "max": 1.7761
       },
       "full_open": {
-        "p50": 78.203,
-        "p95": 80.1264,
-        "p99": 80.1264,
-        "min": 77.0966,
-        "max": 80.1264
+        "p50": 83.6104,
+        "p95": 120.1706,
+        "p99": 120.1706,
+        "min": 80.4631,
+        "max": 120.1706
       },
       "incremental_change": {
-        "p50": 1.7771,
-        "p95": 1.9655,
-        "p99": 1.9655,
-        "min": 1.6538,
-        "max": 1.9655
+        "p50": 0.1127,
+        "p95": 0.1223,
+        "p99": 0.1223,
+        "min": 0.1073,
+        "max": 0.1223
       },
       "incremental_cst": {
-        "p50": 0.0011,
-        "p95": 0.0012,
-        "p99": 0.0012,
-        "min": 0.001,
-        "max": 0.0012
+        "p50": 1.8172,
+        "p95": 1.8862,
+        "p99": 1.8862,
+        "min": 1.7369,
+        "max": 1.8862
       },
       "semantic_delta": {
-        "p50": 5.378,
-        "p95": 5.53,
-        "p99": 5.53,
-        "min": 5.3186,
-        "max": 5.53
+        "p50": 7.2941,
+        "p95": 7.3331,
+        "p99": 7.3331,
+        "min": 7.2632,
+        "max": 7.3331
       }
     },
     "engine_stats": {
@@ -304,16 +304,16 @@
       "diagnostic_memo_hits": 0
     },
     "tree_sitter_baseline": {
-      "full_parse_ms": 1.8264,
-      "incremental_parse_ms": 0.0759
+      "full_parse_ms": 5.1673,
+      "incremental_parse_ms": 0.2011
     },
-    "peak_rss_bytes": 109346816,
-    "cpu_ms": 1870.0,
+    "peak_rss_bytes": 75681792,
+    "cpu_ms": 2110.0,
     "resource_method": "usr_bin_time",
     "resource_scope": "whole incremental_bench process across all trials",
-    "full_tokenize_mb_per_second": 9.7995,
-    "full_open_mb_per_second": 0.2756,
-    "incremental_change_mb_per_second": 12.1265,
+    "full_tokenize_mb_per_second": 129.7485,
+    "full_open_mb_per_second": 0.6046,
+    "incremental_change_mb_per_second": 448.5359,
     "methodology_labels": {
       "full_tokenize_ms": {
         "method": "in_process_warm",
@@ -334,14 +334,14 @@
         "statistic": "median",
         "includes_process_startup": false,
         "includes_artifact_load": false,
-        "note": "engine opened before the timed single-edit change; measures windowed tokenization and retained CST update"
+        "note": "engine opened before the timed single-edit change; measures windowed tokenization and the token-stream splice; the retained-CST splice is deferred until ensure_cst"
       },
       "incremental_cst_ms": {
         "method": "in_process_warm",
         "statistic": "median",
         "includes_process_startup": false,
         "includes_artifact_load": false,
-        "note": "ensure_cst after the edit on the already-open engine"
+        "note": "ensure_cst after the edit on the already-open engine; materializes the deferred retained-CST splice when available"
       },
       "semantic_delta_ms": {
         "method": "in_process_warm",
@@ -375,8 +375,8 @@
     "Timings are only trustworthy on a quiet host; load samples and quiet_host are recorded."
   ],
   "waiver_or_plan": {
-    "status": "documented_contended_host",
-    "quiet_host": false,
+    "status": "documented",
+    "quiet_host": true,
     "details": "Median timings are recorded as-is. Rerun on an uncontended host with --require-quiet before publishing budgets; tree-sitter is a parser baseline and its ratios are not tokenizer parity claims."
   }
 }
