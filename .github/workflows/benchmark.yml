@@ -20,7 +20,7 @@ on:
         description: "semalume-rs ref (branch/tag) to build"
         required: false
         type: string
-        default: "feat/stream-bench-example"
+        default: "main"
       ruby_ref:
         description: "semalume-ruby ref"
         required: false
@@ -59,7 +59,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     env:
-      RS_REF: ${{ inputs.rs_ref || 'feat/stream-bench-example' }}
+      RS_REF: ${{ inputs.rs_ref || 'main' }}
       RUBY_REF: ${{ inputs.ruby_ref || 'main' }}
       PY_REF: ${{ inputs.py_ref || 'main' }}
       TS_REF: ${{ inputs.ts_ref || 'main' }}
