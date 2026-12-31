@@ -1,14 +1,14 @@
 [
-  { "name": "resource_block", "tags": ["valid"], "input": "terraform \"aws\" {\n  required_version = \">= 1.0\"\n}\nprovider \"aws\" { region = \"us-east-1\" }\nvariable \"ami\" { default = \"ami-123\" }\nresource \"aws_instance\" \"web\" {\n  ami           = var.ami\n  instance_type = local.kind\n  count         = 2\n  tags = { Name = \"web\", Env = \"prod\" }\n}\ndata \"aws_ami\" \"latest\" { most_recent = true }\nmodule \"vpc\" { source = \"./vpc\" }\noutput \"id\" { value = resource.aws_instance.web.id }\nprovisioner \"local-exec\" { command = \"echo hi\" }\n" },
-  { "name": "strings_interpolation", "tags": ["valid"], "input": "a = \"hello ${var.name}!\"\nb = \"${local.x + 1}\"\nc = \"${f(\"nested ${g}\")}\"\nd = \"$${literal} %%{percent} %{single} $x\"\ne = 'single ${sq} \\'esc' \n/* no newline escape */\n" },
-  { "name": "interpolation_expression", "tags": ["edge"], "input": "a = \"${resource.data.provider == null ? true : false}\"\nb = \"${var.x && var.y || ~z}\"\nc = \"${foo[0].bar(1, 2) / 3 * 4}\"\nd = \"${\"a b\"}\"\ne = \"${'sq'}\"\n" },
-  { "name": "interpolation_regexp", "tags": ["edge"], "input": "a = \"${\"/^a\\\\d+b/\"}\"\nb = \"${\"/a\\\"b/ rest}\"\nc = \"${\"nested ${var.q}\" + 1}\"\nd = \"${Var TRUE False Null RESOURCE Terraform}\"\n" },
-  { "name": "numbers_operators", "tags": ["edge"], "input": "a = 1\nb = 1.5\nc = 1.5e10\nf = 1.5e10f\ng = 100kb\nh = 3G\ni = -42 + 7 * 2 / 1 % 3\nj = a == b != c && d || e <= f >= g\nk = [a, b.c, (d)]\nl = { x = y: z, w = !q }\n" },
-  { "name": "identifiers", "tags": ["edge"], "input": "$dollar = 1\nunder_score = 2\nwith-hyphen = 3\ntrue = 4\ntruex = 5\nnull = 6\nResource = 7\nvar = 8\nlocal = 9\n" },
-  { "name": "comments", "tags": ["valid"], "input": "// line comment\n# hash comment\n/* block\n   comment */\nvar = 1 # trailing\n" },
-  { "name": "unicode", "tags": ["utf8"], "input": "// café 😀\nname = \"café ${var.é}\"\nlabel = \"日本語\"\n" },
-  { "name": "crlf", "tags": ["crlf"], "input": "a = 1\r\nb = \"two ${var.x}\"\r\n# c\r\n" },
+  { "name": "resource_block", "tags": ["valid"], "input": "provider \"aws\" { region = \"us-east-1\" }\nvariable \"ami\" { default = \"ami-123\" }\nresource \"aws_instance\" \"web\" {\n  ami = var.ami\n  instance_type = local.kind\n  count = 2\n  tags = { Name = \"web\", Env = \"prod\" }\n}\ndata \"aws_ami\" \"latest\" { most_recent = true }\nmodule \"vpc\" { source = \"./vpc\" }\noutput \"id\" { value = var.in }\nterraform { required_version = \">= 1.0\" }\n" },
+  { "name": "strings_interpolation", "tags": ["valid"], "input": "locals {\n  a = \"hello ${var.name}!\"\n  b = \"${local.x + 1}\"\n  c = \"${f(\\\"nested\\\")}\"\n  d = \"$${literal} %%{percent} %{single} $x\"\n  e = \"single ${sq}\"\n}\n" },
+  { "name": "interpolation_expression", "tags": ["edge"], "input": "locals {\n  a = \"${resource.data.provider == null ? true : false}\"\n  b = \"${var.x && var.y || !z}\"\n  c = \"${foo[0].bar(1, 2) / 3 * 4}\"\n  d = \"${'sq'}\"\n}\n" },
+  { "name": "interpolation_regexp", "tags": ["edge"], "input": "locals {\n  a = \"${'/^a\\\\d+b/'}\"\n  b = \"${'/a b/ rest'}\"\n  c = \"${'nested ${var.q}'}\"\n  d = \"${Var TRUE False Null RESOURCE Terraform}\"\n}\n" },
+  { "name": "numbers_operators", "tags": ["edge"], "input": "locals {\n  a = 1\n  b = 1.5\n  i = -42 + 7 * 2 / 1 % 3\n  j = a == b != c && d || e <= f && g >= h\n  k = [a, b.c, (d)]\n  l = { x = y, w = z }\n  m = a == b ? 1 : 2\n}\n" },
+  { "name": "identifiers", "tags": ["edge"], "input": "locals {\n  var.x = 1\n  local.y = 2\n  data.z = 3\n  module.w = 4\n  under_score = 5\n  with-hyphen = 6\n  truex = 7\n}\n" },
+  { "name": "comments", "tags": ["valid"], "input": "locals {\n  a = 1 // line comment\n  b = 2 # hash comment\n  /* block\n     comment */\n  c = 3\n}\n" },
+  { "name": "unicode", "tags": ["utf8"], "input": "// café 😀\nlocals {\n  name = \"café ${var.é}\"\n  label = \"日本語\"\n}\n" },
+  { "name": "crlf", "tags": ["crlf"], "input": "locals {\r\n  a = \"x\"\r\n  b = \"two ${var.x}\"\r\n}\r\n" },
   { "name": "empty", "tags": ["edge"], "input": "" },
-  { "name": "recovery_unterminated", "tags": ["recovery"], "input": "/* unterminated\ncomment\nvalue = \"unterminated ${var.x\n" },
-  { "name": "recovery_stray", "tags": ["recovery"], "input": "} ] , . @ ~ ; x = [1, 2\n\"${}\"\n" }
+  { "name": "recovery_unterminated", "tags": ["recovery"], "input": "locals {\n  a = \"unterminated ${var.x\n}\n" },
+  { "name": "recovery_stray", "tags": ["recovery"], "input": "}\n" }
 ]

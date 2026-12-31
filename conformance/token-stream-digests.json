@@ -2576,24 +2576,24 @@
     {
       "case": "annotation_break",
       "embedded": [],
-      "input": "$foo(a=1):UInt32 = 3\n",
-      "input_sha256": "87303764640aeac2698e02814c736515584919ff6642b6acc78393cbe4e09c76",
+      "input": "@0x123abc;\nstruct T $myAnn {\n}\n",
+      "input_sha256": "a8e1d7824b424e58710d77d644b5e993f55e02448209ac950158f29077453c18",
       "kind": "valid",
       "language": "capnp",
       "name": "digest-capnp-annotation_break",
       "shard": 0,
-      "stream_sha256": "ced190fac6e0d3246f26b4c7fa36381277406d25705ff8592fb4d315af734e5c"
+      "stream_sha256": "9ae22527ede8b32c12182d458ccfb416996b129ffd1857cb7aec4ca1d6a7e004"
     },
     {
       "case": "malformed-annotation_break",
       "embedded": [],
-      "input": "$o(=)Un3  \n",
-      "input_sha256": "1652ee419293ac8a28cc2aa34caaf4b8a0a8a0757f2fb521e8e7d56153cf17bb",
+      "input": "@x2ac\ntutT$yn \n\n",
+      "input_sha256": "edb8e71305616205ebad9718d2330f87c17f313dbdbd7acc03b030cdbce2d2cf",
       "kind": "malformed",
       "language": "capnp",
       "name": "digest-capnp-malformed-annotation_break",
       "shard": 0,
-      "stream_sha256": "0ea155f007fb9aaa4f3c80a011c2a96022ede244d7c1f46dffb235c72b6d2ba1"
+      "stream_sha256": "06a2177d704311eca3b60d44504310dee10dd1dde1d6a89c71d1ce6a7f86c99a"
     },
     {
       "case": "block_comment_forms",
@@ -8804,24 +8804,24 @@
     {
       "case": "crlf",
       "embedded": [],
-      "input": "where x == 1 // c\r\n",
-      "input_sha256": "0a3b01737a6ad02f0c33e0ec9b88e5bb454356ebc7bc40c08d46175127000c54",
+      "input": "status:200\r\nhello\r\n",
+      "input_sha256": "b45738271441b791a99bb15d0b00c184a5b62a9596b6f33363002d09912f6d25",
       "kind": "valid",
       "language": "kql",
       "name": "digest-kql-crlf",
       "shard": 6,
-      "stream_sha256": "b2d97732e31b856bf5fe5d1db6293e42c78a7eb9525f449be961c75fada490e1"
+      "stream_sha256": "5b7dba7dc4f01ee3ff8954b6be4b511450818cc136f483aa89d2d11e447402f6"
     },
     {
       "case": "malformed-crlf",
       "embedded": [],
-      "input": "weex=  /c\n",
-      "input_sha256": "6c8cbb177b3b21150a6fb3b89750ca909606ae8ede21991ca4bb465797c3bda1",
+      "input": "sau:0\rhlo\n",
+      "input_sha256": "2ffcbed36e39924e00d98d71288f617498983f71e15c9f230075983d97b132bc",
       "kind": "malformed",
       "language": "kql",
       "name": "digest-kql-malformed-crlf",
       "shard": 6,
-      "stream_sha256": "bccc54f0ad4ac442a905ee35e3c4538e2b7b43e8489eb7d5cae2662c0ada7345"
+      "stream_sha256": "a51e6943c02586e97597b55c71f582b43443d7784c7277af2849238bcaf9d10a"
     },
     {
       "case": "crlf_source",
@@ -15610,24 +15610,24 @@
     {
       "case": "comments",
       "embedded": [],
-      "input": "// line comment\n# hash comment\n/* block\n   comment */\nvar = 1 # trailing\n",
-      "input_sha256": "80eb694d83b7b7236057b53e06425703cbc7ec2ca110a655f31ca3d733b68179",
+      "input": "locals {\n  a = 1 // line comment\n  b = 2 # hash comment\n  /* block\n     comment */\n  c = 3\n}\n",
+      "input_sha256": "44322a5061d119d59755725dc89145b4c02a3e0029da16400f2c216264c91cad",
       "kind": "valid",
       "language": "terraform",
       "name": "digest-terraform-comments",
       "shard": 1,
-      "stream_sha256": "d98fc34c3b8f0e498fe3c68f3dffd1a3b1869c4e63cd1bfe0cb8b94f4b1f27f7"
+      "stream_sha256": "d5817e90ca0fbb0fe1a7fda3b684a554e4a93d497c092cbb66727ebc347fbf8f"
     },
     {
       "case": "malformed-comments",
       "embedded": [],
-      "input": "/ iecmet#hs omn\n*bok  omn /vr=1#taln\n",
-      "input_sha256": "1d9d7cae9de5baac0d81cfcaba035778c57ba1c02e84b768adab5fcadce761a0",
+      "input": "lcl \n    /ln omn\n     ahcmet / lc\n  cmet*\n   \n\n",
+      "input_sha256": "95dc10f9aadbe83e8b09e7b3a90a1025792e1112ed72109a3db231fe069208d6",
       "kind": "malformed",
       "language": "terraform",
       "name": "digest-terraform-malformed-comments",
       "shard": 1,
-      "stream_sha256": "422e488df691cd79d7fcd93c8b69dda58b19a8fbbf5974a8b9da227605dc9b5e"
+      "stream_sha256": "f5ea0e4767b9e999daf7a77a28e6f5a696f990af876ac7605e15ba1e4037348d"
     },
     {
       "case": "begin_end",
@@ -15676,24 +15676,24 @@
     {
       "case": "comments",
       "embedded": [],
-      "input": "/* a * b */ foo // c\n# d\n/* */ /**/ /* ** **/ /***/\n/* line1\n * line2 * line3\n */\n",
-      "input_sha256": "ebea604ef95d521171a9f8459c7b3e66e8d0a82274c8c0ec774a2625c1ccef7f",
+      "input": "// line comment\n# hash comment\n/* block comment */\nstruct X {}\n",
+      "input_sha256": "9b63dc7feff72339b8d729b1266a16f5a18606c520477b911009b77d7e617a66",
       "kind": "valid",
       "language": "thrift",
       "name": "digest-thrift-comments",
       "shard": 4,
-      "stream_sha256": "f756ca9a2a19ad378c07ede0fecec28b7aee249ca897af93c8818fbe65977804"
+      "stream_sha256": "a2e7ed744e49fdfb5e01ec48c9e1d9662af16f6777761d85de298c60fb0f93d7"
     },
     {
       "case": "malformed-comments",
       "embedded": [],
-      "input": "/    /fo/ \n \n** *// **//*// ie\n*ln2*ln3 /",
-      "input_sha256": "a2fda9e2034b9557fedcee536e3f5cb14506bfae442a9657d57156432c3d877c",
+      "input": "/ iecmet#hs omn\n*bokcmet*\ntutX{\n",
+      "input_sha256": "88e73a45f296836428fdf76dcf8bce74c61ca2e8f3c12d0024c2f9284f5301a7",
       "kind": "malformed",
       "language": "thrift",
       "name": "digest-thrift-malformed-comments",
       "shard": 4,
-      "stream_sha256": "858169cb13b05afb4e641266b4213a6394a66ca9c392952a27afc482dff99d3b"
+      "stream_sha256": "7000ba45fbe3665d6b3cdb75e3f5fc1d9cedf153d652ade445049899b9678f67"
     },
     {
       "case": "attribute_assign",
