@@ -1335,6 +1335,20 @@ module CompetitiveBenchmark
     }
   end
 
+  def print_entry_timings(language, input_kind, entry)
+    timings = entry.filter_map do |name, record|
+      next unless record.is_a?(Hash)
+
+      median = record["median_ms"]
+      next unless median.is_a?(Numeric) && median.positive?
+
+      [name.to_s, median.to_f.round(2)]
+    end.sort_by { |_name, value| -value }
+    return if timings.empty?
+
+    puts "timings #{language}/#{input_kind}: #{timings.map { |name, value| "#{name}=#{value}ms" }.join(', ')}"
+  end
+
   def choose_base_case(language, cases)
     preferred = PREFERRED_BASE_CASES.fetch(language, [])
     preferred.each do |name|
@@ -2086,8 +2100,11 @@ module CompetitiveBenchmark
         preflight_ok = wait_for_quiet(options, preflight_samples, threshold)
         unless preflight_ok
           peak = load_average_values(preflight_samples).max
+          samples_text = preflight_samples.map do |sample|
+            "#{sample["phase"]}=#{Array(sample["load_average"]).first}"
+          end.join(", ")
           raise "host is not quiet at preflight (peak load #{peak}, threshold #{threshold}, " \
-                "#{preflight_samples.length} sample(s)); rerun on an uncontended host"
+                "#{preflight_samples.length} sample(s): #{samples_text}); rerun on an uncontended host"
         end
       end
       receipt = measure_receipt(options, preflight_samples, threshold)
@@ -2096,13 +2113,18 @@ module CompetitiveBenchmark
         return write_receipt(receipt, options)
       end
 
+      peak = receipt.dig("machine", "load_average_peak")
+      samples_text = Array(receipt.dig("machine", "load_average_samples")).map do |sample|
+        "#{sample["phase"]}=#{Array(sample["load_average"]).first}"
+      end.join(", ")
+      warn "attempt #{attempt + 1}/#{attempts}: host contended (peak load #{peak}, threshold #{threshold}); " \
+           "load samples: #{samples_text}"
       if attempt < attempts - 1
         sleep(delay) if delay.positive?
         next
       end
-      peak = receipt.dig("machine", "load_average_peak")
       raise "host became contended during measurement (peak load #{peak}, threshold #{threshold}); " \
-            "refusing to write a contended receipt (use --quiet-retries to retry)"
+            "refusing to write a contended receipt (use --quiet-retries to retry)\nload samples: #{samples_text}"
     end
   end
 
@@ -2123,6 +2145,7 @@ module CompetitiveBenchmark
     sample_load = lambda do |phase|
       value = load_average_value
       load_samples << { "phase" => phase, "load_average" => value }
+      puts "load #{phase}: #{value.inspect}" if options[:verbose]
       value
     end
     load_average_start = sample_load.call("start")
@@ -2374,6 +2397,11 @@ module CompetitiveBenchmark
               skipped["#{language}/streaming/semalume_rs"] = "stream_bench example binary is not built"
             end
             streaming_results[language] = streaming_entry unless streaming_entry.empty?
+            if options[:verbose] && !streaming_entry.empty?
+              puts "streaming #{language}: " + streaming_entry.map do |key, record|
+                "#{key}=total:#{record['total_ms']}ms/ttft:#{record['ttft_ms']}ms"
+              end.join(", ")
+            end
           end
 
           computed = compute_speedups(entry)
@@ -2383,6 +2411,7 @@ module CompetitiveBenchmark
           speedups[language][input_kind] = computed["fair"]
           speedup_basis[language][input_kind] = computed["basis"]
           tokenize_results[language][input_kind] = entry
+          print_entry_timings(language, input_kind, entry) if options[:verbose]
         end
 
         if options[:concurrency]

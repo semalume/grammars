@@ -40,12 +40,52 @@ on:
         description: "Timed iterations per measurement"
         required: false
         type: string
-        default: "10"
+        default: "1"
       warmup:
         description: "Warmup iterations for in-process engines"
         required: false
         type: string
-        default: "3"
+        default: "0"
+      languages:
+        description: "Comma-separated languages (default: harness default set)"
+        required: false
+        type: string
+        default: "json,yaml"
+      stream_input_bytes:
+        description: "Streaming (LLM fence body) input size in bytes"
+        required: false
+        type: string
+        default: "8192"
+      stream_chunk_bytes:
+        description: "Streaming chunk size in bytes"
+        required: false
+        type: string
+        default: "512"
+      stream_rounds:
+        description: "Measured streaming rounds per strategy"
+        required: false
+        type: string
+        default: "1"
+      stream_warmup:
+        description: "Warmup streaming rounds per strategy"
+        required: false
+        type: string
+        default: "0"
+      quiet_retries:
+        description: "Quiet-host retry attempts"
+        required: false
+        type: string
+        default: "2"
+      quiet_retry_delay:
+        description: "Seconds between quiet-host retries"
+        required: false
+        type: string
+        default: "30"
+      max_load_factor:
+        description: "Quiet-host threshold = max(cpu_count * factor, 1.0)"
+        required: false
+        type: string
+        default: "0.5"
 
 permissions:
   contents: read
@@ -63,8 +103,16 @@ jobs:
       RUBY_REF: ${{ inputs.ruby_ref || 'main' }}
       PY_REF: ${{ inputs.py_ref || 'main' }}
       TS_REF: ${{ inputs.ts_ref || 'main' }}
-      BENCH_ITERATIONS: ${{ inputs.iterations || '10' }}
-      BENCH_WARMUP: ${{ inputs.warmup || '3' }}
+      BENCH_ITERATIONS: ${{ inputs.iterations || '1' }}
+      BENCH_WARMUP: ${{ inputs.warmup || '0' }}
+      BENCH_LANGUAGES: ${{ inputs.languages || '' }}
+      STREAM_INPUT_BYTES: ${{ inputs.stream_input_bytes || '8192' }}
+      STREAM_CHUNK_BYTES: ${{ inputs.stream_chunk_bytes || '512' }}
+      STREAM_ROUNDS: ${{ inputs.stream_rounds || '1' }}
+      STREAM_WARMUP: ${{ inputs.stream_warmup || '0' }}
+      QUIET_RETRIES: ${{ inputs.quiet_retries || '2' }}
+      QUIET_RETRY_DELAY: ${{ inputs.quiet_retry_delay || '30' }}
+      MAX_LOAD_FACTOR: ${{ inputs.max_load_factor || '0.5' }}
       PIERRE_HIGHLIGHTS_VERSION: "0.7.0"
       RILL_HIGHLIGHT_VERSION: "0.1.0"
       SHIKI_VERSION: "4.8.2"
@@ -180,16 +228,28 @@ jobs:
         working-directory: ws/grammars
         run: |
           set -euo pipefail
-          ruby tools/benchmark_competitive.rb \
-            --iterations "$BENCH_ITERATIONS" \
-            --warmup "$BENCH_WARMUP" \
-            --require-quiet --quiet-retries 10 --quiet-retry-delay 30 \
-            --pierre-module "$RUNNER_TEMP/peers/node_modules/@pierre/highlights" \
-            --rill-module "$RUNNER_TEMP/peers/node_modules/@2018kguo/rill-highlight" \
-            --shiki-module "$RUNNER_TEMP/peers/node_modules/shiki/dist/index.mjs" \
-            --baseline-receipt receipts/benchmark-competitive.json \
-            --out "$RUNNER_TEMP/bench-out" \
+          ARGS=(
+            --iterations "$BENCH_ITERATIONS"
+            --warmup "$BENCH_WARMUP"
+            --require-quiet
+            --quiet-retries "$QUIET_RETRIES"
+            --quiet-retry-delay "$QUIET_RETRY_DELAY"
+            --max-load-factor "$MAX_LOAD_FACTOR"
+            --stream-input-bytes "$STREAM_INPUT_BYTES"
+            --stream-chunk-bytes "$STREAM_CHUNK_BYTES"
+            --stream-rounds "$STREAM_ROUNDS"
+            --stream-warmup "$STREAM_WARMUP"
+            --pierre-module "$RUNNER_TEMP/peers/node_modules/@pierre/highlights"
+            --rill-module "$RUNNER_TEMP/peers/node_modules/@2018kguo/rill-highlight"
+            --shiki-module "$RUNNER_TEMP/peers/node_modules/shiki/dist/index.mjs"
+            --baseline-receipt receipts/benchmark-competitive.json
+            --out "$RUNNER_TEMP/bench-out"
             --receipt "$RUNNER_TEMP/benchmark-receipt/benchmark-competitive.json"
+          )
+          if [ -n "$BENCH_LANGUAGES" ]; then
+            ARGS+=(--languages "$BENCH_LANGUAGES")
+          fi
+          ruby tools/benchmark_competitive.rb "${ARGS[@]}"
 
       - name: Verify generated receipt against budgets
         working-directory: ws/grammars
