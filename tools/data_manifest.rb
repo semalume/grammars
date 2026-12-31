@@ -31,10 +31,39 @@ module DataManifest
   TREES = %w[artifacts registry].freeze
   MANIFEST_NAME = "manifest.json"
   CHECKSUMS_NAME = "SHA256SUMS"
+  ATTESTATION_PREDICATE = "https://slsa.dev/provenance/v1"
+  ATTESTATION_VERIFY = "gh attestation verify <file> --repo <repository that ran the data-build workflow>"
 
   class Error < StandardError; end
 
   module_function
+
+  # Provenance pointers recorded in the manifest. Static for a given bundle
+  # version so a rebuild produces identical manifest bytes; the attestation
+  # itself is issued by the workflow run that builds the artifact.
+  def provenance(bundle_version)
+    version = bundle_version.to_s
+    version = "<bundle_version>" if version.empty?
+    {
+      "attestation" => {
+        "predicate_type" => ATTESTATION_PREDICATE,
+        "workflow" => ".github/workflows/data-build.yml",
+        "subjects" => [
+          MANIFEST_NAME,
+          CHECKSUMS_NAME,
+          "registry/index.json",
+          "registry/bundles/#{version}/semalume.bundle.json",
+          "registry/bundles/#{version}.tar.gz"
+        ],
+        "verify" => ATTESTATION_VERIFY
+      },
+      "reproducible_build" => {
+        "workflow" => ".github/workflows/reproducibility.yml",
+        "canonical_json" => true,
+        "deterministic_tarball" => true
+      }
+    }
+  end
 
   def payload_files(root)
     root = File.expand_path(root)
@@ -92,6 +121,7 @@ module DataManifest
       "registry_version" => registry_version,
       "sources" => sources,
       "tools" => tools,
+      "provenance" => provenance(bundle_version),
       "trees" => trees,
       "files" => files,
       "checksums" => {
@@ -188,6 +218,12 @@ module DataManifest
     end
   end
 
+  def verify_provenance(manifest, errors)
+    return if manifest["provenance"] == provenance(manifest["bundle_version"])
+
+    errors << "manifest provenance does not match the expected Semalume provenance pointers"
+  end
+
   def verify(root:, manifest_path: nil)
     root = File.expand_path(root)
     manifest_path ||= File.join(root, MANIFEST_NAME)
@@ -196,6 +232,7 @@ module DataManifest
     errors << "manifest kind must be #{KIND.inspect}, got #{manifest["kind"].inspect}" unless manifest["kind"] == KIND
     errors << "manifest schema_version must be #{SCHEMA_VERSION.inspect}" unless manifest["schema_version"] == SCHEMA_VERSION
     verify_manifest_checksum(manifest, errors)
+    verify_provenance(manifest, errors)
     files = verify_files(manifest, root, errors)
     verify_checksums_file(manifest, root, files, errors) if files.any?
     verify_trees(manifest, files, errors) if files.any?
