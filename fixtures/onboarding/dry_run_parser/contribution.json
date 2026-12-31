@@ -1,0 +1,88 @@
+{
+  "kind": "semalume.onboarding-contribution",
+  "schema_version": "1.0.0",
+  "language": "demo_parser",
+  "title": "Demo Parser",
+  "description": "Dry-run parser-profile contribution fixture for the Semalume onboarding flow: a tailored deep-grammar projection with static provenance checks.",
+  "version": "1.0.0",
+  "aliases": [],
+  "filenames": [
+    "*.demop"
+  ],
+  "mimetypes": [],
+  "tags": [
+    "language",
+    "fixture",
+    "demo"
+  ],
+  "profile": "parser",
+  "entries": [
+    {
+      "name": "main",
+      "grammar_entry": "main"
+    }
+  ],
+  "default_entry": "main",
+  "grammar_source": {
+    "repository": "parsanol/grammars",
+    "branch": "main",
+    "commit": "1111111111111111111111111111111111111111",
+    "profile": "parser",
+    "path": "grammars/demo_parser.parg",
+    "sha256": "sha256:51c29dea275385084debfee0a1dbbd73ed551cfb2adadcab7ff585f590743490"
+  },
+  "mapping_entry": {
+    "tokenizer": {
+      "repository": "parsanol/grammars",
+      "profile": "tokenizer",
+      "path": "lite/grammars/demo_parser.parg",
+      "sha256": "sha256:95e16919d5f5ca87978911912ab55be1fe22c94ab9932db8cf8d6244c7facb8b"
+    },
+    "deep": {
+      "repository": "parsanol/grammars",
+      "profile": "parser",
+      "unit": "demo_parser",
+      "path": "grammars/demo_parser.parg",
+      "sha256": "sha256:51c29dea275385084debfee0a1dbbd73ed551cfb2adadcab7ff585f590743490",
+      "rationale": "id_exact:demo_parser"
+    },
+    "deep_candidates": [],
+    "active": "parser"
+  },
+  "projection": {
+    "tool": "semalume-rs tailor",
+    "tool_version": "0.1.35",
+    "deep_grammar_sha256": "sha256:51c29dea275385084debfee0a1dbbd73ed551cfb2adadcab7ff585f590743490",
+    "bindings_sha256": "sha256:30adbcb155a0f324efb96df7e2bd51027d5d05fd5cd9f0242b4c75d7ef7d2746",
+    "derived_grammar_sha256": "sha256:95e16919d5f5ca87978911912ab55be1fe22c94ab9932db8cf8d6244c7facb8b",
+    "selector_count": 3,
+    "embed_count": 0,
+    "report_digest": "sha256:277b922c5bbb67bb7d72abab673764dffb13ae5e5d4dd8afb905c1e7a0ed3c83"
+  },
+  "provenance": {
+    "upstream": "semalume-onboarding-fixture",
+    "upstream_version": "1.0.0",
+    "upstream_class": "DemoParser",
+    "upstream_file": "fixtures/onboarding/dry_run_parser/deep.parg",
+    "upstream_tag": "demo_parser",
+    "license": [
+      "MIT"
+    ],
+    "attribution": "Authored as the semalume-onboarding-fixture dry-run contribution for the Semalume onboarding dry-run parser-profile fixture (MIT).",
+    "pygments_notice": false,
+    "ported_by": "Semalume contributors",
+    "ported_at": "2026-12-31",
+    "deviations": [
+      "Fixture-static projection provenance: the deep/derived grammar hashes and report digest exercise the parser-profile gate without an engine extraction; live languages are extracted by semalume-rs tailor."
+    ]
+  },
+  "license": [
+    "MIT"
+  ],
+  "files": {
+    "bindings": "demo_parser.smls",
+    "cases": "cases.json",
+    "corpus": "corpus.json",
+    "grammar": "demo_parser.parg"
+  }
+}

@@ -63,6 +63,13 @@ compiled packages are build outputs under `../build/artifacts/`.
   `antlr-token-roles.tsv`) onto canonical Semalume semantic roles.
 - `fixtures/ecosystem/` — importer fixtures (`textmate/scopes.txt`, `prism/tokens.txt`,
   `lezer/tags.txt`, `treesitter/highlights.scm`, `antlr/SampleLexer.g4`).
+- `fixtures/onboarding/` — dry-run contribution fixtures (`dry_run` tokenizer-profile
+  contribution, `dry_run_parser` parser-profile projection fixture) exercised by
+  `tools/test_onboard_language.rb`; see `fixtures/onboarding/README.md`.
+- `docs/` — contributor guide (`contributing.md`), reviewer guide (`reviewing.md`),
+  open governance and versioning process for SML specs and the vocabulary
+  (`governance.md`), and migration guides from Pygments, Rouge, TextMate and
+  tree-sitter grammars (`migration/`).
 - `formatting/<id>.smlf` — formatting DSL sources (`semalume_formatting "<id>" { ... }`)
   for 33 languages; see `formatting/README.md` for the model catalog, options and
   documented unsupported constructs. `json.smlf` uses the token/pair constructs;
@@ -90,7 +97,19 @@ compiled packages are build outputs under `../build/artifacts/`.
   `benchmark-warm.json`, `lsp-conformance.json`, `smp-conformance.json`,
   `semantic-lint-conformance.json`, `format-conformance.json`, `load-budget.json`,
   `incremental-benchmark.json`, `language-capability-matrix.json`,
-  `format-differential.json`, `format-parity.json`.
+  `format-differential.json`, `format-parity.json`; `receipts/onboarding/<id>.json`
+  holds the deterministic language onboarding receipts written by
+  `tools/onboard_language.rb` (schema `schema/conformance-badges.schema.json` describes
+  the public badge artifact below).
+- `badges/` — public capability/conformance badge data derived from the capability
+  matrix and conformance receipts by `tools/conformance_badges.rb`: the
+  `semalume.conformance-badges` artifact `badges/index.json` (schema
+  `schema/conformance-badges.schema.json`; per-language tier/profile/capabilities,
+  conformance evidence, shields payload, badge endpoint path, entry digest and source
+  receipt digests, canonical checksum), the registry summary badge
+  `badges/summary.json` and shields.io endpoint badges `badges/languages/<id>.json`.
+  Consumers verify the artifact with
+  `ruby tools/conformance_badges.rb --verify badges/index.json`.
 - `benchmarks/perf-budgets.json` — per-language latency (median/p95/p99), throughput
   (MB/s and tokens/s) and peak-RSS budgets for in-process warm tokenization and the nested
   `cli` fresh-process path, checked by `tools/check_perf_budget.rb` (blocking in CI).
@@ -102,7 +121,10 @@ compiled packages are build outputs under `../build/artifacts/`.
   suites, benchmark harness (fresh-process competitive and warm
   in-process engines), performance budget gate, load-budget and incremental-reparse
   benchmark drivers, formatting gates (conformance, differential oracle, deterministic
-  property/fuzz and cross-runtime parity).
+  property/fuzz and cross-runtime parity), the one-command language onboarding gate
+  (`onboard_language.rb`), the public conformance-badges generator/verifier
+  (`conformance_badges.rb`) and their self-tests (`test_onboard_language.rb`,
+  `test_conformance_badges.rb`).
 
 ## Canonical grammar sources (parsanol/grammars SSOT)
 
@@ -339,6 +361,56 @@ Tools read compiled packages from `../build/artifacts/languages/` (override with
 themes from `../build/artifacts/themes/`. `replay_runtimes.rb` computes the embedded-language
 dependency closure from the compiled semantics packages and passes it to the Rust, Ruby/Magnus,
 Python/PyO3 and TypeScript/wasm runtimes.
+
+## Contributing, language onboarding and public conformance badges
+
+Contributor and reviewer workflows are documented in `docs/`:
+
+- `docs/contributing.md` — adding or extending a language with the one-command
+  onboarding flow (`tools/onboard_language.rb`), provenance/licensing rules, `.smls`
+  bindings, corpus rules, receipts, migration sources and the PR checklist.
+- `docs/reviewing.md` — reviewer responsibilities, reproducibility commands, checklists
+  per change type and red flags.
+- `docs/governance.md` — open governance, versioning of the SML specifications and the
+  vocabulary, capability tiers/matrix, the public conformance-badge artifact, releases
+  and deprecation.
+- `docs/migration/` — migration guides from Pygments, Rouge, TextMate and tree-sitter
+  grammars; missing deep grammars are requested with the "Missing deep grammar" issue
+  template.
+
+One local command runs the same language gates as CI:
+
+```sh
+ruby tools/onboard_language.rb --language <id> --check
+ruby tools/onboard_language.rb --language <id> --from template --input <contribution> --root . --write
+ruby tools/onboard_language.rb --language demo --from fixture --input fixtures/onboarding/dry_run \
+  --root <registry-root> --dry-run --out /tmp/staged-registry
+ruby tools/test_onboard_language.rb     # synthetic registry + dry-run contribution fixtures
+```
+
+`--check` validates layout, manifest schema/contract, provenance and licenses,
+`grammar_source` vs `mapping/parsanol-grammars.json`, parser-profile projection
+provenance, `.smls` bindings against the vocabulary, corpus schema/sync/token coverage,
+the derived capability matrix and receipt, and `receipts/onboarding/<id>.json`
+(`--require-receipt` enforces the receipt; CI requires it for newly added languages).
+Engine-dependent projection/token checks run when a deep grammar and `semalume-rs`
+binary are available and are skipped otherwise (the CI `projection-gate` and `validate`
+jobs cover them).
+
+Public capability matrix and conformance badges are machine-readable and published from
+this repository:
+
+- `receipts/language-capability-matrix.json` (`semalume.capability-matrix`) — the derived
+  per-language capability matrix and tiers.
+- `badges/index.json` (`semalume.conformance-badges`) — verifiable conformance-badge
+  artifact with per-language badge payloads, conformance evidence, entry digests,
+  source receipt digests and canonical checksum; `badges/summary.json` and
+  `badges/languages/<id>.json` are shields.io endpoint payloads:
+  `https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/semalume/grammars/main/badges/languages/<id>.json`.
+- Regenerate/gate: `ruby tools/conformance_badges.rb --write` / `--check`; verify a
+  published artifact with `ruby tools/conformance_badges.rb --verify badges/index.json`
+  (add `--root .` in a checkout to also verify source receipt digests and a fresh
+  capability-matrix derivation).
 
 ## Competitive benchmarks
 

@@ -8,6 +8,14 @@ name: ci
 # - The language capability matrix is re-derived from sources, manifests and
 #   committed conformance receipts (`tools/capability_matrix.rb --check`);
 #   manifest capability claims and tiers are gated against it.
+# - The public conformance-badge artifact (`badges/index.json` and shields.io
+#   endpoints) is re-derived and gated (`tools/conformance_badges.rb --check`),
+#   and the onboarding tooling runs its self-test including the dry-run
+#   contribution fixtures (`tools/test_onboard_language.rb`).
+# - Changed language directories pass the onboarding gate
+#   (`tools/onboard_language.rb --check`, same static gates as core changes);
+#   newly added language directories must carry their deterministic onboarding
+#   receipt.
 # - Changed language directories are validated with `semalume validate`
 #   (semalume-ruby LanguageValidator) after building their compiled artifacts
 #   from the embedded-language closure using the semalume-ruby compiler
@@ -69,13 +77,22 @@ jobs:
           languages/*/manifest.json
           mapping/parsanol-grammars.json
           mapping/priority-languages.json
-          receipts/language-capability-matrix.json > /dev/null
+          receipts/language-capability-matrix.json
+          badges/index.json > /dev/null
 
       - name: Language capability matrix self-test
         run: ruby tools/test_capability_matrix.rb
 
       - name: Gate capability claims, tiers and published matrix receipt
         run: ruby tools/capability_matrix.rb --check
+
+      - name: Conformance badges self-test and artifact gate
+        run: |
+          ruby tools/test_conformance_badges.rb
+          ruby tools/conformance_badges.rb --check
+
+      - name: Onboarding self-test and dry-run contribution fixtures
+        run: ruby tools/test_onboard_language.rb
 
       - name: Validate corpora (schema, cases.json sync, token streams)
         run: ruby tools/validate_corpora.rb
@@ -193,6 +210,32 @@ jobs:
           fi
           echo "has_dirs=true" >> "$GITHUB_OUTPUT"
           cat "$RUNNER_TEMP/complete-dirs.txt"
+
+      - name: Onboarding gate for changed language directories
+        if: steps.select.outputs.has_dirs == 'true'
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          set -euo pipefail
+          CHANGED_IDS=""
+          NEW_IDS=""
+          while IFS= read -r dir; do
+            [ -n "$dir" ] || continue
+            id=$(basename "$dir")
+            CHANGED_IDS="${CHANGED_IDS:+$CHANGED_IDS,}$id"
+            if [ "$EVENT_NAME" = "pull_request" ]; then
+              if ! git cat-file -e "origin/${BASE_REF}:${dir}/manifest.json" 2>/dev/null; then
+                NEW_IDS="${NEW_IDS:+$NEW_IDS,}$id"
+              fi
+            fi
+          done < "$RUNNER_TEMP/complete-dirs.txt"
+          echo "Onboarding gate for: ${CHANGED_IDS}"
+          ruby tools/onboard_language.rb --language "$CHANGED_IDS" --root . --check
+          if [ -n "$NEW_IDS" ]; then
+            echo "Requiring onboarding receipts for new language(s): ${NEW_IDS}"
+            ruby tools/onboard_language.rb --language "$NEW_IDS" --root . --check --require-receipt
+          fi
 
       - name: Build artifacts and validate changed language directories
         if: steps.select.outputs.has_dirs == 'true'

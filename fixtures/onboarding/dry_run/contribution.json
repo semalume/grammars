@@ -1,0 +1,63 @@
+{
+  "kind": "semalume.onboarding-contribution",
+  "schema_version": "1.0.0",
+  "language": "demo",
+  "title": "Demo",
+  "description": "Self-contained dry-run contribution fixture for the Semalume language onboarding flow (MiniExpr ANTLR4 lexer translated to a PARG tokenizer grammar).",
+  "version": "1.0.0",
+  "aliases": [
+    "demo_lang"
+  ],
+  "filenames": [
+    "*.demo"
+  ],
+  "mimetypes": [],
+  "tags": [
+    "language",
+    "fixture",
+    "demo"
+  ],
+  "profile": "tokenizer",
+  "entries": [
+    {
+      "name": "main",
+      "grammar_entry": "main"
+    }
+  ],
+  "default_entry": "main",
+  "grammar_source": {
+    "repository": "parsanol/grammars",
+    "branch": "main",
+    "commit": "1111111111111111111111111111111111111111",
+    "profile": "tokenizer",
+    "path": "lite/grammars/demo.parg",
+    "sha256": "sha256:d822c36f44402a5a8f1b1ac63286246f8f31f1ccfea1fd3d989db8726c89e047"
+  },
+  "provenance": {
+    "upstream": "semalume-onboarding-fixture",
+    "upstream_version": "1.0.0",
+    "upstream_class": "MiniExprLexer",
+    "upstream_file": "fixtures/onboarding/dry_run/MiniExpr.g4",
+    "upstream_tag": "demo",
+    "license": [
+      "MIT"
+    ],
+    "attribution": "Authored as the semalume-onboarding-fixture dry-run contribution for the Semalume onboarding dry-run fixture: MiniExpr (MIT) ANTLR4 lexer translated to a PARG tokenizer grammar.",
+    "pygments_notice": false,
+    "ported_by": "Semalume contributors",
+    "ported_at": "2026-12-31",
+    "deviations": [
+      "ANTLR4 lexer semantics use longest-match; the PARG grammar uses ordered choice (tools/ecosystem/antlr_lexer.rb documents this deviation).",
+      "The PRINT keyword maps to the fallback role `other` (unmapped token in the ANTLR role table); refine the binding when promoting the fixture."
+    ]
+  },
+  "license": [
+    "MIT"
+  ],
+  "files": {
+    "bindings": "demo.smls",
+    "cases": "cases.json",
+    "corpus": "corpus.json",
+    "grammar": "demo.parg"
+  }
+}

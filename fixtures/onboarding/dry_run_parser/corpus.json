@@ -1,0 +1,62 @@
+{
+  "kind": "semalume.corpus",
+  "schema_version": "1.0.0",
+  "language": "demo_parser",
+  "artifacts": {
+    "grammar_checksum": "sha256:e25271fa7871a318e7ece37bab2801bded189b8bcc957628b69b744868fc8826",
+    "semantics_checksum": "sha256:c1890688b3669a14cecffc8dde50da167a44cc56012f530c537fd9fa7c02f0c9"
+  },
+  "cases": [
+    {
+      "name": "let_identifier",
+      "input": "let x",
+      "tags": [
+        "valid"
+      ],
+      "tokens": [
+        {
+          "offset": 0,
+          "length": 3,
+          "line": 1,
+          "column": 1,
+          "role": "keyword.control",
+          "modifiers": []
+        },
+        {
+          "offset": 3,
+          "length": 1,
+          "line": 1,
+          "column": 4,
+          "role": "whitespace",
+          "modifiers": []
+        },
+        {
+          "offset": 4,
+          "length": 1,
+          "line": 1,
+          "column": 5,
+          "role": "entity.name",
+          "modifiers": []
+        }
+      ]
+    },
+    {
+      "name": "identifier_only",
+      "input": "abc",
+      "tags": [
+        "valid",
+        "edge"
+      ],
+      "tokens": [
+        {
+          "offset": 0,
+          "length": 3,
+          "line": 1,
+          "column": 1,
+          "role": "entity.name",
+          "modifiers": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://semalume.org/schema/conformance-badges-1.0.0.json",
+  "title": "Semalume conformance badges artifact",
+  "description": "semalume.conformance-badges: public machine-readable capability-matrix and conformance-badge artifact derived by tools/conformance_badges.rb from the capability matrix (re-derived from committed sources, manifests and conformance receipts, never declared by hand). Each language entry carries its derived tier, capabilities, conformance evidence pointers, a shields.io endpoint badge payload and an entry digest; the artifact carries a canonical checksum and the digests of the source receipts so consumers can verify it with `ruby tools/conformance_badges.rb --verify badges/index.json`.",
+  "type": "object",
+  "required": [
+    "kind",
+    "schema_version",
+    "tool",
+    "badge_base_url",
+    "source",
+    "tier_colors",
+    "counts",
+    "summary_badge",
+    "languages",
+    "checksum"
+  ],
+  "properties": {
+    "kind": { "const": "semalume.conformance-badges" },
+    "schema_version": { "const": "1.0.0" },
+    "tool": { "const": "grammars/tools/conformance_badges.rb" },
+    "badge_base_url": {
+      "type": "string",
+      "pattern": "^https://[^\\s]+$",
+      "description": "Base URL serving the per-language shields.io endpoint files under <badge_base_url>/languages/<id>.json."
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "capability_matrix_receipt",
+        "semantic_lint_receipt",
+        "format_conformance_receipt"
+      ],
+      "properties": {
+        "capability_matrix_receipt": { "$ref": "#/$defs/sourceReceipt" },
+        "semantic_lint_receipt": { "$ref": "#/$defs/sourceReceipt" },
+        "format_conformance_receipt": { "$ref": "#/$defs/sourceReceipt" }
+      },
+      "additionalProperties": false
+    },
+    "tier_colors": {
+      "type": "object",
+      "required": ["tokenizer", "parser", "lint", "semantic"],
+      "properties": {
+        "tokenizer": { "type": "string", "minLength": 1 },
+        "parser": { "type": "string", "minLength": 1 },
+        "lint": { "type": "string", "minLength": 1 },
+        "semantic": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "counts": { "$ref": "#/$defs/matrixCounts" },
+    "summary_badge": { "$ref": "#/$defs/shieldsEndpoint" },
+    "languages": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/languageBadge" }
+    },
+    "checksum": { "$ref": "#/$defs/sha256" }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "languageId": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+    "tier": { "enum": ["tokenizer", "parser", "lint", "semantic"] },
+    "capabilityStatus": { "enum": ["available", "deferred", "not-applicable"] },
+    "sourceReceipt": {
+      "type": "object",
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      },
+      "additionalProperties": false
+    },
+    "shieldsEndpoint": {
+      "type": "object",
+      "description": "shields.io endpoint schema (https://shields.io/badges/endpoint-badge): schemaVersion 1, label, message, color.",
+      "required": ["schemaVersion", "label", "message", "color"],
+      "properties": {
+        "schemaVersion": { "const": 1 },
+        "label": { "type": "string", "minLength": 1 },
+        "message": { "type": "string", "minLength": 1 },
+        "color": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "capabilityStatuses": {
+      "type": "object",
+      "required": [
+        "highlighting",
+        "parser",
+        "semantic_overlay",
+        "semantic_lint",
+        "diagnostics",
+        "navigation",
+        "recovery",
+        "embedded_languages",
+        "formatting"
+      ],
+      "properties": {
+        "highlighting": { "$ref": "#/$defs/capabilityStatus" },
+        "parser": { "$ref": "#/$defs/capabilityStatus" },
+        "semantic_overlay": { "$ref": "#/$defs/capabilityStatus" },
+        "semantic_lint": { "$ref": "#/$defs/capabilityStatus" },
+        "diagnostics": { "$ref": "#/$defs/capabilityStatus" },
+        "navigation": { "$ref": "#/$defs/capabilityStatus" },
+        "recovery": { "$ref": "#/$defs/capabilityStatus" },
+        "embedded_languages": { "$ref": "#/$defs/capabilityStatus" },
+        "formatting": { "$ref": "#/$defs/capabilityStatus" }
+      },
+      "additionalProperties": false
+    },
+    "conformanceEvidence": {
+      "type": "object",
+      "properties": {
+        "semantic_lint": {
+          "type": "object",
+          "required": ["checks", "passed", "cases", "rules"],
+          "properties": {
+            "checks": { "type": "integer", "minimum": 1 },
+            "passed": { "type": "integer", "minimum": 0 },
+            "cases": { "type": "integer", "minimum": 1 },
+            "rules": { "type": "integer", "minimum": 1 }
+          },
+          "additionalProperties": false
+        },
+        "formatting": {
+          "type": "object",
+          "required": ["checks"],
+          "properties": {
+            "checks": { "type": "integer", "minimum": 1 }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "priorityMembership": {
+      "type": "object",
+      "required": ["member", "group", "target_tier"],
+      "properties": {
+        "member": { "const": true },
+        "group": { "type": "string", "minLength": 1 },
+        "target_tier": { "$ref": "#/$defs/tier" }
+      },
+      "additionalProperties": false
+    },
+    "languageBadge": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "tier",
+        "profile",
+        "priority",
+        "navigation_mode",
+        "capabilities",
+        "conformance",
+        "badge",
+        "badge_url",
+        "shields",
+        "entry_digest"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/languageId" },
+        "title": { "type": "string", "minLength": 1 },
+        "tier": { "$ref": "#/$defs/tier" },
+        "profile": { "enum": ["tokenizer", "parser"] },
+        "priority": {
+          "anyOf": [
+            { "type": "null" },
+            { "$ref": "#/$defs/priorityMembership" }
+          ]
+        },
+        "navigation_mode": { "enum": ["generic", "overlay"] },
+        "capabilities": { "$ref": "#/$defs/capabilityStatuses" },
+        "conformance": { "$ref": "#/$defs/conformanceEvidence" },
+        "badge": { "type": "string", "pattern": "^languages/[a-z][a-z0-9_]*\\.json$" },
+        "badge_url": { "type": "string", "pattern": "^https://[^\\s]+$" },
+        "shields": { "$ref": "#/$defs/shieldsEndpoint" },
+        "entry_digest": { "$ref": "#/$defs/sha256" }
+      },
+      "additionalProperties": false
+    },
+    "tierCounts": {
+      "type": "object",
+      "required": ["tokenizer", "parser", "lint", "semantic"],
+      "properties": {
+        "tokenizer": { "type": "integer", "minimum": 0 },
+        "parser": { "type": "integer", "minimum": 0 },
+        "lint": { "type": "integer", "minimum": 0 },
+        "semantic": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "statusCounts": {
+      "type": "object",
+      "required": ["available", "deferred", "not-applicable"],
+      "properties": {
+        "available": { "type": "integer", "minimum": 0 },
+        "deferred": { "type": "integer", "minimum": 0 },
+        "not-applicable": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "capabilityCounts": {
+      "type": "object",
+      "required": [
+        "highlighting",
+        "parser",
+        "semantic_overlay",
+        "semantic_lint",
+        "diagnostics",
+        "navigation",
+        "recovery",
+        "embedded_languages",
+        "formatting"
+      ],
+      "properties": {
+        "highlighting": { "$ref": "#/$defs/statusCounts" },
+        "parser": { "$ref": "#/$defs/statusCounts" },
+        "semantic_overlay": { "$ref": "#/$defs/statusCounts" },
+        "semantic_lint": { "$ref": "#/$defs/statusCounts" },
+        "diagnostics": { "$ref": "#/$defs/statusCounts" },
+        "navigation": { "$ref": "#/$defs/statusCounts" },
+        "recovery": { "$ref": "#/$defs/statusCounts" },
+        "embedded_languages": { "$ref": "#/$defs/statusCounts" },
+        "formatting": { "$ref": "#/$defs/statusCounts" }
+      },
+      "additionalProperties": false
+    },
+    "matrixCounts": {
+      "type": "object",
+      "required": ["languages", "tiers", "capabilities", "priority"],
+      "properties": {
+        "languages": { "type": "integer", "minimum": 1 },
+        "tiers": { "$ref": "#/$defs/tierCounts" },
+        "capabilities": { "$ref": "#/$defs/capabilityCounts" },
+        "priority": {
+          "type": "object",
+          "required": ["total", "tier_target", "tiers", "target_met", "capabilities"],
+          "properties": {
+            "total": { "type": "integer", "minimum": 0 },
+            "tier_target": { "$ref": "#/$defs/tier" },
+            "tiers": { "$ref": "#/$defs/tierCounts" },
+            "target_met": { "type": "integer", "minimum": 0 },
+            "capabilities": { "$ref": "#/$defs/capabilityCounts" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

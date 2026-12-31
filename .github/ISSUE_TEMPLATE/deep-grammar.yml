@@ -1,0 +1,83 @@
+name: Missing deep grammar
+description: Request a canonical deep PARG grammar (parser profile / lossless CST) for a language in the Semalume registry
+title: "[deep-grammar] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to request a canonical deep PARG grammar for a language that is
+        currently tokenizer-only (or missing from the registry). The capability matrix
+        (`badges/index.json`, `receipts/language-capability-matrix.json`) records each
+        language's tier: `tokenizer`, `parser`, `lint`, or `semantic`.
+
+        Deep grammars live in `parsanol/grammars` and are pinned through
+        `mapping/parsanol-grammars.json`; see `docs/contributing.md` ("Parser-profile
+        languages") and `docs/migration/` for the migration workflow.
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      description: Registry language id (e.g. python) or a proposed new id (lowercase letters, digits, underscores).
+      placeholder: e.g. kotlin, terraform_hcl
+    validations:
+      required: true
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Why is a deep grammar needed?
+      description: Parser profile (lossless CST), semantic-lint rules, diagnostics, navigation, or embedded-language delegation. Link the capability-matrix tier, priority-language membership, or related issues.
+    validations:
+      required: true
+  - type: input
+    id: upstream
+    attributes:
+      label: Upstream grammar or language specification
+      description: Canonical source (repository + path + tag/commit) or specification URL.
+      placeholder: e.g. https://github.com/antlr/grammars-v4/tree/master/kotlin or https://tree-sitter.github.io/...
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: Upstream license
+      description: SPDX license id(s) of the upstream grammar; the contribution must preserve its notice.
+      placeholder: e.g. MIT, BSD-2-Clause, BSD-3-Clause, Apache-2.0
+    validations:
+      required: true
+  - type: textarea
+    id: entrypoint
+    attributes:
+      label: Grammar entry point and document coverage
+      description: Entry rule name and whether it accepts a complete document (multi-statement/file) or a single expression/token stream. Note stateful constructs, lexer modes, or action/predicate stripping needs.
+  - type: textarea
+    id: captures
+    attributes:
+      label: Captures and semantic roles needed
+      description: Which constructs must be captured for the `.smls` bindings (keywords, comments, strings, declarations, references, types, ...)?
+  - type: textarea
+    id: corpus
+    attributes:
+      label: Sample inputs and corpus seeds
+      description: Small valid, edge, recovery and Unicode/CRLF snippets that cover the constructs the deep grammar must parse.
+      render: text
+  - type: dropdown
+    id: profile
+    attributes:
+      label: Requested profile
+      options:
+        - Deep parser profile (parser tier)
+        - Deep parser profile + semantic lint (semantic tier)
+        - Tokenizer lite grammar only
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I checked the capability matrix and the language is not already at the requested tier.
+        - label: I can help author or review the deep grammar and `.smls` bindings (optional).
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional context
