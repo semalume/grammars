@@ -16,13 +16,13 @@ grammar PropertiesParser version "1.0.0" edition 2 {
     SLASH = "\\" -> more, pushMode(INSIDE)
     CHARACTER = ( ( %x00-09 / %x0B-0C / %x0E-20 / %x22 / %x24-39 / %x3B-3C / %x3E-D7FF / %xE000-10FFFF ) ) as CHARACTER
     mode INSIDE {
-      SLASH_DELIMITER = ( %x00-09 / %x0B-0C / %x0E-D7FF / %xE000-10FFFF ) -> type(CHARACTER), popMode
-      SLASH_JOINT = ( [ "\r" ] "\n" ) -> type(CHARACTER), popMode
+      SLASH_DELIMITER = ( ( %x00-09 / %x0B-0C / %x0E-D7FF / %xE000-10FFFF ) ) as SLASH_DELIMITER -> type(CHARACTER), popMode
+      SLASH_JOINT = ( ( [ "\r" ] "\n" ) ) as SLASH_JOINT -> type(CHARACTER), popMode
     }
     mode VALUE_MODE {
-      VALUE_TERM = ( [ "\r" ] "\n" ) -> type(NEWLINE), popMode
-      VALUE_SLASH = "\\" -> more, pushMode(INSIDE)
-      VALUE_CHARACTER = ( %x00-09 / %x0B-0C / %x0E-D7FF / %xE000-10FFFF ) -> type(CHARACTER)
+      VALUE_TERM = ( ( [ "\r" ] "\n" ) ) as VALUE_TERM -> type(NEWLINE), popMode
+      VALUE_SLASH = ( "\\" ) as VALUE_SLASH -> more, pushMode(INSIDE)
+      VALUE_CHARACTER = ( ( %x00-09 / %x0B-0C / %x0E-D7FF / %xE000-10FFFF ) ) as VALUE_CHARACTER -> type(CHARACTER)
     }
   }
   entry main: __antlr_start
