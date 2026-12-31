@@ -2398,9 +2398,10 @@ module CompetitiveBenchmark
             end
             streaming_results[language] = streaming_entry unless streaming_entry.empty?
             if options[:verbose] && !streaming_entry.empty?
-              puts "streaming #{language}: " + streaming_entry.map do |key, record|
+              summary = streaming_entry.map do |key, record|
                 "#{key}=total:#{record['total_ms']}ms/ttft:#{record['ttft_ms']}ms"
               end.join(", ")
+              puts "streaming #{language}: #{summary}"
             end
           end
 
