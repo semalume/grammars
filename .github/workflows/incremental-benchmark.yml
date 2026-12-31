@@ -1,0 +1,131 @@
+name: incremental-benchmark
+
+# Quiet-host incremental single-edit benchmark receipt
+# (semalume/semalume-rs#123 / receipts/incremental-benchmark.json).
+#
+# Dispatched manually on a GitHub-hosted runner. Builds the JSON artifacts and
+# the semalume-rs incremental_bench example, then records full tokenize/open vs
+# incremental single-edit re-tokenization with tree-sitter baseline and
+# quiet-host load samples.
+
+on:
+  workflow_dispatch:
+    inputs:
+      items:
+        description: "Synthetic JSON items (document size scales with items)"
+        required: false
+        type: string
+        default: "700"
+      trials:
+        description: "Timed trials per workload"
+        required: false
+        type: string
+        default: "7"
+      rs_ref:
+        description: "semalume-rs ref to build"
+        required: false
+        type: string
+        default: "main"
+      ruby_ref:
+        description: "semalume-ruby ref used as artifact compiler"
+        required: false
+        type: string
+        default: "main"
+
+permissions:
+  contents: read
+
+jobs:
+  incremental:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ITEMS: ${{ inputs.items || '700' }}
+      TRIALS: ${{ inputs.trials || '7' }}
+      RS_REF: ${{ inputs.rs_ref || 'main' }}
+      RUBY_REF: ${{ inputs.ruby_ref || 'main' }}
+    steps:
+      - name: Checkout grammar registry
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          path: ws/grammars
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+
+      - name: Checkout sibling repositories
+        run: |
+          set -euo pipefail
+          mkdir -p ws
+          git clone --depth 1 --branch "$RS_REF" https://github.com/semalume/semalume-rs.git ws/semalume-rs
+          git clone --depth 1 --branch "$RUBY_REF" https://github.com/semalume/semalume-ruby.git ws/semalume-ruby
+          git clone --depth 1 https://github.com/semalume/themes.git ws/themes
+
+      - name: Materialize grammar sources from parsanol/grammars
+        working-directory: ws/grammars
+        run: ruby tools/parsanol_sync.rb --fetch-pin "$RUNNER_TEMP/parsanol-grammars" --materialize --check
+
+      - name: Install build gems
+        run: gem install --no-document parsanol rb_sys rake rake-compiler
+
+      - name: Build JSON artifacts
+        run: |
+          set -euo pipefail
+          ROOTS="$RUNNER_TEMP/semalume-roots"
+          mkdir -p "$ROOTS/grammars/languages" "$ROOTS/grammars/formatting" "$ROOTS/themes/themes"
+          cd ws/grammars
+          ruby -Itools/lib -rlanguage_closure -e 'puts LanguageClosure.source_closure(".", %w[json])' > "$RUNNER_TEMP/languages.txt"
+          cat "$RUNNER_TEMP/languages.txt"
+          while IFS= read -r id; do
+            [ -n "$id" ] || continue
+            ln -s "$GITHUB_WORKSPACE/ws/grammars/languages/$id" "$ROOTS/grammars/languages/$id"
+          done < "$RUNNER_TEMP/languages.txt"
+          for file in formatting/*.smlf; do
+            ln -s "$GITHUB_WORKSPACE/ws/grammars/$file" "$ROOTS/grammars/formatting/$(basename "$file")"
+          done
+          for file in ../themes/themes/*.slt; do
+            ln -s "$GITHUB_WORKSPACE/ws/themes/themes/$(basename "$file")" "$ROOTS/themes/themes/$(basename "$file")"
+          done
+          ruby -I ../semalume-ruby/lib ../semalume-ruby/exe/semalume build \
+            --roots "$ROOTS" \
+            --vocabulary "$GITHUB_WORKSPACE/ws/grammars/vocabulary/semalume-vocabulary.json"
+          mkdir -p "$GITHUB_WORKSPACE/ws/build"
+          cp -R "$ROOTS/build/artifacts" "$GITHUB_WORKSPACE/ws/build/artifacts"
+
+      - name: Build semalume-rs incremental benchmark example
+        working-directory: ws/semalume-rs
+        run: cargo build --release --example incremental_bench
+
+      - name: Run quiet-host incremental benchmark (retry on contention)
+        working-directory: ws/grammars
+        run: |
+          set -euo pipefail
+          RECEIPT="$RUNNER_TEMP/incremental-receipt/incremental-benchmark.json"
+          mkdir -p "$(dirname "$RECEIPT")"
+          BIN="$GITHUB_WORKSPACE/ws/semalume-rs/target/release/examples/incremental_bench"
+          ART="$GITHUB_WORKSPACE/ws/build/artifacts/languages/json"
+          for attempt in 1 2 3; do
+            echo "attempt $attempt/3"
+            if ruby tools/incremental_benchmark.rb \
+              --bin "$BIN" \
+              --grammar "$ART/json.parg.json" \
+              --classification "$ART/json.smls.json" \
+              --items "$ITEMS" \
+              --trials "$TRIALS" \
+              --require-quiet \
+              --out "$RECEIPT"; then
+              exit 0
+            fi
+            sleep 30
+          done
+          exit 1
+
+      - name: Upload receipt
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: incremental-benchmark-receipt
+          path: ${{ runner.temp }}/incremental-receipt/incremental-benchmark.json
+          if-no-files-found: error
