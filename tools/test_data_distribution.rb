@@ -1045,6 +1045,11 @@ module TestDataDistribution
     assert_equal 1, manifest.dig("trees", "registry", "files")
     assert_equal 2, manifest["files"].length
     assert manifest["checksum"].start_with?("sha256:")
+    assert_equal DataManifest.provenance("1.0.0"), manifest["provenance"], "provenance pointers recorded"
+    assert_equal "https://slsa.dev/provenance/v1",
+                 manifest.dig("provenance", "attestation", "predicate_type")
+    assert_includes manifest.dig("provenance", "attestation", "subjects"),
+                    "registry/bundles/1.0.0.tar.gz"
     sums = File.read(File.join(root, "SHA256SUMS"))
     assert_equal 2, sums.lines.length
     assert sums.lines.all? { |line| line.match?(/\A[0-9a-f]{64}  \S/) }
@@ -1075,6 +1080,17 @@ module TestDataDistribution
     assert_equal 1, code
     assert_includes stderr, "unexpected payload file"
     FileUtils.rm_f(extra)
+
+    original_manifest = File.binread(manifest_path)
+    tampered = load_json(manifest_path)
+    tampered["provenance"]["attestation"]["verify"] = "true"
+    tampered = Semalume::CanonicalJSON.with_checksum(tampered)
+    File.write(manifest_path, Semalume::CanonicalJSON.pretty(tampered))
+    _stdout, stderr, code = run_tool("data_manifest.rb", "verify", "--root", root)
+    assert_equal 1, code
+    assert_includes stderr, "provenance"
+    File.write(manifest_path, original_manifest)
+    assert_equal 0, run_tool("data_manifest.rb", "verify", "--root", root).last
 
     File.write(File.join(root, "SHA256SUMS"), "tampered\n")
     _stdout, stderr, code = run_tool("data_manifest.rb", "verify", "--root", root)

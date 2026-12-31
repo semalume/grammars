@@ -603,13 +603,18 @@ builds the bundle + registry index from that single compilation, and emits one
 ```
 semalume-data/
   manifest.json   semalume.data-build: source commits, tool versions,
-                  per-file sha256/bytes, tree digests and manifest checksum
+                  provenance pointers (attestation subjects, reproducibility
+                  entry point), per-file sha256/bytes, tree digests and
+                  manifest checksum
   SHA256SUMS      sha256sum -c compatible checksums for every payload file
   artifacts/...   compiled artifacts packaged into the Ruby gem
   registry/...    bundles/<version>/... + bundles/<version>.tar.gz + index.json
 ```
 
-`tools/data_manifest.rb` builds and verifies the manifest:
+`tools/data_manifest.rb` builds and verifies the manifest, including the
+`provenance` block recording the attestation subjects (`manifest.json`,
+`SHA256SUMS`, `registry/index.json`, the bundle manifest and the bundle
+tarball) and the reproducibility workflow:
 
 ```sh
 ruby tools/data_manifest.rb create --root canonical/semalume-data \
@@ -620,13 +625,31 @@ ruby tools/data_manifest.rb create --root canonical/semalume-data \
 ruby tools/data_manifest.rb verify --root canonical/semalume-data
 ```
 
-With `attest: true` the manifest is signed with a GitHub artifact attestation (Sigstore).
-Consumers verify the artifact before use:
+With `attest: true` the manifest, `SHA256SUMS`, registry index, bundle
+manifest and bundle tarball are signed with GitHub artifact attestations
+(Sigstore, SLSA build provenance predicate
+`https://slsa.dev/provenance/v1`) in the calling repository; the
+`verify-attestation` job re-downloads the artifact, verifies `SHA256SUMS`, and
+verifies every attestation before the workflow succeeds. Consumers verify the
+artifact before use:
 
 ```sh
 (cd semalume-data && sha256sum -c SHA256SUMS)
 gh attestation verify semalume-data/manifest.json --repo semalume/grammars
+gh attestation verify semalume-data/registry/index.json --repo semalume/grammars
+gh attestation verify semalume-data/registry/bundles/<bundle_version>.tar.gz --repo semalume/grammars
 ```
+
+The canonical data build is reproducible: sources are pinned to commits, the
+manifest is canonical JSON, and the bundle tarball is sorted with mtime 0 and
+uid/gid 0. `.github/workflows/reproducibility.yml` (weekly schedule and
+`workflow_dispatch`) resolves all five source repositories to commits, runs
+two independent cache-free data builds
+(`use_cache: false`, distinct `artifact_name`s), and fails unless every file in
+both `semalume-data` artifacts — manifests, checksums, artifacts tree,
+registry tree and tarball — is byte-identical. See
+`semalume/.github/PROVENANCE.md` for the organization policy and documented
+limitations.
 
 Consumers of the same workflow/artifact:
 
