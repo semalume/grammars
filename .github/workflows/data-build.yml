@@ -236,7 +236,6 @@ jobs:
               case "$err" in
                 *'construct: "Token"'*|*'construct: "Tokens"'*)
                   echo "::warning::compiled plan skipped for language $id: lexer token-layer grammar is outside the generated subset"
-                  rm -f "$OUT/$id.json"
                   skipped+=("$id")
                   continue
                   ;;
