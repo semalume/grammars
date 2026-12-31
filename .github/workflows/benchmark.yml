@@ -12,13 +12,15 @@ name: benchmark
 # produces an uploadable receipt.
 
 on:
+  push:
+    branches: [feat/quiet-host-competitive-benchmarks]
   workflow_dispatch:
     inputs:
       rs_ref:
         description: "semalume-rs ref (branch/tag) to build"
         required: false
         type: string
-        default: "main"
+        default: "feat/stream-bench-example"
       ruby_ref:
         description: "semalume-ruby ref"
         required: false
