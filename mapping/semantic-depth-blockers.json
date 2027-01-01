@@ -98,43 +98,11 @@
       ],
       "note": "Parser-profile CST is flat Identifier/Space/Newline leaves; the deep grammar captures only lexical tokens."
     },
-    "go": {
-      "blockers": [
-        "no-declaration-captures"
-      ],
-      "note": "Parser-profile CST is flat sourceFile.* terminal leaves; the deep grammar captures lexer tokens only."
-    },
-    "java": {
-      "blockers": [
-        "no-declaration-captures"
-      ],
-      "note": "Parser-profile CST is flat compilationunit.* terminal leaves; the deep grammar captures lexer tokens only."
-    },
-    "javascript": {
-      "blockers": [
-        "no-declaration-captures"
-      ],
-      "note": "Parser-profile CST is flat program.* terminal leaves; the deep grammar captures lexer tokens only."
-    },
-    "lua": {
-      "blockers": [
-        "no-declaration-captures"
-      ],
-      "note": "Parser-profile CST is flat start_.* terminal leaves; the deep grammar captures lexer tokens only."
-    },
-    "make": {
-      "blockers": [
-        "no-declaration-captures",
-        "navigation-declaration-captures-missing"
-      ],
-      "note": "Parser-profile CST exposes WORD/COMMAND/NEWLINE/colon leaves with no target/recipe structure."
-    },
     "matlab": {
       "blockers": [
-        "no-declaration-captures",
-        "navigation-declaration-captures-missing"
+        "no-declaration-captures"
       ],
-      "note": "Parser-profile CST exposes flat IDENTIFIER/CONSTANT/operator leaves."
+      "note": "Parser-profile CST exposes assignment and expression paths for overlay navigation, but no sound declaration-only captures for semantic-lint profiles."
     },
     "properties": {
       "blockers": [
@@ -150,12 +118,6 @@
       ],
       "note": "Parser-profile CST exposes flat ID/operator/literal leaves."
     },
-    "terraform": {
-      "blockers": [
-        "no-declaration-captures"
-      ],
-      "note": "Parser-profile CST exposes flat IDENTIFIER/STRING/keyword leaves; resource/variable declarations are not captured."
-    },
     "ini": {
       "blockers": [
         "deep-grammar-missing-token-captures"
@@ -168,23 +130,11 @@
       ],
       "note": "No deep grammar unit exists in parsanol/grammars; lint profile itself is implemented (full/collapsed reference links)."
     },
-    "graphql": {
-      "blockers": [
-        "deep-grammar-skips-tokens"
-      ],
-      "note": "Deep graphql grammar skip=trivia consumes COMMA and LineComment, which the tokenizer must emit as punctuation/comment tokens."
-    },
     "protobuf": {
       "blockers": [
         "deep-grammar-no-captures"
       ],
       "note": "Deep protobuf deep grammar exposes zero `as` captures (ANTLR combined grammar without captures)."
-    },
-    "dart": {
-      "blockers": [
-        "deep-grammar-entry-mismatch"
-      ],
-      "note": "Deep dart grammar main entry is additiveExpression, not a whole-document rule; trivia also skips comments."
     },
     "c": {
       "blockers": [
@@ -305,15 +255,6 @@
       ],
       "note": "No deep grammar unit; function/class redefinition is allowed and scopes are dynamic."
     },
-    "python": {
-      "blockers": [
-        "deep-grammar-entry-mismatch",
-        "embedded-plan-blocks-retailoring",
-        "deep-grammar-skips-tokens",
-        "cst-scopes-unavailable"
-      ],
-      "note": "Deep python grammar entry is single_input (interactive single statement) and skips SKIP_ trivia including comments; python is also an embedded compiled-plan language. Lite function_name_token/class_name_token repeat legally across classes/redefinitions."
-    },
     "ruby": {
       "blockers": [
         "token-layer-no-parser-captures",
@@ -321,27 +262,6 @@
         "cst-scopes-unavailable"
       ],
       "note": "Deep ruby grammar is token-layer with 0 `as` captures; ruby is also an embedded compiled-plan language. Lite fname_tok/class_name_tok repeat across classes and redefinition is legal."
-    },
-    "rust": {
-      "blockers": [
-        "deep-grammar-skips-tokens",
-        "cst-scopes-unavailable"
-      ],
-      "note": "Deep rust grammar skip=trivia consumes LINE_COMMENT/BLOCK_COMMENT/doc comments. Lite function_name_token_tok captures both definitions and calls; no scope captures."
-    },
-    "scala": {
-      "blockers": [
-        "deep-grammar-entry-mismatch",
-        "deep-grammar-skips-tokens"
-      ],
-      "note": "Deep scala grammar entry is colonBraceBlockOpen and skips comments; lite class_decl_name/def_name are flat across nested scopes/overloads."
-    },
-    "scss": {
-      "blockers": [
-        "deep-grammar-skips-tokens",
-        "no-declaration-captures"
-      ],
-      "note": "Deep scss grammar skip=trivia consumes Comment/Space; lite variable_token mixes declarations and references."
     },
     "shell": {
       "blockers": [
@@ -358,13 +278,6 @@
       ],
       "note": "30 dialect deep candidates exist (sql_sqlite, sql_trino, ...) but PRIMARY_OVERRIDES selects none; lite sql grammar captures only keyword tokens (no identifiers)."
     },
-    "swift": {
-      "blockers": [
-        "deep-grammar-skips-tokens",
-        "cst-scopes-unavailable"
-      ],
-      "note": "Deep swift grammar skip=trivia consumes Block_comment/Line_comment; lite func_name also captures calls and identifier_type covers nested types/overloads."
-    },
     "systemverilog": {
       "blockers": [
         "deep-grammar-skips-tokens"
@@ -378,14 +291,6 @@
         "navigation-declaration-captures-missing"
       ],
       "note": "Deep toml grammar does not capture punctuation (`=`, `.`, `[`, `]`, `,`, `{`, `}`) or string delimiters/date separators, so projection leaves unparsed gaps; lite `name` conflates table headers and keys with no table scope."
-    },
-    "typescript": {
-      "blockers": [
-        "deep-grammar-entry-mismatch",
-        "deep-grammar-skips-tokens",
-        "cst-scopes-unavailable"
-      ],
-      "note": "Deep typescript grammar entry is initializer and skips comments; lite function_decl_name/class_decl_name are flat across nested scopes/overloads."
     },
     "verilog": {
       "blockers": [
@@ -417,13 +322,6 @@
         "cst-scopes-unavailable"
       ],
       "note": "No deep grammar unit; lite key captures exist but block-mapping scope anchors are asymmetric across nested lines and flow mappings carry no key captures, so duplicate-key grouping false-positives across sibling mappings."
-    },
-    "zig": {
-      "blockers": [
-        "deep-grammar-skips-tokens",
-        "cst-scopes-unavailable"
-      ],
-      "note": "Deep zig grammar skip=trivia consumes Line_comment; lite function_name/variable_name captures are flat across nested containers."
     }
   }
 }

@@ -5,15 +5,17 @@
   "overlay": "scss.smlo",
   "cases": [
     {
-      "name": "definition_navigation",
-      "input": ".widget { color: red; }\n",
-      "symbol": "widget",
-      "kind": "class",
+      "name": "variable_definition_and_reference",
+      "input": "$primary: #333;\n.button { color: $primary; }\n",
+      "symbol": "primary",
+      "kind": "variable",
       "definition_offset": 1,
       "expected_offsets": [
-        1
+        1,
+        34
       ],
-      "rename_new_name": "widgetRenamed"
+      "rename_new_name": "accent",
+      "reference_offset": 34
     }
   ]
 }

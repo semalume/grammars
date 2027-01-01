@@ -24,19 +24,23 @@
   "artifacts": {
     "grammar": {
       "path": "terraform.parg",
-      "source_hash": "sha256:8daff840c806f241a700f8bbdbc732020ecab804150938c85c7ea872f7159084"
+      "source_hash": "sha256:65df952cdd0589b5614ffcd20143240c701393ff3915300e3176fc0bcc6ecdcf"
     },
     "semantics": {
       "path": "terraform.smls",
-      "source_hash": "sha256:76221a65260490b42aacbcb1398df54edad5335b38aae1207f58c60d1d2458e6"
+      "source_hash": "sha256:4a2bdfed689d6bcac86dff2593adf50c066ece7a98542709a61c98cc3257de46"
     },
     "semantic_overlay": {
       "path": "terraform.smlo",
-      "source_hash": "sha256:d2de4d63d11d1e2c1538699e4b0215082d6fbfd07a6a69a8a77a411da3d63978"
+      "source_hash": "sha256:5e895eb9e21241172b231981f376ffa78281828eabe5f41bfec96f6eefb38060"
+    },
+    "semantic_lint": {
+      "path": "terraform.smll",
+      "source_hash": "sha256:2de02ddacb697bf69a7f834058e348c6916180a8c939cbd0933b0b3bdfeb0a43"
     }
   },
   "vocabulary_version": "1.0.0",
-  "capability_tier": "parser",
+  "capability_tier": "semantic",
   "service_model": {
     "capabilities": {
       "highlighting": {
@@ -52,7 +56,8 @@
         "component": "semantic_overlay"
       },
       "semantic_lint": {
-        "status": "deferred"
+        "status": "available",
+        "component": "semantic_lint"
       },
       "semantic_tokens": {
         "status": "deferred"
@@ -97,6 +102,13 @@
         "capabilities": [
           "navigation"
         ]
+      },
+      {
+        "name": "semantic_lint",
+        "version": "1.0.0",
+        "capabilities": [
+          "diagnostics"
+        ]
       }
     ]
   },
@@ -133,19 +145,19 @@
   "grammar_source": {
     "repository": "parsanol/grammars",
     "branch": "main",
-    "commit": "ac4944b33e8d8bb034bb7011ff669591b62f8503",
+    "commit": "7c0b557e9daab30e49ced1365c6ac911f5716fbd",
     "profile": "parser",
     "path": "grammars/terraform.parg",
-    "sha256": "sha256:0e1f13632963e2f2269fa45c5dde1422162566bbc3018c3b7a6406be10bc555b"
+    "sha256": "sha256:c3df0b85127947989c502d37c35644bc02471521f07a7761edbbee6087fcb407"
   },
   "projection": {
     "tool": "semalume-rs tailor",
     "tool_version": "0.1.22",
-    "deep_grammar_sha256": "sha256:0e1f13632963e2f2269fa45c5dde1422162566bbc3018c3b7a6406be10bc555b",
-    "bindings_sha256": "sha256:76221a65260490b42aacbcb1398df54edad5335b38aae1207f58c60d1d2458e6",
-    "derived_grammar_sha256": "sha256:8daff840c806f241a700f8bbdbc732020ecab804150938c85c7ea872f7159084",
-    "selector_count": 49,
+    "deep_grammar_sha256": "sha256:c3df0b85127947989c502d37c35644bc02471521f07a7761edbbee6087fcb407",
+    "bindings_sha256": "sha256:4a2bdfed689d6bcac86dff2593adf50c066ece7a98542709a61c98cc3257de46",
+    "derived_grammar_sha256": "sha256:65df952cdd0589b5614ffcd20143240c701393ff3915300e3176fc0bcc6ecdcf",
+    "selector_count": 83,
     "embed_count": 0,
-    "report_digest": "sha256:bcff3966b421073e07340951db2e26d2d459be1d04367789d5b21d08e96600e2"
+    "report_digest": "sha256:bd227603f2aa9df1298ebc35aa894131f4e80540e154c10b71b932366c04e9c5"
   }
 }

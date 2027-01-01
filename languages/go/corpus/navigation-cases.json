@@ -5,17 +5,17 @@
   "overlay": "go.smlo",
   "cases": [
     {
-      "name": "definition_and_reference",
-      "input": "func widget() { widget() }\n",
-      "symbol": "widget",
-      "kind": "function",
-      "definition_offset": 5,
+      "name": "type_definition_and_reference",
+      "input": "package main\ntype Point struct { x int }\nfunc make(p Point) {}\n",
+      "symbol": "Point",
+      "kind": "type",
+      "definition_offset": 18,
       "expected_offsets": [
-        5,
-        16
+        18,
+        53
       ],
-      "rename_new_name": "widgetRenamed",
-      "reference_offset": 16
+      "rename_new_name": "Place",
+      "reference_offset": 53
     }
   ]
 }

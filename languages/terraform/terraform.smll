@@ -1,0 +1,25 @@
+semalume_semantic_lint "1.0" language terraform {
+  title "Terraform semantic-lint profile"
+  description "Declarative semantic checks for Terraform (HCL) over the semalume-cst CST: duplicate variable declarations."
+
+  rule check_duplicate_variable_name {
+    severity error
+    title "Duplicate variable declaration"
+    message "duplicate variable declaration '{name}'"
+    description "Two variable blocks in the document declare the same label."
+    kind duplicate-declaration
+    normalize unquoted
+    declarations {
+      selector path "**.variable.name.STRING"
+    }
+  }
+
+  catalogue {
+    entry check_duplicate_variable_name {
+      status implemented
+      severity error
+      title "Duplicate variable declaration"
+      notes "Selects quoted variable labels through the variable.name CST parser path and normalizes the surrounding quotes."
+    }
+  }
+}

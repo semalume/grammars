@@ -1,0 +1,52 @@
+{
+  "kind": "semalume.semantic-lint-cases",
+  "schema_version": "1.0.0",
+  "language": "lua",
+  "profile": "lua.smll",
+  "cases": [
+    {
+      "name": "clean_program",
+      "tags": [
+        "clean"
+      ],
+      "input": "function greet() end\nlocal x = greet\n",
+      "expect": []
+    },
+    {
+      "name": "clean_unicode",
+      "tags": [
+        "clean",
+        "unicode"
+      ],
+      "input": "function greet() end\nlocal s = \"héllo 😀\"\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_function",
+      "tags": [
+        "duplicate-declaration"
+      ],
+      "input": "function greet() end\nfunction greet() end\n",
+      "expect": [
+        {
+          "code": "check_duplicate_function_name",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "duplicate_function_crlf",
+      "tags": [
+        "duplicate-declaration",
+        "crlf"
+      ],
+      "input": "function greet() end\r\nfunction greet() end\r\n",
+      "expect": [
+        {
+          "code": "check_duplicate_function_name",
+          "severity": "error"
+        }
+      ]
+    }
+  ]
+}

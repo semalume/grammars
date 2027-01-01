@@ -22,23 +22,23 @@
   "artifacts": {
     "grammar": {
       "path": "dart.parg",
-      "source_hash": "sha256:9545096a809b8b757895e0e18888ba94e2a96daf1f75c02721ab75f27e0033c9"
+      "source_hash": "sha256:36ad1442d9d005ecaba162043c52bb4f6efea72f9a7cece51bf949f5da21c7c8"
     },
     "semantics": {
       "path": "dart.smls",
-      "source_hash": "sha256:0dc29313c2c6ef2fd7935bdd7438c9e16917cc0466bdcd6dfbabb9905ae196f3"
+      "source_hash": "sha256:e4f73d161235991565edf2fc8e7251d3f98d77f0875fcf77a8bd2fac6b677854"
     },
     "semantic_lint": {
       "path": "dart.smll",
-      "source_hash": "sha256:cc447023e83a2dc8fe69da667363bcdf5efbcf16257677fcfb9fee024e960b25"
+      "source_hash": "sha256:453ac19ab29e11ed7d9d3d55904422c21ded9eb65879b034ff8861c728872039"
     },
     "semantic_overlay": {
       "path": "dart.smlo",
-      "source_hash": "sha256:1435b7739bdde2ff73fdc49c6c191c181bdfad3aed48898b41a62a6cbed119b3"
+      "source_hash": "sha256:60e07083d68a375af45c781700ad81050bde25a5753acdc4f9da2d091adfbc83"
     }
   },
   "vocabulary_version": "1.0.0",
-  "capability_tier": "lint",
+  "capability_tier": "semantic",
   "service_model": {
     "capabilities": {
       "highlighting": {
@@ -46,7 +46,8 @@
         "component": "syntax+classification"
       },
       "parser": {
-        "status": "deferred"
+        "status": "available",
+        "component": "parser"
       },
       "semantic_overlay": {
         "status": "available",
@@ -143,9 +144,19 @@
   "grammar_source": {
     "repository": "parsanol/grammars",
     "branch": "main",
-    "commit": "ac4944b33e8d8bb034bb7011ff669591b62f8503",
-    "profile": "tokenizer",
-    "path": "lite/grammars/dart.parg",
-    "sha256": "sha256:9545096a809b8b757895e0e18888ba94e2a96daf1f75c02721ab75f27e0033c9"
+    "commit": "7c0b557e9daab30e49ced1365c6ac911f5716fbd",
+    "profile": "parser",
+    "path": "grammars/dart2.parg",
+    "sha256": "sha256:7a770b4b5d2436a742682e0dfb16287d328b370076c574318a6573004f314c08"
+  },
+  "projection": {
+    "tool": "semalume-rs tailor",
+    "tool_version": "0.1.22",
+    "deep_grammar_sha256": "sha256:7a770b4b5d2436a742682e0dfb16287d328b370076c574318a6573004f314c08",
+    "bindings_sha256": "sha256:e4f73d161235991565edf2fc8e7251d3f98d77f0875fcf77a8bd2fac6b677854",
+    "derived_grammar_sha256": "sha256:36ad1442d9d005ecaba162043c52bb4f6efea72f9a7cece51bf949f5da21c7c8",
+    "selector_count": 126,
+    "embed_count": 0,
+    "report_digest": "sha256:4a82d2d9e6ad11a5351bc9c2a7555be18971a7453e02e4d00f919c6f19374efd"
   }
 }

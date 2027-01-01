@@ -1,0 +1,27 @@
+semalume_semantic_lint "1.0" language typescript {
+  title "TypeScript semantic-lint profile"
+  description "Declarative semantic checks for TypeScript over the semalume-cst CST: duplicate class, interface, and enum declarations."
+
+  rule check_duplicate_type_name {
+    severity error
+    title "Duplicate type declaration"
+    message "duplicate type declaration '{name}'"
+    description "Two class, interface, or enum declarations in the document share a name."
+    kind duplicate-declaration
+    normalize exact
+    declarations {
+      selector path "**.classDeclaration.identifier.Identifier"
+      selector path "**.interfaceDeclaration.identifier.Identifier"
+      selector path "**.enumDeclaration.identifier.Identifier"
+    }
+  }
+
+  catalogue {
+    entry check_duplicate_type_name {
+      status implemented
+      severity error
+      title "Duplicate type declaration"
+      notes "Selects class/interface/enum declaration identifiers through CST parser paths."
+    }
+  }
+}

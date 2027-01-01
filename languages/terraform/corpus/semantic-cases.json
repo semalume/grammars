@@ -1,0 +1,65 @@
+{
+  "kind": "semalume.semantic-lint-cases",
+  "schema_version": "1.0.0",
+  "language": "terraform",
+  "profile": "terraform.smll",
+  "cases": [
+    {
+      "name": "clean_variable",
+      "tags": [
+        "clean"
+      ],
+      "input": "variable \"greeting\" { default = \"hi\" }\noutput \"out\" { value = var.greeting }\n",
+      "expect": []
+    },
+    {
+      "name": "clean_unicode",
+      "tags": [
+        "clean",
+        "unicode"
+      ],
+      "input": "variable \"greeting\" { default = \"héllo 😀\" }\noutput \"out\" { value = var.greeting }\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_variable",
+      "tags": [
+        "duplicate-declaration"
+      ],
+      "input": "variable \"greeting\" { default = \"hi\" }\nvariable \"greeting\" { default = \"bye\" }\n",
+      "expect": [
+        {
+          "code": "check_duplicate_variable_name",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "duplicate_variable_quoted",
+      "tags": [
+        "duplicate-declaration"
+      ],
+      "input": "variable \"greeting\" {}\nvariable \"greeting\" {}\n",
+      "expect": [
+        {
+          "code": "check_duplicate_variable_name",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "duplicate_variable_crlf",
+      "tags": [
+        "duplicate-declaration",
+        "crlf"
+      ],
+      "input": "variable \"greeting\" {}\r\nvariable \"greeting\" {}\r\n",
+      "expect": [
+        {
+          "code": "check_duplicate_variable_name",
+          "severity": "error"
+        }
+      ]
+    }
+  ]
+}

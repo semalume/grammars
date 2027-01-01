@@ -1,0 +1,72 @@
+{
+  "kind": "semalume.semantic-lint-cases",
+  "schema_version": "1.0.0",
+  "language": "rust",
+  "profile": "rust.smll",
+  "cases": [
+    {
+      "name": "clean_program",
+      "tags": [
+        "clean"
+      ],
+      "input": "struct Point { x: i32 }\nenum Color { Red, Blue }\ntrait Show {}\ntype Alias = Point;\nfn make(p: Point) -> Alias {}\n",
+      "expect": []
+    },
+    {
+      "name": "clean_unicode",
+      "tags": [
+        "clean",
+        "unicode"
+      ],
+      "input": "struct Point { x: i32 }\nconst S: &str = \"héllo 😀\";\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_struct",
+      "tags": [
+        "duplicate-declaration"
+      ],
+      "input": "struct Point { x: i32 }\nstruct Point { y: i32 }\n",
+      "expect": [
+        {
+          "code": "check_duplicate_type_name",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "duplicate_struct_enum",
+      "tags": [
+        "duplicate-declaration"
+      ],
+      "input": "struct Shared { x: i32 }\nenum Shared { A, B }\n",
+      "expect": [
+        {
+          "code": "check_duplicate_type_name",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "duplicate_field",
+      "tags": [
+        "duplicate-declaration"
+      ],
+      "input": "struct Point { x: i32, x: i32 }\n",
+      "expect": [
+        {
+          "code": "check_duplicate_field_name",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "distinct_field_scopes",
+      "tags": [
+        "clean"
+      ],
+      "input": "struct A { x: i32 }\nstruct B { x: i32 }\n",
+      "expect": []
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "kind": "semalume.semantic-lint-cases",
+  "schema_version": "1.0.0",
+  "language": "java",
+  "profile": "java.smll",
+  "cases": [
+    {
+      "name": "clean_program",
+      "tags": [
+        "clean"
+      ],
+      "input": "class Widget { Widget other; }\n",
+      "expect": []
+    },
+    {
+      "name": "clean_unicode",
+      "tags": [
+        "clean",
+        "unicode"
+      ],
+      "input": "class Widget { Widget other; String s = \"héllo 😀\"; }\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_class",
+      "tags": [
+        "duplicate-declaration"
+      ],
+      "input": "class Widget { Widget other; }\nclass Widget {}\n",
+      "expect": [
+        {
+          "code": "check_duplicate_type_name",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "duplicate_field",
+      "tags": [
+        "duplicate-declaration"
+      ],
+      "input": "class M { int a; int a; }\n",
+      "expect": [
+        {
+          "code": "check_duplicate_field_name",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "distinct_field_scopes",
+      "tags": [
+        "clean"
+      ],
+      "input": "class A { int x; }\nclass B { int x; }\n",
+      "expect": []
+    }
+  ]
+}

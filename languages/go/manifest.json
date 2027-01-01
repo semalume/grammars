@@ -25,7 +25,7 @@
   "artifacts": {
     "grammar": {
       "path": "go.parg",
-      "source_hash": "sha256:9be07b042482e1917d31b00b7453097cc889e8bafca319141db43ed03276b058"
+      "source_hash": "sha256:79886e51b0e185e150174b6751f9642ce4a0a1ca0168b3a6db8a7b7ba82e5dc8"
     },
     "semantics": {
       "path": "go.smls",
@@ -33,11 +33,15 @@
     },
     "semantic_overlay": {
       "path": "go.smlo",
-      "source_hash": "sha256:30aeb0111c5d969f2957e56ddadbe1bd015870911b32e912200c962534a0fec3"
+      "source_hash": "sha256:34ad1e31f5e8e3c415eb37ed0379a8cc053219569e0df488d96993bba09fb731"
+    },
+    "semantic_lint": {
+      "path": "go.smll",
+      "source_hash": "sha256:c51ab79c4bd20e9bef9fcf238e7a5aa43e5773933cf77e29e2edb6738a417a5b"
     }
   },
   "vocabulary_version": "1.0.0",
-  "capability_tier": "parser",
+  "capability_tier": "semantic",
   "service_model": {
     "capabilities": {
       "highlighting": {
@@ -53,7 +57,8 @@
         "component": "semantic_overlay"
       },
       "semantic_lint": {
-        "status": "deferred"
+        "status": "available",
+        "component": "semantic_lint"
       },
       "semantic_tokens": {
         "status": "deferred"
@@ -99,6 +104,13 @@
         "capabilities": [
           "navigation"
         ]
+      },
+      {
+        "name": "semantic_lint",
+        "version": "1.0.0",
+        "capabilities": [
+          "diagnostics"
+        ]
       }
     ]
   },
@@ -135,19 +147,19 @@
   "grammar_source": {
     "repository": "parsanol/grammars",
     "branch": "main",
-    "commit": "ac4944b33e8d8bb034bb7011ff669591b62f8503",
+    "commit": "7c0b557e9daab30e49ced1365c6ac911f5716fbd",
     "profile": "parser",
     "path": "grammars/golang.parg",
-    "sha256": "sha256:768f62490019ab01de70459c4cdebe3c86f0381819b46af5457f6866d449a980"
+    "sha256": "sha256:7f032b8d53b1e8d90a4fe98cff5d0b370e24a78d3b3d8a961abb18a32dd65eaa"
   },
   "projection": {
     "tool": "semalume-rs tailor",
-    "tool_version": "0.1.4",
-    "deep_grammar_sha256": "sha256:768f62490019ab01de70459c4cdebe3c86f0381819b46af5457f6866d449a980",
+    "tool_version": "0.1.22",
+    "deep_grammar_sha256": "sha256:7f032b8d53b1e8d90a4fe98cff5d0b370e24a78d3b3d8a961abb18a32dd65eaa",
     "bindings_sha256": "sha256:6164bd525151b8f55d92f5546ce2ed33f27fe8e2ef2b21a06b57cba8515f0677",
-    "derived_grammar_sha256": "sha256:9be07b042482e1917d31b00b7453097cc889e8bafca319141db43ed03276b058",
+    "derived_grammar_sha256": "sha256:79886e51b0e185e150174b6751f9642ce4a0a1ca0168b3a6db8a7b7ba82e5dc8",
     "selector_count": 88,
     "embed_count": 0,
-    "report_digest": "sha256:5bdc71cce3a8b40cced46a15a9f3c49d259c3ee18f022af74acd79db7d85bef6"
+    "report_digest": "sha256:fb517ea86f693e708820725b0efbb837c21753b02209e728b4d7e5df0fbfdc20"
   }
 }

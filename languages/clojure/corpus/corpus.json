@@ -3,8 +3,8 @@
   "schema_version": "1.0.0",
   "language": "clojure",
   "artifacts": {
-    "grammar_checksum": "sha256:1d00e68bdd3253fe26ebb9dc18cddd042b2f6d60eff38eba4ccdf389aada3d38",
-    "semantics_checksum": "sha256:7cd096423349546c850672b5cab938a62a8d4d417e5fc22e075c122a1783d137"
+    "grammar_checksum": "sha256:1b9002bb566e48fe589934921b88829732585c9d10dd3ac31f922c37b1e1e2ec",
+    "semantics_checksum": "sha256:8f098dcdf27ae93c6c37f440d46c309642564a7a3ccd59152bab475a4277d228"
   },
   "cases": [
     {
@@ -560,19 +560,11 @@
         },
         {
           "column": 9,
-          "length": 1,
+          "length": 2,
           "line": 7,
           "modifiers": [],
           "offset": 113,
-          "role": "punctuation"
-        },
-        {
-          "column": 10,
-          "length": 1,
-          "line": 7,
-          "modifiers": [],
-          "offset": 114,
-          "role": "entity.name"
+          "role": "unparsed"
         },
         {
           "column": 11,
@@ -1040,6 +1032,17 @@
           "offset": 9,
           "severity": "warning",
           "start": 9
+        },
+        {
+          "code": "unparsed-region",
+          "column": 9,
+          "end": 115,
+          "endOffset": 115,
+          "line": 7,
+          "message": "grammar parse left a non-whitespace span uncovered (unparsed); check for duplicate capture names across nested scopes",
+          "offset": 113,
+          "severity": "warning",
+          "start": 113
         }
       ]
     },
@@ -1312,7 +1315,7 @@
           "line": 4,
           "modifiers": [],
           "offset": 96,
-          "role": "punctuation"
+          "role": "unparsed"
         },
         {
           "column": 11,
@@ -1448,7 +1451,7 @@
           "line": 4,
           "modifiers": [],
           "offset": 124,
-          "role": "entity.name"
+          "role": "unparsed"
         },
         {
           "column": 39,
@@ -2042,6 +2045,17 @@
         },
         {
           "code": "unparsed-region",
+          "column": 10,
+          "end": 97,
+          "endOffset": 97,
+          "line": 4,
+          "message": "grammar parse left a non-whitespace span uncovered (unparsed); check for duplicate capture names across nested scopes",
+          "offset": 96,
+          "severity": "warning",
+          "start": 96
+        },
+        {
+          "code": "unparsed-region",
           "column": 12,
           "end": 101,
           "endOffset": 101,
@@ -2050,6 +2064,17 @@
           "offset": 98,
           "severity": "warning",
           "start": 98
+        },
+        {
+          "code": "unparsed-region",
+          "column": 38,
+          "end": 125,
+          "endOffset": 125,
+          "line": 4,
+          "message": "grammar parse left a non-whitespace span uncovered (unparsed); check for duplicate capture names across nested scopes",
+          "offset": 124,
+          "severity": "warning",
+          "start": 124
         },
         {
           "code": "unparsed-region",
@@ -2562,9 +2587,11 @@
           "column": 1,
           "length": 2,
           "line": 4,
-          "modifiers": [],
+          "modifiers": [
+            "recovered"
+          ],
           "offset": 39,
-          "role": "entity.name"
+          "role": "invalid"
         },
         {
           "column": 2,

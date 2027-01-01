@@ -1,0 +1,49 @@
+semalume_semantic_lint "1.0" language java {
+  title "Java semantic-lint profile"
+  description "Declarative semantic checks for Java over the semalume-cst CST: duplicate type declarations and duplicate fields in a class."
+
+  rule check_duplicate_type_name {
+    severity error
+    title "Duplicate type declaration"
+    message "duplicate type declaration '{name}'"
+    description "Two class, interface, enum, or record declarations in the document share a name."
+    kind duplicate-declaration
+    normalize exact
+    declarations {
+      selector path "**.classDeclaration.identifier.IDENTIFIER"
+      selector path "**.interfaceDeclaration.identifier.IDENTIFIER"
+      selector path "**.enumDeclaration.identifier.IDENTIFIER"
+      selector path "**.recordDeclaration.identifier.IDENTIFIER"
+    }
+  }
+
+  rule check_duplicate_field_name {
+    severity error
+    title "Duplicate field declaration"
+    message "duplicate field '{name}'"
+    description "Two field declarations in the same class share a name."
+    kind duplicate-declaration
+    normalize exact
+    declarations {
+      selector path "**.fieldDeclaration.**.variableDeclaratorId.identifier.IDENTIFIER"
+    }
+    scope {
+      selector path "**.classDeclaration.identifier.IDENTIFIER"
+    }
+  }
+
+  catalogue {
+    entry check_duplicate_type_name {
+      status implemented
+      severity error
+      title "Duplicate type declaration"
+      notes "Selects class/interface/enum/record declaration identifiers through CST parser paths."
+    }
+    entry check_duplicate_field_name {
+      status implemented
+      severity error
+      title "Duplicate field declaration"
+      notes "Selects field variableDeclaratorId identifiers scoped to the enclosing class."
+    }
+  }
+}

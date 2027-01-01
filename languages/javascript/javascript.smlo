@@ -2,27 +2,21 @@
   "kind": "semalume.semantic-overlay-source",
   "schema_version": "1.0.0",
   "title": "javascript semantic overlay",
-  "description": "Declarative scope and symbol-kind overlay for javascript, grounded in the javascript.smls role vocabulary and the javascript corpus delimiter set.",
+  "description": "Declarative scope and symbol-kind overlay for JavaScript over the semalume-cst CST parser paths.",
   "overlay": {
     "scopes": [
-      {
-        "open": "{",
-        "close": "}"
-      },
-      {
-        "open": "(",
-        "close": ")"
-      },
-      {
-        "open": "[",
-        "close": "]"
-      }
+      { "open": "{", "close": "}" },
+      { "open": "(", "close": ")" },
+      { "open": "[", "close": "]" }
     ],
-    "reference_roles": [
-      "entity.name"
-    ],
-    "symbol_kinds": {
-      "entity.name.other": "variable"
-    }
+    "definition_roles": [],
+    "reference_roles": [],
+    "symbol_kinds": {},
+    "selectors": [
+      { "path": ["**.classDeclaration.identifier.Identifier"], "classification": "definition", "symbol_kind": "class" },
+      { "path": ["**.functionDeclaration.identifier.Identifier"], "classification": "definition", "symbol_kind": "function" },
+      { "path": ["**.variableDeclaration.assignable.identifier.Identifier"], "classification": "definition", "symbol_kind": "variable" },
+      { "path": ["**.singleExpression.identifier.Identifier"], "classification": "reference", "symbol_kind": "class" }
+    ]
   }
 }

@@ -1,0 +1,65 @@
+{
+  "kind": "semalume.semantic-lint-cases",
+  "schema_version": "1.0.0",
+  "language": "javascript",
+  "profile": "javascript.smll",
+  "cases": [
+    {
+      "name": "clean_program",
+      "tags": [
+        "clean"
+      ],
+      "input": "class Widget {}\nconst w = new Widget();\n",
+      "expect": []
+    },
+    {
+      "name": "clean_unicode",
+      "tags": [
+        "clean",
+        "unicode"
+      ],
+      "input": "class Widget {}\nconst w = new Widget();\nconst s = \"héllo 😀\";\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_class",
+      "tags": [
+        "duplicate-declaration"
+      ],
+      "input": "class Widget {}\nclass Widget {}\n",
+      "expect": [
+        {
+          "code": "check_duplicate_class_name",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "duplicate_function",
+      "tags": [
+        "duplicate-declaration"
+      ],
+      "input": "function foo() {}\nfunction foo() {}\n",
+      "expect": [
+        {
+          "code": "check_duplicate_function_name",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "duplicate_function_crlf",
+      "tags": [
+        "duplicate-declaration",
+        "crlf"
+      ],
+      "input": "function foo() {}\r\nfunction foo() {}\r\n",
+      "expect": [
+        {
+          "code": "check_duplicate_function_name",
+          "severity": "error"
+        }
+      ]
+    }
+  ]
+}

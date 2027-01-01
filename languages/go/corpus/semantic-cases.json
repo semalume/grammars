@@ -1,0 +1,68 @@
+{
+  "kind": "semalume.semantic-lint-cases",
+  "schema_version": "1.0.0",
+  "language": "go",
+  "profile": "go.smll",
+  "cases": [
+    {
+      "name": "clean_program",
+      "tags": [
+        "clean"
+      ],
+      "input": "package main\ntype Point struct { x int }\nfunc make(p Point) {}\n",
+      "expect": []
+    },
+    {
+      "name": "clean_unicode",
+      "tags": [
+        "clean",
+        "unicode"
+      ],
+      "input": "package main\ntype Point struct { x int }\nfunc make(p Point) {}\nconst greeting = \"héllo 😀\"\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_type",
+      "tags": [
+        "duplicate-declaration"
+      ],
+      "input": "package main\ntype Point struct { x int }\ntype Point struct { y int }\n",
+      "expect": [
+        {
+          "code": "check_duplicate_type_name",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "duplicate_function",
+      "tags": [
+        "duplicate-declaration"
+      ],
+      "input": "package main\nfunc make() {}\nfunc make() {}\n",
+      "expect": [
+        {
+          "code": "check_duplicate_function_name",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "duplicate_triple",
+      "tags": [
+        "duplicate-declaration"
+      ],
+      "input": "package main\ntype Point struct {}\ntype Point struct {}\ntype Point struct {}\n",
+      "expect": [
+        {
+          "code": "check_duplicate_type_name",
+          "severity": "error"
+        },
+        {
+          "code": "check_duplicate_type_name",
+          "severity": "error"
+        }
+      ]
+    }
+  ]
+}
