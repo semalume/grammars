@@ -2,36 +2,20 @@
   "kind": "semalume.semantic-overlay-source",
   "schema_version": "1.0.0",
   "title": "zig semantic overlay",
-  "description": "Declarative scope and symbol-kind overlay for zig, grounded in the zig.smls role vocabulary and the zig corpus delimiter set.",
+  "description": "Declarative scope and symbol-kind overlay for Zig over the semalume-cst CST parser paths.",
   "overlay": {
     "scopes": [
-      {
-        "open": "{",
-        "close": "}"
-      },
-      {
-        "open": "(",
-        "close": ")"
-      },
-      {
-        "open": "[",
-        "close": "]"
-      }
+      { "open": "{", "close": "}" },
+      { "open": "(", "close": ")" },
+      { "open": "[", "close": "]" }
     ],
-    "definition_roles": [
-      "entity.name.variable",
-      "entity.name.function",
-      "entity.name.property"
-    ],
-    "reference_roles": [
-      "entity.name"
-    ],
-    "symbol_kinds": {
-      "entity.name": "variable",
-      "entity.name.builtin": "variable",
-      "entity.name.function": "function",
-      "entity.name.property": "property",
-      "entity.name.variable": "variable"
-    }
+    "definition_roles": [],
+    "reference_roles": [],
+    "symbol_kinds": {},
+    "selectors": [
+      { "path": ["**.global_var_decl.var_decl_proto.IDENTIFIER"], "classification": "definition", "symbol_kind": "constant" },
+      { "path": ["**.container_field.IDENTIFIER"], "classification": "definition", "symbol_kind": "field" },
+      { "path": ["**.type_expr.**.IDENTIFIER"], "classification": "reference", "symbol_kind": "type" }
+    ]
   }
 }

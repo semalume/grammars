@@ -30,11 +30,15 @@
     },
     "semantic_overlay": {
       "path": "properties.smlo",
-      "source_hash": "sha256:d53dadc20a0c5a2c44751cceccd10e750852b78cea1bec4f3a012d5d466c30fb"
+      "source_hash": "sha256:22f3d0de20dce10fd24ee9c36db1971536d616a6d37d11d949689b85873ea585"
+    },
+    "semantic_lint": {
+      "path": "properties.smll",
+      "source_hash": "sha256:5739fa41d0a3109ad2ff458ebc8ef5bdd80e8901f6969121b888ad03534c75c1"
     }
   },
   "vocabulary_version": "1.0.0",
-  "capability_tier": "parser",
+  "capability_tier": "semantic",
   "service_model": {
     "capabilities": {
       "highlighting": {
@@ -46,10 +50,12 @@
         "component": "parser"
       },
       "semantic_overlay": {
-        "status": "deferred"
+        "status": "available",
+        "component": "semantic_overlay"
       },
       "semantic_lint": {
-        "status": "deferred"
+        "status": "available",
+        "component": "semantic_lint"
       },
       "semantic_tokens": {
         "status": "deferred"
@@ -59,7 +65,7 @@
       },
       "navigation": {
         "status": "available",
-        "component": "lsp+smp:generic"
+        "component": "lsp+smp:overlay"
       },
       "recovery": {
         "status": "available"
@@ -86,6 +92,20 @@
         "version": "1.0.0",
         "capabilities": [
           "highlighting"
+        ]
+      },
+      {
+        "name": "semantic_lint",
+        "version": "1.0.0",
+        "capabilities": [
+          "diagnostics"
+        ]
+      },
+      {
+        "name": "semantic_overlay",
+        "version": "1.0.0",
+        "capabilities": [
+          "navigation"
         ]
       }
     ]
@@ -119,7 +139,7 @@
   "grammar_source": {
     "repository": "parsanol/grammars",
     "branch": "main",
-    "commit": "9a7407d08ce54da497fc17908ce00bc54391a59d",
+    "commit": "8844f48589ff8e57807a7fffbbe15b0e5074c481",
     "profile": "parser",
     "path": "grammars/properties.parg",
     "sha256": "sha256:daa44481371db0970d271c45bac40fb375cd40f24fc5145ab11c7417be5e9de3"
