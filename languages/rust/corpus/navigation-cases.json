@@ -5,18 +5,18 @@
   "overlay": "rust.smlo",
   "cases": [
     {
-      "name": "struct_definition_and_references",
-      "input": "struct Point { x: i32 }\nenum Color { Red, Blue }\ntrait Show {}\ntype Alias = Point;\nfn make(p: Point) -> Alias {}\n",
-      "symbol": "Point",
+      "name": "definition_and_reference",
+      "input": "struct Widget { x: i32 }\nfn make() -> Widget { Widget { x: 1 } }\n",
+      "symbol": "Widget",
       "kind": "struct",
       "definition_offset": 7,
       "expected_offsets": [
         7,
-        76,
-        94
+        38,
+        47
       ],
-      "rename_new_name": "Place",
-      "reference_offset": 76
+      "rename_new_name": "WidgetRenamed",
+      "reference_offset": 38
     }
   ]
 }

@@ -86,10 +86,11 @@
   "languages": {
     "clojure": {
       "blockers": [
+        "deep-grammar-parse-failure",
         "no-declaration-captures",
         "navigation-declaration-captures-missing"
       ],
-      "note": "Parser-profile CST is flat terminal leaves (SYMBOL/STRING/punctuation); the deep grammar captures no declaration structure."
+      "note": "Deep clojure grammar with parser-rule captures regresses parsing of map keywords (:a inside a map becomes an unparsed region), so clojure stays on the lite tokenizer profile until the parser-capture regression is resolved. No declaration captures for lint/navigation."
     },
     "cmake": {
       "blockers": [
@@ -322,6 +323,48 @@
         "cst-scopes-unavailable"
       ],
       "note": "No deep grammar unit; lite key captures exist but block-mapping scope anchors are asymmetric across nested lines and flow mappings carry no key captures, so duplicate-key grouping false-positives across sibling mappings."
+    },
+    "dart": {
+      "blockers": [
+        "deep-grammar-entry-mismatch"
+      ],
+      "note": "Deep dart grammar main entry is additiveExpression, not a whole-document rule; trivia also skips comments."
+    },
+    "graphql": {
+      "blockers": [
+        "deep-grammar-skips-tokens"
+      ],
+      "note": "Deep graphql grammar skip=trivia consumes COMMA and LineComment, which the tokenizer must emit as punctuation/comment tokens."
+    },
+    "python": {
+      "blockers": [
+        "deep-grammar-entry-mismatch",
+        "embedded-plan-blocks-retailoring",
+        "deep-grammar-skips-tokens",
+        "cst-scopes-unavailable"
+      ],
+      "note": "Deep python grammar entry is single_input (interactive single statement) and skips SKIP_ trivia including comments; python is also an embedded compiled-plan language. Lite function_name_token/class_name_token repeat legally across classes/redefinitions."
+    },
+    "rust": {
+      "blockers": [
+        "deep-grammar-skips-tokens",
+        "cst-scopes-unavailable"
+      ],
+      "note": "Deep rust grammar skip=trivia consumes LINE_COMMENT/BLOCK_COMMENT/doc comments. Lite function_name_token_tok captures both definitions and calls; no scope captures."
+    },
+    "scss": {
+      "blockers": [
+        "deep-grammar-skips-tokens",
+        "no-declaration-captures"
+      ],
+      "note": "Deep scss grammar skip=trivia consumes Comment/Space; lite variable_token mixes declarations and references."
+    },
+    "zig": {
+      "blockers": [
+        "deep-grammar-skips-tokens",
+        "cst-scopes-unavailable"
+      ],
+      "note": "Deep zig grammar skip=trivia consumes Line_comment; lite function_name/variable_name captures are flat across nested containers."
     }
   }
 }

@@ -6,63 +6,63 @@
   "cases": [
     {
       "name": "clean_classes",
-      "tags": [
-        "clean"
-      ],
-      "input": "class A {}\nclass B {}\nvar x = A();\n",
+      "tags": ["clean"],
+      "input": "class A { void m() {} }\nmixin M {}\nclass B extends A with M {}\nvar x = A();\n",
       "expect": []
     },
     {
       "name": "clean_unicode",
-      "tags": [
-        "clean",
-        "unicode"
-      ],
-      "input": "class A {}\nvar x = \"значение 😀\";\n",
+      "tags": ["clean", "unicode"],
+      "input": "// Комментарий 😀\nclass Привет {}\nvar x = \"значение 😀\";\n",
       "expect": []
     },
     {
       "name": "duplicate_class",
-      "tags": [
-        "duplicate-declaration"
-      ],
+      "tags": ["duplicate-declaration"],
       "input": "class A {}\nclass A {}\n",
       "expect": [
-        {
-          "code": "check_duplicate_class_declaration",
-          "severity": "error"
-        }
+        {"code": "check_duplicate_class_declaration", "severity": "error"}
+      ]
+    },
+    {
+      "name": "duplicate_mixin",
+      "tags": ["duplicate-declaration"],
+      "input": "mixin M {}\nmixin M {}\n",
+      "expect": [
+        {"code": "check_duplicate_class_declaration", "severity": "error"}
+      ]
+    },
+    {
+      "name": "duplicate_class_and_mixin",
+      "tags": ["duplicate-declaration"],
+      "input": "class M {}\nmixin M {}\n",
+      "expect": [
+        {"code": "check_duplicate_class_declaration", "severity": "error"}
       ]
     },
     {
       "name": "duplicate_triple",
-      "tags": [
-        "duplicate-declaration"
-      ],
+      "tags": ["duplicate-declaration"],
       "input": "class A {}\nclass A {}\nclass A {}\n",
       "expect": [
-        {
-          "code": "check_duplicate_class_declaration",
-          "severity": "error"
-        },
-        {
-          "code": "check_duplicate_class_declaration",
-          "severity": "error"
-        }
+        {"code": "check_duplicate_class_declaration", "severity": "error"},
+        {"code": "check_duplicate_class_declaration", "severity": "error"}
       ]
     },
     {
       "name": "duplicate_crlf",
-      "tags": [
-        "duplicate-declaration",
-        "crlf"
-      ],
+      "tags": ["duplicate-declaration", "crlf"],
       "input": "class A {}\r\nclass A {}\r\n",
       "expect": [
-        {
-          "code": "check_duplicate_class_declaration",
-          "severity": "error"
-        }
+        {"code": "check_duplicate_class_declaration", "severity": "error"}
+      ]
+    },
+    {
+      "name": "malformed_duplicate",
+      "tags": ["malformed", "duplicate-declaration"],
+      "input": "class A {}\nclass A {\n",
+      "expect": [
+        {"code": "check_duplicate_class_declaration", "severity": "error"}
       ]
     }
   ]

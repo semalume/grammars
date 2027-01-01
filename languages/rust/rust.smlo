@@ -2,24 +2,42 @@
   "kind": "semalume.semantic-overlay-source",
   "schema_version": "1.0.0",
   "title": "rust semantic overlay",
-  "description": "Declarative scope and symbol-kind overlay for Rust over the semalume-cst CST parser paths.",
+  "description": "Declarative scope and symbol-kind overlay for rust, grounded in the rust.smls role vocabulary and the rust corpus delimiter set.",
   "overlay": {
     "scopes": [
-      { "open": "{", "close": "}" },
-      { "open": "(", "close": ")" },
-      { "open": "[", "close": "]" }
+      {
+        "open": "{",
+        "close": "}"
+      },
+      {
+        "open": "(",
+        "close": ")"
+      },
+      {
+        "open": "[",
+        "close": "]"
+      }
     ],
-    "definition_roles": [],
-    "reference_roles": [],
-    "symbol_kinds": {},
-    "selectors": [
-      { "path": ["**.structStruct.identifier.NON_KEYWORD_IDENTIFIER"], "classification": "definition", "symbol_kind": "struct" },
-      { "path": ["**.enumeration.identifier.NON_KEYWORD_IDENTIFIER"], "classification": "definition", "symbol_kind": "enum" },
-      { "path": ["**.trait_.identifier.NON_KEYWORD_IDENTIFIER"], "classification": "definition", "symbol_kind": "trait" },
-      { "path": ["**.typeAlias.identifier.NON_KEYWORD_IDENTIFIER"], "classification": "definition", "symbol_kind": "type" },
-      { "path": ["**.function_.identifier.NON_KEYWORD_IDENTIFIER"], "classification": "definition", "symbol_kind": "function" },
-      { "path": ["**.structField.identifier.NON_KEYWORD_IDENTIFIER"], "classification": "definition", "symbol_kind": "field" },
-      { "path": ["**.typeNoBounds.**.identifier.NON_KEYWORD_IDENTIFIER"], "classification": "reference", "symbol_kind": "type" }
-    ]
+    "definition_roles": [
+      "entity.name.decorator",
+      "entity.name.variable",
+      "entity.name.attribute",
+      "entity.name.property",
+      "entity.name.function",
+      "entity.name.namespace"
+    ],
+    "reference_roles": [
+      "entity.name"
+    ],
+    "symbol_kinds": {
+      "entity.name": "variable",
+      "entity.name.attribute": "property",
+      "entity.name.builtin": "variable",
+      "entity.name.decorator": "decorator",
+      "entity.name.function": "function",
+      "entity.name.namespace": "namespace",
+      "entity.name.property": "property",
+      "entity.name.variable": "variable"
+    }
   }
 }
