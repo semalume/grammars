@@ -2,61 +2,54 @@
   "kind": "semalume.semantic-overlay-source",
   "schema_version": "1.0.0",
   "title": "systemverilog semantic overlay",
-  "description": "Declarative scope and symbol-kind overlay for systemverilog, grounded in the systemverilog.smls role vocabulary and the systemverilog corpus delimiter set.",
+  "description": "Declarative scope and symbol-kind overlay for SystemVerilog over the semalume-cst parser paths: packages, modules, classes, interfaces, programs and identifier references.",
   "overlay": {
-    "scopes": [
+    "scopes": [],
+    "definition_roles": [],
+    "reference_roles": [],
+    "symbol_kinds": {},
+    "selectors": [
       {
-        "open": "{",
-        "close": "}"
+        "path": ["**.packageDecl.packageName.SIMPLE_IDENTIFIER", "**.packageDecl.packageName.ESCAPED_IDENTIFIER"],
+        "classification": "definition",
+        "symbol_kind": "namespace"
       },
       {
-        "open": "(",
-        "close": ")"
+        "path": ["**.moduleDecl.moduleName.SIMPLE_IDENTIFIER", "**.moduleDecl.moduleName.ESCAPED_IDENTIFIER"],
+        "classification": "definition",
+        "symbol_kind": "namespace"
       },
       {
-        "open": "[",
-        "close": "]"
+        "path": ["**.classDecl.className.SIMPLE_IDENTIFIER", "**.classDecl.className.ESCAPED_IDENTIFIER"],
+        "classification": "definition",
+        "symbol_kind": "class"
       },
       {
-        "open": "begin",
-        "close": "end"
+        "path": ["**.interfaceDecl.interfaceName.SIMPLE_IDENTIFIER", "**.interfaceDecl.interfaceName.ESCAPED_IDENTIFIER"],
+        "classification": "definition",
+        "symbol_kind": "interface"
       },
       {
-        "open": "case",
-        "close": "endcase"
+        "path": ["**.programDecl.programName.SIMPLE_IDENTIFIER", "**.programDecl.programName.ESCAPED_IDENTIFIER"],
+        "classification": "definition",
+        "symbol_kind": "namespace"
       },
       {
-        "open": "module",
-        "close": "endmodule"
-      },
-      {
-        "open": "function",
-        "close": "endfunction"
-      },
-      {
-        "open": "task",
-        "close": "endtask"
-      },
-      {
-        "open": "fork",
-        "close": "join"
+        "path": ["**.SIMPLE_IDENTIFIER", "**.ESCAPED_IDENTIFIER"],
+        "exclude_paths": [
+          "**.packageDecl.packageName.SIMPLE_IDENTIFIER",
+          "**.packageDecl.packageName.ESCAPED_IDENTIFIER",
+          "**.moduleDecl.moduleName.SIMPLE_IDENTIFIER",
+          "**.moduleDecl.moduleName.ESCAPED_IDENTIFIER",
+          "**.classDecl.className.SIMPLE_IDENTIFIER",
+          "**.classDecl.className.ESCAPED_IDENTIFIER",
+          "**.interfaceDecl.interfaceName.SIMPLE_IDENTIFIER",
+          "**.interfaceDecl.interfaceName.ESCAPED_IDENTIFIER",
+          "**.programDecl.programName.SIMPLE_IDENTIFIER",
+          "**.programDecl.programName.ESCAPED_IDENTIFIER"
+        ],
+        "classification": "reference"
       }
-    ],
-    "definition_roles": [
-      "entity.name.namespace",
-      "entity.name.constant",
-      "entity.name.class",
-      "entity.name.label"
-    ],
-    "reference_roles": [
-      "entity.name"
-    ],
-    "symbol_kinds": {
-      "entity.name": "variable",
-      "entity.name.class": "class",
-      "entity.name.constant": "constant",
-      "entity.name.label": "label",
-      "entity.name.namespace": "namespace"
-    }
+    ]
   }
 }

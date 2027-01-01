@@ -1,0 +1,29 @@
+semalume_semantic_lint "1.0" language haskell {
+  title "Haskell semantic-lint profile"
+  description "Declarative semantic checks for Haskell over the contextual token-stream CST: duplicate type and class declarations within one module."
+
+  rule check_duplicate_type_declaration {
+    severity error
+    title "Duplicate type declaration"
+    message "type or class '{name}' is declared more than once in '{scope}'"
+    description "A Haskell module declares the same type or class name more than once. Type and class declarations share one namespace in Haskell, so repeating a name is rejected by GHC."
+    kind duplicate-declaration
+    normalize exact
+    declarations {
+      selector path "**.topDecl.typeName"
+      selector path "**.topDecl.className"
+    }
+    scope {
+      selector path "**.moduleDecl.moduleHeader.moduleName"
+    }
+  }
+
+  catalogue {
+    entry check_duplicate_type_declaration {
+      status implemented
+      severity error
+      title "Duplicate type declaration"
+      notes "Selects typeName/className leaves under topDecl and scopes them to the enclosing moduleDecl module header name so equal declarations in separate module declarations never collide. Moduleless declarations share the document-level scope."
+    }
+  }
+}
