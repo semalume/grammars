@@ -30,11 +30,11 @@
   "artifacts": {
     "grammar": {
       "path": "clojure.parg",
-      "source_hash": "sha256:a6df74b3e1ef1158462d50ac68fba06c5decc2764e417a73f5f39172e98ec98d"
+      "source_hash": "sha256:49325711428abc1fe12841f3eb5ed2b0fb13d100139d7f9f8661d0ad913cb832"
     },
     "semantics": {
       "path": "clojure.smls",
-      "source_hash": "sha256:f23696526f1050c1aab576268cd6146eb8a0f222c5a38768ff6d24c8be679a1e"
+      "source_hash": "sha256:5eb30ff566dd8edac1f02d4abfc92679e85cbe0b417315cd92d8430934f96437"
     },
     "semantic_overlay": {
       "path": "clojure.smlo",
@@ -42,7 +42,7 @@
     }
   },
   "vocabulary_version": "1.0.0",
-  "capability_tier": "tokenizer",
+  "capability_tier": "parser",
   "service_model": {
     "capabilities": {
       "highlighting": {
@@ -50,7 +50,8 @@
         "component": "syntax+classification"
       },
       "parser": {
-        "status": "deferred"
+        "status": "available",
+        "component": "parser"
       },
       "semantic_overlay": {
         "status": "deferred"
@@ -128,9 +129,19 @@
   "grammar_source": {
     "repository": "parsanol/grammars",
     "branch": "main",
-    "commit": "52045c976aefaf1c2dc56da663d61c891bbb4754",
-    "profile": "tokenizer",
-    "path": "lite/grammars/clojure.parg",
-    "sha256": "sha256:a6df74b3e1ef1158462d50ac68fba06c5decc2764e417a73f5f39172e98ec98d"
+    "commit": "9a7407d08ce54da497fc17908ce00bc54391a59d",
+    "profile": "parser",
+    "path": "grammars/clojure.parg",
+    "sha256": "sha256:1d6bc697bd27ac949917f0bb60b4c92f92aa7793ebf40cca657c7cd21e9a51ac"
+  },
+  "projection": {
+    "tool": "semalume-rs tailor",
+    "tool_version": "0.1.22",
+    "deep_grammar_sha256": "sha256:1d6bc697bd27ac949917f0bb60b4c92f92aa7793ebf40cca657c7cd21e9a51ac",
+    "bindings_sha256": "sha256:5eb30ff566dd8edac1f02d4abfc92679e85cbe0b417315cd92d8430934f96437",
+    "derived_grammar_sha256": "sha256:49325711428abc1fe12841f3eb5ed2b0fb13d100139d7f9f8661d0ad913cb832",
+    "selector_count": 35,
+    "embed_count": 0,
+    "report_digest": "sha256:f01a8849bedec0f2fc06d7e93c8787f0557529cf3a8259eb16f9d4ddf0c60c3a"
   }
 }

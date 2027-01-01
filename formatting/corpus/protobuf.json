@@ -29,8 +29,8 @@
         "trivia",
         "comments"
       ],
-      "input": "// proto\nmessage A{string s=\"hi\";}\n",
-      "formatted": "// proto\nmessage A { string s = \"hi\"; }\n"
+      "input": "syntax=\"proto3\";\n// proto\noption greeting=\"hi\";\n",
+      "formatted": "syntax = \"proto3\";\n// proto\noption greeting = \"hi\";\n"
     },
     {
       "name": "unicode_string",
@@ -38,8 +38,8 @@
         "unicode",
         "trivia"
       ],
-      "input": "message A{string s=\"héllo 😀\";}\n",
-      "formatted": "message A { string s = \"héllo 😀\"; }\n"
+      "input": "syntax=\"proto3\";\noption greeting=\"héllo 😀\";\n",
+      "formatted": "syntax = \"proto3\";\noption greeting = \"héllo 😀\";\n"
     },
     {
       "name": "crlf_normalized",
@@ -81,20 +81,20 @@
       "tags": [
         "range"
       ],
-      "input": "message A{int32 a=1;}\nmessage B{int32 b=[1,2];}\n",
-      "start": 40,
-      "end": 45,
-      "formatted": "message A{int32 a=1;}\nmessage B{int32 b=[1, 2];}\n"
+      "input": "message A{int32 a=1;}\nmessage B{int32 b=2 [deprecated=true];}\n",
+      "start": 42,
+      "end": 59,
+      "formatted": "message A{int32 a=1;}\nmessage B{int32 b=2 [deprecated = true];}\n"
     },
     {
       "name": "interior_noop",
       "tags": [
         "range"
       ],
-      "input": "message A{int32 a=1;}\nmessage B{int32 b=[1,2];}\n",
+      "input": "message A{int32 a=1;}\nmessage B{int32 b=2 [deprecated=true];}\n",
       "start": 22,
       "end": 31,
-      "formatted": "message A{int32 a=1;}\nmessage B{int32 b=[1,2];}\n"
+      "formatted": "message A{int32 a=1;}\nmessage B{int32 b=2 [deprecated=true];}\n"
     }
   ],
   "on_type_cases": [

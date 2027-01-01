@@ -1,0 +1,25 @@
+semalume_semantic_lint "1.0" language perl {
+  title "Perl semantic-lint profile"
+  description "Declarative semantic checks for Perl over the perl.parg CST: duplicate subroutine declarations."
+
+  rule check_duplicate_subroutine_declaration {
+    severity warning
+    title "Duplicate subroutine declaration"
+    message "subroutine '{name}' is declared more than once"
+    description "Two sub declarations in the document use the same name; the later declaration redefines the earlier one."
+    kind duplicate-declaration
+    normalize exact
+    declarations {
+      selector path "**.subDecl.name_function_sub"
+    }
+  }
+
+  catalogue {
+    entry check_duplicate_subroutine_declaration {
+      status implemented
+      severity warning
+      title "Duplicate subroutine declaration"
+      notes "Selects subDecl declaration-name leaves through CST parser paths; module-scoped grouping is recorded as a follow-up."
+    }
+  }
+}

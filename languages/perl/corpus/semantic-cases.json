@@ -1,0 +1,46 @@
+{
+  "kind": "semalume.semantic-lint-cases",
+  "schema_version": "1.0.0",
+  "language": "perl",
+  "profile": "perl.smll",
+  "cases": [
+    {
+      "name": "clean_sub",
+      "tags": [
+        "clean"
+      ],
+      "input": "sub greet { return 1; }\ngreet();\n",
+      "expect": []
+    },
+    {
+      "name": "clean_unicode",
+      "tags": [
+        "clean",
+        "unicode"
+      ],
+      "input": "# café 😀\nsub greet { return 1; }\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_sub",
+      "tags": [
+        "duplicate-declaration"
+      ],
+      "input": "sub greet { return 1; }\nsub greet { return 2; }\n",
+      "expect": [
+        {
+          "code": "check_duplicate_subroutine_declaration",
+          "severity": "warning"
+        }
+      ]
+    },
+    {
+      "name": "clean_two_subs",
+      "tags": [
+        "clean"
+      ],
+      "input": "sub first { return 1; }\nsub second { return 2; }\n",
+      "expect": []
+    }
+  ]
+}

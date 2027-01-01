@@ -23,23 +23,23 @@
   "artifacts": {
     "grammar": {
       "path": "graphql.parg",
-      "source_hash": "sha256:bd01a91876940cbe8a4330747710fd91f14cf35e71bf51201446a4ff6fda66bb"
+      "source_hash": "sha256:d790b055e6acf3b5819baa37ad68f5422d83639d8eb482bbdceabf4c61eb4db5"
     },
     "semantics": {
       "path": "graphql.smls",
-      "source_hash": "sha256:0ee0698dcf127738d0d00a8396caaa24daa45a0925e6e7489cde7dc6f890ec41"
+      "source_hash": "sha256:92e9f16d98fa2360722cc1c54846d240c7672c8f8c66fe9543e85909b17b3554"
     },
     "semantic_lint": {
       "path": "graphql.smll",
-      "source_hash": "sha256:92c534d6025798babc05d9c775a802f8c816607d0a65f0a23579f59cb9c475fd"
+      "source_hash": "sha256:8d5e3ff873c8a1867e81c69541beb9b81c3754710244e25b1b8ddd092fa1f949"
     },
     "semantic_overlay": {
       "path": "graphql.smlo",
-      "source_hash": "sha256:43d51316637d2d85c3274580e27f0245c6c926c1b0eeeb86250d796ef17965dd"
+      "source_hash": "sha256:e25ab275e182ec52b34df35854c86be45f539e80fbc73da4719e1b0cf650f234"
     }
   },
   "vocabulary_version": "1.0.0",
-  "capability_tier": "lint",
+  "capability_tier": "semantic",
   "service_model": {
     "capabilities": {
       "highlighting": {
@@ -47,7 +47,8 @@
         "component": "syntax+classification"
       },
       "parser": {
-        "status": "deferred"
+        "status": "available",
+        "component": "parser"
       },
       "semantic_overlay": {
         "status": "available",
@@ -145,9 +146,19 @@
   "grammar_source": {
     "repository": "parsanol/grammars",
     "branch": "main",
-    "commit": "52045c976aefaf1c2dc56da663d61c891bbb4754",
-    "profile": "tokenizer",
-    "path": "lite/grammars/graphql.parg",
-    "sha256": "sha256:bd01a91876940cbe8a4330747710fd91f14cf35e71bf51201446a4ff6fda66bb"
+    "commit": "9a7407d08ce54da497fc17908ce00bc54391a59d",
+    "profile": "parser",
+    "path": "grammars/graphql.parg",
+    "sha256": "sha256:4560d117b0d0b6bed6bcaeda5f7b430f96f52514bf252792647d0a7b51614dfb"
+  },
+  "projection": {
+    "tool": "semalume-rs tailor",
+    "tool_version": "0.1.22",
+    "deep_grammar_sha256": "sha256:4560d117b0d0b6bed6bcaeda5f7b430f96f52514bf252792647d0a7b51614dfb",
+    "bindings_sha256": "sha256:92e9f16d98fa2360722cc1c54846d240c7672c8f8c66fe9543e85909b17b3554",
+    "derived_grammar_sha256": "sha256:d790b055e6acf3b5819baa37ad68f5422d83639d8eb482bbdceabf4c61eb4db5",
+    "selector_count": 63,
+    "embed_count": 0,
+    "report_digest": "sha256:918d227b4d51086478e6235b19a0a4df589ef9cc1e9fb3ee28242dec26c0435f"
   }
 }

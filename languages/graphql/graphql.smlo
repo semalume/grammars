@@ -2,32 +2,24 @@
   "kind": "semalume.semantic-overlay-source",
   "schema_version": "1.0.0",
   "title": "graphql semantic overlay",
-  "description": "Declarative scope and symbol-kind overlay for graphql, grounded in the graphql.smls role vocabulary and the graphql corpus delimiter set.",
+  "description": "Declarative scope and symbol-kind overlay for GraphQL over the semalume-cst CST parser paths.",
   "overlay": {
     "scopes": [
-      {
-        "open": "{",
-        "close": "}"
-      },
-      {
-        "open": "(",
-        "close": ")"
-      },
-      {
-        "open": "[",
-        "close": "]"
-      }
+      { "open": "{", "close": "}" },
+      { "open": "(", "close": ")" },
+      { "open": "[", "close": "]" }
     ],
-    "definition_roles": [
-      "entity.name.variable"
-    ],
-    "reference_roles": [
-      "entity.name"
-    ],
-    "symbol_kinds": {
-      "entity.name": "variable",
-      "entity.name.builtin": "variable",
-      "entity.name.variable": "variable"
-    }
+    "definition_roles": [],
+    "reference_roles": [],
+    "symbol_kinds": {},
+    "selectors": [
+      { "path": ["**.objectTypeDefinition.name.NAME"], "classification": "definition", "symbol_kind": "type" },
+      { "path": ["**.interfaceTypeDefinition.name.NAME"], "classification": "definition", "symbol_kind": "interface" },
+      { "path": ["**.enumTypeDefinition.name.NAME"], "classification": "definition", "symbol_kind": "enum" },
+      { "path": ["**.inputObjectTypeDefinition.name.NAME"], "classification": "definition", "symbol_kind": "type" },
+      { "path": ["**.scalarTypeDefinition.name.NAME"], "classification": "definition", "symbol_kind": "type" },
+      { "path": ["**.unionTypeDefinition.name.NAME"], "classification": "definition", "symbol_kind": "type" },
+      { "path": ["**.namedType.name.NAME"], "classification": "reference", "symbol_kind": "type" }
+    ]
   }
 }

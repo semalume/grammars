@@ -86,11 +86,10 @@
   "languages": {
     "clojure": {
       "blockers": [
-        "deep-grammar-parse-failure",
         "no-declaration-captures",
         "navigation-declaration-captures-missing"
       ],
-      "note": "Deep clojure grammar with parser-rule captures regresses parsing of map keywords (:a inside a map becomes an unparsed region), so clojure stays on the lite tokenizer profile until the parser-capture regression is resolved. No declaration captures for lint/navigation."
+      "note": "Parser profile restored after parsanol/grammars PR #88 fixed duplicate capture merging on map/tag/host_expr/::keywords. The deep grammar exposes token leaves but no declaration captures for lint/navigation."
     },
     "cmake": {
       "blockers": [
@@ -124,12 +123,6 @@
         "deep-grammar-missing-token-captures"
       ],
       "note": "Deep ini grammar captures only blank/comment/section/name/setting/key; brackets, separators and values are uncaptured literals, so projection leaves unparsed gaps."
-    },
-    "protobuf": {
-      "blockers": [
-        "deep-grammar-no-captures"
-      ],
-      "note": "Deep protobuf deep grammar exposes zero `as` captures (ANTLR combined grammar without captures)."
     },
     "c": {
       "blockers": [
@@ -203,14 +196,6 @@
       ],
       "note": "Deep objc grammar exposes zero `as` captures; lite objc_class_name and objc_class_name_b capture both @interface and @implementation names, so duplicate grouping would flag every class."
     },
-    "perl": {
-      "blockers": [
-        "no-upstream-deep-grammar",
-        "cst-scopes-unavailable",
-        "navigation-declaration-captures-missing"
-      ],
-      "note": "No deep grammar unit; sub redefinition and package reopening make document-wide duplicate rules unsound."
-    },
     "php": {
       "blockers": [
         "deep-grammar-skips-tokens",
@@ -279,22 +264,15 @@
     },
     "yaml": {
       "blockers": [
-        "no-upstream-deep-grammar",
         "cst-scopes-unavailable"
       ],
-      "note": "No deep grammar unit; lite key captures exist but block-mapping scope anchors are asymmetric across nested lines and flow mappings carry no key captures, so duplicate-key grouping false-positives across sibling mappings."
+      "note": "Deep yaml grammar (PR #90) is tailored with parser profile and passing semantic-overlay navigation; duplicate-key/mapping-scope semantic lint is blocked because mapping keys lack nested block-scope anchors."
     },
     "dart": {
       "blockers": [
         "deep-grammar-entry-mismatch"
       ],
       "note": "Deep dart grammar main entry is additiveExpression, not a whole-document rule; trivia also skips comments."
-    },
-    "graphql": {
-      "blockers": [
-        "deep-grammar-skips-tokens"
-      ],
-      "note": "Deep graphql grammar skip=trivia consumes COMMA and LineComment, which the tokenizer must emit as punctuation/comment tokens."
     },
     "python": {
       "blockers": [
@@ -304,13 +282,6 @@
         "cst-scopes-unavailable"
       ],
       "note": "Deep python grammar entry is single_input (interactive single statement) and skips SKIP_ trivia including comments; python is also an embedded compiled-plan language. Lite function_name_token/class_name_token repeat legally across classes/redefinitions."
-    },
-    "rust": {
-      "blockers": [
-        "deep-grammar-skips-tokens",
-        "cst-scopes-unavailable"
-      ],
-      "note": "Deep rust grammar skip=trivia consumes LINE_COMMENT/BLOCK_COMMENT/doc comments. Lite function_name_token_tok captures both definitions and calls; no scope captures."
     },
     "scss": {
       "blockers": [

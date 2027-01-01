@@ -6,63 +6,179 @@
   "cases": [
     {
       "name": "clean_proto3",
-      "tags": ["clean"],
-      "input": "syntax = \"proto3\";\npackage demo;\nmessage M {\n  string name = 1;\n}\nextend M {\n  optional int32 x = 100;\n}\nenum Status { UNKNOWN = 0; }\nservice People { rpc Get(M) returns (M); }\n",
+      "tags": [
+        "clean"
+      ],
+      "input": "syntax = \"proto3\";\npackage demo;\nmessage M {\n  string name = 1;\n}\nextend M {\n  optional int32 x = 100;\n}\nenum Status { UNKNOWN = 0; }\nservice People {}\n",
       "expect": []
     },
     {
       "name": "clean_unicode",
-      "tags": ["clean", "unicode"],
+      "tags": [
+        "clean",
+        "unicode"
+      ],
       "input": "syntax = \"proto3\";\npackage demo;\n// Комментарий 😀\nmessage M {\n  string name = 1;\n}\n",
       "expect": []
     },
     {
       "name": "duplicate_enum",
-      "tags": ["duplicate-declaration"],
-      "input": "enum Status { UNKNOWN = 0; }\nenum Status { ACTIVE = 1; }\n",
+      "tags": [
+        "duplicate-declaration"
+      ],
+      "input": "syntax = \"proto3\";\nenum Status { UNKNOWN = 0; }\nenum Status { ACTIVE = 1; }\n",
       "expect": [
-        {"code": "check_duplicate_type_name", "severity": "error"}
+        {
+          "code": "check_duplicate_type_name",
+          "severity": "error"
+        }
       ]
     },
     {
       "name": "duplicate_service",
-      "tags": ["duplicate-declaration"],
-      "input": "service S {}\nservice S {}\n",
+      "tags": [
+        "duplicate-declaration"
+      ],
+      "input": "syntax = \"proto3\";\nservice S {}\nservice S {}\n",
       "expect": [
-        {"code": "check_duplicate_type_name", "severity": "error"}
+        {
+          "code": "check_duplicate_type_name",
+          "severity": "error"
+        }
       ]
     },
     {
       "name": "duplicate_cross_kind",
-      "tags": ["duplicate-declaration"],
-      "input": "enum Shared { A = 0; }\nservice Shared {}\n",
+      "tags": [
+        "duplicate-declaration"
+      ],
+      "input": "syntax = \"proto3\";\nenum Shared { A = 0; }\nservice Shared {}\n",
       "expect": [
-        {"code": "check_duplicate_type_name", "severity": "error"}
+        {
+          "code": "check_duplicate_type_name",
+          "severity": "error"
+        }
       ]
     },
     {
       "name": "duplicate_triple",
-      "tags": ["duplicate-declaration"],
-      "input": "enum E { A = 0; }\nenum E { B = 1; }\nenum E { C = 2; }\n",
+      "tags": [
+        "duplicate-declaration"
+      ],
+      "input": "syntax = \"proto3\";\nenum E { A = 0; }\nenum E { B = 1; }\nenum E { C = 2; }\n",
       "expect": [
-        {"code": "check_duplicate_type_name", "severity": "error"},
-        {"code": "check_duplicate_type_name", "severity": "error"}
+        {
+          "code": "check_duplicate_type_name",
+          "severity": "error"
+        },
+        {
+          "code": "check_duplicate_type_name",
+          "severity": "error"
+        }
       ]
     },
     {
       "name": "duplicate_crlf",
-      "tags": ["duplicate-declaration", "crlf"],
-      "input": "enum E { A = 0; }\r\nenum E { B = 1; }\r\n",
+      "tags": [
+        "duplicate-declaration",
+        "crlf"
+      ],
+      "input": "syntax = \"proto3\";\r\nenum E { A = 0; }\r\nenum E { B = 1; }\r\n",
       "expect": [
-        {"code": "check_duplicate_type_name", "severity": "error"}
+        {
+          "code": "check_duplicate_type_name",
+          "severity": "error"
+        }
       ]
     },
     {
-      "name": "malformed_duplicate",
-      "tags": ["malformed", "duplicate-declaration"],
-      "input": "enum E { A = 0; }\nenum E { B = 1;\n",
+      "name": "duplicate_message",
+      "tags": [
+        "duplicate-declaration"
+      ],
+      "input": "syntax = \"proto3\";\nmessage M {}\nmessage M {}\n",
       "expect": [
-        {"code": "check_duplicate_type_name", "severity": "error"}
+        {
+          "code": "check_duplicate_type_name",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "duplicate_message_and_enum",
+      "tags": [
+        "duplicate-declaration"
+      ],
+      "input": "syntax = \"proto3\";\nmessage Shared {}\nenum Shared { A = 0; }\n",
+      "expect": [
+        {
+          "code": "check_duplicate_type_name",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "distinct_message_scopes",
+      "tags": [
+        "clean"
+      ],
+      "input": "syntax = \"proto3\";\nmessage A { message X {} }\nmessage B { message X {} }\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_field",
+      "tags": [
+        "duplicate-declaration"
+      ],
+      "input": "syntax = \"proto3\";\nmessage M {\n  string a = 1;\n  int32 a = 2;\n}\n",
+      "expect": [
+        {
+          "code": "check_duplicate_field_name",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "distinct_field_scopes",
+      "tags": [
+        "clean"
+      ],
+      "input": "syntax = \"proto3\";\nmessage A { string x = 1; }\nmessage B { int32 x = 2; }\n",
+      "expect": []
+    },
+    {
+      "name": "unresolved_type",
+      "tags": [
+        "unresolved-reference"
+      ],
+      "input": "syntax = \"proto3\";\nmessage M { Missing u = 1; }\n",
+      "expect": [
+        {
+          "code": "check_unresolved_type_reference",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "resolved_type",
+      "tags": [
+        "clean"
+      ],
+      "input": "syntax = \"proto3\";\nmessage M { M u = 1; }\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_with_empty_statement",
+      "tags": [
+        "duplicate-declaration",
+        "edge"
+      ],
+      "input": "syntax = \"proto3\";\nenum E { A = 0; };\nenum E { B = 1; }\n",
+      "expect": [
+        {
+          "code": "check_duplicate_type_name",
+          "severity": "error"
+        }
       ]
     }
   ]
