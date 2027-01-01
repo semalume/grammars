@@ -2,7 +2,7 @@
   "kind": "semalume.semantic-overlay-source",
   "schema_version": "1.0.0",
   "title": "c semantic overlay",
-  "description": "Declarative scope and symbol-kind overlay for c, grounded in the c.smls role vocabulary and the c corpus delimiter set.",
+  "description": "Declarative scope and symbol-kind overlay for c over the semalume-cst CST parser paths.",
   "overlay": {
     "scopes": [
       {
@@ -12,24 +12,19 @@
       {
         "open": "(",
         "close": ")"
-      },
-      {
-        "open": "[",
-        "close": "]"
       }
     ],
-    "definition_roles": [
-      "entity.name.function",
-      "entity.name.label"
-    ],
-    "reference_roles": [
-      "entity.name"
-    ],
-    "symbol_kinds": {
-      "entity.name": "variable",
-      "entity.name.builtin": "variable",
-      "entity.name.function": "function",
-      "entity.name.label": "label"
-    }
+    "definition_roles": [],
+    "reference_roles": [],
+    "symbol_kinds": {},
+    "selectors": [
+      {
+        "path": [
+          "**.functionDefinition.declarator.directDeclarator.Identifier"
+        ],
+        "classification": "definition",
+        "symbol_kind": "function"
+      }
+    ]
   }
 }

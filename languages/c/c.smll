@@ -1,0 +1,25 @@
+semalume_semantic_lint "1.0" language c {
+  title "C semantic-lint profile"
+  description "Declarative semantic checks for C: duplicate function definitions."
+
+  rule check_duplicate_function_definition {
+    severity error
+    title "Duplicate function definition"
+    message "function '{name}' is defined more than once"
+    description "Two function definitions in the translation unit share a name."
+    kind duplicate-declaration
+    normalize exact
+    declarations {
+      selector path "**.functionDefinition.declarator.directDeclarator.Identifier"
+    }
+  }
+
+  catalogue {
+    entry check_duplicate_function_definition {
+      status implemented
+      severity error
+      title "Duplicate function definition"
+      notes "Selects functionDefinition declarator identifiers through CST parser paths; prototypes are excluded."
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "kind": "semalume.semantic-lint-cases",
+  "schema_version": "1.0.0",
+  "language": "c",
+  "profile": "c.smll",
+  "cases": [
+    {
+      "name": "clean_function",
+      "tags": [
+        "clean"
+      ],
+      "input": "int foo(int x) { return x; }\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_function_definition",
+      "tags": [
+        "duplicate-declaration"
+      ],
+      "input": "int foo(int x) { return x; }\nint foo(int y) { return y; }\n",
+      "expect": [
+        {
+          "code": "check_duplicate_function_definition",
+          "severity": "error"
+        }
+      ]
+    }
+  ]
+}
