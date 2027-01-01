@@ -128,8 +128,8 @@
         "not-applicable": 0
       },
       "semantic_overlay": {
-        "available": 47,
-        "deferred": 686,
+        "available": 48,
+        "deferred": 685,
         "not-applicable": 0
       },
       "semantic_lint": {
@@ -185,8 +185,8 @@
           "not-applicable": 0
         },
         "semantic_overlay": {
-          "available": 47,
-          "deferred": 3,
+          "available": 48,
+          "deferred": 2,
           "not-applicable": 0
         },
         "semantic_lint": {
@@ -220,7 +220,7 @@
           "not-applicable": 0
         }
       },
-      "blocked_languages": 16,
+      "blocked_languages": 15,
       "blockers_by_code": {
         "cst-scopes-unavailable": 7,
         "deep-grammar-coarse-embedded-regions": 1,
@@ -230,7 +230,7 @@
         "deep-grammar-skips-tokens": 5,
         "deep-grammar-unselected": 1,
         "embedded-plan-blocks-retailoring": 3,
-        "navigation-declaration-captures-missing": 3,
+        "navigation-declaration-captures-missing": 2,
         "no-declaration-captures": 6,
         "token-layer-no-parser-captures": 2
       }
@@ -13047,11 +13047,11 @@
         "target_tier": "semantic"
       },
       "grammar_profile": "parser",
-      "navigation_mode": "generic",
+      "navigation_mode": "overlay",
       "capabilities": {
         "highlighting": "available",
         "parser": "available",
-        "semantic_overlay": "deferred",
+        "semantic_overlay": "available",
         "semantic_lint": "available",
         "diagnostics": "available",
         "navigation": "available",
@@ -13071,12 +13071,19 @@
           "cases": 4,
           "checks": 26,
           "passed": 26
+        },
+        "semantic_overlay": {
+          "overlay": "shell.smlo",
+          "scopes": 6,
+          "definition_roles": 3,
+          "reference_roles": 1,
+          "symbol_kinds": 4,
+          "selectors": 0,
+          "cases": 1,
+          "checks": 18,
+          "passed": 18
         }
-      },
-      "blockers": [
-        "navigation-declaration-captures-missing"
-      ],
-      "blocker_note": "Deep shell grammar and lint profile are available; interpolated variable tokens capture the sigil ($NAME) while assignments capture NAME, and semalume-rs does not strip the sigil, so a definition/reference navigation fixture cannot be expressed until the grammar captures the bare name or normalization supports a sigil prefix."
+      }
     },
     {
       "id": "shen",
