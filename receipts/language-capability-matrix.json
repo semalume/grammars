@@ -111,10 +111,10 @@
   "counts": {
     "languages": 733,
     "tiers": {
-      "tokenizer": 673,
+      "tokenizer": 670,
       "parser": 37,
-      "lint": 11,
-      "semantic": 12
+      "lint": 7,
+      "semantic": 19
     },
     "capabilities": {
       "highlighting": {
@@ -123,8 +123,8 @@
         "not-applicable": 0
       },
       "parser": {
-        "available": 49,
-        "deferred": 684,
+        "available": 56,
+        "deferred": 677,
         "not-applicable": 0
       },
       "semantic_overlay": {
@@ -133,8 +133,8 @@
         "not-applicable": 0
       },
       "semantic_lint": {
-        "available": 23,
-        "deferred": 710,
+        "available": 26,
+        "deferred": 707,
         "not-applicable": 0
       },
       "diagnostics": {
@@ -167,12 +167,12 @@
       "total": 50,
       "tier_target": "semantic",
       "tiers": {
-        "tokenizer": 26,
+        "tokenizer": 23,
         "parser": 4,
-        "lint": 10,
-        "semantic": 10
+        "lint": 6,
+        "semantic": 17
       },
-      "target_met": 10,
+      "target_met": 17,
       "capabilities": {
         "highlighting": {
           "available": 50,
@@ -180,8 +180,8 @@
           "not-applicable": 0
         },
         "parser": {
-          "available": 14,
-          "deferred": 36,
+          "available": 21,
+          "deferred": 29,
           "not-applicable": 0
         },
         "semantic_overlay": {
@@ -190,8 +190,8 @@
           "not-applicable": 0
         },
         "semantic_lint": {
-          "available": 20,
-          "deferred": 30,
+          "available": 23,
+          "deferred": 27,
           "not-applicable": 0
         },
         "diagnostics": {
@@ -220,9 +220,9 @@
           "not-applicable": 0
         }
       },
-      "blocked_languages": 40,
+      "blocked_languages": 34,
       "blockers_by_code": {
-        "cst-scopes-unavailable": 14,
+        "cst-scopes-unavailable": 13,
         "deep-grammar-coarse-embedded-regions": 1,
         "deep-grammar-entry-mismatch": 3,
         "deep-grammar-missing-token-captures": 2,
@@ -232,8 +232,8 @@
         "deep-grammar-unselected": 1,
         "embedded-plan-blocks-retailoring": 4,
         "navigation-declaration-captures-missing": 9,
-        "no-declaration-captures": 16,
-        "no-upstream-deep-grammar": 9,
+        "no-declaration-captures": 14,
+        "no-upstream-deep-grammar": 2,
         "token-layer-no-parser-captures": 4
       }
     }
@@ -4666,19 +4666,19 @@
     },
     {
       "id": "fsharp",
-      "tier": "tokenizer",
+      "tier": "semantic",
       "priority": {
         "member": true,
         "group": "general-purpose",
         "target_tier": "semantic"
       },
-      "grammar_profile": "tokenizer",
+      "grammar_profile": "parser",
       "navigation_mode": "overlay",
       "capabilities": {
         "highlighting": "available",
-        "parser": "deferred",
+        "parser": "available",
         "semantic_overlay": "available",
-        "semantic_lint": "deferred",
+        "semantic_lint": "available",
         "diagnostics": "available",
         "navigation": "available",
         "recovery": "available",
@@ -4686,6 +4686,18 @@
         "formatting": "deferred"
       },
       "evidence": {
+        "parser": {
+          "profile": "parser",
+          "deep": true,
+          "projection": true
+        },
+        "semantic_lint": {
+          "profile": "fsharp.smll",
+          "rules": 1,
+          "cases": 4,
+          "checks": 26,
+          "passed": 26
+        },
         "semantic_overlay": {
           "overlay": "fsharp.smlo",
           "scopes": 4,
@@ -4697,12 +4709,7 @@
           "checks": 18,
           "passed": 18
         }
-      },
-      "blockers": [
-        "no-upstream-deep-grammar",
-        "cst-scopes-unavailable"
-      ],
-      "blocker_note": "No deep grammar unit; lite fsharp_class_name/namespace_name captures are flat across modules/namespaces."
+      }
     },
     {
       "id": "fstar",
@@ -5374,17 +5381,17 @@
     },
     {
       "id": "groovy",
-      "tier": "lint",
+      "tier": "semantic",
       "priority": {
         "member": true,
         "group": "general-purpose",
         "target_tier": "semantic"
       },
-      "grammar_profile": "tokenizer",
+      "grammar_profile": "parser",
       "navigation_mode": "overlay",
       "capabilities": {
         "highlighting": "available",
-        "parser": "deferred",
+        "parser": "available",
         "semantic_overlay": "available",
         "semantic_lint": "available",
         "diagnostics": "available",
@@ -5394,6 +5401,11 @@
         "formatting": "deferred"
       },
       "evidence": {
+        "parser": {
+          "profile": "parser",
+          "deep": true,
+          "projection": true
+        },
         "semantic_lint": {
           "profile": "groovy.smll",
           "rules": 1,
@@ -5412,11 +5424,7 @@
           "checks": 18,
           "passed": 18
         }
-      },
-      "blockers": [
-        "no-upstream-deep-grammar"
-      ],
-      "blocker_note": "No deep grammar unit; lite class_name/method_name captures are flat across classes/namespaces."
+      }
     },
     {
       "id": "gsql",
@@ -7556,17 +7564,17 @@
     },
     {
       "id": "julia",
-      "tier": "lint",
+      "tier": "semantic",
       "priority": {
         "member": true,
         "group": "general-purpose",
         "target_tier": "semantic"
       },
-      "grammar_profile": "tokenizer",
+      "grammar_profile": "parser",
       "navigation_mode": "overlay",
       "capabilities": {
         "highlighting": "available",
-        "parser": "deferred",
+        "parser": "available",
         "semantic_overlay": "available",
         "semantic_lint": "available",
         "diagnostics": "available",
@@ -7576,6 +7584,11 @@
         "formatting": "deferred"
       },
       "evidence": {
+        "parser": {
+          "profile": "parser",
+          "deep": true,
+          "projection": true
+        },
         "semantic_lint": {
           "profile": "julia.smll",
           "rules": 1,
@@ -7594,11 +7607,7 @@
           "checks": 18,
           "passed": 18
         }
-      },
-      "blockers": [
-        "no-upstream-deep-grammar"
-      ],
-      "blocker_note": "No deep grammar unit; lite class_name (struct) and name_tok captures are flat across modules."
+      }
     },
     {
       "id": "julia_pygments",
@@ -8624,17 +8633,17 @@
     },
     {
       "id": "markdown",
-      "tier": "lint",
+      "tier": "semantic",
       "priority": {
         "member": true,
         "group": "markup-and-docs",
         "target_tier": "semantic"
       },
-      "grammar_profile": "tokenizer",
+      "grammar_profile": "parser",
       "navigation_mode": "overlay",
       "capabilities": {
         "highlighting": "available",
-        "parser": "deferred",
+        "parser": "available",
         "semantic_overlay": "available",
         "semantic_lint": "available",
         "diagnostics": "available",
@@ -8644,6 +8653,11 @@
         "formatting": "available"
       },
       "evidence": {
+        "parser": {
+          "profile": "parser",
+          "deep": true,
+          "projection": true
+        },
         "semantic_lint": {
           "profile": "markdown.smll",
           "rules": 2,
@@ -8671,11 +8685,7 @@
             "embed"
           ]
         }
-      },
-      "blockers": [
-        "no-upstream-deep-grammar"
-      ],
-      "blocker_note": "No deep grammar unit exists in parsanol/grammars; lint profile itself is implemented (full/collapsed reference links)."
+      }
     },
     {
       "id": "mask",
@@ -9978,19 +9988,19 @@
     },
     {
       "id": "ocaml",
-      "tier": "tokenizer",
+      "tier": "semantic",
       "priority": {
         "member": true,
         "group": "general-purpose",
         "target_tier": "semantic"
       },
-      "grammar_profile": "tokenizer",
+      "grammar_profile": "parser",
       "navigation_mode": "overlay",
       "capabilities": {
         "highlighting": "available",
-        "parser": "deferred",
+        "parser": "available",
         "semantic_overlay": "available",
-        "semantic_lint": "deferred",
+        "semantic_lint": "available",
         "diagnostics": "available",
         "navigation": "available",
         "recovery": "available",
@@ -9998,6 +10008,18 @@
         "formatting": "deferred"
       },
       "evidence": {
+        "parser": {
+          "profile": "parser",
+          "deep": true,
+          "projection": true
+        },
+        "semantic_lint": {
+          "profile": "ocaml.smll",
+          "rules": 2,
+          "cases": 4,
+          "checks": 26,
+          "passed": 26
+        },
         "semantic_overlay": {
           "overlay": "ocaml.smlo",
           "scopes": 7,
@@ -10009,12 +10031,7 @@
           "checks": 18,
           "passed": 18
         }
-      },
-      "blockers": [
-        "no-upstream-deep-grammar",
-        "no-declaration-captures"
-      ],
-      "blocker_note": "No deep grammar unit; oc_name_tok captures all identifiers with no declaration/reference distinction."
+      }
     },
     {
       "id": "ocl",
@@ -10886,17 +10903,17 @@
     },
     {
       "id": "powershell",
-      "tier": "lint",
+      "tier": "semantic",
       "priority": {
         "member": true,
         "group": "general-purpose",
         "target_tier": "semantic"
       },
-      "grammar_profile": "tokenizer",
+      "grammar_profile": "parser",
       "navigation_mode": "overlay",
       "capabilities": {
         "highlighting": "available",
-        "parser": "deferred",
+        "parser": "available",
         "semantic_overlay": "available",
         "semantic_lint": "available",
         "diagnostics": "available",
@@ -10906,6 +10923,11 @@
         "formatting": "deferred"
       },
       "evidence": {
+        "parser": {
+          "profile": "parser",
+          "deep": true,
+          "projection": true
+        },
         "semantic_lint": {
           "profile": "powershell.smll",
           "rules": 1,
@@ -10924,11 +10946,7 @@
           "checks": 18,
           "passed": 18
         }
-      },
-      "blockers": [
-        "no-upstream-deep-grammar"
-      ],
-      "blocker_note": "No deep grammar unit; function/class redefinition is allowed and scopes are dynamic."
+      }
     },
     {
       "id": "powershell_pygments",
@@ -12906,32 +12924,43 @@
     },
     {
       "id": "shell",
-      "tier": "tokenizer",
+      "tier": "semantic",
       "priority": {
         "member": true,
         "group": "general-purpose",
         "target_tier": "semantic"
       },
-      "grammar_profile": "tokenizer",
+      "grammar_profile": "parser",
       "navigation_mode": "generic",
       "capabilities": {
         "highlighting": "available",
-        "parser": "deferred",
+        "parser": "available",
         "semantic_overlay": "deferred",
-        "semantic_lint": "deferred",
+        "semantic_lint": "available",
         "diagnostics": "available",
         "navigation": "available",
         "recovery": "available",
         "embedded_languages": "not-applicable",
         "formatting": "deferred"
       },
-      "evidence": {},
+      "evidence": {
+        "parser": {
+          "profile": "parser",
+          "deep": true,
+          "projection": true
+        },
+        "semantic_lint": {
+          "profile": "shell.smll",
+          "rules": 1,
+          "cases": 4,
+          "checks": 26,
+          "passed": 26
+        }
+      },
       "blockers": [
-        "no-upstream-deep-grammar",
-        "no-declaration-captures",
         "navigation-declaration-captures-missing"
       ],
-      "blocker_note": "No deep grammar unit; lite var_word/interp_variable captures have no declaration/reference split."
+      "blocker_note": "Deep shell grammar and lint profile are available; interpolated variable tokens capture the sigil ($NAME) while assignments capture NAME, and semalume-rs does not strip the sigil, so a definition/reference navigation fixture cannot be expressed until the grammar captures the bare name or normalization supports a sigil prefix."
     },
     {
       "id": "shen",

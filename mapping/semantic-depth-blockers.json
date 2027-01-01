@@ -125,12 +125,6 @@
       ],
       "note": "Deep ini grammar captures only blank/comment/section/name/setting/key; brackets, separators and values are uncaptured literals, so projection leaves unparsed gaps."
     },
-    "markdown": {
-      "blockers": [
-        "no-upstream-deep-grammar"
-      ],
-      "note": "No deep grammar unit exists in parsanol/grammars; lint profile itself is implemented (full/collapsed reference links)."
-    },
     "protobuf": {
       "blockers": [
         "deep-grammar-no-captures"
@@ -173,19 +167,6 @@
       ],
       "note": "Deep elixir grammar skip=trivia consumes COMMENT and SPACES. Lite name captures split identifiers per character and expose no declaration/reference split."
     },
-    "fsharp": {
-      "blockers": [
-        "no-upstream-deep-grammar",
-        "cst-scopes-unavailable"
-      ],
-      "note": "No deep grammar unit; lite fsharp_class_name/namespace_name captures are flat across modules/namespaces."
-    },
-    "groovy": {
-      "blockers": [
-        "no-upstream-deep-grammar"
-      ],
-      "note": "No deep grammar unit; lite class_name/method_name captures are flat across classes/namespaces."
-    },
     "haskell": {
       "blockers": [
         "deep-grammar-skips-tokens",
@@ -200,12 +181,6 @@
         "no-declaration-captures"
       ],
       "note": "html is an embedded compiled-plan language in semalume-rs; the deep grammar collapses script/style bodies into atomic SCRIPT_BODY/STYLE_BODY tokens covering the closing tag, losing embedded JS/CSS regions. Lite tag/attribute captures are flat with no tag/attribute scope."
-    },
-    "julia": {
-      "blockers": [
-        "no-upstream-deep-grammar"
-      ],
-      "note": "No deep grammar unit; lite class_name (struct) and name_tok captures are flat across modules."
     },
     "kotlin": {
       "blockers": [
@@ -228,13 +203,6 @@
       ],
       "note": "Deep objc grammar exposes zero `as` captures; lite objc_class_name and objc_class_name_b capture both @interface and @implementation names, so duplicate grouping would flag every class."
     },
-    "ocaml": {
-      "blockers": [
-        "no-upstream-deep-grammar",
-        "no-declaration-captures"
-      ],
-      "note": "No deep grammar unit; oc_name_tok captures all identifiers with no declaration/reference distinction."
-    },
     "perl": {
       "blockers": [
         "no-upstream-deep-grammar",
@@ -250,12 +218,6 @@
       ],
       "note": "Deep php grammar skip=trivia consumes PHPStart and HtmlComment (unparsed gaps/lost tokens). Lite p_name_class is declaration-only but conditional class declarations and multiple namespace blocks make document-wide duplicates unsound."
     },
-    "powershell": {
-      "blockers": [
-        "no-upstream-deep-grammar"
-      ],
-      "note": "No deep grammar unit; function/class redefinition is allowed and scopes are dynamic."
-    },
     "ruby": {
       "blockers": [
         "token-layer-no-parser-captures",
@@ -266,11 +228,9 @@
     },
     "shell": {
       "blockers": [
-        "no-upstream-deep-grammar",
-        "no-declaration-captures",
         "navigation-declaration-captures-missing"
       ],
-      "note": "No deep grammar unit; lite var_word/interp_variable captures have no declaration/reference split."
+      "note": "Deep shell grammar and lint profile are available; interpolated variable tokens capture the sigil ($NAME) while assignments capture NAME, and semalume-rs does not strip the sigil, so a definition/reference navigation fixture cannot be expressed until the grammar captures the bare name or normalization supports a sigil prefix."
     },
     "sql": {
       "blockers": [
