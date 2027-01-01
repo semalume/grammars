@@ -1,0 +1,48 @@
+{
+  "kind": "semalume.semantic-lint-cases",
+  "schema_version": "1.0.0",
+  "language": "sql",
+  "profile": "sql.smll",
+  "cases": [
+    {
+      "name": "clean_distinct_columns",
+      "tags": ["clean"],
+      "input": "CREATE TABLE t (id INT, name TEXT);\n",
+      "expect": []
+    },
+    {
+      "name": "clean_same_column_different_tables",
+      "tags": ["clean"],
+      "input": "CREATE TABLE a (id INT);\nCREATE TABLE b (id INT);\n",
+      "expect": []
+    },
+    {
+      "name": "clean_table_constraint_reference",
+      "tags": ["clean"],
+      "input": "CREATE TABLE t (id INT, PRIMARY KEY (id));\n",
+      "expect": []
+    },
+    {
+      "name": "clean_unicode_comment",
+      "tags": ["clean", "unicode"],
+      "input": "-- Комментарий 😀\nCREATE TABLE t (id INT);\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_column",
+      "tags": ["duplicate-declaration"],
+      "input": "CREATE TABLE t (id INT, id TEXT);\n",
+      "expect": [
+        {"code": "check_duplicate_column", "severity": "error"}
+      ]
+    },
+    {
+      "name": "duplicate_column_crlf",
+      "tags": ["duplicate-declaration", "crlf"],
+      "input": "CREATE TABLE t (id INT, id TEXT);\r\n",
+      "expect": [
+        {"code": "check_duplicate_column", "severity": "error"}
+      ]
+    }
+  ]
+}

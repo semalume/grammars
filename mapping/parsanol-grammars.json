@@ -4,7 +4,7 @@
   "source": {
     "repository": "parsanol/grammars",
     "branch": "main",
-    "commit": "b03607b323f1bb305a10f6680e1b1898c0563578",
+    "commit": "edb13b918f9e6570284a9426953aa8ad80a770b9",
     "units": 574,
     "lite_grammars": 733
   },
@@ -7410,7 +7410,7 @@
         "profile": "parser",
         "unit": "sql_postgresql",
         "path": "grammars/sql_postgresql.parg",
-        "sha256": "sha256:dd9acdf0d2b67d9d75c7a21a675efdd5890bd3f6bfea53e0c19667b6d7bc0401",
+        "sha256": "sha256:16c92adf307112a0ff8d1f51558305850962a77e6e49eb89e0a19da9813699eb",
         "rationale": "best_match:dir_leaf:postgresql"
       },
       "deep_candidates": [
@@ -7420,7 +7420,7 @@
           "dir": "sql/postgresql",
           "kind": "parser",
           "path": "grammars/sql_postgresql.parg",
-          "sha256": "sha256:dd9acdf0d2b67d9d75c7a21a675efdd5890bd3f6bfea53e0c19667b6d7bc0401",
+          "sha256": "sha256:16c92adf307112a0ff8d1f51558305850962a77e6e49eb89e0a19da9813699eb",
           "score": 120,
           "matched_by": "dir_leaf:postgresql"
         }
@@ -9406,8 +9406,25 @@
         "path": "lite/grammars/sql.parg",
         "sha256": "sha256:1fa2d0ccb69814645fccb6334052ef81def605731a47dcc3a30316b8b59d2870"
       },
-      "deep": null,
+      "deep": {
+        "repository": "parsanol/grammars",
+        "profile": "parser",
+        "unit": "sql_postgresql",
+        "path": "grammars/sql_postgresql.parg",
+        "sha256": "sha256:16c92adf307112a0ff8d1f51558305850962a77e6e49eb89e0a19da9813699eb",
+        "rationale": "primary_override:sql_postgresql"
+      },
       "deep_candidates": [
+        {
+          "unit": "sql_postgresql",
+          "name": "PostgreSQLParser",
+          "dir": "sql/postgresql",
+          "kind": "parser",
+          "path": "grammars/sql_postgresql.parg",
+          "sha256": "sha256:16c92adf307112a0ff8d1f51558305850962a77e6e49eb89e0a19da9813699eb",
+          "score": 0,
+          "matched_by": "primary_override"
+        },
         {
           "unit": "sql_db2",
           "name": "Db2Parser",
@@ -9759,7 +9776,7 @@
           "matched_by": "dir_segment:sql"
         }
       ],
-      "active": "tokenizer"
+      "active": "parser"
     },
     "sql_jinja": {
       "tokenizer": {
@@ -15259,7 +15276,7 @@
       "dir": "sql/postgresql",
       "kind": "parser",
       "path": "grammars/sql_postgresql.parg",
-      "sha256": "sha256:dd9acdf0d2b67d9d75c7a21a675efdd5890bd3f6bfea53e0c19667b6d7bc0401",
+      "sha256": "sha256:16c92adf307112a0ff8d1f51558305850962a77e6e49eb89e0a19da9813699eb",
       "semalume_language": "postgresql"
     },
     "sql_snowflake": {

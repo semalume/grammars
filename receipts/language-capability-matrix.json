@@ -111,10 +111,10 @@
   "counts": {
     "languages": 733,
     "tiers": {
-      "tokenizer": 648,
+      "tokenizer": 647,
       "parser": 33,
       "lint": 1,
-      "semantic": 51
+      "semantic": 52
     },
     "capabilities": {
       "highlighting": {
@@ -123,8 +123,8 @@
         "not-applicable": 0
       },
       "parser": {
-        "available": 84,
-        "deferred": 649,
+        "available": 85,
+        "deferred": 648,
         "not-applicable": 0
       },
       "semantic_overlay": {
@@ -133,8 +133,8 @@
         "not-applicable": 0
       },
       "semantic_lint": {
-        "available": 52,
-        "deferred": 681,
+        "available": 53,
+        "deferred": 680,
         "not-applicable": 0
       },
       "diagnostics": {
@@ -167,12 +167,12 @@
       "total": 50,
       "tier_target": "semantic",
       "tiers": {
-        "tokenizer": 1,
+        "tokenizer": 0,
         "parser": 0,
         "lint": 0,
-        "semantic": 49
+        "semantic": 50
       },
-      "target_met": 49,
+      "target_met": 50,
       "capabilities": {
         "highlighting": {
           "available": 50,
@@ -180,8 +180,8 @@
           "not-applicable": 0
         },
         "parser": {
-          "available": 49,
-          "deferred": 1,
+          "available": 50,
+          "deferred": 0,
           "not-applicable": 0
         },
         "semantic_overlay": {
@@ -190,8 +190,8 @@
           "not-applicable": 0
         },
         "semantic_lint": {
-          "available": 49,
-          "deferred": 1,
+          "available": 50,
+          "deferred": 0,
           "not-applicable": 0
         },
         "diagnostics": {
@@ -220,11 +220,8 @@
           "not-applicable": 0
         }
       },
-      "blocked_languages": 1,
-      "blockers_by_code": {
-        "deep-grammar-unselected": 1,
-        "no-declaration-captures": 1
-      }
+      "blocked_languages": 0,
+      "blockers_by_code": {}
     }
   },
   "languages": [
@@ -13710,19 +13707,19 @@
     },
     {
       "id": "sql",
-      "tier": "tokenizer",
+      "tier": "semantic",
       "priority": {
         "member": true,
         "group": "data-and-serialization",
         "target_tier": "semantic"
       },
-      "grammar_profile": "tokenizer",
+      "grammar_profile": "parser",
       "navigation_mode": "overlay",
       "capabilities": {
         "highlighting": "available",
-        "parser": "deferred",
+        "parser": "available",
         "semantic_overlay": "available",
-        "semantic_lint": "deferred",
+        "semantic_lint": "available",
         "diagnostics": "available",
         "navigation": "available",
         "recovery": "available",
@@ -13730,6 +13727,18 @@
         "formatting": "available"
       },
       "evidence": {
+        "parser": {
+          "profile": "parser",
+          "deep": true,
+          "projection": true
+        },
+        "semantic_lint": {
+          "profile": "sql.smll",
+          "rules": 1,
+          "cases": 6,
+          "checks": 36,
+          "passed": 36
+        },
         "semantic_overlay": {
           "overlay": "sql.smlo",
           "scopes": 1,
@@ -13737,20 +13746,15 @@
           "reference_roles": 1,
           "symbol_kinds": 3,
           "selectors": 0,
-          "cases": 1,
-          "checks": 18,
-          "passed": 18
+          "cases": 2,
+          "checks": 28,
+          "passed": 28
         },
         "formatting": {
           "model": "formatting/sql.smlf",
           "checks": 47
         }
-      },
-      "blockers": [
-        "deep-grammar-unselected",
-        "no-declaration-captures"
-      ],
-      "blocker_note": "30 dialect deep candidates exist (sql_sqlite, sql_trino, ...) but PRIMARY_OVERRIDES selects none; lite sql grammar captures only keyword tokens (no identifiers)."
+      }
     },
     {
       "id": "sql_jinja",
