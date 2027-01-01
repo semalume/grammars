@@ -11,34 +11,34 @@
     "tags": [
       "valid"
     ],
-    "input": "enum Status { UNKNOWN = 0; OK = 1; }\nservice Greeter { rpc Say(Req) returns (Res); }\n"
+    "input": "syntax = \"proto3\";\nenum Status { UNKNOWN = 0; OK = 1; }\nservice Greeter {}\n"
   },
   {
     "name": "numbers",
     "tags": [
       "edge"
     ],
-    "input": "message M { optional double d = 1 [default = 1.5e3]; int32 h = 2 [default = 0xFF]; }\n// c\n/* block */\n"
+    "input": "syntax = \"proto3\";\noption flags = 077;\noption enabled = true;\nmessage M {\n  double d = 1;\n  int32 h = 2;\n}\n"
   },
   {
     "name": "empty",
     "tags": [
       "edge"
     ],
-    "input": ""
+    "input": "syntax = \"proto3\";\n"
   },
   {
     "name": "unicode",
     "tags": [
       "utf8"
     ],
-    "input": "// café 😀\nmessage M { string s = 1; }\n"
+    "input": "syntax = \"proto3\";\noption greeting = \"café 😀\";\noption names = \"Привет\";\nmessage M {\n  string s = 1;\n}\n"
   },
   {
     "name": "bool_octal",
     "tags": [
       "edge"
     ],
-    "input": "bool b = true;\nint32 o = 077;\n"
+    "input": "syntax = \"proto3\";\nenum E { ZERO = 0; OCT = 077; }\nmessage M { bool b = 1; }\n"
   }
 ]

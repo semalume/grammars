@@ -1,30 +1,69 @@
+# Protocol Buffers (proto3) appearance bindings over the deep grammar.
+#
+# Token capture names are those exposed by the parsanol/grammars
+# converter semalume-cst capture profile; every lexer token capture is
+# bound here. Parser rule captures (messageDef, field, enumName, ...)
+# are preserved by the tailor projection and addressed by path from
+# protobuf.smll / protobuf.smlo.
 semalume_semantics "1.0" language protobuf {
   grammar "protobuf.parg" entry "main"
-  rule spacing        -> scope text
-  rule punctuation    -> scope punctuation
-  rule comment_line   -> scope comment.line
-  rule comment_block  -> scope comment.block
-  rule package_kw     -> scope keyword.namespace
-  rule package_name   -> scope entity.name.namespace
-  rule message_kw     -> scope keyword.declaration
-  rule message_name   -> scope entity.name.class
-  rule type_kw        -> scope keyword.declaration
-  rule type_name      -> scope entity.name
-  rule spacing_token  -> scope text
-  rule keyword        -> scope keyword
-  rule datatype       -> scope keyword.type
-  rule boolean_const  -> scope keyword.constant
-  rule string_double  -> scope string
-  rule string_single  -> scope string
-  rule float_exp      -> scope number.float
-  rule float_plain    -> scope number.float
-  rule inf_nan        -> scope number.float
-  rule hex_num        -> scope number.hex
-  rule oct_num        -> scope number.octal
-  rule integer_num    -> scope number.integer
-  rule field_name     -> scope entity.name.attribute
-  rule field_ws       -> scope text
-  rule eq             -> scope operator
-  rule operator       -> scope operator
-  rule ident          -> scope entity.name
+  rule BOOL -> scope keyword.type
+  rule BOOL_LIT -> scope keyword.constant
+  rule BYTES -> scope keyword.type
+  rule COLON -> scope punctuation
+  rule COMMA -> scope punctuation
+  rule COMMENT -> scope comment.block
+  rule DOT -> scope punctuation
+  rule DOUBLE -> scope keyword.type
+  rule ENUM -> scope keyword.declaration
+  rule EQ -> scope operator
+  rule EXTEND -> scope keyword.declaration
+  rule FIXED32 -> scope keyword.type
+  rule FIXED64 -> scope keyword.type
+  rule FLOAT -> scope keyword.type
+  rule FLOAT_LIT -> scope number.float
+  rule GT -> scope punctuation
+  rule IDENTIFIER -> scope entity.name
+  rule IMPORT -> scope keyword
+  rule INT32 -> scope keyword.type
+  rule INT64 -> scope keyword.type
+  rule INT_LIT -> scope number.integer
+  rule LB -> scope punctuation
+  rule LC -> scope punctuation
+  rule LINE_COMMENT -> scope comment.line
+  rule LP -> scope punctuation
+  rule LT -> scope punctuation
+  rule MAP -> scope keyword
+  rule MAX -> scope keyword
+  rule MESSAGE -> scope keyword.declaration
+  rule MINUS -> scope operator
+  rule ONEOF -> scope keyword
+  rule OPTION -> scope keyword
+  rule OPTIONAL -> scope keyword
+  rule PACKAGE -> scope keyword.namespace
+  rule PLUS -> scope operator
+  rule PROTO3_LIT_DOUBLE -> scope string
+  rule PROTO3_LIT_SINGLE -> scope string
+  rule PUBLIC -> scope keyword
+  rule RB -> scope punctuation
+  rule RC -> scope punctuation
+  rule REPEATED -> scope keyword
+  rule RESERVED -> scope keyword
+  rule RETURNS -> scope keyword
+  rule RP -> scope punctuation
+  rule RPC -> scope keyword.declaration
+  rule SEMI -> scope punctuation
+  rule SERVICE -> scope keyword.declaration
+  rule SFIXED32 -> scope keyword.type
+  rule SFIXED64 -> scope keyword.type
+  rule SINT32 -> scope keyword.type
+  rule SINT64 -> scope keyword.type
+  rule STREAM -> scope keyword
+  rule STRING -> scope keyword.type
+  rule STR_LIT -> scope string
+  rule SYNTAX -> scope keyword
+  rule TO -> scope keyword
+  rule UINT32 -> scope keyword.type
+  rule UINT64 -> scope keyword.type
+  rule WEAK -> scope keyword
 }

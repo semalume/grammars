@@ -111,10 +111,10 @@
   "counts": {
     "languages": 733,
     "tiers": {
-      "tokenizer": 670,
-      "parser": 37,
-      "lint": 7,
-      "semantic": 19
+      "tokenizer": 666,
+      "parser": 39,
+      "lint": 5,
+      "semantic": 23
     },
     "capabilities": {
       "highlighting": {
@@ -123,18 +123,18 @@
         "not-applicable": 0
       },
       "parser": {
-        "available": 56,
-        "deferred": 677,
+        "available": 62,
+        "deferred": 671,
         "not-applicable": 0
       },
       "semantic_overlay": {
-        "available": 41,
-        "deferred": 692,
+        "available": 42,
+        "deferred": 691,
         "not-applicable": 0
       },
       "semantic_lint": {
-        "available": 26,
-        "deferred": 707,
+        "available": 28,
+        "deferred": 705,
         "not-applicable": 0
       },
       "diagnostics": {
@@ -167,12 +167,12 @@
       "total": 50,
       "tier_target": "semantic",
       "tiers": {
-        "tokenizer": 23,
-        "parser": 4,
-        "lint": 6,
-        "semantic": 17
+        "tokenizer": 19,
+        "parser": 6,
+        "lint": 4,
+        "semantic": 21
       },
-      "target_met": 17,
+      "target_met": 21,
       "capabilities": {
         "highlighting": {
           "available": 50,
@@ -180,18 +180,18 @@
           "not-applicable": 0
         },
         "parser": {
-          "available": 21,
-          "deferred": 29,
+          "available": 27,
+          "deferred": 23,
           "not-applicable": 0
         },
         "semantic_overlay": {
-          "available": 41,
-          "deferred": 9,
+          "available": 42,
+          "deferred": 8,
           "not-applicable": 0
         },
         "semantic_lint": {
-          "available": 23,
-          "deferred": 27,
+          "available": 25,
+          "deferred": 25,
           "not-applicable": 0
         },
         "diagnostics": {
@@ -220,20 +220,19 @@
           "not-applicable": 0
         }
       },
-      "blocked_languages": 34,
+      "blocked_languages": 30,
       "blockers_by_code": {
-        "cst-scopes-unavailable": 13,
+        "cst-scopes-unavailable": 11,
         "deep-grammar-coarse-embedded-regions": 1,
         "deep-grammar-entry-mismatch": 3,
         "deep-grammar-missing-token-captures": 2,
-        "deep-grammar-no-captures": 5,
-        "deep-grammar-parse-failure": 3,
-        "deep-grammar-skips-tokens": 11,
+        "deep-grammar-no-captures": 4,
+        "deep-grammar-parse-failure": 2,
+        "deep-grammar-skips-tokens": 9,
         "deep-grammar-unselected": 1,
         "embedded-plan-blocks-retailoring": 4,
-        "navigation-declaration-captures-missing": 9,
+        "navigation-declaration-captures-missing": 8,
         "no-declaration-captures": 14,
-        "no-upstream-deep-grammar": 2,
         "token-layer-no-parser-captures": 4
       }
     }
@@ -2256,17 +2255,17 @@
     },
     {
       "id": "clojure",
-      "tier": "tokenizer",
+      "tier": "parser",
       "priority": {
         "member": true,
         "group": "general-purpose",
         "target_tier": "semantic"
       },
-      "grammar_profile": "tokenizer",
+      "grammar_profile": "parser",
       "navigation_mode": "generic",
       "capabilities": {
         "highlighting": "available",
-        "parser": "deferred",
+        "parser": "available",
         "semantic_overlay": "deferred",
         "semantic_lint": "deferred",
         "diagnostics": "available",
@@ -2276,17 +2275,21 @@
         "formatting": "available"
       },
       "evidence": {
+        "parser": {
+          "profile": "parser",
+          "deep": true,
+          "projection": true
+        },
         "formatting": {
           "model": "formatting/clojure.smlf",
           "checks": 38
         }
       },
       "blockers": [
-        "deep-grammar-parse-failure",
         "no-declaration-captures",
         "navigation-declaration-captures-missing"
       ],
-      "blocker_note": "Deep clojure grammar with parser-rule captures regresses parsing of map keywords (:a inside a map becomes an unparsed region), so clojure stays on the lite tokenizer profile until the parser-capture regression is resolved. No declaration captures for lint/navigation."
+      "blocker_note": "Parser profile restored after parsanol/grammars PR #88 fixed duplicate capture merging on map/tag/host_expr/::keywords. The deep grammar exposes token leaves but no declaration captures for lint/navigation."
     },
     {
       "id": "cmake",
@@ -5312,17 +5315,17 @@
     },
     {
       "id": "graphql",
-      "tier": "lint",
+      "tier": "semantic",
       "priority": {
         "member": true,
         "group": "data-and-serialization",
         "target_tier": "semantic"
       },
-      "grammar_profile": "tokenizer",
+      "grammar_profile": "parser",
       "navigation_mode": "overlay",
       "capabilities": {
         "highlighting": "available",
-        "parser": "deferred",
+        "parser": "available",
         "semantic_overlay": "available",
         "semantic_lint": "available",
         "diagnostics": "available",
@@ -5332,6 +5335,11 @@
         "formatting": "available"
       },
       "evidence": {
+        "parser": {
+          "profile": "parser",
+          "deep": true,
+          "projection": true
+        },
         "semantic_lint": {
           "profile": "graphql.smll",
           "rules": 1,
@@ -5342,10 +5350,10 @@
         "semantic_overlay": {
           "overlay": "graphql.smlo",
           "scopes": 3,
-          "definition_roles": 1,
-          "reference_roles": 1,
-          "symbol_kinds": 3,
-          "selectors": 0,
+          "definition_roles": 0,
+          "reference_roles": 0,
+          "symbol_kinds": 0,
+          "selectors": 7,
           "cases": 1,
           "checks": 18,
           "passed": 18
@@ -5354,11 +5362,7 @@
           "model": "formatting/graphql.smlf",
           "checks": 47
         }
-      },
-      "blockers": [
-        "deep-grammar-skips-tokens"
-      ],
-      "blocker_note": "Deep graphql grammar skip=trivia consumes COMMA and LineComment, which the tokenizer must emit as punctuation/comment tokens."
+      }
     },
     {
       "id": "groff",
@@ -10439,32 +10443,50 @@
     },
     {
       "id": "perl",
-      "tier": "tokenizer",
+      "tier": "semantic",
       "priority": {
         "member": true,
         "group": "general-purpose",
         "target_tier": "semantic"
       },
-      "grammar_profile": "tokenizer",
-      "navigation_mode": "generic",
+      "grammar_profile": "parser",
+      "navigation_mode": "overlay",
       "capabilities": {
         "highlighting": "available",
-        "parser": "deferred",
-        "semantic_overlay": "deferred",
-        "semantic_lint": "deferred",
+        "parser": "available",
+        "semantic_overlay": "available",
+        "semantic_lint": "available",
         "diagnostics": "available",
         "navigation": "available",
         "recovery": "available",
         "embedded_languages": "not-applicable",
         "formatting": "deferred"
       },
-      "evidence": {},
-      "blockers": [
-        "no-upstream-deep-grammar",
-        "cst-scopes-unavailable",
-        "navigation-declaration-captures-missing"
-      ],
-      "blocker_note": "No deep grammar unit; sub redefinition and package reopening make document-wide duplicate rules unsound."
+      "evidence": {
+        "parser": {
+          "profile": "parser",
+          "deep": true,
+          "projection": true
+        },
+        "semantic_lint": {
+          "profile": "perl.smll",
+          "rules": 1,
+          "cases": 4,
+          "checks": 26,
+          "passed": 26
+        },
+        "semantic_overlay": {
+          "overlay": "perl.smlo",
+          "scopes": 0,
+          "definition_roles": 0,
+          "reference_roles": 0,
+          "symbol_kinds": 0,
+          "selectors": 2,
+          "cases": 1,
+          "checks": 18,
+          "passed": 18
+        }
+      }
     },
     {
       "id": "perl6",
@@ -11129,17 +11151,17 @@
     },
     {
       "id": "protobuf",
-      "tier": "lint",
+      "tier": "semantic",
       "priority": {
         "member": true,
         "group": "data-and-serialization",
         "target_tier": "semantic"
       },
-      "grammar_profile": "tokenizer",
+      "grammar_profile": "parser",
       "navigation_mode": "overlay",
       "capabilities": {
         "highlighting": "available",
-        "parser": "deferred",
+        "parser": "available",
         "semantic_overlay": "available",
         "semantic_lint": "available",
         "diagnostics": "available",
@@ -11149,20 +11171,25 @@
         "formatting": "available"
       },
       "evidence": {
+        "parser": {
+          "profile": "parser",
+          "deep": true,
+          "projection": true
+        },
         "semantic_lint": {
           "profile": "protobuf.smll",
-          "rules": 1,
-          "cases": 8,
-          "checks": 46,
-          "passed": 46
+          "rules": 3,
+          "cases": 15,
+          "checks": 81,
+          "passed": 81
         },
         "semantic_overlay": {
           "overlay": "protobuf.smlo",
           "scopes": 3,
-          "definition_roles": 3,
-          "reference_roles": 1,
-          "symbol_kinds": 4,
-          "selectors": 0,
+          "definition_roles": 0,
+          "reference_roles": 0,
+          "symbol_kinds": 0,
+          "selectors": 11,
           "cases": 1,
           "checks": 18,
           "passed": 18
@@ -11171,11 +11198,7 @@
           "model": "formatting/protobuf.smlf",
           "checks": 47
         }
-      },
-      "blockers": [
-        "deep-grammar-no-captures"
-      ],
-      "blocker_note": "Deep protobuf deep grammar exposes zero `as` captures (ANTLR combined grammar without captures)."
+      }
     },
     {
       "id": "prql",
@@ -12580,19 +12603,19 @@
     },
     {
       "id": "rust",
-      "tier": "tokenizer",
+      "tier": "semantic",
       "priority": {
         "member": true,
         "group": "general-purpose",
         "target_tier": "semantic"
       },
-      "grammar_profile": "tokenizer",
+      "grammar_profile": "parser",
       "navigation_mode": "overlay",
       "capabilities": {
         "highlighting": "available",
-        "parser": "deferred",
+        "parser": "available",
         "semantic_overlay": "available",
-        "semantic_lint": "deferred",
+        "semantic_lint": "available",
         "diagnostics": "available",
         "navigation": "available",
         "recovery": "available",
@@ -12600,13 +12623,25 @@
         "formatting": "available"
       },
       "evidence": {
+        "parser": {
+          "profile": "parser",
+          "deep": true,
+          "projection": true
+        },
+        "semantic_lint": {
+          "profile": "rust.smll",
+          "rules": 2,
+          "cases": 6,
+          "checks": 36,
+          "passed": 36
+        },
         "semantic_overlay": {
           "overlay": "rust.smlo",
           "scopes": 3,
-          "definition_roles": 6,
-          "reference_roles": 1,
-          "symbol_kinds": 8,
-          "selectors": 0,
+          "definition_roles": 0,
+          "reference_roles": 0,
+          "symbol_kinds": 0,
+          "selectors": 7,
           "cases": 1,
           "checks": 18,
           "passed": 18
@@ -12615,12 +12650,7 @@
           "model": "formatting/rust.smlf",
           "checks": 43
         }
-      },
-      "blockers": [
-        "deep-grammar-skips-tokens",
-        "cst-scopes-unavailable"
-      ],
-      "blocker_note": "Deep rust grammar skip=trivia consumes LINE_COMMENT/BLOCK_COMMENT/doc comments. Lite function_name_token_tok captures both definitions and calls; no scope captures."
+      }
     },
     {
       "id": "s_pygments",
@@ -16150,17 +16180,17 @@
     },
     {
       "id": "yaml",
-      "tier": "tokenizer",
+      "tier": "parser",
       "priority": {
         "member": true,
         "group": "data-and-serialization",
         "target_tier": "semantic"
       },
-      "grammar_profile": "tokenizer",
+      "grammar_profile": "parser",
       "navigation_mode": "overlay",
       "capabilities": {
         "highlighting": "available",
-        "parser": "deferred",
+        "parser": "available",
         "semantic_overlay": "available",
         "semantic_lint": "deferred",
         "diagnostics": "available",
@@ -16170,6 +16200,11 @@
         "formatting": "deferred"
       },
       "evidence": {
+        "parser": {
+          "profile": "parser",
+          "deep": true,
+          "projection": true
+        },
         "semantic_overlay": {
           "overlay": "yaml.smlo",
           "scopes": 2,
@@ -16183,10 +16218,9 @@
         }
       },
       "blockers": [
-        "no-upstream-deep-grammar",
         "cst-scopes-unavailable"
       ],
-      "blocker_note": "No deep grammar unit; lite key captures exist but block-mapping scope anchors are asymmetric across nested lines and flow mappings carry no key captures, so duplicate-key grouping false-positives across sibling mappings."
+      "blocker_note": "Deep yaml grammar (PR #90) is tailored with parser profile and passing semantic-overlay navigation; duplicate-key/mapping-scope semantic lint is blocked because mapping keys lack nested block-scope anchors."
     },
     {
       "id": "yaml_jinja",
