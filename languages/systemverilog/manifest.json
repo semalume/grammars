@@ -26,23 +26,23 @@
   "artifacts": {
     "grammar": {
       "path": "systemverilog.parg",
-      "source_hash": "sha256:4a89a5975cacb132e555b29304f4d61c3162a0f0616d0153bd513be7f0374316"
+      "source_hash": "sha256:edc67a598692fb703bd70e8d106190c6b43dea51d0a6a77a1d03da75fa800428"
     },
     "semantics": {
       "path": "systemverilog.smls",
-      "source_hash": "sha256:9ad094f1fffff6b22885d992fb32dafdcf6068ce475c88c354a46fb789f6e28f"
+      "source_hash": "sha256:fc5a8da7a8b4be97a53befaa7a3fa6371315815a638d3d0a2706efc53403eb32"
     },
     "semantic_lint": {
       "path": "systemverilog.smll",
-      "source_hash": "sha256:b58337203fa2f8dcbdfa3224e9062bb44829cc86790cdd667e1eb76bf091e7dc"
+      "source_hash": "sha256:f20e2faddf274ff1de1fabb593e78849000a38c266a25ff2f0d948c60daf0fc3"
     },
     "semantic_overlay": {
       "path": "systemverilog.smlo",
-      "source_hash": "sha256:a24f563907b0a68e47cb97c393e8161b2afc79bb4cb3bc681e3650211d8be081"
+      "source_hash": "sha256:efcd1d635123c25c37025d310117757ae682b21fbb03f89121df6241ccfb8dd4"
     }
   },
   "vocabulary_version": "1.0.0",
-  "capability_tier": "lint",
+  "capability_tier": "semantic",
   "service_model": {
     "capabilities": {
       "highlighting": {
@@ -50,7 +50,8 @@
         "component": "syntax+classification"
       },
       "parser": {
-        "status": "deferred"
+        "status": "available",
+        "component": "parser"
       },
       "semantic_overlay": {
         "status": "available",
@@ -135,9 +136,19 @@
   "grammar_source": {
     "repository": "parsanol/grammars",
     "branch": "main",
-    "commit": "641af0b94fc738ead5782a3216601f49c445b0a9",
-    "profile": "tokenizer",
-    "path": "lite/grammars/systemverilog.parg",
-    "sha256": "sha256:4a89a5975cacb132e555b29304f4d61c3162a0f0616d0153bd513be7f0374316"
+    "commit": "28a52834adc9f484ad2809171ca96e1b272d0d13",
+    "profile": "parser",
+    "path": "grammars/verilog_systemverilog_systemverilog.parg",
+    "sha256": "sha256:2989b29464ed6cc329d8c2f3a7d99eab782747eb1e6776bef2748464a011346c"
+  },
+  "projection": {
+    "tool": "semalume-rs tailor",
+    "tool_version": "0.1.47",
+    "deep_grammar_sha256": "sha256:2989b29464ed6cc329d8c2f3a7d99eab782747eb1e6776bef2748464a011346c",
+    "bindings_sha256": "sha256:fc5a8da7a8b4be97a53befaa7a3fa6371315815a638d3d0a2706efc53403eb32",
+    "derived_grammar_sha256": "sha256:edc67a598692fb703bd70e8d106190c6b43dea51d0a6a77a1d03da75fa800428",
+    "selector_count": 408,
+    "embed_count": 0,
+    "report_digest": "sha256:e8ff35e61e1c840f4eabc91f3ffd5c1752768d6ad103500ff715b65237944e10"
   }
 }

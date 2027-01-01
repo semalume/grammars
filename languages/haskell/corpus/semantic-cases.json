@@ -1,0 +1,50 @@
+{
+  "kind": "semalume.semantic-lint-cases",
+  "schema_version": "1.0.0",
+  "language": "haskell",
+  "profile": "haskell.smll",
+  "cases": [
+    {
+      "name": "clean_distinct_declarations",
+      "tags": ["clean"],
+      "input": "module Demo where\n\ndata Alpha = Alpha\ntype Beta = Int\nclass Gamma a\n",
+      "expect": []
+    },
+    {
+      "name": "clean_same_name_different_modules",
+      "tags": ["clean"],
+      "input": "module A where\n\ndata Widget = Widget\nmodule B where\n\ndata Widget = Widget\n",
+      "expect": []
+    },
+    {
+      "name": "clean_unicode_comment",
+      "tags": ["clean", "unicode"],
+      "input": "module Demo where\n\n-- Комментарий 😀\ndata Alpha = Alpha\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_data_declaration",
+      "tags": ["duplicate-declaration"],
+      "input": "module Demo where\n\ndata Widget = W1\ndata Widget = W2\n",
+      "expect": [
+        {"code": "check_duplicate_type_declaration", "severity": "error"}
+      ]
+    },
+    {
+      "name": "duplicate_type_and_class_declaration",
+      "tags": ["duplicate-declaration"],
+      "input": "module Demo where\n\ndata Widget = Widget\nclass Widget a\n",
+      "expect": [
+        {"code": "check_duplicate_type_declaration", "severity": "error"}
+      ]
+    },
+    {
+      "name": "duplicate_data_declaration_crlf",
+      "tags": ["duplicate-declaration", "crlf"],
+      "input": "module Demo where\r\n\r\ndata Widget = W1\r\ndata Widget = W2\r\n",
+      "expect": [
+        {"code": "check_duplicate_type_declaration", "severity": "error"}
+      ]
+    }
+  ]
+}

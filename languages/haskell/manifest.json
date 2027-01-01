@@ -25,19 +25,23 @@
   "artifacts": {
     "grammar": {
       "path": "haskell.parg",
-      "source_hash": "sha256:6ab3f27ae279e97b60d789a8c14d93e614da0027f6ebe92ec32995bbc9a61157"
+      "source_hash": "sha256:86ab2d37f013c0783fd79eb162315646bd0f7c1a2cdb53ad85a77b58520e4342"
     },
     "semantics": {
       "path": "haskell.smls",
-      "source_hash": "sha256:ceec9fe2791b07e5c504e4cd2dae91dc051f22fe53b2acc1242e1deb397e55f0"
+      "source_hash": "sha256:4ce78beb8bf3c305836808abc3306acc5d191b409f66fcfebcfd8492735e4a1e"
+    },
+    "semantic_lint": {
+      "path": "haskell.smll",
+      "source_hash": "sha256:af50995d2f2bb0ec8e99ab55467bb0520abca57fb92eed5325cce42675a06209"
     },
     "semantic_overlay": {
       "path": "haskell.smlo",
-      "source_hash": "sha256:ce9c78f1c41af148e424be87df89f0e9220bc8b01f4a0f6aef5b99b55b66c980"
+      "source_hash": "sha256:7c4a5521ea16fd39a428dd00e7ca11567f87478d924a3f6a7743963bd0f4b2be"
     }
   },
   "vocabulary_version": "1.0.0",
-  "capability_tier": "tokenizer",
+  "capability_tier": "semantic",
   "service_model": {
     "capabilities": {
       "highlighting": {
@@ -45,14 +49,16 @@
         "component": "syntax+classification"
       },
       "parser": {
-        "status": "deferred"
+        "status": "available",
+        "component": "parser"
       },
       "semantic_overlay": {
         "status": "available",
         "component": "semantic_overlay"
       },
       "semantic_lint": {
-        "status": "deferred"
+        "status": "available",
+        "component": "semantic_lint"
       },
       "semantic_tokens": {
         "status": "deferred"
@@ -97,6 +103,13 @@
         "capabilities": [
           "navigation"
         ]
+      },
+      {
+        "name": "semantic_lint",
+        "version": "1.0.0",
+        "capabilities": [
+          "diagnostics"
+        ]
       }
     ]
   },
@@ -131,9 +144,19 @@
   "grammar_source": {
     "repository": "parsanol/grammars",
     "branch": "main",
-    "commit": "641af0b94fc738ead5782a3216601f49c445b0a9",
-    "profile": "tokenizer",
-    "path": "lite/grammars/haskell.parg",
-    "sha256": "sha256:6ab3f27ae279e97b60d789a8c14d93e614da0027f6ebe92ec32995bbc9a61157"
+    "commit": "28a52834adc9f484ad2809171ca96e1b272d0d13",
+    "profile": "parser",
+    "path": "grammars/haskell.parg",
+    "sha256": "sha256:cc7d46db97ce0605e2234626fe944563ff3c2b4600ab2a8336d8a67787a0ab8b"
+  },
+  "projection": {
+    "tool": "semalume-rs tailor",
+    "tool_version": "0.1.47",
+    "deep_grammar_sha256": "sha256:cc7d46db97ce0605e2234626fe944563ff3c2b4600ab2a8336d8a67787a0ab8b",
+    "bindings_sha256": "sha256:4ce78beb8bf3c305836808abc3306acc5d191b409f66fcfebcfd8492735e4a1e",
+    "derived_grammar_sha256": "sha256:86ab2d37f013c0783fd79eb162315646bd0f7c1a2cdb53ad85a77b58520e4342",
+    "selector_count": 147,
+    "embed_count": 0,
+    "report_digest": "sha256:f82a00decbd6069cc7a50c9b0acb631ed972815500911666dfa5afa0959e209e"
   }
 }

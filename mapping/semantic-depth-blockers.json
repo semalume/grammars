@@ -91,25 +91,12 @@
       ],
       "note": "Deep csharp_v15 grammar exposes zero `as` captures and skips doc/delimiter comments. Lite csharp_class_name/namespace_name/function_name are flat with nested namespace/class scopes."
     },
-    "haskell": {
-      "blockers": [
-        "deep-grammar-skips-tokens",
-        "cst-scopes-unavailable"
-      ],
-      "note": "Deep haskell grammar skips COMMENT/NCOMMENT via trivia; multiple equations per function repeat func_name_word, so document-wide duplicates are unsound."
-    },
     "sql": {
       "blockers": [
         "deep-grammar-unselected",
         "no-declaration-captures"
       ],
       "note": "30 dialect deep candidates exist (sql_sqlite, sql_trino, ...) but PRIMARY_OVERRIDES selects none; lite sql grammar captures only keyword tokens (no identifiers)."
-    },
-    "systemverilog": {
-      "blockers": [
-        "deep-grammar-skips-tokens"
-      ],
-      "note": "Deep systemverilog grammar skips BLOCK_COMMENT/LINE_COMMENT; lite sv_name_tok is generic and class/label captures have no package/module scope."
     }
   }
 }

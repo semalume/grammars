@@ -2,26 +2,52 @@
   "kind": "semalume.semantic-overlay-source",
   "schema_version": "1.0.0",
   "title": "haskell semantic overlay",
-  "description": "Declarative scope and symbol-kind overlay for haskell, grounded in the haskell.smls role vocabulary and the haskell corpus delimiter set.",
+  "description": "Declarative scope and symbol-kind overlay for Haskell over the contextual token-stream CST: module names, imports, top-level bindings, type and class declarations, and token references.",
   "overlay": {
-    "scopes": [
+    "scopes": [],
+    "definition_roles": [],
+    "reference_roles": [],
+    "symbol_kinds": {},
+    "selectors": [
       {
-        "open": "{",
-        "close": "}"
+        "path": ["**.moduleHeader.moduleName"],
+        "classification": "definition",
+        "symbol_kind": "namespace"
+      },
+      {
+        "path": ["**.importDecl.importModuleName"],
+        "classification": "import",
+        "symbol_kind": "namespace"
+      },
+      {
+        "path": ["**.importDecl.importAliasName"],
+        "classification": "definition",
+        "symbol_kind": "namespace"
+      },
+      {
+        "path": ["**.topDecl.functionName"],
+        "classification": "definition",
+        "symbol_kind": "function"
+      },
+      {
+        "path": ["**.topDecl.signatureName"],
+        "classification": "definition",
+        "symbol_kind": "function"
+      },
+      {
+        "path": ["**.topDecl.typeName"],
+        "classification": "definition",
+        "symbol_kind": "type"
+      },
+      {
+        "path": ["**.topDecl.className"],
+        "classification": "definition",
+        "symbol_kind": "class"
+      },
+      {
+        "path": ["**.VARID", "**.CONID"],
+        "classification": "reference"
       }
-    ],
-    "definition_roles": [
-      "entity.name.function",
-      "entity.name.namespace"
-    ],
-    "reference_roles": [
-      "entity.name"
-    ],
-    "symbol_kinds": {
-      "entity.name": "variable",
-      "entity.name.builtin": "variable",
-      "entity.name.function": "function",
-      "entity.name.namespace": "namespace"
-    }
+    ]
   }
 }

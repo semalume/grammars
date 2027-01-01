@@ -23,6 +23,18 @@
       "expect": []
     },
     {
+      "name": "clean_same_class_different_packages",
+      "tags": ["clean"],
+      "input": "package pkg_a;\n  class Item;\n  endclass\nendpackage\npackage pkg_b;\n  class Item;\n  endclass\nendpackage\n",
+      "expect": []
+    },
+    {
+      "name": "clean_same_class_different_modules",
+      "tags": ["clean"],
+      "input": "module mod_a;\n  class Item;\n  endclass\nendmodule\nmodule mod_b;\n  class Item;\n  endclass\nendmodule\n",
+      "expect": []
+    },
+    {
       "name": "duplicate_class",
       "tags": ["duplicate-declaration"],
       "input": "class Widget;\nendclass\nclass Widget;\nendclass\n",
@@ -34,6 +46,14 @@
       "name": "duplicate_class_crlf",
       "tags": ["duplicate-declaration", "crlf"],
       "input": "class Widget;\r\nendclass\r\nclass Widget;\r\nendclass\r\n",
+      "expect": [
+        {"code": "check_duplicate_class_declaration", "severity": "error"}
+      ]
+    },
+    {
+      "name": "duplicate_class_in_package",
+      "tags": ["duplicate-declaration"],
+      "input": "package pkg_a;\n  class Item;\n  endclass\n  class Item;\n  endclass\nendpackage\n",
       "expect": [
         {"code": "check_duplicate_class_declaration", "severity": "error"}
       ]
