@@ -1,17 +1,33 @@
 semalume_semantics "1.0" language xml {
   grammar "xml.parg" entry "main"
-  rule text_run                -> scope text
-  rule entity                  -> scope entity.name.entity
-  rule comment_block           -> scope comment
-  rule cdata                   -> scope comment.preprocessor
-  rule processing_instruction  -> scope comment.preprocessor
-  rule doctype                 -> scope comment.preprocessor
-  rule open_tag                -> scope entity.name.tag
-  rule close_tag               -> scope entity.name.tag
-  rule end_tag                 -> scope entity.name.tag
-  rule tag_ws                  -> scope text
-  rule attribute               -> scope entity.name.attribute
-  rule value_double            -> scope string
-  rule value_single            -> scope string
-  rule value_unquoted          -> scope string
+  rule CDATA -> scope comment.preprocessor
+  rule CLOSE -> scope punctuation
+  rule COMMENT -> scope comment.line
+  rule CharRef -> scope entity.name.entity
+  rule DTD -> scope comment.preprocessor
+  rule EQUALS -> scope operator
+  rule EntityRef -> scope entity.name.entity
+  rule OPEN -> scope punctuation
+  rule PI -> scope comment.preprocessor
+  rule SEA_WS -> scope text
+  rule SLASH -> scope operator
+  rule SLASH_CLOSE -> scope operator
+  rule SPECIAL_CLOSE -> scope punctuation
+  rule STRING -> scope string
+  rule TEXT -> scope text
+  rule XMLDeclOpen -> scope comment.preprocessor
+  rule __trivia_ws_S -> scope text
+  rule attr_name -> scope entity.name.attribute
+  rule attribute -> scope text
+  rule chardata -> scope text
+  rule close_tag -> scope text
+  rule content -> scope text
+  rule document -> scope text
+  rule element -> scope text
+  rule empty_tag -> scope text
+  rule misc -> scope text
+  rule open_tag -> scope text
+  rule prolog -> scope text
+  rule reference -> scope text
+  rule tag_name -> scope entity.name.tag
 }

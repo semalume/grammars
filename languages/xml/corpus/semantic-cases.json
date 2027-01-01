@@ -1,0 +1,44 @@
+{
+  "kind": "semalume.semantic-lint-cases",
+  "schema_version": "1.0.0",
+  "language": "xml",
+  "profile": "xml.smll",
+  "cases": [
+    {
+      "name": "clean_element_attributes",
+      "tags": ["clean"],
+      "input": "<root a=\"1\" b=\"2\">\n  <child a=\"3\"/>\n</root>\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_open_tag_attribute",
+      "tags": ["error"],
+      "input": "<root a=\"1\" a=\"2\">x</root>\n",
+      "expect": [
+        { "code": "check_duplicate_attribute", "severity": "error" }
+      ]
+    },
+    {
+      "name": "duplicate_empty_tag_attribute",
+      "tags": ["error"],
+      "input": "<root>\n  <child a=\"1\" a=\"2\"/>\n</root>\n",
+      "expect": [
+        { "code": "check_duplicate_attribute", "severity": "error" }
+      ]
+    },
+    {
+      "name": "same_attribute_on_different_elements",
+      "tags": ["clean"],
+      "input": "<root a=\"1\">\n  <child a=\"2\"/>\n</root>\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_prolog_attribute",
+      "tags": ["error"],
+      "input": "<?xml version=\"1.0\" version=\"2.0\"?>\n<root/>\n",
+      "expect": [
+        { "code": "check_duplicate_attribute", "severity": "error" }
+      ]
+    }
+  ]
+}

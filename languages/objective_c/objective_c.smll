@@ -1,0 +1,32 @@
+semalume_semantic_lint "1.0" language objective_c {
+  title "Objective-C semantic-lint profile"
+  description "Declarative semantic checks for Objective-C: duplicate method declarations or definitions within one class or implementation."
+
+  rule check_duplicate_method {
+    severity error
+    title "Duplicate method declaration"
+    message "method '{name}' is declared more than once in '{scope}'"
+    description "A class interface or implementation declares the same method selector more than once."
+    kind duplicate-declaration
+    normalize exact
+    declarations {
+      selector path "**.methodDeclaration.methodSelector.selector.identifier.IDENTIFIER"
+      selector path "**.methodDeclaration.methodSelector.keywordDeclarator.selector.identifier.IDENTIFIER"
+      selector path "**.methodDefinition.methodSelector.selector.identifier.IDENTIFIER"
+      selector path "**.methodDefinition.methodSelector.keywordDeclarator.selector.identifier.IDENTIFIER"
+    }
+    scope {
+      selector path "**.classInterface.genericTypeSpecifier.identifier.IDENTIFIER"
+      selector path "**.classImplementation.genericTypeSpecifier.identifier.IDENTIFIER"
+    }
+  }
+
+  catalogue {
+    entry check_duplicate_method {
+      status implemented
+      severity error
+      title "Duplicate method declaration"
+      notes "Selects method selector identifier leaves through CST parser paths and scopes them to the enclosing @interface or @implementation class name leaf so equal method names in different classes or between interface and implementation never collide."
+    }
+  }
+}

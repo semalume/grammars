@@ -99,13 +99,10 @@ semalume_semantics "1.0" language php {
   rule HtmlName -> scope entity.name.tag
   rule HtmlOpen -> scope punctuation
   rule HtmlQuoteString -> scope string
-  rule HtmlScriptClose -> scope text
-  rule HtmlScriptOpen -> scope text
   rule HtmlSlash -> scope operator
   rule HtmlSlashClose -> scope operator
   rule HtmlStartDoubleQuoteString -> scope string
   rule HtmlStartQuoteString -> scope string
-  rule HtmlStyleOpen -> scope operator
   rule HtmlText -> scope text
   rule If -> scope keyword
   rule Implements -> scope keyword
@@ -201,7 +198,6 @@ semalume_semantics "1.0" language php {
   rule StrictTypes -> scope keyword
   rule StringPart -> scope string
   rule StringType -> scope keyword.type
-  rule StyleBody -> scope text
   rule SuppressWarnings -> scope operator
   rule Switch -> scope keyword
   rule Throw -> scope keyword
@@ -222,9 +218,6 @@ semalume_semantics "1.0" language php {
   rule VarName -> scope entity.name.variable
   rule Wakeup -> scope keyword
   rule While -> scope keyword
-  rule XmlClose -> scope punctuation
-  rule XmlStart -> scope operator
-  rule XmlText -> scope text
   rule XorEqual -> scope operator
   rule Yield -> scope keyword
 
@@ -240,5 +233,13 @@ semalume_semantics "1.0" language php {
   rule namespaceStatement -> scope text
   rule statement -> scope text
   rule classEntryType -> scope text
+  rule HtmlHash -> scope text
+  rule RAW_CHAR -> scope invalid
+  rule htmlQuotedValue -> scope string
+  rule htmlRegion -> scope text
+  rule htmlTag -> scope text
+  rule htmlTagAttribute -> scope text
+  rule htmlTagValue -> scope text
+  rule htmlUnquotedValue -> scope string
   embed HtmlText with grammar "../html/html.parg" entry "main"
 }

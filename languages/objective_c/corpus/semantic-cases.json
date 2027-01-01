@@ -1,0 +1,44 @@
+{
+  "kind": "semalume.semantic-lint-cases",
+  "schema_version": "1.0.0",
+  "language": "objective_c",
+  "profile": "objective_c.smll",
+  "cases": [
+    {
+      "name": "clean_distinct_methods",
+      "tags": ["clean"],
+      "input": "@interface Foo : NSObject\n- (void)ping;\n- (void)pong:(int)x;\n@end\n",
+      "expect": []
+    },
+    {
+      "name": "clean_same_method_different_classes",
+      "tags": ["clean"],
+      "input": "@interface Foo : NSObject\n- (void)ping;\n@end\n@interface Bar : NSObject\n- (void)ping;\n@end\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_method_declaration",
+      "tags": ["error"],
+      "input": "@interface Foo : NSObject\n- (void)ping;\n- (void)ping;\n@end\n",
+      "expect": [
+        { "code": "check_duplicate_method", "severity": "error" }
+      ]
+    },
+    {
+      "name": "duplicate_method_parameter_selector",
+      "tags": ["error"],
+      "input": "@interface Foo : NSObject\n- (void)doThing:(int)x;\n- (void)doThing:(int)y;\n@end\n",
+      "expect": [
+        { "code": "check_duplicate_method", "severity": "error" }
+      ]
+    },
+    {
+      "name": "duplicate_method_implementation",
+      "tags": ["error"],
+      "input": "@implementation Foo\n- (void)ping {\n}\n- (void)ping {\n}\n@end\n",
+      "expect": [
+        { "code": "check_duplicate_method", "severity": "error" }
+      ]
+    }
+  ]
+}

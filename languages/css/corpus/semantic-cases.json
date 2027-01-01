@@ -1,0 +1,44 @@
+{
+  "kind": "semalume.semantic-lint-cases",
+  "schema_version": "1.0.0",
+  "language": "css",
+  "profile": "css.smll",
+  "cases": [
+    {
+      "name": "clean_distinct_properties",
+      "tags": ["clean"],
+      "input": ".a { color: red; background: blue; }\n",
+      "expect": []
+    },
+    {
+      "name": "clean_same_property_different_rules",
+      "tags": ["clean"],
+      "input": ".a { color: red; }\n.b { color: blue; }\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_property_same_block",
+      "tags": ["error"],
+      "input": ".a { color: red; color: blue; }\n",
+      "expect": [
+        { "code": "check_duplicate_property", "severity": "warning" }
+      ]
+    },
+    {
+      "name": "duplicate_property_case_insensitive",
+      "tags": ["error"],
+      "input": ".a { Color: red; color: blue; }\n",
+      "expect": [
+        { "code": "check_duplicate_property", "severity": "warning" }
+      ]
+    },
+    {
+      "name": "nested_duplicate_inner_scope",
+      "tags": ["error"],
+      "input": ".a { color: red; .b { color: blue; color: green; } }\n",
+      "expect": [
+        { "code": "check_duplicate_property", "severity": "warning" }
+      ]
+    }
+  ]
+}
