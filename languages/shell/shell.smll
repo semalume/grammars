@@ -1,0 +1,25 @@
+semalume_semantic_lint "1.0" language shell {
+  title "Shell semantic-lint profile"
+  description "Declarative semantic checks for shell over the shell.parg CST: repeated variable assignments in the same script."
+
+  rule check_duplicate_variable_assignment {
+    severity warning
+    title "Duplicate variable assignment"
+    message "variable '{name}' is assigned more than once"
+    description "A shell variable is assigned more than once in the same script; reassignment may be intentional, so this is reported as a warning."
+    kind duplicate-declaration
+    normalize exact
+    declarations {
+      selector path "**.rootAssignment.var_word"
+    }
+  }
+
+  catalogue {
+    entry check_duplicate_variable_assignment {
+      status implemented
+      severity warning
+      title "Duplicate variable assignment"
+      notes "Selects rootAssignment variable-name leaves through CST parser paths; reassignment is legal shell syntax and is reported at warning severity."
+    }
+  }
+}

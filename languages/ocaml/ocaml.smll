@@ -1,0 +1,44 @@
+semalume_semantic_lint "1.0" language ocaml {
+  title "OCaml semantic-lint profile"
+  description "Declarative semantic checks for OCaml over the ocaml.parg CST: duplicate type and module declarations."
+
+  rule check_duplicate_type_declaration {
+    severity error
+    title "Duplicate type declaration"
+    message "duplicate type declaration '{name}'"
+    description "Two type declarations in the document share a name."
+    kind duplicate-declaration
+    normalize exact
+    declarations {
+      selector path "**.typeDecl.oc_name_tok"
+    }
+  }
+
+  rule check_duplicate_module_declaration {
+    severity error
+    title "Duplicate module declaration"
+    message "duplicate module declaration '{name}'"
+    description "Two module declarations in the document share a name."
+    kind duplicate-declaration
+    normalize exact
+    declarations {
+      selector path "**.moduleDecl.oc_class_tok"
+      selector path "**.moduleDecl.oc_name_tok"
+    }
+  }
+
+  catalogue {
+    entry check_duplicate_type_declaration {
+      status implemented
+      severity error
+      title "Duplicate type declaration"
+      notes "Selects typeDecl declaration-name leaves through CST parser paths; module-scoped grouping is recorded as a follow-up."
+    }
+    entry check_duplicate_module_declaration {
+      status implemented
+      severity error
+      title "Duplicate module declaration"
+      notes "Selects moduleDecl declaration-name leaves through CST parser paths."
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "kind": "semalume.semantic-lint-cases",
+  "schema_version": "1.0.0",
+  "language": "ocaml",
+  "profile": "ocaml.smll",
+  "cases": [
+    {
+      "name": "clean_types",
+      "tags": [
+        "clean"
+      ],
+      "input": "type widget = int\nlet value = 1\n",
+      "expect": []
+    },
+    {
+      "name": "clean_unicode",
+      "tags": [
+        "clean",
+        "unicode"
+      ],
+      "input": "(* café 😀 *)\ntype widget = int\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_type",
+      "tags": [
+        "duplicate-declaration"
+      ],
+      "input": "type widget = int\ntype widget = string\n",
+      "expect": [
+        {
+          "code": "check_duplicate_type_declaration",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "duplicate_module",
+      "tags": [
+        "duplicate-declaration"
+      ],
+      "input": "module Demo = struct end\nmodule Demo = struct end\n",
+      "expect": [
+        {
+          "code": "check_duplicate_module_declaration",
+          "severity": "error"
+        }
+      ]
+    }
+  ]
+}

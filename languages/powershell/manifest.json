@@ -31,7 +31,7 @@
   "artifacts": {
     "grammar": {
       "path": "powershell.parg",
-      "source_hash": "sha256:16bb058f47e450258e597a2a5ceac242a64180b0ef5306ac977dfe1960378734"
+      "source_hash": "sha256:2a8c0b374c577150360e0c541bd787f8e15552f0ae9ecc407533b1d916245a52"
     },
     "semantics": {
       "path": "powershell.smls",
@@ -47,7 +47,7 @@
     }
   },
   "vocabulary_version": "1.0.0",
-  "capability_tier": "lint",
+  "capability_tier": "semantic",
   "service_model": {
     "capabilities": {
       "highlighting": {
@@ -55,7 +55,8 @@
         "component": "syntax+classification"
       },
       "parser": {
-        "status": "deferred"
+        "status": "available",
+        "component": "parser"
       },
       "semantic_overlay": {
         "status": "available",
@@ -150,9 +151,19 @@
   "grammar_source": {
     "repository": "parsanol/grammars",
     "branch": "main",
-    "commit": "7c0b557e9daab30e49ced1365c6ac911f5716fbd",
-    "profile": "tokenizer",
-    "path": "lite/grammars/powershell.parg",
-    "sha256": "sha256:16bb058f47e450258e597a2a5ceac242a64180b0ef5306ac977dfe1960378734"
+    "commit": "52045c976aefaf1c2dc56da663d61c891bbb4754",
+    "profile": "parser",
+    "path": "grammars/powershell.parg",
+    "sha256": "sha256:7f80283b9b83c94793c0fc4be2f98332fc83f8eca3c8f22974163383a4cc4683"
+  },
+  "projection": {
+    "tool": "semalume-rs tailor",
+    "tool_version": "0.1.22",
+    "deep_grammar_sha256": "sha256:7f80283b9b83c94793c0fc4be2f98332fc83f8eca3c8f22974163383a4cc4683",
+    "bindings_sha256": "sha256:9ad38095f57106321ca726772fa20aed2e0322a5927ccbab7076846527632a02",
+    "derived_grammar_sha256": "sha256:2a8c0b374c577150360e0c541bd787f8e15552f0ae9ecc407533b1d916245a52",
+    "selector_count": 72,
+    "embed_count": 0,
+    "report_digest": "sha256:5f6bfdc701381f423e14fbb7a2dfdb6e7a9b9407abd23f741bb68547db859513"
   }
 }

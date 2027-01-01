@@ -1,0 +1,25 @@
+semalume_semantic_lint "1.0" language fsharp {
+  title "F# semantic-lint profile"
+  description "Declarative semantic checks for F# over the fsharp.parg CST: duplicate type declarations."
+
+  rule check_duplicate_type_declaration {
+    severity error
+    title "Duplicate type declaration"
+    message "duplicate type declaration '{name}'"
+    description "Two type declarations in the document share a name."
+    kind duplicate-declaration
+    normalize exact
+    declarations {
+      selector path "**.typeDecl.fsharp_class_name"
+    }
+  }
+
+  catalogue {
+    entry check_duplicate_type_declaration {
+      status implemented
+      severity error
+      title "Duplicate type declaration"
+      notes "Selects typeDecl declaration-name leaves through CST parser paths; module-scoped grouping is recorded as a follow-up."
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "kind": "semalume.semantic-lint-cases",
+  "schema_version": "1.0.0",
+  "language": "shell",
+  "profile": "shell.smll",
+  "cases": [
+    {
+      "name": "clean_assigned",
+      "tags": [
+        "clean"
+      ],
+      "input": "NAME=world\necho \"$NAME\"\n",
+      "expect": []
+    },
+    {
+      "name": "clean_unicode",
+      "tags": [
+        "clean",
+        "unicode"
+      ],
+      "input": "NAME=café\necho \"$NAME 😀\"\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_assignment",
+      "tags": [
+        "duplicate-declaration"
+      ],
+      "input": "NAME=first\nNAME=second\n",
+      "expect": [
+        {
+          "code": "check_duplicate_variable_assignment",
+          "severity": "warning"
+        }
+      ]
+    },
+    {
+      "name": "clean_distinct_assignments",
+      "tags": [
+        "clean"
+      ],
+      "input": "FIRST=one\nSECOND=two\n",
+      "expect": []
+    }
+  ]
+}

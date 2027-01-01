@@ -1,0 +1,51 @@
+{
+  "kind": "semalume.semantic-lint-cases",
+  "schema_version": "1.0.0",
+  "language": "fsharp",
+  "profile": "fsharp.smll",
+  "cases": [
+    {
+      "name": "clean_types",
+      "tags": [
+        "clean"
+      ],
+      "input": "namespace Demo\ntype Widget = int\nlet value = 1\n",
+      "expect": []
+    },
+    {
+      "name": "clean_unicode",
+      "tags": [
+        "clean",
+        "unicode"
+      ],
+      "input": "namespace Demo\ntype Widget = int\n// café 😀\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_type_namespace",
+      "tags": [
+        "duplicate-declaration"
+      ],
+      "input": "namespace Demo\ntype Widget = int\ntype Widget = string\n",
+      "expect": [
+        {
+          "code": "check_duplicate_type_declaration",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "duplicate_type_root",
+      "tags": [
+        "duplicate-declaration"
+      ],
+      "input": "type Widget = int\ntype Widget = string\n",
+      "expect": [
+        {
+          "code": "check_duplicate_type_declaration",
+          "severity": "error"
+        }
+      ]
+    }
+  ]
+}
