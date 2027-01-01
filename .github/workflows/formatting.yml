@@ -42,7 +42,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
 
       - name: Install parsanol
-        run: gem install parsanol --no-document -v 1.8.20.7
+        run: gem install parsanol --no-document -v 1.8.43.0
 
       - name: Materialize grammar sources from parsanol/grammars
         run: ruby tools/parsanol_sync.rb --fetch-pin "$RUNNER_TEMP/parsanol-grammars" --materialize --check
@@ -133,7 +133,7 @@ jobs:
           git clone --depth 1 https://github.com/semalume/semalume-ts.git "$GITHUB_WORKSPACE/semalume-ts"
 
       - name: Install parsanol
-        run: gem install parsanol --no-document -v 1.8.20.7
+        run: gem install parsanol --no-document -v 1.8.43.0
 
       - name: Materialize grammar sources from parsanol/grammars
         run: ruby tools/parsanol_sync.rb --fetch-pin "$RUNNER_TEMP/parsanol-grammars" --materialize --check
