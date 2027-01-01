@@ -1,0 +1,37 @@
+semalume_semantic_lint "1.0" language toml {
+  title "TOML semantic-lint profile"
+  description "Declarative semantic checks for TOML: duplicate standard table headers."
+
+  rule check_duplicate_table_header {
+    severity error
+    title "Duplicate table header"
+    message "table '{name}' is defined more than once"
+    description "Two standard [table] headers declare the same table; TOML forbids redefining a table."
+    kind duplicate-declaration
+    normalize exact
+    declarations {
+      selector path "**.table_header.std_table_header.key.simple_key.bare_key"
+      selector path "**.table_header.std_table_header.key.simple_key.basic_string.basic_text"
+      selector path "**.table_header.std_table_header.key.simple_key.literal_string.literal_text"
+    }
+    scope {
+      selector capture dot
+      selector capture ldouble_bracket
+    }
+  }
+
+  catalogue {
+    entry check_duplicate_table_header {
+      status implemented
+      severity error
+      title "Duplicate table header"
+      notes "Selects standard table header key leaves through CST parser paths. Scope selectors anchor array-of-tables [[name]] headers (ldouble_bracket) and dotted headers (dot) per header so repeated array tables and dotted subtable components are never grouped; duplicate single-component standard [table] headers are compared by key text."
+    }
+    entry check_duplicate_dotted_table_header {
+      status planned
+      severity error
+      title "Duplicate dotted table header"
+      notes "Semantic-lint selectors match CST leaves only, so a dotted [a.b] header contributes separate key leaves rather than one full table-name token. Duplicate [a.b] headers are currently not grouped; needs a full table-name leaf capture in the deep grammar or selector support for composite key spans."
+    }
+  }
+}
