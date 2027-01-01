@@ -1,0 +1,28 @@
+semalume_semantic_lint "1.0" language cpp {
+  title "C++ semantic-lint profile"
+  description "Declarative semantic checks for C++: duplicate formal parameter names within one function definition."
+
+  rule check_duplicate_parameter {
+    severity error
+    title "Duplicate function parameter"
+    message "parameter '{name}' is declared more than once in '{scope}'"
+    description "A C++ function definition declares the same formal parameter name more than once."
+    kind duplicate-declaration
+    normalize exact
+    declarations {
+      selector path "**.parameterDeclaration.declarator.pointerDeclarator.noPointerDeclarator.declaratorid.idExpression.unqualifiedId.Identifier"
+    }
+    scope {
+      selector path "**.functionDefinition.declarator.pointerDeclarator.noPointerDeclarator.declaratorid.idExpression.unqualifiedId.Identifier"
+    }
+  }
+
+  catalogue {
+    entry check_duplicate_parameter {
+      status implemented
+      severity error
+      title "Duplicate function parameter"
+      notes "Selects formal parameter identifier leaves under parameterDeclaration and scopes them to the enclosing functionDefinition name leaf so equal parameter names in different functions never collide."
+    }
+  }
+}

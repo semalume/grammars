@@ -5,18 +5,17 @@
   "overlay": "cpp.smlo",
   "cases": [
     {
-      "name": "definition_and_reference",
-      "input": "class Widget { Widget make() { return Widget(); } };\n",
-      "symbol": "Widget",
-      "kind": "class",
-      "definition_offset": 6,
+      "name": "function_definition_and_reference",
+      "input": "int helper(int x) { return x; }\nint main() { return helper(1); }\n",
+      "symbol": "helper",
+      "kind": "function",
+      "definition_offset": 4,
       "expected_offsets": [
-        6,
-        15,
-        38
+        4,
+        52
       ],
-      "rename_new_name": "WidgetRenamed",
-      "reference_offset": 15
+      "rename_new_name": "helperRenamed",
+      "reference_offset": 52
     }
   ]
 }

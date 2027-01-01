@@ -1,0 +1,42 @@
+{
+  "kind": "semalume.semantic-lint-cases",
+  "schema_version": "1.0.0",
+  "language": "cpp",
+  "profile": "cpp.smll",
+  "cases": [
+    {
+      "name": "clean_distinct_parameters",
+      "tags": ["clean"],
+      "input": "int add(int a, int b) { return a + b; }\n",
+      "expect": []
+    },
+    {
+      "name": "clean_same_parameter_different_functions",
+      "tags": ["clean"],
+      "input": "int first(int x) { return x; }\nint second(int x) { return x; }\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_parameter_free_function",
+      "tags": ["error"],
+      "input": "int add(int a, int a) { return a; }\n",
+      "expect": [
+        { "code": "check_duplicate_parameter", "severity": "error" }
+      ]
+    },
+    {
+      "name": "duplicate_parameter_member_function",
+      "tags": ["error"],
+      "input": "class Box {\npublic:\n  int get(int x, int x) { return x; }\n};\n",
+      "expect": [
+        { "code": "check_duplicate_parameter", "severity": "error" }
+      ]
+    },
+    {
+      "name": "clean_member_function_distinct_parameters",
+      "tags": ["clean"],
+      "input": "class Box {\npublic:\n  int get(int x, int y) { return x + y; }\n};\n",
+      "expect": []
+    }
+  ]
+}
