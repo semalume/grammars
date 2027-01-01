@@ -29,6 +29,10 @@
     "semantics": {
       "path": "zig.smls",
       "source_hash": "sha256:844ddc40f068d43f7cc94302c1519e2246eaafa91c83bed004dddb4fc9ad25cb"
+    },
+    "semantic_overlay": {
+      "path": "zig.smlo",
+      "source_hash": "sha256:14528a992f6db064aadb91072b198654ddd9e5585876817670de5247bdcd846b"
     }
   },
   "vocabulary_version": "1.0.0",
@@ -43,7 +47,8 @@
         "status": "deferred"
       },
       "semantic_overlay": {
-        "status": "deferred"
+        "status": "available",
+        "component": "semantic_overlay"
       },
       "semantic_lint": {
         "status": "deferred"
@@ -56,7 +61,7 @@
       },
       "navigation": {
         "status": "available",
-        "component": "lsp+smp:generic"
+        "component": "lsp+smp:overlay"
       },
       "recovery": {
         "status": "available"
@@ -84,6 +89,13 @@
         "version": "1.0.0",
         "capabilities": [
           "highlighting"
+        ]
+      },
+      {
+        "name": "semantic_overlay",
+        "version": "1.0.0",
+        "capabilities": [
+          "navigation"
         ]
       }
     ]

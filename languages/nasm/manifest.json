@@ -27,6 +27,10 @@
     "semantics": {
       "path": "nasm.smls",
       "source_hash": "sha256:dbb76c2f3d13b07146dc59f6820030ca32e5a80c3beffd85382f545bced94ce9"
+    },
+    "semantic_overlay": {
+      "path": "nasm.smlo",
+      "source_hash": "sha256:39fd5693ccefc5434a9207b1f0fe6b484ab6184a5e4bb4889c9930479de96c29"
     }
   },
   "vocabulary_version": "1.0.0",
@@ -41,7 +45,8 @@
         "status": "deferred"
       },
       "semantic_overlay": {
-        "status": "deferred"
+        "status": "available",
+        "component": "semantic_overlay"
       },
       "semantic_lint": {
         "status": "deferred"
@@ -54,7 +59,7 @@
       },
       "navigation": {
         "status": "available",
-        "component": "lsp+smp:generic"
+        "component": "lsp+smp:overlay"
       },
       "recovery": {
         "status": "available"
@@ -81,6 +86,13 @@
         "version": "1.0.0",
         "capabilities": [
           "highlighting"
+        ]
+      },
+      {
+        "name": "semantic_overlay",
+        "version": "1.0.0",
+        "capabilities": [
+          "navigation"
         ]
       }
     ]

@@ -30,6 +30,10 @@
     "semantics": {
       "path": "yaml.smls",
       "source_hash": "sha256:c9051e79fdfaed06ee7d8aecb2d3cf584bf7a8ef20366eb05225b240bb7d3a24"
+    },
+    "semantic_overlay": {
+      "path": "yaml.smlo",
+      "source_hash": "sha256:7c5c4d8e2f18830bb9694c2fbb0a4ab25559f5d44d1c714594392cbaf21ab9be"
     }
   },
   "vocabulary_version": "1.0.0",
@@ -44,7 +48,8 @@
         "status": "deferred"
       },
       "semantic_overlay": {
-        "status": "deferred"
+        "status": "available",
+        "component": "semantic_overlay"
       },
       "semantic_lint": {
         "status": "deferred"
@@ -57,7 +62,7 @@
       },
       "navigation": {
         "status": "available",
-        "component": "lsp+smp:generic"
+        "component": "lsp+smp:overlay"
       },
       "recovery": {
         "status": "available"
@@ -84,6 +89,13 @@
         "version": "1.0.0",
         "capabilities": [
           "highlighting"
+        ]
+      },
+      {
+        "name": "semantic_overlay",
+        "version": "1.0.0",
+        "capabilities": [
+          "navigation"
         ]
       }
     ]

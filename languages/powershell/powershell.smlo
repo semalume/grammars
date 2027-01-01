@@ -1,0 +1,42 @@
+{
+  "kind": "semalume.semantic-overlay-source",
+  "schema_version": "1.0.0",
+  "title": "powershell semantic overlay",
+  "description": "Declarative scope and symbol-kind overlay for powershell, grounded in the powershell.smls role vocabulary and the powershell corpus delimiter set.",
+  "overlay": {
+    "scopes": [
+      {
+        "open": "{",
+        "close": "}"
+      },
+      {
+        "open": "(",
+        "close": ")"
+      },
+      {
+        "open": "[",
+        "close": "]"
+      }
+    ],
+    "definition_roles": [
+      "entity.name.class",
+      "entity.name.function",
+      "entity.name.namespace",
+      "entity.name.tag",
+      "entity.name.variable"
+    ],
+    "reference_roles": [
+      "entity.name"
+    ],
+    "symbol_kinds": {
+      "entity.name": "variable",
+      "entity.name.builtin.pseudo": "variable",
+      "entity.name.class": "class",
+      "entity.name.function": "function",
+      "entity.name.namespace": "namespace",
+      "entity.name.other": "variable",
+      "entity.name.tag": "tag",
+      "entity.name.variable": "variable"
+    }
+  }
+}

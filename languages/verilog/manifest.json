@@ -30,6 +30,10 @@
     "semantics": {
       "path": "verilog.smls",
       "source_hash": "sha256:544ba0fae3e47c91a2024e5428e3d21153dc67d1a8743d572737c4b9a110feab"
+    },
+    "semantic_overlay": {
+      "path": "verilog.smlo",
+      "source_hash": "sha256:4194eb82d0d0f384307619a23f9fadbb2c611617c12061f6161c7bd6e5499402"
     }
   },
   "vocabulary_version": "1.0.0",
@@ -44,7 +48,8 @@
         "status": "deferred"
       },
       "semantic_overlay": {
-        "status": "deferred"
+        "status": "available",
+        "component": "semantic_overlay"
       },
       "semantic_lint": {
         "status": "deferred"
@@ -57,7 +62,7 @@
       },
       "navigation": {
         "status": "available",
-        "component": "lsp+smp:generic"
+        "component": "lsp+smp:overlay"
       },
       "recovery": {
         "status": "available"
@@ -84,6 +89,13 @@
         "version": "1.0.0",
         "capabilities": [
           "highlighting"
+        ]
+      },
+      {
+        "name": "semantic_overlay",
+        "version": "1.0.0",
+        "capabilities": [
+          "navigation"
         ]
       }
     ]

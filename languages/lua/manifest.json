@@ -29,6 +29,10 @@
     "semantics": {
       "path": "lua.smls",
       "source_hash": "sha256:211438b30ee7cee6a74c120c71006b24606e1176ab3b2e325251503d768fb2a3"
+    },
+    "semantic_overlay": {
+      "path": "lua.smlo",
+      "source_hash": "sha256:d3933b7412ee8a7d839fcadfc062129b87bab8eac8bf1cfa4f750acbc7130aba"
     }
   },
   "vocabulary_version": "1.0.0",
@@ -44,7 +48,8 @@
         "component": "parser"
       },
       "semantic_overlay": {
-        "status": "deferred"
+        "status": "available",
+        "component": "semantic_overlay"
       },
       "semantic_lint": {
         "status": "deferred"
@@ -57,7 +62,7 @@
       },
       "navigation": {
         "status": "available",
-        "component": "lsp+smp:generic"
+        "component": "lsp+smp:overlay"
       },
       "recovery": {
         "status": "available"
@@ -84,6 +89,13 @@
         "version": "1.0.0",
         "capabilities": [
           "highlighting"
+        ]
+      },
+      {
+        "name": "semantic_overlay",
+        "version": "1.0.0",
+        "capabilities": [
+          "navigation"
         ]
       }
     ]

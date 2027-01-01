@@ -28,6 +28,10 @@
     "semantics": {
       "path": "kotlin.smls",
       "source_hash": "sha256:edd73c074bc9c41a227d2f7bcd4482d31bdb2c459e70744e09ffa47ea8d88274"
+    },
+    "semantic_overlay": {
+      "path": "kotlin.smlo",
+      "source_hash": "sha256:3dda4c5e405c61b80cf7311b07ea2a300840b64034533fb0b1698bb68fc16ab2"
     }
   },
   "vocabulary_version": "1.0.0",
@@ -42,7 +46,8 @@
         "status": "deferred"
       },
       "semantic_overlay": {
-        "status": "deferred"
+        "status": "available",
+        "component": "semantic_overlay"
       },
       "semantic_lint": {
         "status": "deferred"
@@ -55,7 +60,7 @@
       },
       "navigation": {
         "status": "available",
-        "component": "lsp+smp:generic"
+        "component": "lsp+smp:overlay"
       },
       "recovery": {
         "status": "available"
@@ -82,6 +87,13 @@
         "version": "1.0.0",
         "capabilities": [
           "highlighting"
+        ]
+      },
+      {
+        "name": "semantic_overlay",
+        "version": "1.0.0",
+        "capabilities": [
+          "navigation"
         ]
       }
     ]

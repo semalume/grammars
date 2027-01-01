@@ -29,6 +29,10 @@
     "semantics": {
       "path": "scala.smls",
       "source_hash": "sha256:eb51a21ab7e37f0bd5829a5b9e1b81892d0b07456bb4c60aca8e5de4950fac9e"
+    },
+    "semantic_overlay": {
+      "path": "scala.smlo",
+      "source_hash": "sha256:634f57ac1d7055a3bb8e8385af426beac24550b37eaa19b583730914f0330b94"
     }
   },
   "vocabulary_version": "1.0.0",
@@ -43,7 +47,8 @@
         "status": "deferred"
       },
       "semantic_overlay": {
-        "status": "deferred"
+        "status": "available",
+        "component": "semantic_overlay"
       },
       "semantic_lint": {
         "status": "deferred"
@@ -56,7 +61,7 @@
       },
       "navigation": {
         "status": "available",
-        "component": "lsp+smp:generic"
+        "component": "lsp+smp:overlay"
       },
       "recovery": {
         "status": "available"
@@ -83,6 +88,13 @@
         "version": "1.0.0",
         "capabilities": [
           "highlighting"
+        ]
+      },
+      {
+        "name": "semantic_overlay",
+        "version": "1.0.0",
+        "capabilities": [
+          "navigation"
         ]
       }
     ]

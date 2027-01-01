@@ -36,6 +36,10 @@
     "semantics": {
       "path": "powershell.smls",
       "source_hash": "sha256:9ad38095f57106321ca726772fa20aed2e0322a5927ccbab7076846527632a02"
+    },
+    "semantic_overlay": {
+      "path": "powershell.smlo",
+      "source_hash": "sha256:ad70dd348ee9ed56e04f0b5803df47797ac8a7bb201aebda0f001fc6552ade1b"
     }
   },
   "vocabulary_version": "1.0.0",
@@ -50,7 +54,8 @@
         "status": "deferred"
       },
       "semantic_overlay": {
-        "status": "deferred"
+        "status": "available",
+        "component": "semantic_overlay"
       },
       "semantic_lint": {
         "status": "deferred"
@@ -63,7 +68,7 @@
       },
       "navigation": {
         "status": "available",
-        "component": "lsp+smp:generic"
+        "component": "lsp+smp:overlay"
       },
       "recovery": {
         "status": "available"
@@ -90,6 +95,13 @@
         "version": "1.0.0",
         "capabilities": [
           "highlighting"
+        ]
+      },
+      {
+        "name": "semantic_overlay",
+        "version": "1.0.0",
+        "capabilities": [
+          "navigation"
         ]
       }
     ]

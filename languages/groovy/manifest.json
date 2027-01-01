@@ -33,6 +33,10 @@
     "semantics": {
       "path": "groovy.smls",
       "source_hash": "sha256:5e91acb70c4d135f688c89f615d386bbedf17f4505dcea5e3c16f65cf34989a1"
+    },
+    "semantic_overlay": {
+      "path": "groovy.smlo",
+      "source_hash": "sha256:54f2b6bbcb943287dd089e9096a170682e86849c91fa8080bf3bf14bdf48903f"
     }
   },
   "vocabulary_version": "1.0.0",
@@ -47,7 +51,8 @@
         "status": "deferred"
       },
       "semantic_overlay": {
-        "status": "deferred"
+        "status": "available",
+        "component": "semantic_overlay"
       },
       "semantic_lint": {
         "status": "deferred"
@@ -60,7 +65,7 @@
       },
       "navigation": {
         "status": "available",
-        "component": "lsp+smp:generic"
+        "component": "lsp+smp:overlay"
       },
       "recovery": {
         "status": "available"
@@ -87,6 +92,13 @@
         "version": "1.0.0",
         "capabilities": [
           "highlighting"
+        ]
+      },
+      {
+        "name": "semantic_overlay",
+        "version": "1.0.0",
+        "capabilities": [
+          "navigation"
         ]
       }
     ]

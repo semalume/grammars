@@ -1,0 +1,22 @@
+{
+  "kind": "semalume.navigation-cases",
+  "schema_version": "1.0.0",
+  "language": "zig",
+  "overlay": "zig.smlo",
+  "cases": [
+    {
+      "name": "definition_and_reference",
+      "input": "const Widget = struct {};\nfn widget() Widget { return Widget{}; }\n",
+      "symbol": "Widget",
+      "kind": "variable",
+      "definition_offset": 6,
+      "expected_offsets": [
+        6,
+        38,
+        54
+      ],
+      "rename_new_name": "WidgetRenamed",
+      "reference_offset": 38
+    }
+  ]
+}
