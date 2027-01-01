@@ -1,0 +1,33 @@
+# Groovy semantic-lint profile.
+#
+# Selectors address leaves of the lossless CST produced from the groovy
+# tokenizer grammar. `class_name` captures the declared class name after a
+# class keyword only; type references and constructor expressions use `ident`,
+# so document-wide grouping matches Groovy's single compilation-unit class
+# namespace for top-level declarations.
+
+semalume_semantic_lint "1.0" language groovy {
+  title "Groovy semantic-lint profile"
+  description "Declarative semantic checks for Groovy over the groovy.parg CST: duplicate class declarations."
+
+  rule check_duplicate_class_declaration {
+    severity error
+    title "Duplicate class declaration"
+    message "duplicate class declaration '{name}'"
+    description "Two class declarations in the same Groovy source unit declare the same class name."
+    kind duplicate-declaration
+    normalize exact
+    declarations {
+      selector capture class_name
+    }
+  }
+
+  catalogue {
+    entry check_duplicate_class_declaration {
+      status implemented
+      severity error
+      title "Duplicate class declaration"
+      notes "class_name captures declared class names only; Groovy source units declare top-level class names in one namespace, so a repeated class_name is a duplicate declaration. Nested class declarations with distinct outer classes are grouped document-wide; structural class-scope captures are recorded as a follow-up."
+    }
+  }
+}

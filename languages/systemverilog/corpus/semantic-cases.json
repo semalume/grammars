@@ -1,0 +1,42 @@
+{
+  "kind": "semalume.semantic-lint-cases",
+  "schema_version": "1.0.0",
+  "language": "systemverilog",
+  "profile": "systemverilog.smll",
+  "cases": [
+    {
+      "name": "clean_class_and_usage",
+      "tags": ["clean"],
+      "input": "class Widget;\nendclass\nmodule top;\n  Widget w;\nendmodule\n",
+      "expect": []
+    },
+    {
+      "name": "clean_distinct_classes",
+      "tags": ["clean"],
+      "input": "class Alpha;\nendclass\nclass Beta extends Alpha;\nendclass\n",
+      "expect": []
+    },
+    {
+      "name": "clean_unicode_comment",
+      "tags": ["clean", "unicode"],
+      "input": "// Комментарий 😀\nclass Widget;\nendclass\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_class",
+      "tags": ["duplicate-declaration"],
+      "input": "class Widget;\nendclass\nclass Widget;\nendclass\n",
+      "expect": [
+        {"code": "check_duplicate_class_declaration", "severity": "error"}
+      ]
+    },
+    {
+      "name": "duplicate_class_crlf",
+      "tags": ["duplicate-declaration", "crlf"],
+      "input": "class Widget;\r\nendclass\r\nclass Widget;\r\nendclass\r\n",
+      "expect": [
+        {"code": "check_duplicate_class_declaration", "severity": "error"}
+      ]
+    }
+  ]
+}

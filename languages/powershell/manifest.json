@@ -37,13 +37,17 @@
       "path": "powershell.smls",
       "source_hash": "sha256:9ad38095f57106321ca726772fa20aed2e0322a5927ccbab7076846527632a02"
     },
+    "semantic_lint": {
+      "path": "powershell.smll",
+      "source_hash": "sha256:9d2b7fb1eb4e55c10d65c98e989f4142957ab6accee07cc9ad87469ac49b88f9"
+    },
     "semantic_overlay": {
       "path": "powershell.smlo",
       "source_hash": "sha256:ad70dd348ee9ed56e04f0b5803df47797ac8a7bb201aebda0f001fc6552ade1b"
     }
   },
   "vocabulary_version": "1.0.0",
-  "capability_tier": "tokenizer",
+  "capability_tier": "lint",
   "service_model": {
     "capabilities": {
       "highlighting": {
@@ -58,7 +62,8 @@
         "component": "semantic_overlay"
       },
       "semantic_lint": {
-        "status": "deferred"
+        "status": "available",
+        "component": "semantic_lint"
       },
       "semantic_tokens": {
         "status": "deferred"
@@ -102,6 +107,13 @@
         "version": "1.0.0",
         "capabilities": [
           "navigation"
+        ]
+      },
+      {
+        "name": "semantic_lint",
+        "version": "1.0.0",
+        "capabilities": [
+          "diagnostics"
         ]
       }
     ]

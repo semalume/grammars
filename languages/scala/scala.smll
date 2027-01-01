@@ -1,0 +1,31 @@
+# Scala semantic-lint profile.
+#
+# `class_decl_name` captures declared class names; type references use
+# `class_name` and `ident_name`, so repeated references never collide with the
+# declaration.
+
+semalume_semantic_lint "1.0" language scala {
+  title "Scala semantic-lint profile"
+  description "Declarative semantic checks for Scala over the scala.parg CST: duplicate class declarations."
+
+  rule check_duplicate_class_declaration {
+    severity error
+    title "Duplicate class declaration"
+    message "duplicate class declaration '{name}'"
+    description "Two Scala class declarations in the same source unit declare the same class name."
+    kind duplicate-declaration
+    normalize exact
+    declarations {
+      selector capture class_decl_name
+    }
+  }
+
+  catalogue {
+    entry check_duplicate_class_declaration {
+      status implemented
+      severity error
+      title "Duplicate class declaration"
+      notes "class_decl_name captures declared class names after the class keyword; type references use class_name/type_name_atom and values use ident_name. Duplicate names inside distinct nested objects or classes are grouped document-wide; structural template/object captures are recorded as a follow-up."
+    }
+  }
+}

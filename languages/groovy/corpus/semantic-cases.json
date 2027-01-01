@@ -1,0 +1,51 @@
+{
+  "kind": "semalume.semantic-lint-cases",
+  "schema_version": "1.0.0",
+  "language": "groovy",
+  "profile": "groovy.smll",
+  "cases": [
+    {
+      "name": "clean_single_class",
+      "tags": ["clean"],
+      "input": "class Widget {\n  String name\n}\ndef w = new Widget()\n",
+      "expect": []
+    },
+    {
+      "name": "clean_distinct_classes",
+      "tags": ["clean"],
+      "input": "class Alpha {}\nclass Beta extends Alpha {}\n",
+      "expect": []
+    },
+    {
+      "name": "clean_unicode_comment",
+      "tags": ["clean", "unicode"],
+      "input": "// Комментарий 😀\nclass Привет {}\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_class",
+      "tags": ["duplicate-declaration"],
+      "input": "class Widget {}\nclass Widget {}\n",
+      "expect": [
+        {"code": "check_duplicate_class_declaration", "severity": "error"}
+      ]
+    },
+    {
+      "name": "duplicate_class_crlf",
+      "tags": ["duplicate-declaration", "crlf"],
+      "input": "class Widget {}\r\nclass Widget {}\r\n",
+      "expect": [
+        {"code": "check_duplicate_class_declaration", "severity": "error"}
+      ]
+    },
+    {
+      "name": "duplicate_class_triple",
+      "tags": ["duplicate-declaration"],
+      "input": "class Widget {}\nclass Widget {}\nclass Widget {}\n",
+      "expect": [
+        {"code": "check_duplicate_class_declaration", "severity": "error"},
+        {"code": "check_duplicate_class_declaration", "severity": "error"}
+      ]
+    }
+  ]
+}

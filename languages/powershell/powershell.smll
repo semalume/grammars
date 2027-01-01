@@ -1,0 +1,31 @@
+# PowerShell semantic-lint profile.
+#
+# `name_class` captures declared PowerShell class names; type literals such as
+# `[Widget]` in expressions use `br_other_name`, so repeated references never
+# collide with the class declaration.
+
+semalume_semantic_lint "1.0" language powershell {
+  title "PowerShell semantic-lint profile"
+  description "Declarative semantic checks for PowerShell over the powershell.parg CST: duplicate class declarations."
+
+  rule check_duplicate_class_declaration {
+    severity error
+    title "Duplicate class declaration"
+    message "duplicate class declaration '{name}'"
+    description "Two PowerShell class declarations in the same script define the same class name; redefining a class is a parse-time error."
+    kind duplicate-declaration
+    normalize exact
+    declarations {
+      selector capture name_class
+    }
+  }
+
+  catalogue {
+    entry check_duplicate_class_declaration {
+      status implemented
+      severity error
+      title "Duplicate class declaration"
+      notes "name_class captures declared class names after the class keyword; type literals and member access use br_other_name/name_root, so references are not treated as declarations. PowerShell does not allow nested class declarations, so document-wide grouping matches class scope."
+    }
+  }
+}

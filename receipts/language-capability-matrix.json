@@ -111,9 +111,9 @@
   "counts": {
     "languages": 733,
     "tiers": {
-      "tokenizer": 680,
+      "tokenizer": 674,
       "parser": 44,
-      "lint": 6,
+      "lint": 12,
       "semantic": 3
     },
     "capabilities": {
@@ -133,8 +133,8 @@
         "not-applicable": 0
       },
       "semantic_lint": {
-        "available": 9,
-        "deferred": 724,
+        "available": 15,
+        "deferred": 718,
         "not-applicable": 0
       },
       "diagnostics": {
@@ -167,9 +167,9 @@
       "total": 50,
       "tier_target": "semantic",
       "tiers": {
-        "tokenizer": 33,
+        "tokenizer": 27,
         "parser": 11,
-        "lint": 5,
+        "lint": 11,
         "semantic": 1
       },
       "target_met": 1,
@@ -190,8 +190,8 @@
           "not-applicable": 0
         },
         "semantic_lint": {
-          "available": 6,
-          "deferred": 44,
+          "available": 12,
+          "deferred": 38,
           "not-applicable": 0
         },
         "diagnostics": {
@@ -222,7 +222,7 @@
       },
       "blocked_languages": 49,
       "blockers_by_code": {
-        "cst-scopes-unavailable": 22,
+        "cst-scopes-unavailable": 16,
         "deep-grammar-coarse-embedded-regions": 1,
         "deep-grammar-entry-mismatch": 5,
         "deep-grammar-missing-token-captures": 2,
@@ -2770,7 +2770,7 @@
     },
     {
       "id": "csharp",
-      "tier": "tokenizer",
+      "tier": "lint",
       "priority": {
         "member": true,
         "group": "general-purpose",
@@ -2782,7 +2782,7 @@
         "highlighting": "available",
         "parser": "deferred",
         "semantic_overlay": "available",
-        "semantic_lint": "deferred",
+        "semantic_lint": "available",
         "diagnostics": "available",
         "navigation": "available",
         "recovery": "available",
@@ -2790,6 +2790,13 @@
         "formatting": "available"
       },
       "evidence": {
+        "semantic_lint": {
+          "profile": "csharp.smll",
+          "rules": 1,
+          "cases": 5,
+          "checks": 31,
+          "passed": 31
+        },
         "semantic_overlay": {
           "overlay": "csharp.smlo",
           "scopes": 3,
@@ -2808,8 +2815,7 @@
       },
       "blockers": [
         "deep-grammar-no-captures",
-        "deep-grammar-skips-tokens",
-        "cst-scopes-unavailable"
+        "deep-grammar-skips-tokens"
       ],
       "blocker_note": "Deep csharp_v15 grammar exposes zero `as` captures and skips doc/delimiter comments. Lite csharp_class_name/namespace_name/function_name are flat with nested namespace/class scopes."
     },
@@ -5369,7 +5375,7 @@
     },
     {
       "id": "groovy",
-      "tier": "tokenizer",
+      "tier": "lint",
       "priority": {
         "member": true,
         "group": "general-purpose",
@@ -5381,7 +5387,7 @@
         "highlighting": "available",
         "parser": "deferred",
         "semantic_overlay": "available",
-        "semantic_lint": "deferred",
+        "semantic_lint": "available",
         "diagnostics": "available",
         "navigation": "available",
         "recovery": "available",
@@ -5389,6 +5395,13 @@
         "formatting": "deferred"
       },
       "evidence": {
+        "semantic_lint": {
+          "profile": "groovy.smll",
+          "rules": 1,
+          "cases": 6,
+          "checks": 36,
+          "passed": 36
+        },
         "semantic_overlay": {
           "overlay": "groovy.smlo",
           "scopes": 3,
@@ -5402,8 +5415,7 @@
         }
       },
       "blockers": [
-        "no-upstream-deep-grammar",
-        "cst-scopes-unavailable"
+        "no-upstream-deep-grammar"
       ],
       "blocker_note": "No deep grammar unit; lite class_name/method_name captures are flat across classes/namespaces."
     },
@@ -7539,7 +7551,7 @@
     },
     {
       "id": "julia",
-      "tier": "tokenizer",
+      "tier": "lint",
       "priority": {
         "member": true,
         "group": "general-purpose",
@@ -7551,7 +7563,7 @@
         "highlighting": "available",
         "parser": "deferred",
         "semantic_overlay": "available",
-        "semantic_lint": "deferred",
+        "semantic_lint": "available",
         "diagnostics": "available",
         "navigation": "available",
         "recovery": "available",
@@ -7559,6 +7571,13 @@
         "formatting": "deferred"
       },
       "evidence": {
+        "semantic_lint": {
+          "profile": "julia.smll",
+          "rules": 1,
+          "cases": 5,
+          "checks": 31,
+          "passed": 31
+        },
         "semantic_overlay": {
           "overlay": "julia.smlo",
           "scopes": 13,
@@ -7572,8 +7591,7 @@
         }
       },
       "blockers": [
-        "no-upstream-deep-grammar",
-        "cst-scopes-unavailable"
+        "no-upstream-deep-grammar"
       ],
       "blocker_note": "No deep grammar unit; lite class_name (struct) and name_tok captures are flat across modules."
     },
@@ -10837,7 +10855,7 @@
     },
     {
       "id": "powershell",
-      "tier": "tokenizer",
+      "tier": "lint",
       "priority": {
         "member": true,
         "group": "general-purpose",
@@ -10849,7 +10867,7 @@
         "highlighting": "available",
         "parser": "deferred",
         "semantic_overlay": "available",
-        "semantic_lint": "deferred",
+        "semantic_lint": "available",
         "diagnostics": "available",
         "navigation": "available",
         "recovery": "available",
@@ -10857,6 +10875,13 @@
         "formatting": "deferred"
       },
       "evidence": {
+        "semantic_lint": {
+          "profile": "powershell.smll",
+          "rules": 1,
+          "cases": 5,
+          "checks": 31,
+          "passed": 31
+        },
         "semantic_overlay": {
           "overlay": "powershell.smlo",
           "scopes": 3,
@@ -10870,8 +10895,7 @@
         }
       },
       "blockers": [
-        "no-upstream-deep-grammar",
-        "cst-scopes-unavailable"
+        "no-upstream-deep-grammar"
       ],
       "blocker_note": "No deep grammar unit; function/class redefinition is allowed and scopes are dynamic."
     },
@@ -12646,7 +12670,7 @@
     },
     {
       "id": "scala",
-      "tier": "tokenizer",
+      "tier": "lint",
       "priority": {
         "member": true,
         "group": "general-purpose",
@@ -12658,7 +12682,7 @@
         "highlighting": "available",
         "parser": "deferred",
         "semantic_overlay": "available",
-        "semantic_lint": "deferred",
+        "semantic_lint": "available",
         "diagnostics": "available",
         "navigation": "available",
         "recovery": "available",
@@ -12666,6 +12690,13 @@
         "formatting": "deferred"
       },
       "evidence": {
+        "semantic_lint": {
+          "profile": "scala.smll",
+          "rules": 1,
+          "cases": 5,
+          "checks": 31,
+          "passed": 31
+        },
         "semantic_overlay": {
           "overlay": "scala.smlo",
           "scopes": 3,
@@ -12680,8 +12711,7 @@
       },
       "blockers": [
         "deep-grammar-entry-mismatch",
-        "deep-grammar-skips-tokens",
-        "cst-scopes-unavailable"
+        "deep-grammar-skips-tokens"
       ],
       "blocker_note": "Deep scala grammar entry is colonBraceBlockOpen and skips comments; lite class_decl_name/def_name are flat across nested scopes/overloads."
     },
@@ -13820,7 +13850,7 @@
     },
     {
       "id": "systemverilog",
-      "tier": "tokenizer",
+      "tier": "lint",
       "priority": {
         "member": true,
         "group": "hardware-description",
@@ -13832,7 +13862,7 @@
         "highlighting": "available",
         "parser": "deferred",
         "semantic_overlay": "available",
-        "semantic_lint": "deferred",
+        "semantic_lint": "available",
         "diagnostics": "available",
         "navigation": "available",
         "recovery": "available",
@@ -13840,6 +13870,13 @@
         "formatting": "deferred"
       },
       "evidence": {
+        "semantic_lint": {
+          "profile": "systemverilog.smll",
+          "rules": 1,
+          "cases": 5,
+          "checks": 31,
+          "passed": 31
+        },
         "semantic_overlay": {
           "overlay": "systemverilog.smlo",
           "scopes": 9,
@@ -13853,8 +13890,7 @@
         }
       },
       "blockers": [
-        "deep-grammar-skips-tokens",
-        "cst-scopes-unavailable"
+        "deep-grammar-skips-tokens"
       ],
       "blocker_note": "Deep systemverilog grammar skips BLOCK_COMMENT/LINE_COMMENT; lite sv_name_tok is generic and class/label captures have no package/module scope."
     },

@@ -1,0 +1,30 @@
+# C# semantic-lint profile.
+#
+# `csharp_class_name` captures declared class names; ordinary type references
+# use `csharp_ident`, so repeated references never collide with the declaration.
+
+semalume_semantic_lint "1.0" language csharp {
+  title "C# semantic-lint profile"
+  description "Declarative semantic checks for C# over the csharp.parg CST: duplicate class declarations."
+
+  rule check_duplicate_class_declaration {
+    severity error
+    title "Duplicate class declaration"
+    message "duplicate class declaration '{name}'"
+    description "Two C# class declarations in the same source unit declare the same class name; duplicate type names are a compile-time error unless the declarations are partial."
+    kind duplicate-declaration
+    normalize exact
+    declarations {
+      selector capture csharp_class_name
+    }
+  }
+
+  catalogue {
+    entry check_duplicate_class_declaration {
+      status implemented
+      severity error
+      title "Duplicate class declaration"
+      notes "csharp_class_name captures declared class names after the class keyword; type references use csharp_ident. Namespace nesting and partial-class declarations are grouped document-wide; structural namespace captures and a partial modifier check are recorded as follow-ups."
+    }
+  }
+}
