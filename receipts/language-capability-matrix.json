@@ -113,8 +113,8 @@
     "tiers": {
       "tokenizer": 674,
       "parser": 44,
-      "lint": 12,
-      "semantic": 3
+      "lint": 11,
+      "semantic": 4
     },
     "capabilities": {
       "highlighting": {
@@ -123,8 +123,8 @@
         "not-applicable": 0
       },
       "parser": {
-        "available": 47,
-        "deferred": 686,
+        "available": 48,
+        "deferred": 685,
         "not-applicable": 0
       },
       "semantic_overlay": {
@@ -169,10 +169,10 @@
       "tiers": {
         "tokenizer": 27,
         "parser": 11,
-        "lint": 11,
-        "semantic": 1
+        "lint": 10,
+        "semantic": 2
       },
-      "target_met": 1,
+      "target_met": 2,
       "capabilities": {
         "highlighting": {
           "available": 50,
@@ -180,8 +180,8 @@
           "not-applicable": 0
         },
         "parser": {
-          "available": 12,
-          "deferred": 38,
+          "available": 13,
+          "deferred": 37,
           "not-applicable": 0
         },
         "semantic_overlay": {
@@ -220,13 +220,13 @@
           "not-applicable": 0
         }
       },
-      "blocked_languages": 49,
+      "blocked_languages": 48,
       "blockers_by_code": {
         "cst-scopes-unavailable": 16,
         "deep-grammar-coarse-embedded-regions": 1,
         "deep-grammar-entry-mismatch": 5,
         "deep-grammar-missing-token-captures": 2,
-        "deep-grammar-no-captures": 5,
+        "deep-grammar-no-captures": 4,
         "deep-grammar-parse-failure": 2,
         "deep-grammar-skips-tokens": 14,
         "deep-grammar-unselected": 1,
@@ -11080,17 +11080,17 @@
     },
     {
       "id": "protobuf",
-      "tier": "lint",
+      "tier": "semantic",
       "priority": {
         "member": true,
         "group": "data-and-serialization",
         "target_tier": "semantic"
       },
-      "grammar_profile": "tokenizer",
+      "grammar_profile": "parser",
       "navigation_mode": "overlay",
       "capabilities": {
         "highlighting": "available",
-        "parser": "deferred",
+        "parser": "available",
         "semantic_overlay": "available",
         "semantic_lint": "available",
         "diagnostics": "available",
@@ -11100,20 +11100,25 @@
         "formatting": "available"
       },
       "evidence": {
+        "parser": {
+          "profile": "parser",
+          "deep": true,
+          "projection": true
+        },
         "semantic_lint": {
           "profile": "protobuf.smll",
-          "rules": 1,
-          "cases": 8,
-          "checks": 46,
-          "passed": 46
+          "rules": 3,
+          "cases": 15,
+          "checks": 81,
+          "passed": 81
         },
         "semantic_overlay": {
           "overlay": "protobuf.smlo",
           "scopes": 3,
-          "definition_roles": 3,
-          "reference_roles": 1,
-          "symbol_kinds": 4,
-          "selectors": 0,
+          "definition_roles": 0,
+          "reference_roles": 0,
+          "symbol_kinds": 0,
+          "selectors": 11,
           "cases": 1,
           "checks": 18,
           "passed": 18
@@ -11122,11 +11127,7 @@
           "model": "formatting/protobuf.smlf",
           "checks": 47
         }
-      },
-      "blockers": [
-        "deep-grammar-no-captures"
-      ],
-      "blocker_note": "Deep protobuf deep grammar exposes zero `as` captures (ANTLR combined grammar without captures)."
+      }
     },
     {
       "id": "prql",
