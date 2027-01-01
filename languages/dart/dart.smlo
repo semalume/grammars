@@ -2,39 +2,19 @@
   "kind": "semalume.semantic-overlay-source",
   "schema_version": "1.0.0",
   "title": "dart semantic overlay",
-  "description": "Declarative scope and symbol-kind overlay for dart, grounded in the dart.smls role vocabulary and the dart corpus delimiter set.",
+  "description": "Declarative scope and symbol-kind overlay for Dart over the semalume-cst CST parser paths.",
   "overlay": {
     "scopes": [
-      {
-        "open": "{",
-        "close": "}"
-      },
-      {
-        "open": "(",
-        "close": ")"
-      },
-      {
-        "open": "[",
-        "close": "]"
-      }
+      { "open": "{", "close": "}" },
+      { "open": "(", "close": ")" },
+      { "open": "[", "close": "]" }
     ],
-    "definition_roles": [
-      "entity.name.attribute",
-      "entity.name.class",
-      "entity.name.decorator",
-      "entity.name.label",
-      "entity.name.function"
-    ],
-    "reference_roles": [
-      "entity.name"
-    ],
-    "symbol_kinds": {
-      "entity.name": "variable",
-      "entity.name.attribute": "property",
-      "entity.name.class": "class",
-      "entity.name.decorator": "decorator",
-      "entity.name.function": "function",
-      "entity.name.label": "label"
-    }
+    "definition_roles": [],
+    "reference_roles": [],
+    "symbol_kinds": {},
+    "selectors": [
+      { "path": ["**.classDeclaration.typeIdentifier.IDENTIFIER"], "classification": "definition", "symbol_kind": "class" },
+      { "path": ["**.typeName.typeIdentifier.IDENTIFIER"], "classification": "reference", "symbol_kind": "class" }
+    ]
   }
 }

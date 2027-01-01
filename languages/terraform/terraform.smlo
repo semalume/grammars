@@ -2,27 +2,67 @@
   "kind": "semalume.semantic-overlay-source",
   "schema_version": "1.0.0",
   "title": "terraform semantic overlay",
-  "description": "Declarative scope and symbol-kind overlay for terraform, grounded in the terraform.smls role vocabulary and the terraform corpus delimiter set.",
+  "description": "Declarative scope and symbol-kind overlay for Terraform over the semalume-cst CST parser paths.",
   "overlay": {
     "scopes": [
       {
-        "open": "{",
-        "close": "}"
-      },
-      {
-        "open": "[",
-        "close": "]"
-      },
-      {
-        "open": "(",
-        "close": ")"
+        "open": "{{{",
+        "close": "}}}"
       }
     ],
-    "reference_roles": [
-      "entity.name"
-    ],
-    "symbol_kinds": {
-      "entity.name": "variable"
-    }
+    "definition_roles": [],
+    "reference_roles": [],
+    "symbol_kinds": {},
+    "selectors": [
+      {
+        "path": [
+          "**.variable.name.STRING"
+        ],
+        "classification": "definition",
+        "symbol_kind": "variable"
+      },
+      {
+        "path": [
+          "**.local.blockbody.argument.identifier.identifierchain.IDENTIFIER"
+        ],
+        "classification": "definition",
+        "symbol_kind": "variable"
+      },
+      {
+        "path": [
+          "**.resource.name.STRING"
+        ],
+        "classification": "definition",
+        "symbol_kind": "class"
+      },
+      {
+        "path": [
+          "**.data.name.STRING"
+        ],
+        "classification": "definition",
+        "symbol_kind": "class"
+      },
+      {
+        "path": [
+          "**.module.name.STRING"
+        ],
+        "classification": "definition",
+        "symbol_kind": "module"
+      },
+      {
+        "path": [
+          "**.output.name.STRING"
+        ],
+        "classification": "definition",
+        "symbol_kind": "constant"
+      },
+      {
+        "path": [
+          "**.expression.section.val.identifier.identifierchain.IDENTIFIER"
+        ],
+        "classification": "reference",
+        "symbol_kind": "variable"
+      }
+    ]
   }
 }

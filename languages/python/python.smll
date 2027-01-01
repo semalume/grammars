@@ -1,0 +1,43 @@
+semalume_semantic_lint "1.0" language python {
+  title "Python semantic-lint profile"
+  description "Declarative semantic checks for Python over the semalume-cst CST: duplicate function and class declarations."
+
+  rule check_duplicate_function_name {
+    severity error
+    title "Duplicate function declaration"
+    message "duplicate function declaration '{name}'"
+    description "Two function definitions in the module share a name."
+    kind duplicate-declaration
+    normalize exact
+    declarations {
+      selector path "**.funcdef.name.NAME"
+    }
+  }
+
+  rule check_duplicate_class_name {
+    severity error
+    title "Duplicate class declaration"
+    message "duplicate class declaration '{name}'"
+    description "Two class definitions in the module share a name."
+    kind duplicate-declaration
+    normalize exact
+    declarations {
+      selector path "**.classdef.name.NAME"
+    }
+  }
+
+  catalogue {
+    entry check_duplicate_function_name {
+      status implemented
+      severity error
+      title "Duplicate function declaration"
+      notes "Selects funcdef.name identifiers through CST parser paths."
+    }
+    entry check_duplicate_class_name {
+      status implemented
+      severity error
+      title "Duplicate class declaration"
+      notes "Selects classdef.name identifiers through CST parser paths."
+    }
+  }
+}

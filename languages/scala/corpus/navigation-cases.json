@@ -5,17 +5,18 @@
   "overlay": "scala.smlo",
   "cases": [
     {
-      "name": "definition_and_reference",
-      "input": "def widget(): Unit = { widget() }\n",
-      "symbol": "widget",
-      "kind": "function",
-      "definition_offset": 4,
+      "name": "class_definition_and_references",
+      "input": "class Widget\ndef foo(x: Widget): Widget = x",
+      "symbol": "Widget",
+      "kind": "class",
+      "definition_offset": 6,
       "expected_offsets": [
-        4,
-        23
+        6,
+        24,
+        33
       ],
-      "rename_new_name": "widgetRenamed",
-      "reference_offset": 23
+      "rename_new_name": "Gadget",
+      "reference_offset": 24
     }
   ]
 }

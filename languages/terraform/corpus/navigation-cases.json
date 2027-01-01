@@ -5,17 +5,17 @@
   "overlay": "terraform.smlo",
   "cases": [
     {
-      "name": "definition_and_reference",
-      "input": "resource \"aws_instance\" \"web\" {\n  ami = var.ami\n}\n",
-      "symbol": "ami",
+      "name": "local_definition_and_reference",
+      "input": "locals { greeting = \"hi\" }\noutput \"out\" { value = local.greeting }\n",
+      "symbol": "greeting",
       "kind": "variable",
-      "definition_offset": 44,
+      "definition_offset": 9,
       "expected_offsets": [
-        34,
-        44
+        9,
+        56
       ],
-      "rename_new_name": "amiRenamed",
-      "reference_offset": 34
+      "rename_new_name": "greeting_renamed",
+      "reference_offset": 56
     }
   ]
 }

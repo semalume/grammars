@@ -1,0 +1,43 @@
+semalume_semantic_lint "1.0" language javascript {
+  title "JavaScript semantic-lint profile"
+  description "Declarative semantic checks for JavaScript over the semalume-cst CST: duplicate class and function declarations."
+
+  rule check_duplicate_class_name {
+    severity error
+    title "Duplicate class declaration"
+    message "duplicate class declaration '{name}'"
+    description "Two class declarations in the document share a name."
+    kind duplicate-declaration
+    normalize exact
+    declarations {
+      selector path "**.classDeclaration.identifier.Identifier"
+    }
+  }
+
+  rule check_duplicate_function_name {
+    severity error
+    title "Duplicate function declaration"
+    message "duplicate function declaration '{name}'"
+    description "Two function declarations in the document share a name."
+    kind duplicate-declaration
+    normalize exact
+    declarations {
+      selector path "**.functionDeclaration.identifier.Identifier"
+    }
+  }
+
+  catalogue {
+    entry check_duplicate_class_name {
+      status implemented
+      severity error
+      title "Duplicate class declaration"
+      notes "Selects classDeclaration identifier leaves through CST parser paths."
+    }
+    entry check_duplicate_function_name {
+      status implemented
+      severity error
+      title "Duplicate function declaration"
+      notes "Selects functionDeclaration identifier leaves through CST parser paths."
+    }
+  }
+}

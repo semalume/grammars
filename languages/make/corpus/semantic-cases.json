@@ -1,0 +1,43 @@
+{
+  "kind": "semalume.semantic-lint-cases",
+  "schema_version": "1.0.0",
+  "language": "make",
+  "profile": "make.smll",
+  "cases": [
+    {
+      "name": "clean_rules",
+      "tags": [
+        "clean"
+      ],
+      "input": "app:\n\t@echo build\nall: app\n\t@echo done\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_target",
+      "tags": [
+        "duplicate-declaration"
+      ],
+      "input": "app:\n\t@echo a\napp:\n\t@echo b\n",
+      "expect": [
+        {
+          "code": "check_duplicate_target_name",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "duplicate_target_crlf",
+      "tags": [
+        "duplicate-declaration",
+        "crlf"
+      ],
+      "input": "app:\r\n\t@echo a\r\napp:\r\n\t@echo b\r\n",
+      "expect": [
+        {
+          "code": "check_duplicate_target_name",
+          "severity": "error"
+        }
+      ]
+    }
+  ]
+}

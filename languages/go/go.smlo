@@ -2,31 +2,21 @@
   "kind": "semalume.semantic-overlay-source",
   "schema_version": "1.0.0",
   "title": "go semantic overlay",
-  "description": "Declarative scope and symbol-kind overlay for go, grounded in the go.smls role vocabulary and the go corpus delimiter set.",
+  "description": "Declarative scope and symbol-kind overlay for Go over the semalume-cst CST parser paths.",
   "overlay": {
     "scopes": [
-      {
-        "open": "{",
-        "close": "}"
-      },
-      {
-        "open": "(",
-        "close": ")"
-      },
-      {
-        "open": "[",
-        "close": "]"
-      }
+      { "open": "{", "close": "}" },
+      { "open": "(", "close": ")" },
+      { "open": "[", "close": "]" }
     ],
-    "definition_roles": [
-      "entity.name.constant"
-    ],
-    "reference_roles": [
-      "entity.name"
-    ],
-    "symbol_kinds": {
-      "entity.name": "variable",
-      "entity.name.constant": "constant"
-    }
+    "definition_roles": [],
+    "reference_roles": [],
+    "symbol_kinds": {},
+    "selectors": [
+      { "path": ["**.typeSpec.typeDef.IDENTIFIER"], "classification": "definition", "symbol_kind": "type" },
+      { "path": ["**.functionDecl.IDENTIFIER"], "classification": "definition", "symbol_kind": "function" },
+      { "path": ["**.structType.fieldDecl.identifierList.IDENTIFIER"], "classification": "definition", "symbol_kind": "field" },
+      { "path": ["**.typeName.IDENTIFIER"], "classification": "reference", "symbol_kind": "type" }
+    ]
   }
 }

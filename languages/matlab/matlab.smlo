@@ -2,27 +2,27 @@
   "kind": "semalume.semantic-overlay-source",
   "schema_version": "1.0.0",
   "title": "matlab semantic overlay",
-  "description": "Declarative scope and symbol-kind overlay for matlab, grounded in the matlab.smls role vocabulary and the matlab corpus delimiter set.",
+  "description": "Declarative scope and symbol-kind overlay for MATLAB over the semalume-cst CST parser paths.",
   "overlay": {
-    "scopes": [
+    "scopes": [],
+    "definition_roles": [],
+    "reference_roles": [],
+    "symbol_kinds": {},
+    "selectors": [
       {
-        "open": "{",
-        "close": "}"
+        "path": [
+          "**.assignment_statement.assignment_expression.postfix_expression.primary_expression.IDENTIFIER"
+        ],
+        "classification": "definition",
+        "symbol_kind": "variable"
       },
       {
-        "open": "(",
-        "close": ")"
-      },
-      {
-        "open": "[",
-        "close": "]"
+        "path": [
+          "**.expression.**.primary_expression.IDENTIFIER"
+        ],
+        "classification": "reference",
+        "symbol_kind": "variable"
       }
-    ],
-    "reference_roles": [
-      "entity.name"
-    ],
-    "symbol_kinds": {
-      "entity.name": "variable"
-    }
+    ]
   }
 }

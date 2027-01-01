@@ -2,23 +2,17 @@
   "kind": "semalume.semantic-overlay-source",
   "schema_version": "1.0.0",
   "title": "make semantic overlay",
-  "description": "Declarative scope and symbol-kind overlay for make, grounded in the make.smls role vocabulary and the make corpus delimiter set.",
+  "description": "Declarative scope and symbol-kind overlay for Make over the semalume-cst CST parser paths.",
   "overlay": {
     "scopes": [
-      {
-        "open": "(",
-        "close": ")"
-      },
-      {
-        "open": "{",
-        "close": "}"
-      }
+      { "open": "define", "close": "endef" }
     ],
-    "reference_roles": [
-      "entity.name"
-    ],
-    "symbol_kinds": {
-      "entity.name": "variable"
-    }
+    "definition_roles": [],
+    "reference_roles": [],
+    "symbol_kinds": {},
+    "selectors": [
+      { "path": ["**.rule_.target_list.WORD"], "classification": "definition", "symbol_kind": "function" },
+      { "path": ["**.rule_.prerequisite_list.WORD"], "classification": "reference", "symbol_kind": "function" }
+    ]
   }
 }

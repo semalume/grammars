@@ -1,0 +1,25 @@
+semalume_semantic_lint "1.0" language swift {
+  title "Swift semantic-lint profile"
+  description "Declarative semantic checks for Swift over the semalume-cst CST: duplicate struct declarations."
+
+  rule check_duplicate_struct_name {
+    severity error
+    title "Duplicate struct declaration"
+    message "duplicate struct declaration '{name}'"
+    description "Two struct declarations in the document share a name."
+    kind duplicate-declaration
+    normalize exact
+    declarations {
+      selector path "**.struct_declaration.struct_name.identifier.Identifier"
+    }
+  }
+
+  catalogue {
+    entry check_duplicate_struct_name {
+      status implemented
+      severity error
+      title "Duplicate struct declaration"
+      notes "Selects struct_declaration.struct_name identifiers through CST parser paths."
+    }
+  }
+}

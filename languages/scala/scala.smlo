@@ -2,41 +2,22 @@
   "kind": "semalume.semantic-overlay-source",
   "schema_version": "1.0.0",
   "title": "scala semantic overlay",
-  "description": "Declarative scope and symbol-kind overlay for scala, grounded in the scala.smls role vocabulary and the scala corpus delimiter set.",
+  "description": "Declarative scope and symbol-kind overlay for Scala over the semalume-cst CST parser paths.",
   "overlay": {
     "scopes": [
-      {
-        "open": "{",
-        "close": "}"
-      },
-      {
-        "open": "(",
-        "close": ")"
-      },
-      {
-        "open": "[",
-        "close": "]"
-      }
+      { "open": "{", "close": "}" },
+      { "open": "(", "close": ")" },
+      { "open": "[", "close": "]" }
     ],
-    "definition_roles": [
-      "entity.name.class",
-      "entity.name.decorator",
-      "entity.name.function",
-      "entity.name.namespace",
-      "entity.name.property",
-      "entity.name.variable"
-    ],
-    "reference_roles": [
-      "entity.name"
-    ],
-    "symbol_kinds": {
-      "entity.name": "variable",
-      "entity.name.class": "class",
-      "entity.name.decorator": "decorator",
-      "entity.name.function": "function",
-      "entity.name.namespace": "namespace",
-      "entity.name.property": "property",
-      "entity.name.variable": "variable"
-    }
+    "definition_roles": [],
+    "reference_roles": [],
+    "symbol_kinds": {},
+    "selectors": [
+      { "path": ["**.tmplDef.classDef.id.Id"], "classification": "definition", "symbol_kind": "class" },
+      { "path": ["**.tmplDef.objectDef.id.Id"], "classification": "definition", "symbol_kind": "module" },
+      { "path": ["**.tmplDef.enumDef.id.Id"], "classification": "definition", "symbol_kind": "enum" },
+      { "path": ["**.def_.defDef.defSig.id.Varid"], "classification": "definition", "symbol_kind": "function" },
+      { "path": ["**.simpleType_.id.Id"], "classification": "reference", "symbol_kind": "class" }
+    ]
   }
 }

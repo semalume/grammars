@@ -5,17 +5,17 @@
   "overlay": "lua.smlo",
   "cases": [
     {
-      "name": "definition_and_reference",
-      "input": "function widget()\n  widget()\nend\n",
-      "symbol": "widget",
+      "name": "function_definition_and_reference",
+      "input": "function greet() end\nlocal x = greet\n",
+      "symbol": "greet",
       "kind": "function",
       "definition_offset": 9,
       "expected_offsets": [
         9,
-        20
+        31
       ],
-      "rename_new_name": "widgetRenamed",
-      "reference_offset": 20
+      "rename_new_name": "hello",
+      "reference_offset": 31
     }
   ]
 }

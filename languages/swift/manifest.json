@@ -20,19 +20,23 @@
   "artifacts": {
     "grammar": {
       "path": "swift.parg",
-      "source_hash": "sha256:8ee950e648ac1ef01903ebc991b818582e0ad08e878e511426ae98739090de56"
+      "source_hash": "sha256:e3ccd50a61141794452798e5b570f345076e9e85db31dfe5b311cff7880327c6"
     },
     "semantics": {
       "path": "swift.smls",
-      "source_hash": "sha256:6b0cd724afb2af6ae5593579f799121a8e8f4910e7f13c3be66bf9bb7cc13ee1"
+      "source_hash": "sha256:d4f732cdc8a393240018a3ed69d70f8a977c7fb9d4723c590d43adcae2b51d66"
     },
     "semantic_overlay": {
       "path": "swift.smlo",
-      "source_hash": "sha256:62b4b684d404ebd9446415b8dc0d60aa751e4ddf354b91889d79436026d370d2"
+      "source_hash": "sha256:acbd9468eb7e9bd068b7335e1034407747cdfb5edbc1cba4c14841405b2a973e"
+    },
+    "semantic_lint": {
+      "path": "swift.smll",
+      "source_hash": "sha256:42e0ced5783aae388cbf61699cee653023d173dc8531aa8d9f686fa345aebc1c"
     }
   },
   "vocabulary_version": "1.0.0",
-  "capability_tier": "tokenizer",
+  "capability_tier": "semantic",
   "service_model": {
     "capabilities": {
       "highlighting": {
@@ -40,14 +44,16 @@
         "component": "syntax+classification"
       },
       "parser": {
-        "status": "deferred"
+        "status": "available",
+        "component": "parser"
       },
       "semantic_overlay": {
         "status": "available",
         "component": "semantic_overlay"
       },
       "semantic_lint": {
-        "status": "deferred"
+        "status": "available",
+        "component": "semantic_lint"
       },
       "semantic_tokens": {
         "status": "deferred"
@@ -92,6 +98,13 @@
         "capabilities": [
           "navigation"
         ]
+      },
+      {
+        "name": "semantic_lint",
+        "version": "1.0.0",
+        "capabilities": [
+          "diagnostics"
+        ]
       }
     ]
   },
@@ -130,9 +143,19 @@
   "grammar_source": {
     "repository": "parsanol/grammars",
     "branch": "main",
-    "commit": "ac4944b33e8d8bb034bb7011ff669591b62f8503",
-    "profile": "tokenizer",
-    "path": "lite/grammars/swift.parg",
-    "sha256": "sha256:8ee950e648ac1ef01903ebc991b818582e0ad08e878e511426ae98739090de56"
+    "commit": "7c0b557e9daab30e49ced1365c6ac911f5716fbd",
+    "profile": "parser",
+    "path": "grammars/swift_swift5.parg",
+    "sha256": "sha256:ff72f9b7ab90aaec6a08d62c2b6064aa11c0076e24f966de3eb5e36d09337f85"
+  },
+  "projection": {
+    "tool": "semalume-rs tailor",
+    "tool_version": "0.1.22",
+    "deep_grammar_sha256": "sha256:ff72f9b7ab90aaec6a08d62c2b6064aa11c0076e24f966de3eb5e36d09337f85",
+    "bindings_sha256": "sha256:d4f732cdc8a393240018a3ed69d70f8a977c7fb9d4723c590d43adcae2b51d66",
+    "derived_grammar_sha256": "sha256:e3ccd50a61141794452798e5b570f345076e9e85db31dfe5b311cff7880327c6",
+    "selector_count": 193,
+    "embed_count": 0,
+    "report_digest": "sha256:6e851a336558de5c3b0688fe3909bdb6e1c890da1921b579b605a9504b2f2d1c"
   }
 }

@@ -1,0 +1,25 @@
+semalume_semantic_lint "1.0" language make {
+  title "Make semantic-lint profile"
+  description "Declarative semantic checks for Make over the semalume-cst CST: duplicate rule target declarations."
+
+  rule check_duplicate_target_name {
+    severity error
+    title "Duplicate rule target"
+    message "duplicate rule target '{name}'"
+    description "Two rule lines declare the same target name."
+    kind duplicate-declaration
+    normalize exact
+    declarations {
+      selector path "**.rule_.target_list.WORD"
+    }
+  }
+
+  catalogue {
+    entry check_duplicate_target_name {
+      status implemented
+      severity error
+      title "Duplicate rule target"
+      notes "Selects target_list WORD leaves through CST parser paths."
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "kind": "semalume.semantic-lint-cases",
+  "schema_version": "1.0.0",
+  "language": "swift",
+  "profile": "swift.smll",
+  "cases": [
+    {
+      "name": "clean_program",
+      "tags": [
+        "clean"
+      ],
+      "input": "struct Point {\n  var p: Point\n}\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_struct",
+      "tags": [
+        "duplicate-declaration"
+      ],
+      "input": "struct Point {\n  var x: Int\n}\nstruct Point {\n  var y: Int\n}\n",
+      "expect": [
+        {
+          "code": "check_duplicate_struct_name",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "duplicate_struct_crlf",
+      "tags": [
+        "duplicate-declaration",
+        "crlf"
+      ],
+      "input": "struct Point {\r\n  var x: Int\r\n}\r\nstruct Point {\r\n  var y: Int\r\n}\r\n",
+      "expect": [
+        {
+          "code": "check_duplicate_struct_name",
+          "severity": "error"
+        }
+      ]
+    }
+  ]
+}

@@ -2,27 +2,24 @@
   "kind": "semalume.semantic-overlay-source",
   "schema_version": "1.0.0",
   "title": "java semantic overlay",
-  "description": "Declarative scope and symbol-kind overlay for java, grounded in the java.smls role vocabulary and the java corpus delimiter set.",
+  "description": "Declarative scope and symbol-kind overlay for Java over the semalume-cst CST parser paths.",
   "overlay": {
     "scopes": [
-      {
-        "open": "{",
-        "close": "}"
-      },
-      {
-        "open": "(",
-        "close": ")"
-      },
-      {
-        "open": "[",
-        "close": "]"
-      }
+      { "open": "{", "close": "}" },
+      { "open": "(", "close": ")" },
+      { "open": "[", "close": "]" }
     ],
-    "reference_roles": [
-      "entity.name"
-    ],
-    "symbol_kinds": {
-      "entity.name": "variable"
-    }
+    "definition_roles": [],
+    "reference_roles": [],
+    "symbol_kinds": {},
+    "selectors": [
+      { "path": ["**.classDeclaration.identifier.IDENTIFIER"], "classification": "definition", "symbol_kind": "class" },
+      { "path": ["**.interfaceDeclaration.identifier.IDENTIFIER"], "classification": "definition", "symbol_kind": "interface" },
+      { "path": ["**.enumDeclaration.identifier.IDENTIFIER"], "classification": "definition", "symbol_kind": "enum" },
+      { "path": ["**.recordDeclaration.identifier.IDENTIFIER"], "classification": "definition", "symbol_kind": "class" },
+      { "path": ["**.methodDeclaration.identifier.IDENTIFIER"], "classification": "definition", "symbol_kind": "method" },
+      { "path": ["**.fieldDeclaration.**.variableDeclaratorId.identifier.IDENTIFIER"], "classification": "definition", "symbol_kind": "field" },
+      { "path": ["**.typeIdentifier.IDENTIFIER"], "classification": "reference", "symbol_kind": "class" }
+    ]
   }
 }

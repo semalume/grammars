@@ -1,0 +1,25 @@
+semalume_semantic_lint "1.0" language lua {
+  title "Lua semantic-lint profile"
+  description "Declarative semantic checks for Lua over the semalume-cst CST: duplicate function declarations."
+
+  rule check_duplicate_function_name {
+    severity error
+    title "Duplicate function declaration"
+    message "duplicate function declaration '{name}'"
+    description "Two global function declarations share a name."
+    kind duplicate-declaration
+    normalize exact
+    declarations {
+      selector path "**.funcname.NAME"
+    }
+  }
+
+  catalogue {
+    entry check_duplicate_function_name {
+      status implemented
+      severity error
+      title "Duplicate function declaration"
+      notes "Selects funcname NAME leaves through CST parser paths."
+    }
+  }
+}
