@@ -1,0 +1,28 @@
+semalume_semantic_lint "1.0" language clojure {
+  title "Clojure semantic-lint profile"
+  description "Declarative semantic checks for Clojure: duplicate top-level declaration names."
+
+  rule check_duplicate_declaration {
+    severity warning
+    title "Duplicate declaration"
+    message "declaration '{name}' is defined more than once"
+    description "Two top-level definitions share a name; the later definition replaces the earlier one."
+    kind duplicate-declaration
+    normalize exact
+    declarations {
+      selector path "**.defnDecl.declName.symbol.simple_sym.SYMBOL"
+      selector path "**.defmacroDecl.declName.symbol.simple_sym.SYMBOL"
+      selector path "**.defDecl.declName.symbol.simple_sym.SYMBOL"
+      selector path "**.defonceDecl.declName.symbol.simple_sym.SYMBOL"
+    }
+  }
+
+  catalogue {
+    entry check_duplicate_declaration {
+      status implemented
+      severity warning
+      title "Duplicate declaration"
+      notes "Selects defn/defmacro/def/defonce declaration names through CST parser paths."
+    }
+  }
+}

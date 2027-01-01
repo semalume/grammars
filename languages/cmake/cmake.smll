@@ -1,0 +1,26 @@
+semalume_semantic_lint "1.0" language cmake {
+  title "CMake semantic-lint profile"
+  description "Declarative semantic checks for CMake: duplicate function and macro declarations."
+
+  rule check_duplicate_declaration {
+    severity warning
+    title "Duplicate function or macro declaration"
+    message "declaration '{name}' is defined more than once"
+    description "Two function() or macro() declarations share a name; CMake overrides the earlier definition."
+    kind duplicate-declaration
+    normalize exact
+    declarations {
+      selector path "**.function_decl.declName.Identifier"
+      selector path "**.macro_decl.declName.Identifier"
+    }
+  }
+
+  catalogue {
+    entry check_duplicate_declaration {
+      status implemented
+      severity warning
+      title "Duplicate function or macro declaration"
+      notes "Selects function_decl/macro_decl declName identifiers through CST parser paths."
+    }
+  }
+}

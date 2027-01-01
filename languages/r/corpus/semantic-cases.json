@@ -1,0 +1,29 @@
+{
+  "kind": "semalume.semantic-lint-cases",
+  "schema_version": "1.0.0",
+  "language": "r",
+  "profile": "r.smll",
+  "cases": [
+    {
+      "name": "clean_assignments",
+      "tags": [
+        "clean"
+      ],
+      "input": "x <- 1\ny <- 2\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_assignment",
+      "tags": [
+        "duplicate-declaration"
+      ],
+      "input": "x <- 1\nx <- 2\n",
+      "expect": [
+        {
+          "code": "check_duplicate_assignment",
+          "severity": "warning"
+        }
+      ]
+    }
+  ]
+}

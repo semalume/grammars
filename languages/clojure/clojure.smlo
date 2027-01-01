@@ -2,7 +2,7 @@
   "kind": "semalume.semantic-overlay-source",
   "schema_version": "1.0.0",
   "title": "clojure semantic overlay",
-  "description": "Declarative scope and symbol-kind overlay for clojure, grounded in the clojure.smls role vocabulary and the clojure corpus delimiter set.",
+  "description": "Declarative scope and symbol-kind overlay for clojure over the semalume-cst CST parser paths.",
   "overlay": {
     "scopes": [
       {
@@ -18,15 +18,31 @@
         "close": "}"
       }
     ],
-    "definition_roles": [
-      "entity.name.variable"
-    ],
-    "reference_roles": [
-      "entity.name"
-    ],
-    "symbol_kinds": {
-      "entity.name": "variable",
-      "entity.name.variable": "variable"
-    }
+    "definition_roles": [],
+    "reference_roles": [],
+    "symbol_kinds": {},
+    "selectors": [
+      {
+        "path": [
+          "**.defnDecl.declName.symbol.simple_sym.SYMBOL"
+        ],
+        "classification": "definition",
+        "symbol_kind": "function"
+      },
+      {
+        "path": [
+          "**.defmacroDecl.declName.symbol.simple_sym.SYMBOL"
+        ],
+        "classification": "definition",
+        "symbol_kind": "function"
+      },
+      {
+        "path": [
+          "**.defDecl.declName.symbol.simple_sym.SYMBOL"
+        ],
+        "classification": "definition",
+        "symbol_kind": "variable"
+      }
+    ]
   }
 }
