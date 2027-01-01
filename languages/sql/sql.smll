@@ -1,0 +1,28 @@
+semalume_semantic_lint "1.0" language sql {
+  title "SQL semantic-lint profile"
+  description "Declarative semantic checks for SQL over the sql_postgresql deep parser CST: duplicate column names within one CREATE TABLE definition."
+
+  rule check_duplicate_column {
+    severity error
+    title "Duplicate column name"
+    message "column '{name}' is declared more than once in '{scope}'"
+    description "A CREATE TABLE statement declares the same column name more than once. SQL requires distinct column names within a table definition."
+    kind duplicate-declaration
+    normalize exact
+    declarations {
+      selector path "**.columnDecl.columnName"
+    }
+    scope {
+      selector path "**.createTableDecl.createTableName"
+    }
+  }
+
+  catalogue {
+    entry check_duplicate_column {
+      status implemented
+      severity error
+      title "Duplicate column name"
+      notes "Selects columnName leaves under createTableColumnDecl/columnDecl and scopes them to the enclosing createTableDecl table name, so equally named columns in distinct CREATE TABLE statements never collide; table constraints are excluded from column declarations. Identifier case folding/unquoting normalization is recorded as a follow-up."
+    }
+  }
+}

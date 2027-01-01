@@ -42,7 +42,7 @@ module ParsanolGrammars
     "r" => "r",
     "scala" => "scala_scala3",
     "smalltalk" => "smalltalk",
-    "sql" => nil,
+    "sql" => "sql_postgresql",
     "swift" => "swift_swift5",
     "systemverilog" => "verilog_systemverilog_systemverilog",
     "turtle" => "turtle",
@@ -54,7 +54,7 @@ module ParsanolGrammars
   # Languages whose lite grammar is a tailored projection derived from the
   # canonical deep grammar with `semalume-rs tailor` (tracked as a derived
   # source in languages/<id>/<id>.parg; not materialized from the lite tier).
-  TAILORED_LANGUAGES = %w[abnf antlr bibtex bicep blueprint bnf brainfuck bsl capnp clojure cmake common_lisp dot ebnf fluent fsharp go graphql groovy http java javascript json json5 julia kql ladl limbo lua make markdown matlab mf2 miniscript ocaml perl postscript powershell protobuf prolog promql properties r redcode rego restructuredtext rust scala shell sieve smalltalk snobol spice supercollider swift tcl terraform thrift tnt typescript yaml zone dart zig scss python c elixir ini toml kotlin verilog php xml css objective_c ruby nasm vhdl html cpp haskell systemverilog csharp].freeze
+  TAILORED_LANGUAGES = %w[abnf antlr bibtex bicep blueprint bnf brainfuck bsl capnp clojure cmake common_lisp dot ebnf fluent fsharp go graphql groovy http java javascript json json5 julia kql ladl limbo lua make markdown matlab mf2 miniscript ocaml perl postscript powershell protobuf prolog promql properties r redcode rego restructuredtext rust scala shell sieve smalltalk snobol spice supercollider swift tcl terraform thrift tnt typescript yaml zone dart zig scss python c elixir ini toml kotlin verilog php xml css objective_c ruby nasm vhdl html cpp haskell systemverilog csharp sql].freeze
 
   module_function
 
@@ -273,7 +273,15 @@ module ParsanolGrammars
                      override
                    end
       if primary_id && candidate_list.none? { |uid, _, _, _| uid == primary_id }
-        raise "primary override #{primary_id.inspect} for #{id} is not a matched unit"
+        unit = override == :auto ? nil : units.find { |candidate| candidate["id"] == primary_id }
+        rel = unit_path.call(primary_id)
+        if unit && exact_file?(File.join(parsanol_root, rel))
+          # An explicit override may pick a pinned unit that matched another
+          # language more strongly (e.g. SQL's PostgreSQL dialect grammar).
+          candidate_list = [[primary_id, 0, unit, "primary_override"]] + candidate_list
+        else
+          raise "primary override #{primary_id.inspect} for #{id} is not a matched unit"
+        end
       end
 
       primary = if primary_id
