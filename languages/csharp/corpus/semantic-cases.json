@@ -17,6 +17,12 @@
       "expect": []
     },
     {
+      "name": "clean_same_class_different_namespaces",
+      "tags": ["clean"],
+      "input": "namespace A { class Widget {} }\nnamespace B { class Widget {} }\n",
+      "expect": []
+    },
+    {
       "name": "clean_unicode_comment",
       "tags": ["clean", "unicode"],
       "input": "// Комментарий 😀\nclass Widget {}\n",
@@ -26,6 +32,14 @@
       "name": "duplicate_class",
       "tags": ["duplicate-declaration"],
       "input": "class Widget {}\nclass Widget {}\n",
+      "expect": [
+        {"code": "check_duplicate_class_declaration", "severity": "error"}
+      ]
+    },
+    {
+      "name": "duplicate_class_in_namespace",
+      "tags": ["duplicate-declaration"],
+      "input": "namespace A { class Widget {} class Widget {} }\n",
       "expect": [
         {"code": "check_duplicate_class_declaration", "severity": "error"}
       ]

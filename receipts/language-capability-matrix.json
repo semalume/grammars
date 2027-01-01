@@ -113,8 +113,8 @@
     "tiers": {
       "tokenizer": 648,
       "parser": 33,
-      "lint": 2,
-      "semantic": 50
+      "lint": 1,
+      "semantic": 51
     },
     "capabilities": {
       "highlighting": {
@@ -123,8 +123,8 @@
         "not-applicable": 0
       },
       "parser": {
-        "available": 83,
-        "deferred": 650,
+        "available": 84,
+        "deferred": 649,
         "not-applicable": 0
       },
       "semantic_overlay": {
@@ -169,10 +169,10 @@
       "tiers": {
         "tokenizer": 1,
         "parser": 0,
-        "lint": 1,
-        "semantic": 48
+        "lint": 0,
+        "semantic": 49
       },
-      "target_met": 48,
+      "target_met": 49,
       "capabilities": {
         "highlighting": {
           "available": 50,
@@ -180,8 +180,8 @@
           "not-applicable": 0
         },
         "parser": {
-          "available": 48,
-          "deferred": 2,
+          "available": 49,
+          "deferred": 1,
           "not-applicable": 0
         },
         "semantic_overlay": {
@@ -220,10 +220,8 @@
           "not-applicable": 0
         }
       },
-      "blocked_languages": 2,
+      "blocked_languages": 1,
       "blockers_by_code": {
-        "deep-grammar-no-captures": 1,
-        "deep-grammar-skips-tokens": 1,
         "deep-grammar-unselected": 1,
         "no-declaration-captures": 1
       }
@@ -2801,17 +2799,17 @@
     },
     {
       "id": "csharp",
-      "tier": "lint",
+      "tier": "semantic",
       "priority": {
         "member": true,
         "group": "general-purpose",
         "target_tier": "semantic"
       },
-      "grammar_profile": "tokenizer",
+      "grammar_profile": "parser",
       "navigation_mode": "overlay",
       "capabilities": {
         "highlighting": "available",
-        "parser": "deferred",
+        "parser": "available",
         "semantic_overlay": "available",
         "semantic_lint": "available",
         "diagnostics": "available",
@@ -2821,12 +2819,17 @@
         "formatting": "available"
       },
       "evidence": {
+        "parser": {
+          "profile": "parser",
+          "deep": true,
+          "projection": true
+        },
         "semantic_lint": {
           "profile": "csharp.smll",
           "rules": 1,
-          "cases": 5,
-          "checks": 31,
-          "passed": 31
+          "cases": 7,
+          "checks": 41,
+          "passed": 41
         },
         "semantic_overlay": {
           "overlay": "csharp.smlo",
@@ -2843,12 +2846,7 @@
           "model": "formatting/csharp.smlf",
           "checks": 47
         }
-      },
-      "blockers": [
-        "deep-grammar-no-captures",
-        "deep-grammar-skips-tokens"
-      ],
-      "blocker_note": "Deep csharp_v15 grammar exposes zero `as` captures and skips doc/delimiter comments. Lite csharp_class_name/namespace_name/function_name are flat with nested namespace/class scopes."
+      }
     },
     {
       "id": "csharp_pygments",

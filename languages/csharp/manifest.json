@@ -25,15 +25,15 @@
   "artifacts": {
     "grammar": {
       "path": "csharp.parg",
-      "source_hash": "sha256:3a10891601833a678e7c6a681c898752487409ca38827c1459204f063fa92b6f"
+      "source_hash": "sha256:2a2a94fb088e440e3a68c0765c0ad7cea45cc468baf375b6951ff36eb191bb19"
     },
     "semantics": {
       "path": "csharp.smls",
-      "source_hash": "sha256:e11eaa0629f06ebec6a3a2eb71c8ea27f16d058fc3042c939ec2ad3994d62182"
+      "source_hash": "sha256:eab639d4c005665a8dab9f037829f53bdfd36d02cf299647f791d435070b182a"
     },
     "semantic_lint": {
       "path": "csharp.smll",
-      "source_hash": "sha256:6fb7dbf640c4265f5a9a2d36cfd8094ab08607e850d985f3602c2a0361c3fff2"
+      "source_hash": "sha256:0549fa73c6183cc8cd90d2e2f8cbb8e9cc406f5aba5a761c116ae67f06a8873a"
     },
     "semantic_overlay": {
       "path": "csharp.smlo",
@@ -41,7 +41,7 @@
     }
   },
   "vocabulary_version": "1.0.0",
-  "capability_tier": "lint",
+  "capability_tier": "semantic",
   "service_model": {
     "capabilities": {
       "highlighting": {
@@ -49,7 +49,8 @@
         "component": "syntax+classification"
       },
       "parser": {
-        "status": "deferred"
+        "status": "available",
+        "component": "parser"
       },
       "semantic_overlay": {
         "status": "available",
@@ -143,9 +144,19 @@
   "grammar_source": {
     "repository": "parsanol/grammars",
     "branch": "main",
-    "commit": "28a52834adc9f484ad2809171ca96e1b272d0d13",
-    "profile": "tokenizer",
-    "path": "lite/grammars/csharp.parg",
-    "sha256": "sha256:3a10891601833a678e7c6a681c898752487409ca38827c1459204f063fa92b6f"
+    "commit": "b03607b323f1bb305a10f6680e1b1898c0563578",
+    "profile": "parser",
+    "path": "grammars/csharp_v15.parg",
+    "sha256": "sha256:f8a43b75be7f3d763eb9ac755afc123c4387efe995d035793beee4240bdfdf59"
+  },
+  "projection": {
+    "tool": "semalume-rs tailor",
+    "tool_version": "0.1.47",
+    "deep_grammar_sha256": "sha256:f8a43b75be7f3d763eb9ac755afc123c4387efe995d035793beee4240bdfdf59",
+    "bindings_sha256": "sha256:eab639d4c005665a8dab9f037829f53bdfd36d02cf299647f791d435070b182a",
+    "derived_grammar_sha256": "sha256:2a2a94fb088e440e3a68c0765c0ad7cea45cc468baf375b6951ff36eb191bb19",
+    "selector_count": 196,
+    "embed_count": 0,
+    "report_digest": "sha256:39bf8fdbe2fe51843bdeef66c678ed1a660e389d51c9b87aa9dfe5e260a6f139"
   }
 }
