@@ -54,7 +54,7 @@ module ParsanolGrammars
   # Languages whose lite grammar is a tailored projection derived from the
   # canonical deep grammar with `semalume-rs tailor` (tracked as a derived
   # source in languages/<id>/<id>.parg; not materialized from the lite tier).
-  TAILORED_LANGUAGES = %w[abnf antlr bibtex bicep blueprint bnf brainfuck bsl capnp clojure cmake common_lisp dot ebnf fluent fsharp go graphql groovy http java javascript json json5 julia kql ladl limbo lua make markdown matlab mf2 miniscript ocaml perl postscript powershell protobuf prolog promql properties r redcode rego restructuredtext rust scala shell sieve smalltalk snobol spice supercollider swift tcl terraform thrift tnt typescript yaml zone dart zig scss python].freeze
+  TAILORED_LANGUAGES = %w[abnf antlr bibtex bicep blueprint bnf brainfuck bsl capnp clojure cmake common_lisp dot ebnf fluent fsharp go graphql groovy http java javascript json json5 julia kql ladl limbo lua make markdown matlab mf2 miniscript ocaml perl postscript powershell protobuf prolog promql properties r redcode rego restructuredtext rust scala shell sieve smalltalk snobol spice supercollider swift tcl terraform thrift tnt typescript yaml zone dart zig scss python c].freeze
 
   module_function
 

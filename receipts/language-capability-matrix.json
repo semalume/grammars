@@ -111,10 +111,10 @@
   "counts": {
     "languages": 733,
     "tiers": {
-      "tokenizer": 663,
+      "tokenizer": 662,
       "parser": 38,
       "lint": 4,
-      "semantic": 28
+      "semantic": 29
     },
     "capabilities": {
       "highlighting": {
@@ -123,8 +123,8 @@
         "not-applicable": 0
       },
       "parser": {
-        "available": 66,
-        "deferred": 667,
+        "available": 67,
+        "deferred": 666,
         "not-applicable": 0
       },
       "semantic_overlay": {
@@ -133,8 +133,8 @@
         "not-applicable": 0
       },
       "semantic_lint": {
-        "available": 32,
-        "deferred": 701,
+        "available": 33,
+        "deferred": 700,
         "not-applicable": 0
       },
       "diagnostics": {
@@ -167,12 +167,12 @@
       "total": 50,
       "tier_target": "semantic",
       "tiers": {
-        "tokenizer": 16,
+        "tokenizer": 15,
         "parser": 5,
         "lint": 3,
-        "semantic": 26
+        "semantic": 27
       },
-      "target_met": 26,
+      "target_met": 27,
       "capabilities": {
         "highlighting": {
           "available": 50,
@@ -180,8 +180,8 @@
           "not-applicable": 0
         },
         "parser": {
-          "available": 31,
-          "deferred": 19,
+          "available": 32,
+          "deferred": 18,
           "not-applicable": 0
         },
         "semantic_overlay": {
@@ -190,8 +190,8 @@
           "not-applicable": 0
         },
         "semantic_lint": {
-          "available": 29,
-          "deferred": 21,
+          "available": 30,
+          "deferred": 20,
           "not-applicable": 0
         },
         "diagnostics": {
@@ -220,14 +220,14 @@
           "not-applicable": 0
         }
       },
-      "blocked_languages": 25,
+      "blocked_languages": 24,
       "blockers_by_code": {
-        "cst-scopes-unavailable": 9,
+        "cst-scopes-unavailable": 8,
         "deep-grammar-coarse-embedded-regions": 1,
         "deep-grammar-entry-mismatch": 1,
         "deep-grammar-missing-token-captures": 2,
         "deep-grammar-no-captures": 4,
-        "deep-grammar-parse-failure": 2,
+        "deep-grammar-parse-failure": 1,
         "deep-grammar-skips-tokens": 6,
         "deep-grammar-unselected": 1,
         "embedded-plan-blocks-retailoring": 3,
@@ -1756,19 +1756,19 @@
     },
     {
       "id": "c",
-      "tier": "tokenizer",
+      "tier": "semantic",
       "priority": {
         "member": true,
         "group": "general-purpose",
         "target_tier": "semantic"
       },
-      "grammar_profile": "tokenizer",
+      "grammar_profile": "parser",
       "navigation_mode": "overlay",
       "capabilities": {
         "highlighting": "available",
-        "parser": "deferred",
+        "parser": "available",
         "semantic_overlay": "available",
-        "semantic_lint": "deferred",
+        "semantic_lint": "available",
         "diagnostics": "available",
         "navigation": "available",
         "recovery": "available",
@@ -1776,13 +1776,25 @@
         "formatting": "available"
       },
       "evidence": {
+        "parser": {
+          "profile": "parser",
+          "deep": true,
+          "projection": true
+        },
+        "semantic_lint": {
+          "profile": "c.smll",
+          "rules": 1,
+          "cases": 2,
+          "checks": 16,
+          "passed": 16
+        },
         "semantic_overlay": {
           "overlay": "c.smlo",
-          "scopes": 3,
-          "definition_roles": 2,
-          "reference_roles": 1,
-          "symbol_kinds": 4,
-          "selectors": 0,
+          "scopes": 2,
+          "definition_roles": 0,
+          "reference_roles": 0,
+          "symbol_kinds": 0,
+          "selectors": 1,
           "cases": 1,
           "checks": 18,
           "passed": 18
@@ -1791,12 +1803,7 @@
           "model": "formatting/c.smlf",
           "checks": 45
         }
-      },
-      "blockers": [
-        "deep-grammar-parse-failure",
-        "cst-scopes-unavailable"
-      ],
-      "blocker_note": "Deep c grammar rejects corpus C (e.g. `static int counter = 0;` at line 4) with parse-recovery; coverage ledger records parg_accepted 0/20. Lite func_name also captures prototypes, so duplicate/unresolved rules would false-positive."
+      }
     },
     {
       "id": "c_objdump",
