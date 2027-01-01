@@ -9,16 +9,16 @@
   "document_cases": [
     {
       "name": "compact_single_statement",
-      "input": "$a = [1,2,3];\n",
-      "formatted": "$a = [1, 2, 3];\n",
+      "input": "<?php\n$a = [1,2,3];\n",
+      "formatted": "<?php\n$a = [1, 2, 3];\n",
       "tags": [
         "trivia"
       ]
     },
     {
       "name": "already_formatted",
-      "input": "$a = [1, 2, 3];\n",
-      "formatted": "$a = [1, 2, 3];\n",
+      "input": "<?php\n$a = [1, 2, 3];\n",
+      "formatted": "<?php\n$a = [1, 2, 3];\n",
       "tags": [
         "idempotence",
         "trivia"
@@ -30,8 +30,8 @@
         "comments",
         "trivia"
       ],
-      "input": "// header\n$a=[1,2,3];\n",
-      "formatted": "// header\n$a = [1, 2, 3];\n"
+      "input": "<?php\n// header\n$a=[1,2,3];\n",
+      "formatted": "<?php\n// header\n$a = [1, 2, 3];\n"
     },
     {
       "name": "unicode_string",
@@ -40,8 +40,8 @@
         "unicode",
         "trivia"
       ],
-      "input": "$a=\"héllo 😀\";\n",
-      "formatted": "$a = \"héllo 😀\";\n"
+      "input": "<?php\n$a=\"héllo 😀\";\n",
+      "formatted": "<?php\n$a = \"héllo 😀\";\n"
     },
     {
       "name": "crlf_normalized",
@@ -50,8 +50,8 @@
         "crlf",
         "trivia"
       ],
-      "input": "$a=[1,2,3];\r\n",
-      "formatted": "$a = [1, 2, 3];\n"
+      "input": "<?php\n$a=[1,2,3];\r\n",
+      "formatted": "<?php\n$a = [1, 2, 3];\n"
     },
     {
       "name": "malformed_unbalanced_untouched",
@@ -69,17 +69,17 @@
         "group",
         "trivia"
       ],
-      "input": "$a=$obj->field;\n",
-      "formatted": "$a = $obj->field;\n"
+      "input": "<?php\n$a=$obj->field;\n",
+      "formatted": "<?php\n$a = $obj->field;\n"
     }
   ],
   "range_cases": [
     {
       "name": "first_line_only",
-      "input": "$a = [1,2,3];\n$b = [4,5,6];\n",
-      "start": 0,
-      "end": 14,
-      "formatted": "$a = [1, 2, 3];\n$b = [4,5,6];\n",
+      "input": "<?php\n$a = [1,2,3];\n$b = [4,5,6];\n",
+      "start": 6,
+      "end": 20,
+      "formatted": "<?php\n$a = [1, 2, 3];\n$b = [4,5,6];\n",
       "tags": [
         "range",
         "trivia"
@@ -91,19 +91,19 @@
         "range",
         "trivia"
       ],
-      "input": "$a=f(1,2);\n$b=g(3,4);\n",
-      "start": 15,
-      "end": 20,
-      "formatted": "$a=f(1,2);\n$b=g(3, 4);\n"
+      "input": "<?php\n$a=f(1,2);\n$b=g(3,4);\n",
+      "start": 21,
+      "end": 26,
+      "formatted": "<?php\n$a=f(1,2);\n$b=g(3, 4);\n"
     }
   ],
   "on_type_cases": [
     {
       "name": "newline_on_second_line",
-      "input": "$a = [1,2,3];\n$b = [4,5,6];\n",
-      "offset": 28,
+      "input": "<?php\n$a = [1,2,3];\n$b = [4,5,6];\n",
+      "offset": 34,
       "typed": "\n",
-      "formatted": "$a = [1,2,3];\n$b = [4, 5, 6];\n",
+      "formatted": "<?php\n$a = [1,2,3];\n$b = [4, 5, 6];\n",
       "tags": [
         "on-type",
         "trivia"
@@ -115,10 +115,10 @@
         "on-type",
         "trivia"
       ],
-      "input": "$a=[1,2,3];\n$b=[4,5,6];\n",
-      "offset": 23,
+      "input": "<?php\n$a=[1,2,3];\n$b=[4,5,6];\n",
+      "offset": 29,
       "typed": "\n",
-      "formatted": "$a=[1,2,3];\n$b=[4, 5, 6];\n"
+      "formatted": "<?php\n$a=[1,2,3];\n$b=[4, 5, 6];\n"
     },
     {
       "name": "non_trigger_untouched",
@@ -127,10 +127,10 @@
         "idempotence",
         "trivia"
       ],
-      "input": "$a=[1,2,3];\n$b=[4,5,6];\n",
-      "offset": 23,
+      "input": "<?php\n$a=[1,2,3];\n$b=[4,5,6];\n",
+      "offset": 29,
       "typed": "x",
-      "formatted": "$a=[1,2,3];\n$b=[4,5,6];\n"
+      "formatted": "<?php\n$a=[1,2,3];\n$b=[4,5,6];\n"
     }
   ]
 }
