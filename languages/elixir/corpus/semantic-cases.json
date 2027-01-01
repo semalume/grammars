@@ -1,0 +1,29 @@
+{
+  "kind": "semalume.semantic-lint-cases",
+  "schema_version": "1.0.0",
+  "language": "elixir",
+  "profile": "elixir.smll",
+  "cases": [
+    {
+      "name": "clean_module",
+      "tags": [
+        "clean"
+      ],
+      "input": "defmodule Foo do\n  def bar(x), do: x\nend\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_module_definition",
+      "tags": [
+        "duplicate-declaration"
+      ],
+      "input": "defmodule Foo do\n  def bar(x), do: x\nend\ndefmodule Foo do\n  def baz(y), do: y\nend\n",
+      "expect": [
+        {
+          "code": "check_duplicate_module_definition",
+          "severity": "warning"
+        }
+      ]
+    }
+  ]
+}

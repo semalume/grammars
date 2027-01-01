@@ -28,15 +28,15 @@
   "artifacts": {
     "grammar": {
       "path": "ini.parg",
-      "source_hash": "sha256:b238f3151f7145d4293bd20e8024a78523858c8ebb8b32712741db8556badcb4"
+      "source_hash": "sha256:d1777b1007e7b39c4c931a9b9f013b03f097c151dd1fde65212abdd413deb761"
     },
     "semantics": {
       "path": "ini.smls",
-      "source_hash": "sha256:e5777c3b26b0c5af616b422f3d9d8289ea857363d2cc9d4aca9dd14cdd46198f"
+      "source_hash": "sha256:74d55d96160b744a8d4a502ee4b0864ffb0188176d210d306250f8d82dce039f"
     },
     "semantic_lint": {
       "path": "ini.smll",
-      "source_hash": "sha256:41e3da1fa541e2da823121da8d468b9404dfe11b9b181e26ab810ffaa3f0b6c1"
+      "source_hash": "sha256:d4247fa9e3cf8e1c6939e354bc199f3213c66da78a402d0bcb3c4b3ecc5fac6d"
     },
     "semantic_overlay": {
       "path": "ini.smlo",
@@ -44,7 +44,7 @@
     }
   },
   "vocabulary_version": "1.0.0",
-  "capability_tier": "lint",
+  "capability_tier": "semantic",
   "service_model": {
     "capabilities": {
       "highlighting": {
@@ -52,7 +52,8 @@
         "component": "syntax+classification"
       },
       "parser": {
-        "status": "deferred"
+        "status": "available",
+        "component": "parser"
       },
       "semantic_overlay": {
         "status": "available",
@@ -146,9 +147,19 @@
   "grammar_source": {
     "repository": "parsanol/grammars",
     "branch": "main",
-    "commit": "2a82b49fa17f6790fd83291ef41837c1b32dce62",
-    "profile": "tokenizer",
-    "path": "lite/grammars/ini.parg",
-    "sha256": "sha256:b238f3151f7145d4293bd20e8024a78523858c8ebb8b32712741db8556badcb4"
+    "commit": "e9b89eabecb4a844b2a76cb9f3fffbebfefb1611",
+    "profile": "parser",
+    "path": "grammars/ini.parg",
+    "sha256": "sha256:ce139fa8fb0a6fd33766e88d2b5ca3a821a2f73eb0e118efb6e9ad2f9bc05dd2"
+  },
+  "projection": {
+    "tool": "semalume-rs tailor",
+    "tool_version": "0.1.22",
+    "deep_grammar_sha256": "sha256:ce139fa8fb0a6fd33766e88d2b5ca3a821a2f73eb0e118efb6e9ad2f9bc05dd2",
+    "bindings_sha256": "sha256:74d55d96160b744a8d4a502ee4b0864ffb0188176d210d306250f8d82dce039f",
+    "derived_grammar_sha256": "sha256:d1777b1007e7b39c4c931a9b9f013b03f097c151dd1fde65212abdd413deb761",
+    "selector_count": 9,
+    "embed_count": 0,
+    "report_digest": "sha256:687715933ea51e3c945d609af7584f79e5ac8ded7b0a0c1c4b8a81c3ce76c5a3"
   }
 }

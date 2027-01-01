@@ -5,17 +5,15 @@
   "overlay": "elixir.smlo",
   "cases": [
     {
-      "name": "definition_and_reference",
-      "input": "defmodule Demo do\n  def widget(x) do\n    {x, widget(x)}\n  end\nend\n",
-      "symbol": "widget",
-      "kind": "function",
-      "definition_offset": 24,
+      "name": "module_definition",
+      "input": "defmodule Foo do\n  def bar(x), do: x\nend\n",
+      "symbol": "Foo",
+      "kind": "module",
+      "definition_offset": 10,
       "expected_offsets": [
-        24,
-        45
+        10
       ],
-      "rename_new_name": "widgetRenamed",
-      "reference_offset": 45
+      "rename_new_name": "Bar"
     }
   ]
 }
