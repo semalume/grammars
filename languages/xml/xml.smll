@@ -1,0 +1,30 @@
+semalume_semantic_lint "1.0" language xml {
+  title "XML semantic-lint profile"
+  description "Declarative semantic checks for XML: duplicate attributes on an element or XML declaration."
+
+  rule check_duplicate_attribute {
+    severity error
+    title "Duplicate attribute"
+    message "attribute '{name}' is declared more than once on '{scope}'"
+    description "An element or XML declaration repeats the same attribute name; XML forbids duplicate attribute names on one element."
+    kind duplicate-declaration
+    normalize exact
+    declarations {
+      selector path "**.attribute.attr_name"
+    }
+    scope {
+      selector path "**.open_tag.tag_name"
+      selector path "**.empty_tag.tag_name"
+      selector path "**.prolog.XMLDeclOpen"
+    }
+  }
+
+  catalogue {
+    entry check_duplicate_attribute {
+      status implemented
+      severity error
+      title "Duplicate attribute"
+      notes "Selects attribute name leaves through CST parser paths and scopes them to the enclosing open_tag/empty_tag element name or prolog XML declaration anchor so equal attribute names on different elements never collide."
+    }
+  }
+}

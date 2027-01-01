@@ -2,19 +2,33 @@
   "kind": "semalume.semantic-overlay-source",
   "schema_version": "1.0.0",
   "title": "xml semantic overlay",
-  "description": "Declarative scope and symbol-kind overlay for xml, grounded in the xml.smls role vocabulary and the xml corpus delimiter set.",
+  "description": "Declarative scope and symbol-kind overlay for XML over the semalume-cst CST parser paths: element tag names and attribute names.",
   "overlay": {
-    "definition_roles": [
-      "entity.name.tag",
-      "entity.name.attribute"
-    ],
-    "reference_roles": [
-      "entity.name"
-    ],
-    "symbol_kinds": {
-      "entity.name.attribute": "property",
-      "entity.name.entity": "constant",
-      "entity.name.tag": "tag"
-    }
+    "scopes": [],
+    "definition_roles": [],
+    "reference_roles": [],
+    "symbol_kinds": {},
+    "selectors": [
+      {
+        "path": ["**.open_tag.tag_name"],
+        "classification": "definition",
+        "symbol_kind": "tag"
+      },
+      {
+        "path": ["**.empty_tag.tag_name"],
+        "classification": "definition",
+        "symbol_kind": "tag"
+      },
+      {
+        "path": ["**.close_tag.tag_name"],
+        "classification": "definition",
+        "symbol_kind": "tag"
+      },
+      {
+        "path": ["**.attribute.attr_name"],
+        "classification": "definition",
+        "symbol_kind": "property"
+      }
+    ]
   }
 }

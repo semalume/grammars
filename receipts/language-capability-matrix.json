@@ -111,10 +111,10 @@
   "counts": {
     "languages": 733,
     "tiers": {
-      "tokenizer": 657,
+      "tokenizer": 654,
       "parser": 35,
       "lint": 3,
-      "semantic": 38
+      "semantic": 41
     },
     "capabilities": {
       "highlighting": {
@@ -123,18 +123,18 @@
         "not-applicable": 0
       },
       "parser": {
-        "available": 73,
-        "deferred": 660,
+        "available": 76,
+        "deferred": 657,
         "not-applicable": 0
       },
       "semantic_overlay": {
-        "available": 48,
-        "deferred": 685,
+        "available": 49,
+        "deferred": 684,
         "not-applicable": 0
       },
       "semantic_lint": {
-        "available": 41,
-        "deferred": 692,
+        "available": 44,
+        "deferred": 689,
         "not-applicable": 0
       },
       "diagnostics": {
@@ -167,12 +167,12 @@
       "total": 50,
       "tier_target": "semantic",
       "tiers": {
-        "tokenizer": 10,
+        "tokenizer": 7,
         "parser": 2,
         "lint": 2,
-        "semantic": 36
+        "semantic": 39
       },
-      "target_met": 36,
+      "target_met": 39,
       "capabilities": {
         "highlighting": {
           "available": 50,
@@ -180,18 +180,18 @@
           "not-applicable": 0
         },
         "parser": {
-          "available": 38,
-          "deferred": 12,
+          "available": 41,
+          "deferred": 9,
           "not-applicable": 0
         },
         "semantic_overlay": {
-          "available": 48,
-          "deferred": 2,
+          "available": 49,
+          "deferred": 1,
           "not-applicable": 0
         },
         "semantic_lint": {
-          "available": 38,
-          "deferred": 12,
+          "available": 41,
+          "deferred": 9,
           "not-applicable": 0
         },
         "diagnostics": {
@@ -220,18 +220,18 @@
           "not-applicable": 0
         }
       },
-      "blocked_languages": 14,
+      "blocked_languages": 11,
       "blockers_by_code": {
-        "cst-scopes-unavailable": 6,
+        "cst-scopes-unavailable": 5,
         "deep-grammar-coarse-embedded-regions": 1,
         "deep-grammar-entry-mismatch": 1,
-        "deep-grammar-no-captures": 4,
+        "deep-grammar-no-captures": 1,
         "deep-grammar-parse-failure": 1,
         "deep-grammar-skips-tokens": 4,
         "deep-grammar-unselected": 1,
-        "embedded-plan-blocks-retailoring": 3,
-        "navigation-declaration-captures-missing": 2,
-        "no-declaration-captures": 6,
+        "embedded-plan-blocks-retailoring": 2,
+        "navigation-declaration-captures-missing": 1,
+        "no-declaration-captures": 4,
         "token-layer-no-parser-captures": 2
       }
     }
@@ -2928,19 +2928,19 @@
     },
     {
       "id": "css",
-      "tier": "tokenizer",
+      "tier": "semantic",
       "priority": {
         "member": true,
         "group": "markup-and-docs",
         "target_tier": "semantic"
       },
-      "grammar_profile": "tokenizer",
+      "grammar_profile": "parser",
       "navigation_mode": "overlay",
       "capabilities": {
         "highlighting": "available",
-        "parser": "deferred",
+        "parser": "available",
         "semantic_overlay": "available",
-        "semantic_lint": "deferred",
+        "semantic_lint": "available",
         "diagnostics": "available",
         "navigation": "available",
         "recovery": "available",
@@ -2948,13 +2948,25 @@
         "formatting": "available"
       },
       "evidence": {
+        "parser": {
+          "profile": "parser",
+          "deep": true,
+          "projection": true
+        },
+        "semantic_lint": {
+          "profile": "css.smll",
+          "rules": 1,
+          "cases": 5,
+          "checks": 31,
+          "passed": 31
+        },
         "semantic_overlay": {
           "overlay": "css.smlo",
-          "scopes": 3,
-          "definition_roles": 7,
-          "reference_roles": 1,
-          "symbol_kinds": 10,
-          "selectors": 0,
+          "scopes": 0,
+          "definition_roles": 0,
+          "reference_roles": 0,
+          "symbol_kinds": 0,
+          "selectors": 1,
           "cases": 1,
           "checks": 18,
           "passed": 18
@@ -2963,13 +2975,7 @@
           "model": "formatting/css.smlf",
           "checks": 39
         }
-      },
-      "blockers": [
-        "deep-grammar-no-captures",
-        "embedded-plan-blocks-retailoring",
-        "no-declaration-captures"
-      ],
-      "blocker_note": "Deep css3 grammar exposes zero captures; css is also an embedded compiled-plan language in semalume-rs. Lite CSS captures are selector/property tokens with no declaration structure."
+      }
     },
     {
       "id": "css_django",
@@ -9943,19 +9949,19 @@
     },
     {
       "id": "objective_c",
-      "tier": "tokenizer",
+      "tier": "semantic",
       "priority": {
         "member": true,
         "group": "general-purpose",
         "target_tier": "semantic"
       },
-      "grammar_profile": "tokenizer",
+      "grammar_profile": "parser",
       "navigation_mode": "overlay",
       "capabilities": {
         "highlighting": "available",
-        "parser": "deferred",
+        "parser": "available",
         "semantic_overlay": "available",
-        "semantic_lint": "deferred",
+        "semantic_lint": "available",
         "diagnostics": "available",
         "navigation": "available",
         "recovery": "available",
@@ -9963,23 +9969,30 @@
         "formatting": "deferred"
       },
       "evidence": {
+        "parser": {
+          "profile": "parser",
+          "deep": true,
+          "projection": true
+        },
+        "semantic_lint": {
+          "profile": "objective_c.smll",
+          "rules": 1,
+          "cases": 5,
+          "checks": 31,
+          "passed": 31
+        },
         "semantic_overlay": {
           "overlay": "objective_c.smlo",
-          "scopes": 3,
-          "definition_roles": 4,
-          "reference_roles": 1,
-          "symbol_kinds": 6,
-          "selectors": 0,
+          "scopes": 0,
+          "definition_roles": 0,
+          "reference_roles": 0,
+          "symbol_kinds": 0,
+          "selectors": 6,
           "cases": 1,
           "checks": 18,
           "passed": 18
         }
-      },
-      "blockers": [
-        "deep-grammar-no-captures",
-        "cst-scopes-unavailable"
-      ],
-      "blocker_note": "Deep objc grammar exposes zero `as` captures; lite objc_class_name and objc_class_name_b capture both @interface and @implementation names, so duplicate grouping would flag every class."
+      }
     },
     {
       "id": "objective_c_pygments",
@@ -10652,7 +10665,7 @@
           "definition_roles": 0,
           "reference_roles": 0,
           "symbol_kinds": 0,
-          "selectors": 4,
+          "selectors": 5,
           "cases": 1,
           "checks": 18,
           "passed": 18
@@ -15824,32 +15837,50 @@
     },
     {
       "id": "xml",
-      "tier": "tokenizer",
+      "tier": "semantic",
       "priority": {
         "member": true,
         "group": "data-and-serialization",
         "target_tier": "semantic"
       },
-      "grammar_profile": "tokenizer",
-      "navigation_mode": "generic",
+      "grammar_profile": "parser",
+      "navigation_mode": "overlay",
       "capabilities": {
         "highlighting": "available",
-        "parser": "deferred",
-        "semantic_overlay": "deferred",
-        "semantic_lint": "deferred",
+        "parser": "available",
+        "semantic_overlay": "available",
+        "semantic_lint": "available",
         "diagnostics": "available",
         "navigation": "available",
         "recovery": "available",
         "embedded_languages": "not-applicable",
         "formatting": "deferred"
       },
-      "evidence": {},
-      "blockers": [
-        "deep-grammar-no-captures",
-        "no-declaration-captures",
-        "navigation-declaration-captures-missing"
-      ],
-      "blocker_note": "Deep xml grammar exposes zero `as` captures; lite open_tag/close_tag/attribute leaves are flat with no tag/attribute scope."
+      "evidence": {
+        "parser": {
+          "profile": "parser",
+          "deep": true,
+          "projection": true
+        },
+        "semantic_lint": {
+          "profile": "xml.smll",
+          "rules": 1,
+          "cases": 5,
+          "checks": 31,
+          "passed": 31
+        },
+        "semantic_overlay": {
+          "overlay": "xml.smlo",
+          "scopes": 0,
+          "definition_roles": 0,
+          "reference_roles": 0,
+          "symbol_kinds": 0,
+          "selectors": 4,
+          "cases": 1,
+          "checks": 18,
+          "passed": 18
+        }
+      }
     },
     {
       "id": "xml_cheetah",

@@ -2,38 +2,43 @@
   "kind": "semalume.semantic-overlay-source",
   "schema_version": "1.0.0",
   "title": "objective_c semantic overlay",
-  "description": "Declarative scope and symbol-kind overlay for objective_c, grounded in the objective_c.smls role vocabulary and the objective_c corpus delimiter set.",
+  "description": "Declarative scope and symbol-kind overlay for Objective-C over the semalume-cst CST parser paths: classes and methods.",
   "overlay": {
-    "scopes": [
+    "scopes": [],
+    "definition_roles": [],
+    "reference_roles": [],
+    "symbol_kinds": {},
+    "selectors": [
       {
-        "open": "{",
-        "close": "}"
+        "path": ["**.classInterface.genericTypeSpecifier.identifier.IDENTIFIER"],
+        "classification": "definition",
+        "symbol_kind": "class"
       },
       {
-        "open": "(",
-        "close": ")"
+        "path": ["**.classImplementation.genericTypeSpecifier.identifier.IDENTIFIER"],
+        "classification": "reference",
+        "symbol_kind": "class"
       },
       {
-        "open": "[",
-        "close": "]"
+        "path": ["**.methodDeclaration.methodSelector.selector.identifier.IDENTIFIER"],
+        "classification": "definition",
+        "symbol_kind": "method"
+      },
+      {
+        "path": ["**.methodDeclaration.methodSelector.keywordDeclarator.selector.identifier.IDENTIFIER"],
+        "classification": "definition",
+        "symbol_kind": "method"
+      },
+      {
+        "path": ["**.methodDefinition.methodSelector.selector.identifier.IDENTIFIER"],
+        "classification": "definition",
+        "symbol_kind": "method"
+      },
+      {
+        "path": ["**.methodDefinition.methodSelector.keywordDeclarator.selector.identifier.IDENTIFIER"],
+        "classification": "definition",
+        "symbol_kind": "method"
       }
-    ],
-    "definition_roles": [
-      "entity.name.function",
-      "entity.name.label",
-      "entity.name.class",
-      "entity.name.variable"
-    ],
-    "reference_roles": [
-      "entity.name"
-    ],
-    "symbol_kinds": {
-      "entity.name": "variable",
-      "entity.name.builtin": "variable",
-      "entity.name.class": "class",
-      "entity.name.function": "function",
-      "entity.name.label": "label",
-      "entity.name.variable": "variable"
-    }
+    ]
   }
 }

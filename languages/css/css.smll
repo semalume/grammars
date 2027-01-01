@@ -1,0 +1,29 @@
+semalume_semantic_lint "1.0" language css {
+  title "CSS semantic-lint profile"
+  description "Declarative semantic checks for CSS: duplicate property declarations within one rule block."
+
+  rule check_duplicate_property {
+    severity warning
+    title "Duplicate property declaration"
+    message "property '{name}' is declared more than once in the same block"
+    description "A declaration block declares the same property more than once; later declarations override earlier ones and usually indicate a copy-paste error."
+    kind duplicate-declaration
+    normalize lowercase
+    declarations {
+      selector path "**.declaration.property_.ident.Ident"
+      selector path "**.declaration.property_.Variable"
+    }
+    scope {
+      selector path "**.block.OpenBrace"
+    }
+  }
+
+  catalogue {
+    entry check_duplicate_property {
+      status implemented
+      severity warning
+      title "Duplicate property declaration"
+      notes "Selects declaration property names through CST parser paths and scopes them to the enclosing block OpenBrace leaf so duplicate property names in different rules never collide."
+    }
+  }
+}
