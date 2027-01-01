@@ -417,7 +417,7 @@ module SemanticOverlayConformance
       "languages" => entries,
     }
     line = if failures.empty?
-             "Navigation conformance: #{entries.length} profiles, #{total_checks} checks passed"
+             "Navigation conformance (#{entries.length} profiles): #{total_checks} checks passed"
            else
              "Navigation conformance failures: #{failures.join(', ')}"
            end
