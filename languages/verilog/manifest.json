@@ -25,19 +25,23 @@
   "artifacts": {
     "grammar": {
       "path": "verilog.parg",
-      "source_hash": "sha256:868a85ed650206319b16e986e58f85f95dd3e256056696985668a0c7de0c8ed8"
+      "source_hash": "sha256:4ceb6ae049dfaad4aba046f8f8404a3650e247f86ff88ce7b3327a90c479b1e8"
     },
     "semantics": {
       "path": "verilog.smls",
-      "source_hash": "sha256:544ba0fae3e47c91a2024e5428e3d21153dc67d1a8743d572737c4b9a110feab"
+      "source_hash": "sha256:2fc9659ac5507d440a069401eb3d33813b9b852d28d4416d1c25eba2cd390e8b"
     },
     "semantic_overlay": {
       "path": "verilog.smlo",
-      "source_hash": "sha256:4194eb82d0d0f384307619a23f9fadbb2c611617c12061f6161c7bd6e5499402"
+      "source_hash": "sha256:088f8d0e6781d88d09a6fb900c7d7551728a0455f5ca2450ee3b994ae9fb5063"
+    },
+    "semantic_lint": {
+      "path": "verilog.smll",
+      "source_hash": "sha256:0a9d07702000c6abcbd26451e795d0ef1453aaef08358dcd153194df6dcb1d61"
     }
   },
   "vocabulary_version": "1.0.0",
-  "capability_tier": "tokenizer",
+  "capability_tier": "semantic",
   "service_model": {
     "capabilities": {
       "highlighting": {
@@ -45,14 +49,16 @@
         "component": "syntax+classification"
       },
       "parser": {
-        "status": "deferred"
+        "status": "available",
+        "component": "parser"
       },
       "semantic_overlay": {
         "status": "available",
         "component": "semantic_overlay"
       },
       "semantic_lint": {
-        "status": "deferred"
+        "status": "available",
+        "component": "semantic_lint"
       },
       "semantic_tokens": {
         "status": "deferred"
@@ -97,6 +103,13 @@
         "capabilities": [
           "navigation"
         ]
+      },
+      {
+        "name": "semantic_lint",
+        "version": "1.0.0",
+        "capabilities": [
+          "diagnostics"
+        ]
       }
     ]
   },
@@ -133,8 +146,18 @@
     "repository": "parsanol/grammars",
     "branch": "main",
     "commit": "83ea41877c81b40a259af9f5eb0cc1014e3cd338",
-    "profile": "tokenizer",
-    "path": "lite/grammars/verilog.parg",
-    "sha256": "sha256:868a85ed650206319b16e986e58f85f95dd3e256056696985668a0c7de0c8ed8"
+    "profile": "parser",
+    "path": "grammars/verilog_verilog_verilog.parg",
+    "sha256": "sha256:bfe02cac9cdbae5cd8e99e5eef8df8c3e9c93d56570547e2c010463bd9208d91"
+  },
+  "projection": {
+    "tool": "semalume-rs tailor",
+    "tool_version": "0.1.47",
+    "deep_grammar_sha256": "sha256:bfe02cac9cdbae5cd8e99e5eef8df8c3e9c93d56570547e2c010463bd9208d91",
+    "bindings_sha256": "sha256:2fc9659ac5507d440a069401eb3d33813b9b852d28d4416d1c25eba2cd390e8b",
+    "derived_grammar_sha256": "sha256:4ceb6ae049dfaad4aba046f8f8404a3650e247f86ff88ce7b3327a90c479b1e8",
+    "selector_count": 322,
+    "embed_count": 0,
+    "report_digest": "sha256:d75dcbffb8cc26df3f9e7ea65786fa37eee9e58acfbb5136daf5cfb58ac08d3d"
   }
 }

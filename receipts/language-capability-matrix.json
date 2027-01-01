@@ -111,10 +111,10 @@
   "counts": {
     "languages": 733,
     "tiers": {
-      "tokenizer": 659,
+      "tokenizer": 658,
       "parser": 35,
       "lint": 3,
-      "semantic": 36
+      "semantic": 37
     },
     "capabilities": {
       "highlighting": {
@@ -123,8 +123,8 @@
         "not-applicable": 0
       },
       "parser": {
-        "available": 71,
-        "deferred": 662,
+        "available": 72,
+        "deferred": 661,
         "not-applicable": 0
       },
       "semantic_overlay": {
@@ -133,8 +133,8 @@
         "not-applicable": 0
       },
       "semantic_lint": {
-        "available": 39,
-        "deferred": 694,
+        "available": 40,
+        "deferred": 693,
         "not-applicable": 0
       },
       "diagnostics": {
@@ -167,12 +167,12 @@
       "total": 50,
       "tier_target": "semantic",
       "tiers": {
-        "tokenizer": 12,
+        "tokenizer": 11,
         "parser": 2,
         "lint": 2,
-        "semantic": 34
+        "semantic": 35
       },
-      "target_met": 34,
+      "target_met": 35,
       "capabilities": {
         "highlighting": {
           "available": 50,
@@ -180,8 +180,8 @@
           "not-applicable": 0
         },
         "parser": {
-          "available": 36,
-          "deferred": 14,
+          "available": 37,
+          "deferred": 13,
           "not-applicable": 0
         },
         "semantic_overlay": {
@@ -190,8 +190,8 @@
           "not-applicable": 0
         },
         "semantic_lint": {
-          "available": 36,
-          "deferred": 14,
+          "available": 37,
+          "deferred": 13,
           "not-applicable": 0
         },
         "diagnostics": {
@@ -220,7 +220,7 @@
           "not-applicable": 0
         }
       },
-      "blocked_languages": 17,
+      "blocked_languages": 16,
       "blockers_by_code": {
         "cst-scopes-unavailable": 7,
         "deep-grammar-coarse-embedded-regions": 1,
@@ -231,8 +231,8 @@
         "deep-grammar-unselected": 1,
         "embedded-plan-blocks-retailoring": 3,
         "navigation-declaration-captures-missing": 3,
-        "no-declaration-captures": 7,
-        "token-layer-no-parser-captures": 3
+        "no-declaration-captures": 6,
+        "token-layer-no-parser-captures": 2
       }
     }
   },
@@ -15405,19 +15405,19 @@
     },
     {
       "id": "verilog",
-      "tier": "tokenizer",
+      "tier": "semantic",
       "priority": {
         "member": true,
         "group": "hardware-description",
         "target_tier": "semantic"
       },
-      "grammar_profile": "tokenizer",
+      "grammar_profile": "parser",
       "navigation_mode": "overlay",
       "capabilities": {
         "highlighting": "available",
-        "parser": "deferred",
+        "parser": "available",
         "semantic_overlay": "available",
-        "semantic_lint": "deferred",
+        "semantic_lint": "available",
         "diagnostics": "available",
         "navigation": "available",
         "recovery": "available",
@@ -15425,23 +15425,30 @@
         "formatting": "deferred"
       },
       "evidence": {
+        "parser": {
+          "profile": "parser",
+          "deep": true,
+          "projection": true
+        },
+        "semantic_lint": {
+          "profile": "verilog.smll",
+          "rules": 1,
+          "cases": 3,
+          "checks": 21,
+          "passed": 21
+        },
         "semantic_overlay": {
           "overlay": "verilog.smlo",
-          "scopes": 9,
-          "definition_roles": 1,
-          "reference_roles": 1,
-          "symbol_kinds": 3,
-          "selectors": 0,
+          "scopes": 0,
+          "definition_roles": 0,
+          "reference_roles": 0,
+          "symbol_kinds": 0,
+          "selectors": 1,
           "cases": 1,
           "checks": 18,
           "passed": 18
         }
-      },
-      "blockers": [
-        "token-layer-no-parser-captures",
-        "no-declaration-captures"
-      ],
-      "blocker_note": "Deep verilog grammar is token-layer with 0 `as` captures; lite ident_word is generic with no declaration-only captures."
+      }
     },
     {
       "id": "veryl",

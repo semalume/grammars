@@ -1,0 +1,25 @@
+semalume_semantic_lint "1.0" language verilog {
+  title "Verilog semantic-lint profile"
+  description "Declarative semantic checks for Verilog: duplicate module declarations."
+
+  rule check_duplicate_module {
+    severity error
+    title "Duplicate module declaration"
+    message "module '{name}' is declared more than once"
+    description "Two module declarations share a name; Verilog design units are uniquely identified by module name."
+    kind duplicate-declaration
+    normalize exact
+    declarations {
+      selector path "**.module_declaration.module_identifier.identifier.SIMPLE_IDENTIFIER"
+    }
+  }
+
+  catalogue {
+    entry check_duplicate_module {
+      status implemented
+      severity error
+      title "Duplicate module declaration"
+      notes "Selects module_declaration/module_identifier identifier leaves through CST parser paths; module names are case-sensitive and compared exactly."
+    }
+  }
+}
