@@ -30,6 +30,10 @@
     "semantics": {
       "path": "ocaml.smls",
       "source_hash": "sha256:4810fc253b3d6a79d8d3a13fa5d958a2ef959295acbeabccfe6df9df0a794d09"
+    },
+    "semantic_overlay": {
+      "path": "ocaml.smlo",
+      "source_hash": "sha256:97ac7749e2eacd10999b21f70c62de58c70beff5d11a140845dd0927fc02ba36"
     }
   },
   "vocabulary_version": "1.0.0",
@@ -44,7 +48,8 @@
         "status": "deferred"
       },
       "semantic_overlay": {
-        "status": "deferred"
+        "status": "available",
+        "component": "semantic_overlay"
       },
       "semantic_lint": {
         "status": "deferred"
@@ -57,7 +62,7 @@
       },
       "navigation": {
         "status": "available",
-        "component": "lsp+smp:generic"
+        "component": "lsp+smp:overlay"
       },
       "recovery": {
         "status": "available"
@@ -84,6 +89,13 @@
         "version": "1.0.0",
         "capabilities": [
           "highlighting"
+        ]
+      },
+      {
+        "name": "semantic_overlay",
+        "version": "1.0.0",
+        "capabilities": [
+          "navigation"
         ]
       }
     ]

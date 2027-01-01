@@ -30,6 +30,10 @@
     "semantics": {
       "path": "haskell.smls",
       "source_hash": "sha256:ceec9fe2791b07e5c504e4cd2dae91dc051f22fe53b2acc1242e1deb397e55f0"
+    },
+    "semantic_overlay": {
+      "path": "haskell.smlo",
+      "source_hash": "sha256:ce9c78f1c41af148e424be87df89f0e9220bc8b01f4a0f6aef5b99b55b66c980"
     }
   },
   "vocabulary_version": "1.0.0",
@@ -44,7 +48,8 @@
         "status": "deferred"
       },
       "semantic_overlay": {
-        "status": "deferred"
+        "status": "available",
+        "component": "semantic_overlay"
       },
       "semantic_lint": {
         "status": "deferred"
@@ -57,7 +62,7 @@
       },
       "navigation": {
         "status": "available",
-        "component": "lsp+smp:generic"
+        "component": "lsp+smp:overlay"
       },
       "recovery": {
         "status": "available"
@@ -84,6 +89,13 @@
         "version": "1.0.0",
         "capabilities": [
           "highlighting"
+        ]
+      },
+      {
+        "name": "semantic_overlay",
+        "version": "1.0.0",
+        "capabilities": [
+          "navigation"
         ]
       }
     ]

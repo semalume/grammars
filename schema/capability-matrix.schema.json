@@ -22,12 +22,13 @@
     "tool": { "const": "grammars/tools/capability_matrix.rb" },
     "source": {
       "type": "object",
-      "required": ["registry", "priority", "blockers", "semantic_lint_receipt", "format_conformance_receipt"],
+      "required": ["registry", "priority", "blockers", "semantic_lint_receipt", "navigation_receipt", "format_conformance_receipt"],
       "properties": {
         "registry": { "type": "string", "minLength": 1 },
         "priority": { "type": "string", "minLength": 1 },
         "blockers": { "type": "string", "minLength": 1 },
         "semantic_lint_receipt": { "type": "string", "minLength": 1 },
+        "navigation_receipt": { "type": "string", "minLength": 1 },
         "format_conformance_receipt": { "type": "string", "minLength": 1 }
       },
       "additionalProperties": false
@@ -215,6 +216,7 @@
           "type": "object",
           "properties": {
             "parser": { "$ref": "#/$defs/parserEvidence" },
+            "semantic_overlay": { "$ref": "#/$defs/semanticOverlayEvidence" },
             "semantic_lint": { "$ref": "#/$defs/semanticLintEvidence" },
             "formatting": { "$ref": "#/$defs/formattingEvidence" },
             "embedded": { "$ref": "#/$defs/embeddedEvidence" }
@@ -254,6 +256,22 @@
         "profile": { "enum": ["tokenizer", "parser"] },
         "deep": { "type": "boolean" },
         "projection": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "semanticOverlayEvidence": {
+      "type": "object",
+      "required": ["overlay", "scopes", "definition_roles", "reference_roles", "symbol_kinds", "selectors", "cases", "checks", "passed"],
+      "properties": {
+        "overlay": { "type": "string", "minLength": 1 },
+        "scopes": { "type": "integer", "minimum": 0 },
+        "definition_roles": { "type": "integer", "minimum": 0 },
+        "reference_roles": { "type": "integer", "minimum": 0 },
+        "symbol_kinds": { "type": "integer", "minimum": 0 },
+        "selectors": { "type": "integer", "minimum": 0 },
+        "cases": { "type": "integer", "minimum": 1 },
+        "checks": { "type": "integer", "minimum": 1 },
+        "passed": { "type": "integer", "minimum": 0 }
       },
       "additionalProperties": false
     },

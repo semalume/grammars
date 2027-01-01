@@ -34,6 +34,10 @@
     "semantics": {
       "path": "javascript.smls",
       "source_hash": "sha256:aa51e231ffdadf064fce689924e50c056f95216fc32519a92a07577f073e0830"
+    },
+    "semantic_overlay": {
+      "path": "javascript.smlo",
+      "source_hash": "sha256:b768cb76c566505cfea6258185f90dc838e28839876b63d46f733e6752aeb34c"
     }
   },
   "vocabulary_version": "1.0.0",
@@ -49,7 +53,8 @@
         "component": "parser"
       },
       "semantic_overlay": {
-        "status": "deferred"
+        "status": "available",
+        "component": "semantic_overlay"
       },
       "semantic_lint": {
         "status": "deferred"
@@ -62,7 +67,7 @@
       },
       "navigation": {
         "status": "available",
-        "component": "lsp+smp:generic"
+        "component": "lsp+smp:overlay"
       },
       "recovery": {
         "status": "available"
@@ -90,6 +95,13 @@
         "version": "1.0.0",
         "capabilities": [
           "highlighting"
+        ]
+      },
+      {
+        "name": "semantic_overlay",
+        "version": "1.0.0",
+        "capabilities": [
+          "navigation"
         ]
       }
     ]

@@ -1,0 +1,57 @@
+{
+  "kind": "semalume.semantic-overlay-source",
+  "schema_version": "1.0.0",
+  "title": "verilog semantic overlay",
+  "description": "Declarative scope and symbol-kind overlay for verilog, grounded in the verilog.smls role vocabulary and the verilog corpus delimiter set.",
+  "overlay": {
+    "scopes": [
+      {
+        "open": "{",
+        "close": "}"
+      },
+      {
+        "open": "(",
+        "close": ")"
+      },
+      {
+        "open": "[",
+        "close": "]"
+      },
+      {
+        "open": "begin",
+        "close": "end"
+      },
+      {
+        "open": "case",
+        "close": "endcase"
+      },
+      {
+        "open": "module",
+        "close": "endmodule"
+      },
+      {
+        "open": "function",
+        "close": "endfunction"
+      },
+      {
+        "open": "task",
+        "close": "endtask"
+      },
+      {
+        "open": "fork",
+        "close": "join"
+      }
+    ],
+    "definition_roles": [
+      "entity.name.label"
+    ],
+    "reference_roles": [
+      "entity.name"
+    ],
+    "symbol_kinds": {
+      "entity.name": "variable",
+      "entity.name.builtin": "variable",
+      "entity.name.label": "label"
+    }
+  }
+}

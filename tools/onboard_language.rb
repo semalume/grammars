@@ -533,6 +533,18 @@ module Onboarding
       end
     end
 
+    if manifest.dig("artifacts", "semantic_overlay")
+      overlay_ref = manifest.dig("artifacts", "semantic_overlay")
+      errors << "artifacts.semantic_overlay.path must be #{id}.smlo" unless overlay_ref["path"] == "#{id}.smlo"
+      overlay_path = File.join(dir, "#{id}.smlo")
+      if File.file?(overlay_path)
+        actual = sha256_file(overlay_path)
+        errors << "artifacts.semantic_overlay.source_hash mismatch: manifest #{overlay_ref['source_hash']} vs actual #{actual}" unless overlay_ref["source_hash"] == actual
+      else
+        errors << "artifacts.semantic_overlay lists #{id}.smlo but the file is missing"
+      end
+    end
+
     vocabulary_version = manifest["vocabulary_version"].to_s
     errors << "manifest vocabulary_version #{vocabulary_version.inspect} != vocabulary #{vocabulary['version'].inspect}" unless vocabulary_version == vocabulary["version"].to_s
     tier = manifest["capability_tier"].to_s

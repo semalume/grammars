@@ -30,6 +30,10 @@
     "semantics": {
       "path": "julia.smls",
       "source_hash": "sha256:01aae0e2a1726118c44a8f036e4c6c747946171a97ca3e7db94ac3d209bed6b3"
+    },
+    "semantic_overlay": {
+      "path": "julia.smlo",
+      "source_hash": "sha256:1c8e93521ebceb0c516ed1ac95ee1d27d3894d91794b0f33c05a06bf27340a66"
     }
   },
   "vocabulary_version": "1.0.0",
@@ -44,7 +48,8 @@
         "status": "deferred"
       },
       "semantic_overlay": {
-        "status": "deferred"
+        "status": "available",
+        "component": "semantic_overlay"
       },
       "semantic_lint": {
         "status": "deferred"
@@ -57,7 +62,7 @@
       },
       "navigation": {
         "status": "available",
-        "component": "lsp+smp:generic"
+        "component": "lsp+smp:overlay"
       },
       "recovery": {
         "status": "available"
@@ -84,6 +89,13 @@
         "version": "1.0.0",
         "capabilities": [
           "highlighting"
+        ]
+      },
+      {
+        "name": "semantic_overlay",
+        "version": "1.0.0",
+        "capabilities": [
+          "navigation"
         ]
       }
     ]

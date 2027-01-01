@@ -1,0 +1,53 @@
+{
+  "kind": "semalume.semantic-overlay-source",
+  "schema_version": "1.0.0",
+  "title": "ocaml semantic overlay",
+  "description": "Declarative scope and symbol-kind overlay for ocaml, grounded in the ocaml.smls role vocabulary and the ocaml corpus delimiter set.",
+  "overlay": {
+    "scopes": [
+      {
+        "open": "{",
+        "close": "}"
+      },
+      {
+        "open": "(",
+        "close": ")"
+      },
+      {
+        "open": "[",
+        "close": "]"
+      },
+      {
+        "open": "begin",
+        "close": "end"
+      },
+      {
+        "open": "struct",
+        "close": "end"
+      },
+      {
+        "open": "sig",
+        "close": "end"
+      },
+      {
+        "open": "object",
+        "close": "end"
+      }
+    ],
+    "definition_roles": [
+      "entity.name.class",
+      "entity.name.namespace",
+      "entity.name.tag"
+    ],
+    "reference_roles": [
+      "entity.name"
+    ],
+    "symbol_kinds": {
+      "entity.name": "variable",
+      "entity.name.builtin.pseudo": "variable",
+      "entity.name.class": "class",
+      "entity.name.namespace": "namespace",
+      "entity.name.tag": "tag"
+    }
+  }
+}

@@ -31,6 +31,10 @@
     "semantics": {
       "path": "elixir.smls",
       "source_hash": "sha256:ecf24591b3f96800f911d5afdf895fd618b88d9026cc8e800c8f8340232e588d"
+    },
+    "semantic_overlay": {
+      "path": "elixir.smlo",
+      "source_hash": "sha256:679157ebaa1d7f7bfa3e15c2752915ef714bea11207caa9e3be0474806ae1a89"
     }
   },
   "vocabulary_version": "1.0.0",
@@ -45,7 +49,8 @@
         "status": "deferred"
       },
       "semantic_overlay": {
-        "status": "deferred"
+        "status": "available",
+        "component": "semantic_overlay"
       },
       "semantic_lint": {
         "status": "deferred"
@@ -58,7 +63,7 @@
       },
       "navigation": {
         "status": "available",
-        "component": "lsp+smp:generic"
+        "component": "lsp+smp:overlay"
       },
       "recovery": {
         "status": "available"
@@ -85,6 +90,13 @@
         "version": "1.0.0",
         "capabilities": [
           "highlighting"
+        ]
+      },
+      {
+        "name": "semantic_overlay",
+        "version": "1.0.0",
+        "capabilities": [
+          "navigation"
         ]
       }
     ]

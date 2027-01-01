@@ -411,6 +411,62 @@ jobs:
             --build-dir "$ROOTS/build/artifacts/languages" \
             --receipt receipts/semantic-lint-conformance.json --check
 
+  semantic-overlay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+
+      - name: Materialize grammar sources from parsanol/grammars
+        run: ruby tools/parsanol_sync.rb --fetch-pin "$RUNNER_TEMP/parsanol-grammars" --materialize --check
+
+      - name: Build semalume-rs
+        run: |
+          set -euo pipefail
+          git clone --depth 1 https://github.com/semalume/semalume-rs.git "$RUNNER_TEMP/semalume-rs"
+          cargo build --release --manifest-path "$RUNNER_TEMP/semalume-rs/Cargo.toml"
+
+      - name: Build artifacts and compile semantic overlays
+        run: |
+          set -euo pipefail
+          ROOTS="$RUNNER_TEMP/semalume-roots"
+          mkdir -p "$ROOTS/grammars/languages"
+          ls languages/*/corpus/navigation-cases.json | xargs -n1 dirname | xargs -n1 dirname | xargs -n1 basename | sort -u > "$RUNNER_TEMP/overlay-languages.txt"
+          cat "$RUNNER_TEMP/overlay-languages.txt"
+          ruby -Itools/lib -rlanguage_closure -e 'puts LanguageClosure.source_closure(".", File.readlines(ARGV[0]).map(&:strip).reject(&:empty?))' "$RUNNER_TEMP/overlay-languages.txt" > "$RUNNER_TEMP/overlay-closure.txt"
+          while IFS= read -r id; do
+            [ -n "$id" ] || continue
+            [ -d "languages/$id" ] || { echo "missing language $id" >&2; exit 1; }
+            ln -s "$GITHUB_WORKSPACE/languages/$id" "$ROOTS/grammars/languages/$id"
+          done < "$RUNNER_TEMP/overlay-closure.txt"
+          git clone --depth 1 https://github.com/semalume/semalume-ruby.git "$RUNNER_TEMP/semalume-ruby"
+          gem install parsanol --no-document
+          ruby -I "$RUNNER_TEMP/semalume-ruby/lib" "$RUNNER_TEMP/semalume-ruby/exe/semalume" build \
+            --only languages \
+            --roots "$ROOTS" \
+            --vocabulary "$GITHUB_WORKSPACE/vocabulary/semalume-vocabulary.json"
+          while IFS= read -r id; do
+            [ -n "$id" ] || continue
+            ruby tools/compile_semantic_overlay.rb \
+              --source "languages/$id/$id.smlo" \
+              --package "$ROOTS/build/artifacts/languages/$id/$id.package.json" \
+              --output "$ROOTS/build/artifacts/languages/$id/$id.smlo.json"
+          done < "$RUNNER_TEMP/overlay-languages.txt"
+
+      - name: Navigation conformance and published receipt gate
+        run: |
+          set -euo pipefail
+          ROOTS="$RUNNER_TEMP/semalume-roots"
+          ruby tools/semantic_overlay_conformance.rb --all \
+            --bin "$RUNNER_TEMP/semalume-rs/target/release/semalume-rs" \
+            --build-dir "$ROOTS/build/artifacts/languages" \
+            --receipt receipts/navigation-conformance.json --check
+
   protocol-conformance:
     # Builds semalume-rs and the compiled artifacts for the LSP/SMP language
     # matrix (plain, embedded, delegate and literate languages) and gates on

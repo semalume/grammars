@@ -1,0 +1,38 @@
+{
+  "kind": "semalume.semantic-overlay-source",
+  "schema_version": "1.0.0",
+  "title": "nasm semantic overlay",
+  "description": "Declarative scope and symbol-kind overlay for nasm, grounded in the nasm.smls role vocabulary and the nasm corpus delimiter set.",
+  "overlay": {
+    "scopes": [
+      {
+        "open": "{",
+        "close": "}"
+      },
+      {
+        "open": "[",
+        "close": "]"
+      },
+      {
+        "open": "(",
+        "close": ")"
+      }
+    ],
+    "definition_roles": [
+      "entity.name.label",
+      "entity.name.constant",
+      "entity.name.function",
+      "entity.name.variable"
+    ],
+    "reference_roles": [
+      "entity.name"
+    ],
+    "symbol_kinds": {
+      "entity.name.builtin": "variable",
+      "entity.name.constant": "constant",
+      "entity.name.function": "function",
+      "entity.name.label": "label",
+      "entity.name.variable": "variable"
+    }
+  }
+}

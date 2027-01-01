@@ -29,6 +29,10 @@
     "semantics": {
       "path": "terraform.smls",
       "source_hash": "sha256:76221a65260490b42aacbcb1398df54edad5335b38aae1207f58c60d1d2458e6"
+    },
+    "semantic_overlay": {
+      "path": "terraform.smlo",
+      "source_hash": "sha256:d2de4d63d11d1e2c1538699e4b0215082d6fbfd07a6a69a8a77a411da3d63978"
     }
   },
   "vocabulary_version": "1.0.0",
@@ -44,7 +48,8 @@
         "component": "parser"
       },
       "semantic_overlay": {
-        "status": "deferred"
+        "status": "available",
+        "component": "semantic_overlay"
       },
       "semantic_lint": {
         "status": "deferred"
@@ -57,7 +62,7 @@
       },
       "navigation": {
         "status": "available",
-        "component": "lsp+smp:generic"
+        "component": "lsp+smp:overlay"
       },
       "recovery": {
         "status": "available"
@@ -84,6 +89,13 @@
         "version": "1.0.0",
         "capabilities": [
           "highlighting"
+        ]
+      },
+      {
+        "name": "semantic_overlay",
+        "version": "1.0.0",
+        "capabilities": [
+          "navigation"
         ]
       }
     ]

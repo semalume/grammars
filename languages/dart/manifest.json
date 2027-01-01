@@ -31,6 +31,10 @@
     "semantic_lint": {
       "path": "dart.smll",
       "source_hash": "sha256:cc447023e83a2dc8fe69da667363bcdf5efbcf16257677fcfb9fee024e960b25"
+    },
+    "semantic_overlay": {
+      "path": "dart.smlo",
+      "source_hash": "sha256:1435b7739bdde2ff73fdc49c6c191c181bdfad3aed48898b41a62a6cbed119b3"
     }
   },
   "vocabulary_version": "1.0.0",
@@ -45,7 +49,8 @@
         "status": "deferred"
       },
       "semantic_overlay": {
-        "status": "deferred"
+        "status": "available",
+        "component": "semantic_overlay"
       },
       "semantic_lint": {
         "status": "available",
@@ -59,7 +64,7 @@
       },
       "navigation": {
         "status": "available",
-        "component": "lsp+smp:generic"
+        "component": "lsp+smp:overlay"
       },
       "recovery": {
         "status": "available"
@@ -94,6 +99,13 @@
         "version": "1.0.0",
         "capabilities": [
           "diagnostics"
+        ]
+      },
+      {
+        "name": "semantic_overlay",
+        "version": "1.0.0",
+        "capabilities": [
+          "navigation"
         ]
       }
     ]

@@ -258,6 +258,13 @@ ruby tools/compile_semantic_lint.rb --source languages/express/express.smll \
 ruby tools/semantic_lint_conformance.rb --bin ../semalume-rs/target/release/semalume-rs
 ruby tools/semantic_lint_conformance.rb --all --bin ../semalume-rs/target/release/semalume-rs \
   --receipt receipts/semantic-lint-conformance.json --check
+ruby tools/compile_semantic_overlay.rb --source languages/json/json.smlo \
+  --package ../build/artifacts/languages/json/json.package.json \
+  --output ../build/artifacts/languages/json/json.smlo.json
+ruby tools/semantic_overlay_conformance.rb --all \
+  --bin ../semalume-rs/target/release/semalume-rs \
+  --build-dir ../build/artifacts/languages \
+  --receipt receipts/navigation-conformance.json --check
 ruby tools/capability_matrix.rb --write      # regenerate receipts/language-capability-matrix.json
 ruby tools/capability_matrix.rb --write-manifests
 ruby tools/capability_matrix.rb --check      # gate manifest claims, tiers and the receipt
@@ -302,11 +309,12 @@ trust:
 - `parser` — `grammar_source.profile == "parser"` with a `projection` block (deep parser
   profile: deterministic tailored projection of the canonical deep grammar, lossless CST);
   otherwise `deferred` (tokenizer profile).
-- `semantic_overlay` — declarative scope/definition/reference overlay artifact; currently
-  `deferred` for every language (navigation runs the generic token/role behavior) with the
-  `semantic-overlay-artifact-missing` blocker in `mapping/semantic-depth-blockers.json`
-  until an authored overlay artifact and navigation conformance receipt are added; the
-  semalume-rs runtime already supports `.smlo.json` overlays through its CLI/LSP/SMP adapters.
+- `semantic_overlay` — `<id>.smlo` (declarative scope/definition/reference/symbol-kind
+  overlay source) + `corpus/navigation-cases.json` + static validation + a passing
+  navigation-conformance receipt entry covering the fixture cases through SMP and LSP;
+  otherwise `deferred` with an explicit blocker in `mapping/semantic-depth-blockers.json`.
+  Compiled overlays are sealed as `<id>.smlo.json` in the build tree (sibling of
+  `<id>.smls.json`, auto-discovered by semalume-rs) by `tools/compile_semantic_overlay.rb`.
 - `semantic_lint` — `<id>.smll` + `corpus/semantic-cases.json` + static profile validation +
   a passing semantic-lint conformance receipt entry covering every fixture case.
 - `diagnostics` — syntax diagnostics; semantic diagnostics accompany `semantic_lint`.
@@ -342,6 +350,14 @@ through the static checks, the semalume-rs `lint` CLI and the LSP/SMP adapters a
 language's `corpus/semantic-cases.json` fixtures and writes the aggregate receipt
 `receipts/semantic-lint-conformance.json`; `--check` verifies the committed receipt matches a
 fresh run. CI runs this in the dedicated `semantic-lint` job.
+
+`tools/semantic_overlay_conformance.rb --all` compiles every `languages/<id>/<id>.smlo`
+overlay source against the build package, verifies the sealed `<id>.smlo.json` pairing and
+checksum, and exercises `corpus/navigation-cases.json` through SMP (`smp/workspaceSymbols`,
+`smp/definition`, `smp/references`, `smp/rename`) and LSP (`workspace/symbol`,
+`textDocument/documentSymbol`, `textDocument/definition`, `textDocument/references`,
+`textDocument/rename`) against the auto-discovered overlay in the build directory. It writes
+`receipts/navigation-conformance.json`; CI runs this in the dedicated `semantic-overlay` job.
 
 Language refs in `semalume.bundle` and `semalume.registry` may carry the optional
 `capability_tier` and `capabilities` status map copied from the language manifest.

@@ -1,0 +1,21 @@
+{
+  "kind": "semalume.navigation-cases",
+  "schema_version": "1.0.0",
+  "language": "terraform",
+  "overlay": "terraform.smlo",
+  "cases": [
+    {
+      "name": "definition_and_reference",
+      "input": "resource \"aws_instance\" \"web\" {\n  ami = var.ami\n}\n",
+      "symbol": "ami",
+      "kind": "variable",
+      "definition_offset": 44,
+      "expected_offsets": [
+        34,
+        44
+      ],
+      "rename_new_name": "amiRenamed",
+      "reference_offset": 34
+    }
+  ]
+}

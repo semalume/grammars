@@ -10,8 +10,9 @@
 #   highlighting        corpus/corpus.json + compiled semantics source present
 #   parser              grammar_source.profile == "parser" (deep-grammar
 #                       projection, lossless CST) with a projection block
-#   semantic_overlay    declarative scope/definition/reference overlay artifact
-#                       (none in the registry yet; navigation runs generic)
+#   semantic_overlay    <id>.smlo + corpus/navigation-cases.json + static
+#                       validation + a passing navigation-conformance receipt
+#                       entry covering the fixture cases
 #   semantic_lint       <id>.smll + corpus/semantic-cases.json + static
 #                       validation + a passing semantic-lint conformance
 #                       receipt entry covering every fixture case
@@ -49,7 +50,9 @@ require "optparse"
 require_relative "lib/canonical_json"
 require_relative "lib/data_support"
 require_relative "compile_semantic_lint"
+require_relative "compile_semantic_overlay"
 require_relative "semantic_lint_conformance"
+require_relative "semantic_overlay_conformance"
 
 module CapabilityMatrix
   ROOT = File.expand_path("..", __dir__)
@@ -57,6 +60,7 @@ module CapabilityMatrix
   PRIORITY_PATH = "mapping/priority-languages.json"
   BLOCKERS_PATH = "mapping/semantic-depth-blockers.json"
   SEMANTIC_LINT_RECEIPT = "receipts/semantic-lint-conformance.json"
+  NAVIGATION_RECEIPT = "receipts/navigation-conformance.json"
   FORMAT_RECEIPT = "receipts/format-conformance.json"
   BLOCKABLE_CAPABILITIES = %w[parser semantic_lint semantic_overlay].freeze
 
@@ -204,6 +208,98 @@ module CapabilityMatrix
     [entries, errors]
   end
 
+  def load_navigation_receipt(root)
+    path = File.join(root, NAVIGATION_RECEIPT)
+    return [{}, []] unless File.file?(path)
+
+    receipt = Semalume::DataSupport.load_json(path)
+    errors = []
+    unless receipt["kind"] == "semalume.navigation-conformance-receipt"
+      errors << "#{NAVIGATION_RECEIPT}: kind mismatch"
+    end
+    entries = {}
+    if receipt["languages"].is_a?(Array)
+      receipt["languages"].each do |entry|
+        lang = entry["language"].to_s
+        errors << "#{NAVIGATION_RECEIPT}: duplicate language #{lang}" if entries.key?(lang)
+        entries[lang] = entry
+      end
+    elsif receipt["language"].is_a?(String)
+      entries[receipt["language"]] = receipt
+    else
+      errors << "#{NAVIGATION_RECEIPT}: missing language/languages"
+    end
+    [entries, errors]
+  end
+
+  def validate_overlay_source(lang_dir, id)
+    path = File.join(lang_dir, "#{id}.smlo")
+    source = SemanticOverlayCompiler.load_source(path)
+    errors = []
+    errors << "#{id}: semantic_overlay: overlay source has no overlay payload" unless source["overlay"].is_a?(Hash)
+    [source, errors]
+  rescue SemanticOverlayCompiler::Error => e
+    [nil, ["#{id}: semantic_overlay: #{e.message}"]]
+  end
+
+  def load_navigation_cases(lang_dir, id)
+    path = File.join(lang_dir, "corpus", "navigation-cases.json")
+    return [nil, ["#{id}: semantic_overlay: missing corpus/navigation-cases.json"]] unless File.file?(path)
+
+    cases = Semalume::DataSupport.load_json(path)
+    errors = SemanticOverlayConformance.validate_cases(cases, id)
+      .map { |error| "#{id}: semantic_overlay: #{error}" }
+    [cases, errors]
+  end
+
+  def validate_navigation_entry(entry, id, cases)
+    errors = []
+    if entry.nil?
+      return ["#{id}: semantic_overlay: missing #{NAVIGATION_RECEIPT} entry (run tools/semantic_overlay_conformance.rb --all)"]
+    end
+
+    errors << "#{id}: semantic_overlay: conformance overlay mismatch" unless entry["overlay"] == "#{id}.smlo"
+    checks = entry["checks"].to_i
+    passed = entry["passed"].to_i
+    errors << "#{id}: semantic_overlay: conformance failures present" unless Array(entry["failures"]).empty?
+    errors << "#{id}: semantic_overlay: conformance #{passed}/#{checks} passed" unless checks.positive? && checks == passed
+    results = Array(entry["results"])
+    errors << "#{id}: semantic_overlay: conformance result count mismatch" unless results.length == checks
+    by_name = {}
+    results.each { |result| by_name[result["name"].to_s] = result["passed"] == true }
+    expected = [
+      "compiled overlay passes static validation",
+      "fixture cases reference #{id} overlay",
+      "fixture cases cover definition navigation",
+      "fixture cases pass navigation schema checks",
+      "compiled grammar and semantics present",
+      "compiled overlay artifact matches source and package",
+      "smp semanticOverlay capability advertised",
+      "lsp initialize serverInfo"
+    ]
+    Array(cases && cases["cases"]).each do |test_case|
+      name = test_case["name"].to_s
+      expected << "smp open #{name}"
+      expected << "smp workspaceSymbols #{name}"
+      expected << "smp definition #{name}"
+      expected << "smp references #{name}"
+      expected << "smp rename #{name}"
+      expected << "lsp documentSymbol #{name}"
+      expected << "lsp workspace/symbol #{name}"
+      expected << "lsp definition #{name}"
+      expected << "lsp references #{name}"
+      expected << "lsp rename #{name}"
+    end
+    expected.each do |name|
+      if !by_name.key?(name)
+        errors << "#{id}: semantic_overlay: conformance missing check #{name.inspect}"
+      elsif !by_name[name]
+        errors << "#{id}: semantic_overlay: conformance check failed #{name.inspect}"
+      end
+    end
+    errors
+  end
+
   def load_semantic_cases(lang_dir, id)
     path = File.join(lang_dir, "corpus", "semantic-cases.json")
     return [nil, ["#{id}: semantic_lint: missing corpus/semantic-cases.json"]] unless File.file?(path)
@@ -299,6 +395,8 @@ module CapabilityMatrix
     errors.concat(format_errors)
     semantic_by_lang, semantic_errors = load_semantic_lint_receipt(root)
     errors.concat(semantic_errors)
+    navigation_by_lang, navigation_errors = load_navigation_receipt(root)
+    errors.concat(navigation_errors)
 
     ids = language_ids(root)
     known = ids.to_h { |id| [id, true] }
@@ -309,6 +407,11 @@ module CapabilityMatrix
       next if known[id] && File.file?(File.join(root, "languages", id, "#{id}.smll"))
 
       errors << "#{SEMANTIC_LINT_RECEIPT}: entry for #{id} has no languages/#{id}/#{id}.smll"
+    end
+    navigation_by_lang.each_key do |id|
+      next if known[id] && File.file?(File.join(root, "languages", id, "#{id}.smlo"))
+
+      errors << "#{NAVIGATION_RECEIPT}: entry for #{id} has no languages/#{id}/#{id}.smlo"
     end
     format_by_lang.each_key do |id|
       next if known[id]
@@ -367,7 +470,33 @@ module CapabilityMatrix
         }
       end
 
+      overlay_present = File.file?(File.join(lang_dir, "#{id}.smlo"))
+      overlay_source = nil
+      overlay_cases = nil
       overlay_available = false
+      overlay_evidence = nil
+      navigation_entry = nil
+      if overlay_present
+        overlay_source, overlay_errors = validate_overlay_source(lang_dir, id)
+        errors.concat(overlay_errors)
+        cases_path = File.join(lang_dir, "corpus", "navigation-cases.json")
+        if File.file?(cases_path)
+          overlay_cases, case_errors = load_navigation_cases(lang_dir, id)
+          errors.concat(case_errors)
+          navigation_entry = navigation_by_lang[id]
+          errors.concat(validate_navigation_entry(navigation_entry, id, overlay_cases))
+          if overlay_source && overlay_cases && navigation_entry &&
+             Array(navigation_entry["failures"]).empty? &&
+             navigation_entry["checks"].to_i.positive? &&
+             navigation_entry["passed"].to_i == navigation_entry["checks"].to_i
+            overlay_available = true
+          end
+        elsif navigation_by_lang.key?(id)
+          errors << "#{id}: semantic_overlay: #{NAVIGATION_RECEIPT} entry present without corpus/navigation-cases.json"
+        end
+      elsif navigation_by_lang.key?(id)
+        errors << "#{NAVIGATION_RECEIPT}: entry for #{id} has no overlay source"
+      end
       navigation_mode = overlay_available ? "overlay" : "generic"
       diagnostics = highlighting_available ? "available" : "deferred"
       recovery = manifest.dig("service_model", "capabilities", "recovery", "status").to_s
@@ -403,6 +532,21 @@ module CapabilityMatrix
         }
       end
       evidence["semantic_lint"] = lint_evidence if lint_evidence
+      if overlay_available && navigation_entry
+        overlay = overlay_source["overlay"]
+        overlay_evidence = {
+          "overlay" => "#{id}.smlo",
+          "scopes" => Array(overlay["scopes"]).length,
+          "definition_roles" => Array(overlay["definition_roles"]).length,
+          "reference_roles" => Array(overlay["reference_roles"]).length,
+          "symbol_kinds" => (overlay["symbol_kinds"].is_a?(Hash) ? overlay["symbol_kinds"].length : 0),
+          "selectors" => Array(overlay["selectors"]).length,
+          "cases" => Array(overlay_cases["cases"]).length,
+          "checks" => navigation_entry["checks"].to_i,
+          "passed" => navigation_entry["passed"].to_i
+        }
+        evidence["semantic_overlay"] = overlay_evidence
+      end
       if formatting_available
         evidence["formatting"] = {
           "model" => format_model_rel,
@@ -466,6 +610,7 @@ module CapabilityMatrix
         "priority" => PRIORITY_PATH,
         "blockers" => BLOCKERS_PATH,
         "semantic_lint_receipt" => SEMANTIC_LINT_RECEIPT,
+        "navigation_receipt" => NAVIGATION_RECEIPT,
         "format_conformance_receipt" => FORMAT_RECEIPT
       },
       "capability_keys" => CAPABILITY_KEYS,
@@ -532,7 +677,7 @@ module CapabilityMatrix
     }
   end
 
-  def validate_claims(entry)
+  def validate_claims(entry, root)
     id = entry["id"]
     manifest = entry["manifest"]
     errors = []
@@ -592,20 +737,54 @@ module CapabilityMatrix
         errors << "#{id}: manifest semantic_lint component present without #{id}.smll (run --write-manifests)"
       end
     end
+
+    # Semantic-overlay artifact/compat component are derived facts too.
+    overlay_source = File.join(root, "languages", id, "#{id}.smlo")
+    manifest_overlay = manifest.dig("artifacts", "semantic_overlay")
+    components = Array(manifest.dig("service_model", "components"))
+    if File.file?(overlay_source)
+      if manifest_overlay.nil?
+        errors << "#{id}: manifest artifacts.semantic_overlay missing (run --write-manifests)"
+      elsif manifest_overlay["path"] != "#{id}.smlo"
+        errors << "#{id}: manifest artifacts.semantic_overlay path is #{manifest_overlay['path'].inspect}, expected #{id}.smlo"
+      end
+    elsif manifest_overlay
+      errors << "#{id}: manifest artifacts.semantic_overlay present without #{id}.smlo (run --write-manifests)"
+    end
+    if caps["semantic_overlay"] == "available"
+      unless components.any? { |component| component["name"] == "semantic_overlay" && Array(component["capabilities"]).include?("navigation") }
+        errors << "#{id}: manifest service_model.components missing semantic_overlay component (run --write-manifests)"
+      end
+    elsif components.any? { |component| component["name"] == "semantic_overlay" }
+      errors << "#{id}: manifest semantic_overlay component present without overlay navigation conformance (run --write-manifests)"
+    end
     errors
   end
 
   def validate_manifest_artifact_hash(entry, root)
     id = entry["id"]
-    return [] unless entry["capabilities"]["semantic_lint"] == "available"
-
-    smll_path = File.join(root, "languages", id, "#{id}.smll")
-    expected_hash = sha256(File.read(smll_path))
-    manifest_lint = entry["manifest"].dig("artifacts", "semantic_lint") || {}
     errors = []
-    if manifest_lint["source_hash"] != expected_hash
-      errors << "#{id}: manifest artifacts.semantic_lint.source_hash is stale " \
-                "(expected #{expected_hash}, got #{manifest_lint['source_hash'].inspect}; run --write-manifests)"
+    if entry["capabilities"]["semantic_lint"] == "available"
+      smll_path = File.join(root, "languages", id, "#{id}.smll")
+      expected_hash = sha256(File.read(smll_path))
+      manifest_lint = entry["manifest"].dig("artifacts", "semantic_lint") || {}
+      if manifest_lint["source_hash"] != expected_hash
+        errors << "#{id}: manifest artifacts.semantic_lint.source_hash is stale " \
+                  "(expected #{expected_hash}, got #{manifest_lint['source_hash'].inspect}; run --write-manifests)"
+      end
+    end
+    overlay_path = File.join(root, "languages", id, "#{id}.smlo")
+    manifest_overlay = entry["manifest"].dig("artifacts", "semantic_overlay")
+    if manifest_overlay || File.file?(overlay_path)
+      if File.file?(overlay_path)
+        expected_hash = sha256(File.read(overlay_path))
+        if manifest_overlay.nil? || manifest_overlay["source_hash"] != expected_hash
+          errors << "#{id}: manifest artifacts.semantic_overlay.source_hash is stale " \
+                    "(expected #{expected_hash}, got #{manifest_overlay && manifest_overlay['source_hash'].inspect}; run --write-manifests)"
+        end
+      else
+        errors << "#{id}: manifest artifacts.semantic_overlay lists #{id}.smlo but the file is missing"
+      end
     end
     errors
   end
@@ -628,7 +807,7 @@ module CapabilityMatrix
         manifest, File.join(schema_dir, "language-manifest.schema.json")
       )
       errors.concat(schema_errors.map { |error| "#{id}: manifest schema: #{error}" })
-      errors.concat(validate_claims(entry))
+      errors.concat(validate_claims(entry, root))
       errors.concat(validate_manifest_artifact_hash(entry, root))
     end
 
@@ -700,27 +879,38 @@ module CapabilityMatrix
 
     smll_rel = "#{id}.smll"
     smll_path = File.join(root, "languages", id, smll_rel)
+    overlay_rel = "#{id}.smlo"
+    overlay_path = File.join(root, "languages", id, overlay_rel)
     artifacts = manifest["artifacts"].is_a?(Hash) ? manifest["artifacts"] : {}
+    expected_artifacts = {}
     if File.file?(smll_path)
-      expected_lint = { "path" => smll_rel, "source_hash" => sha256(File.read(smll_path)) }
-      unless artifacts["semantic_lint"] == expected_lint
-        new_artifacts = {}
-        inserted = false
-        artifacts.each do |key, value|
-          next if key == "semantic_lint"
+      expected_artifacts["semantic_lint"] = { "path" => smll_rel, "source_hash" => sha256(File.read(smll_path)) }
+    end
+    if File.file?(overlay_path)
+      expected_artifacts["semantic_overlay"] = { "path" => overlay_rel, "source_hash" => sha256(File.read(overlay_path)) }
+    end
+    if %w[semantic_lint semantic_overlay].any? { |key| artifacts[key] != expected_artifacts[key] }
+      new_artifacts = {}
+      inserted = false
+      artifacts.each do |key, value|
+        next if %w[semantic_lint semantic_overlay].include?(key)
 
-          new_artifacts[key] = value
-          next unless key == "semantics"
+        new_artifacts[key] = value
+        next unless key == "semantics"
 
-          new_artifacts["semantic_lint"] = expected_lint
-          inserted = true
+        %w[semantic_lint semantic_overlay].each do |derived|
+          next unless expected_artifacts.key?(derived)
+
+          new_artifacts[derived] = expected_artifacts[derived]
         end
-        new_artifacts["semantic_lint"] = expected_lint unless inserted
-        manifest["artifacts"] = new_artifacts
-        changed = true
+        inserted = true
       end
-    elsif artifacts.key?("semantic_lint")
-      manifest["artifacts"] = artifacts.reject { |key, _value| key == "semantic_lint" }
+      unless inserted
+        %w[semantic_lint semantic_overlay].each do |derived|
+          new_artifacts[derived] = expected_artifacts[derived] if expected_artifacts.key?(derived)
+        end
+      end
+      manifest["artifacts"] = new_artifacts
       changed = true
     end
 
@@ -734,6 +924,22 @@ module CapabilityMatrix
       end
     else
       filtered = components.reject { |component| component["name"] == "semantic_lint" }
+      if filtered.length != components.length
+        manifest["service_model"]["components"] = filtered
+        changed = true
+      end
+    end
+
+    components = Array(manifest.dig("service_model", "components"))
+    if entry["capabilities"]["semantic_overlay"] == "available"
+      unless components.any? { |component| component["name"] == "semantic_overlay" }
+        manifest["service_model"]["components"] = components + [
+          { "name" => "semantic_overlay", "version" => "1.0.0", "capabilities" => ["navigation"] }
+        ]
+        changed = true
+      end
+    else
+      filtered = components.reject { |component| component["name"] == "semantic_overlay" }
       if filtered.length != components.length
         manifest["service_model"]["components"] = filtered
         changed = true
