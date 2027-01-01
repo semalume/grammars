@@ -22,19 +22,23 @@
   "artifacts": {
     "grammar": {
       "path": "nasm.parg",
-      "source_hash": "sha256:5ddf4189c97580e60bf3a93b1a2afe3684027c623618ec78fb1735ad68161ef4"
+      "source_hash": "sha256:cc1508a7ef7ff9605582e30eb48b28d518e3cc558d087efdfde02ad6a062cf12"
     },
     "semantics": {
       "path": "nasm.smls",
-      "source_hash": "sha256:dbb76c2f3d13b07146dc59f6820030ca32e5a80c3beffd85382f545bced94ce9"
+      "source_hash": "sha256:74142417a49358975cb03be7e4b8d5e18c11cf1cc191a1e8c5446b1b9a72d933"
+    },
+    "semantic_lint": {
+      "path": "nasm.smll",
+      "source_hash": "sha256:669166263f539eeeab756ca20952a4c4bd93b186022038e5b4376d0439f4e8cb"
     },
     "semantic_overlay": {
       "path": "nasm.smlo",
-      "source_hash": "sha256:39fd5693ccefc5434a9207b1f0fe6b484ab6184a5e4bb4889c9930479de96c29"
+      "source_hash": "sha256:020c2b5e8c00396860b1603c884641f5327e21320b688db7620184de28c216fe"
     }
   },
   "vocabulary_version": "1.0.0",
-  "capability_tier": "tokenizer",
+  "capability_tier": "semantic",
   "service_model": {
     "capabilities": {
       "highlighting": {
@@ -42,14 +46,16 @@
         "component": "syntax+classification"
       },
       "parser": {
-        "status": "deferred"
+        "status": "available",
+        "component": "parser"
       },
       "semantic_overlay": {
         "status": "available",
         "component": "semantic_overlay"
       },
       "semantic_lint": {
-        "status": "deferred"
+        "status": "available",
+        "component": "semantic_lint"
       },
       "semantic_tokens": {
         "status": "deferred"
@@ -94,6 +100,13 @@
         "capabilities": [
           "navigation"
         ]
+      },
+      {
+        "name": "semantic_lint",
+        "version": "1.0.0",
+        "capabilities": [
+          "diagnostics"
+        ]
       }
     ]
   },
@@ -127,9 +140,19 @@
   "grammar_source": {
     "repository": "parsanol/grammars",
     "branch": "main",
-    "commit": "06f262d0ea32f1c0d40ee0a98d7e686df36f1b3f",
-    "profile": "tokenizer",
-    "path": "lite/grammars/nasm.parg",
-    "sha256": "sha256:5ddf4189c97580e60bf3a93b1a2afe3684027c623618ec78fb1735ad68161ef4"
+    "commit": "2e46292961aa874473a519cf32755f28df5288d0",
+    "profile": "parser",
+    "path": "grammars/asm_nasm.parg",
+    "sha256": "sha256:573166b66da523d5b93b0abaf78f7b5938165c07c122d2abbba1c7b885ef6067"
+  },
+  "projection": {
+    "tool": "semalume-rs tailor",
+    "tool_version": "0.1.47",
+    "deep_grammar_sha256": "sha256:573166b66da523d5b93b0abaf78f7b5938165c07c122d2abbba1c7b885ef6067",
+    "bindings_sha256": "sha256:74142417a49358975cb03be7e4b8d5e18c11cf1cc191a1e8c5446b1b9a72d933",
+    "derived_grammar_sha256": "sha256:cc1508a7ef7ff9605582e30eb48b28d518e3cc558d087efdfde02ad6a062cf12",
+    "selector_count": 2643,
+    "embed_count": 0,
+    "report_digest": "sha256:dc779c59840075291a8892060acd41de913c1387c7cee147dbbd141b4d7af231"
   }
 }

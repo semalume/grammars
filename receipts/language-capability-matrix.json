@@ -111,10 +111,10 @@
   "counts": {
     "languages": 733,
     "tiers": {
-      "tokenizer": 653,
+      "tokenizer": 651,
       "parser": 34,
       "lint": 3,
-      "semantic": 43
+      "semantic": 45
     },
     "capabilities": {
       "highlighting": {
@@ -123,8 +123,8 @@
         "not-applicable": 0
       },
       "parser": {
-        "available": 77,
-        "deferred": 656,
+        "available": 79,
+        "deferred": 654,
         "not-applicable": 0
       },
       "semantic_overlay": {
@@ -133,8 +133,8 @@
         "not-applicable": 0
       },
       "semantic_lint": {
-        "available": 46,
-        "deferred": 687,
+        "available": 48,
+        "deferred": 685,
         "not-applicable": 0
       },
       "diagnostics": {
@@ -167,12 +167,12 @@
       "total": 50,
       "tier_target": "semantic",
       "tiers": {
-        "tokenizer": 6,
+        "tokenizer": 4,
         "parser": 1,
         "lint": 2,
-        "semantic": 41
+        "semantic": 43
       },
-      "target_met": 41,
+      "target_met": 43,
       "capabilities": {
         "highlighting": {
           "available": 50,
@@ -180,8 +180,8 @@
           "not-applicable": 0
         },
         "parser": {
-          "available": 42,
-          "deferred": 8,
+          "available": 44,
+          "deferred": 6,
           "not-applicable": 0
         },
         "semantic_overlay": {
@@ -190,8 +190,8 @@
           "not-applicable": 0
         },
         "semantic_lint": {
-          "available": 43,
-          "deferred": 7,
+          "available": 45,
+          "deferred": 5,
           "not-applicable": 0
         },
         "diagnostics": {
@@ -220,19 +220,16 @@
           "not-applicable": 0
         }
       },
-      "blocked_languages": 9,
+      "blocked_languages": 7,
       "blockers_by_code": {
-        "cst-scopes-unavailable": 4,
-        "deep-grammar-coarse-embedded-regions": 1,
+        "cst-scopes-unavailable": 3,
         "deep-grammar-entry-mismatch": 1,
         "deep-grammar-no-captures": 1,
         "deep-grammar-parse-failure": 1,
         "deep-grammar-skips-tokens": 4,
         "deep-grammar-unselected": 1,
-        "embedded-plan-blocks-retailoring": 1,
         "navigation-declaration-captures-missing": 1,
-        "no-declaration-captures": 3,
-        "token-layer-no-parser-captures": 1
+        "no-declaration-captures": 2
       }
     }
   },
@@ -5809,19 +5806,19 @@
     },
     {
       "id": "html",
-      "tier": "tokenizer",
+      "tier": "semantic",
       "priority": {
         "member": true,
         "group": "markup-and-docs",
         "target_tier": "semantic"
       },
-      "grammar_profile": "tokenizer",
+      "grammar_profile": "parser",
       "navigation_mode": "overlay",
       "capabilities": {
         "highlighting": "available",
-        "parser": "deferred",
+        "parser": "available",
         "semantic_overlay": "available",
-        "semantic_lint": "deferred",
+        "semantic_lint": "available",
         "diagnostics": "available",
         "navigation": "available",
         "recovery": "available",
@@ -5829,6 +5826,18 @@
         "formatting": "deferred"
       },
       "evidence": {
+        "parser": {
+          "profile": "parser",
+          "deep": true,
+          "projection": true
+        },
+        "semantic_lint": {
+          "profile": "html.smll",
+          "rules": 1,
+          "cases": 5,
+          "checks": 31,
+          "passed": 31
+        },
         "semantic_overlay": {
           "overlay": "html.smlo",
           "scopes": 0,
@@ -5845,13 +5854,7 @@
             "embed"
           ]
         }
-      },
-      "blockers": [
-        "embedded-plan-blocks-retailoring",
-        "deep-grammar-coarse-embedded-regions",
-        "no-declaration-captures"
-      ],
-      "blocker_note": "html is an embedded compiled-plan language in semalume-rs; the deep grammar collapses script/style bodies into atomic SCRIPT_BODY/STYLE_BODY tokens covering the closing tag, losing embedded JS/CSS regions. Lite tag/attribute captures are flat with no tag/attribute scope."
+      }
     },
     {
       "id": "html_cheetah",
@@ -9483,19 +9486,19 @@
     },
     {
       "id": "nasm",
-      "tier": "tokenizer",
+      "tier": "semantic",
       "priority": {
         "member": true,
         "group": "hardware-description",
         "target_tier": "semantic"
       },
-      "grammar_profile": "tokenizer",
+      "grammar_profile": "parser",
       "navigation_mode": "overlay",
       "capabilities": {
         "highlighting": "available",
-        "parser": "deferred",
+        "parser": "available",
         "semantic_overlay": "available",
-        "semantic_lint": "deferred",
+        "semantic_lint": "available",
         "diagnostics": "available",
         "navigation": "available",
         "recovery": "available",
@@ -9503,23 +9506,30 @@
         "formatting": "deferred"
       },
       "evidence": {
+        "parser": {
+          "profile": "parser",
+          "deep": true,
+          "projection": true
+        },
+        "semantic_lint": {
+          "profile": "nasm.smll",
+          "rules": 1,
+          "cases": 3,
+          "checks": 21,
+          "passed": 21
+        },
         "semantic_overlay": {
           "overlay": "nasm.smlo",
-          "scopes": 3,
-          "definition_roles": 4,
-          "reference_roles": 1,
-          "symbol_kinds": 5,
-          "selectors": 0,
+          "scopes": 0,
+          "definition_roles": 0,
+          "reference_roles": 0,
+          "symbol_kinds": 0,
+          "selectors": 2,
           "cases": 1,
           "checks": 18,
           "passed": 18
         }
-      },
-      "blockers": [
-        "token-layer-no-parser-captures",
-        "cst-scopes-unavailable"
-      ],
-      "blocker_note": "Deep asm_nasm grammar is token-layer with 2626 token captures and no parser-rule captures; local labels repeat per section and lite label captures carry the trailing colon."
+      }
     },
     {
       "id": "ncl",

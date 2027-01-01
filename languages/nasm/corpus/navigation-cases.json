@@ -5,15 +5,13 @@
   "overlay": "nasm.smlo",
   "cases": [
     {
-      "name": "definition_navigation",
-      "input": "mov eax, widget\n",
-      "symbol": "widget",
-      "kind": "variable",
-      "definition_offset": 9,
-      "expected_offsets": [
-        9
-      ],
-      "rename_new_name": "widgetRenamed"
+      "name": "global_label_definition",
+      "input": "_start:\n  ret\n",
+      "symbol": "_start",
+      "kind": "label",
+      "definition_offset": 0,
+      "expected_offsets": [0],
+      "rename_new_name": "entry"
     }
   ]
 }
