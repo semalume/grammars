@@ -2,36 +2,37 @@
   "kind": "semalume.semantic-overlay-source",
   "schema_version": "1.0.0",
   "title": "cpp semantic overlay",
-  "description": "Declarative scope and symbol-kind overlay for cpp, grounded in the cpp.smls role vocabulary and the cpp corpus delimiter set.",
+  "description": "Declarative scope and symbol-kind overlay for C++ over semalume-cst parser paths: namespaces, classes, functions, parameters and expression references.",
   "overlay": {
-    "scopes": [
+    "scopes": [],
+    "definition_roles": [],
+    "reference_roles": [],
+    "symbol_kinds": {},
+    "selectors": [
       {
-        "open": "{",
-        "close": "}"
+        "path": ["**.namedNamespaceDefinition.Identifier"],
+        "classification": "definition",
+        "symbol_kind": "namespace"
       },
       {
-        "open": "(",
-        "close": ")"
+        "path": ["**.classSpecifier.classHead.classHeadName.className.Identifier"],
+        "classification": "definition",
+        "symbol_kind": "class"
       },
       {
-        "open": "[",
-        "close": "]"
+        "path": ["**.functionDefinition.declarator.pointerDeclarator.noPointerDeclarator.declaratorid.idExpression.unqualifiedId.Identifier"],
+        "classification": "definition",
+        "symbol_kind": "function"
+      },
+      {
+        "path": ["**.parameterDeclaration.declarator.pointerDeclarator.noPointerDeclarator.declaratorid.idExpression.unqualifiedId.Identifier"],
+        "classification": "definition",
+        "symbol_kind": "variable"
+      },
+      {
+        "path": ["**.primaryExpression.idExpression.unqualifiedId.Identifier"],
+        "classification": "reference"
       }
-    ],
-    "definition_roles": [
-      "entity.name.class",
-      "entity.name.function",
-      "entity.name.label"
-    ],
-    "reference_roles": [
-      "entity.name"
-    ],
-    "symbol_kinds": {
-      "entity.name": "variable",
-      "entity.name.builtin": "variable",
-      "entity.name.class": "class",
-      "entity.name.function": "function",
-      "entity.name.label": "label"
-    }
+    ]
   }
 }

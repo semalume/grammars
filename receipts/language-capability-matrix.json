@@ -111,10 +111,10 @@
   "counts": {
     "languages": 733,
     "tiers": {
-      "tokenizer": 650,
+      "tokenizer": 649,
       "parser": 33,
       "lint": 3,
-      "semantic": 47
+      "semantic": 48
     },
     "capabilities": {
       "highlighting": {
@@ -123,8 +123,8 @@
         "not-applicable": 0
       },
       "parser": {
-        "available": 80,
-        "deferred": 653,
+        "available": 81,
+        "deferred": 652,
         "not-applicable": 0
       },
       "semantic_overlay": {
@@ -133,8 +133,8 @@
         "not-applicable": 0
       },
       "semantic_lint": {
-        "available": 50,
-        "deferred": 683,
+        "available": 51,
+        "deferred": 682,
         "not-applicable": 0
       },
       "diagnostics": {
@@ -167,12 +167,12 @@
       "total": 50,
       "tier_target": "semantic",
       "tiers": {
-        "tokenizer": 3,
+        "tokenizer": 2,
         "parser": 0,
         "lint": 2,
-        "semantic": 45
+        "semantic": 46
       },
-      "target_met": 45,
+      "target_met": 46,
       "capabilities": {
         "highlighting": {
           "available": 50,
@@ -180,8 +180,8 @@
           "not-applicable": 0
         },
         "parser": {
-          "available": 45,
-          "deferred": 5,
+          "available": 46,
+          "deferred": 4,
           "not-applicable": 0
         },
         "semantic_overlay": {
@@ -190,8 +190,8 @@
           "not-applicable": 0
         },
         "semantic_lint": {
-          "available": 47,
-          "deferred": 3,
+          "available": 48,
+          "deferred": 2,
           "not-applicable": 0
         },
         "diagnostics": {
@@ -220,11 +220,10 @@
           "not-applicable": 0
         }
       },
-      "blocked_languages": 5,
+      "blocked_languages": 4,
       "blockers_by_code": {
-        "cst-scopes-unavailable": 2,
+        "cst-scopes-unavailable": 1,
         "deep-grammar-no-captures": 1,
-        "deep-grammar-parse-failure": 1,
         "deep-grammar-skips-tokens": 3,
         "deep-grammar-unselected": 1,
         "no-declaration-captures": 1
@@ -2613,19 +2612,19 @@
     },
     {
       "id": "cpp",
-      "tier": "tokenizer",
+      "tier": "semantic",
       "priority": {
         "member": true,
         "group": "general-purpose",
         "target_tier": "semantic"
       },
-      "grammar_profile": "tokenizer",
+      "grammar_profile": "parser",
       "navigation_mode": "overlay",
       "capabilities": {
         "highlighting": "available",
-        "parser": "deferred",
+        "parser": "available",
         "semantic_overlay": "available",
-        "semantic_lint": "deferred",
+        "semantic_lint": "available",
         "diagnostics": "available",
         "navigation": "available",
         "recovery": "available",
@@ -2633,13 +2632,25 @@
         "formatting": "available"
       },
       "evidence": {
+        "parser": {
+          "profile": "parser",
+          "deep": true,
+          "projection": true
+        },
+        "semantic_lint": {
+          "profile": "cpp.smll",
+          "rules": 1,
+          "cases": 5,
+          "checks": 31,
+          "passed": 31
+        },
         "semantic_overlay": {
           "overlay": "cpp.smlo",
-          "scopes": 3,
-          "definition_roles": 3,
-          "reference_roles": 1,
-          "symbol_kinds": 5,
-          "selectors": 0,
+          "scopes": 0,
+          "definition_roles": 0,
+          "reference_roles": 0,
+          "symbol_kinds": 0,
+          "selectors": 5,
           "cases": 1,
           "checks": 18,
           "passed": 18
@@ -2648,12 +2659,7 @@
           "model": "formatting/cpp.smlf",
           "checks": 46
         }
-      },
-      "blockers": [
-        "deep-grammar-parse-failure",
-        "cst-scopes-unavailable"
-      ],
-      "blocker_note": "Deep cpp grammar rejects corpus C++ (e.g. `public:` class access specifier at line 6) with parse-recovery; coverage ledger records 1/19 accepted. func_name/class_name captures have no scope/overload distinction."
+      }
     },
     {
       "id": "cpp_objdump",
