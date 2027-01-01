@@ -112,9 +112,9 @@
     "languages": 733,
     "tiers": {
       "tokenizer": 662,
-      "parser": 38,
+      "parser": 35,
       "lint": 4,
-      "semantic": 29
+      "semantic": 32
     },
     "capabilities": {
       "highlighting": {
@@ -128,13 +128,13 @@
         "not-applicable": 0
       },
       "semantic_overlay": {
-        "available": 43,
-        "deferred": 690,
+        "available": 46,
+        "deferred": 687,
         "not-applicable": 0
       },
       "semantic_lint": {
-        "available": 33,
-        "deferred": 700,
+        "available": 36,
+        "deferred": 697,
         "not-applicable": 0
       },
       "diagnostics": {
@@ -168,11 +168,11 @@
       "tier_target": "semantic",
       "tiers": {
         "tokenizer": 15,
-        "parser": 5,
+        "parser": 2,
         "lint": 3,
-        "semantic": 27
+        "semantic": 30
       },
-      "target_met": 27,
+      "target_met": 30,
       "capabilities": {
         "highlighting": {
           "available": 50,
@@ -185,13 +185,13 @@
           "not-applicable": 0
         },
         "semantic_overlay": {
-          "available": 43,
-          "deferred": 7,
+          "available": 46,
+          "deferred": 4,
           "not-applicable": 0
         },
         "semantic_lint": {
-          "available": 30,
-          "deferred": 20,
+          "available": 33,
+          "deferred": 17,
           "not-applicable": 0
         },
         "diagnostics": {
@@ -220,7 +220,7 @@
           "not-applicable": 0
         }
       },
-      "blocked_languages": 24,
+      "blocked_languages": 21,
       "blockers_by_code": {
         "cst-scopes-unavailable": 8,
         "deep-grammar-coarse-embedded-regions": 1,
@@ -231,8 +231,8 @@
         "deep-grammar-skips-tokens": 6,
         "deep-grammar-unselected": 1,
         "embedded-plan-blocks-retailoring": 3,
-        "navigation-declaration-captures-missing": 7,
-        "no-declaration-captures": 12,
+        "navigation-declaration-captures-missing": 4,
+        "no-declaration-captures": 9,
         "token-layer-no-parser-captures": 4
       }
     }
@@ -2262,19 +2262,19 @@
     },
     {
       "id": "clojure",
-      "tier": "parser",
+      "tier": "semantic",
       "priority": {
         "member": true,
         "group": "general-purpose",
         "target_tier": "semantic"
       },
       "grammar_profile": "parser",
-      "navigation_mode": "generic",
+      "navigation_mode": "overlay",
       "capabilities": {
         "highlighting": "available",
         "parser": "available",
-        "semantic_overlay": "deferred",
-        "semantic_lint": "deferred",
+        "semantic_overlay": "available",
+        "semantic_lint": "available",
         "diagnostics": "available",
         "navigation": "available",
         "recovery": "available",
@@ -2287,32 +2287,45 @@
           "deep": true,
           "projection": true
         },
+        "semantic_lint": {
+          "profile": "clojure.smll",
+          "rules": 1,
+          "cases": 2,
+          "checks": 16,
+          "passed": 16
+        },
+        "semantic_overlay": {
+          "overlay": "clojure.smlo",
+          "scopes": 3,
+          "definition_roles": 0,
+          "reference_roles": 0,
+          "symbol_kinds": 0,
+          "selectors": 3,
+          "cases": 1,
+          "checks": 18,
+          "passed": 18
+        },
         "formatting": {
           "model": "formatting/clojure.smlf",
           "checks": 38
         }
-      },
-      "blockers": [
-        "no-declaration-captures",
-        "navigation-declaration-captures-missing"
-      ],
-      "blocker_note": "Parser profile restored after parsanol/grammars PR #88 fixed duplicate capture merging on map/tag/host_expr/::keywords. The deep grammar exposes token leaves but no declaration captures for lint/navigation."
+      }
     },
     {
       "id": "cmake",
-      "tier": "parser",
+      "tier": "semantic",
       "priority": {
         "member": true,
         "group": "build-and-infrastructure",
         "target_tier": "semantic"
       },
       "grammar_profile": "parser",
-      "navigation_mode": "generic",
+      "navigation_mode": "overlay",
       "capabilities": {
         "highlighting": "available",
         "parser": "available",
-        "semantic_overlay": "deferred",
-        "semantic_lint": "deferred",
+        "semantic_overlay": "available",
+        "semantic_lint": "available",
         "diagnostics": "available",
         "navigation": "available",
         "recovery": "available",
@@ -2324,13 +2337,26 @@
           "profile": "parser",
           "deep": true,
           "projection": true
+        },
+        "semantic_lint": {
+          "profile": "cmake.smll",
+          "rules": 1,
+          "cases": 2,
+          "checks": 16,
+          "passed": 16
+        },
+        "semantic_overlay": {
+          "overlay": "cmake.smlo",
+          "scopes": 1,
+          "definition_roles": 0,
+          "reference_roles": 0,
+          "symbol_kinds": 0,
+          "selectors": 2,
+          "cases": 1,
+          "checks": 18,
+          "passed": 18
         }
-      },
-      "blockers": [
-        "no-declaration-captures",
-        "navigation-declaration-captures-missing"
-      ],
-      "blocker_note": "Parser-profile CST is flat Identifier/Space/Newline leaves; the deep grammar captures only lexical tokens."
+      }
     },
     {
       "id": "cmhg",
@@ -11810,19 +11836,19 @@
     },
     {
       "id": "r",
-      "tier": "parser",
+      "tier": "semantic",
       "priority": {
         "member": true,
         "group": "general-purpose",
         "target_tier": "semantic"
       },
       "grammar_profile": "parser",
-      "navigation_mode": "generic",
+      "navigation_mode": "overlay",
       "capabilities": {
         "highlighting": "available",
         "parser": "available",
-        "semantic_overlay": "deferred",
-        "semantic_lint": "deferred",
+        "semantic_overlay": "available",
+        "semantic_lint": "available",
         "diagnostics": "available",
         "navigation": "available",
         "recovery": "available",
@@ -11834,13 +11860,26 @@
           "profile": "parser",
           "deep": true,
           "projection": true
+        },
+        "semantic_lint": {
+          "profile": "r.smll",
+          "rules": 1,
+          "cases": 2,
+          "checks": 16,
+          "passed": 16
+        },
+        "semantic_overlay": {
+          "overlay": "r.smlo",
+          "scopes": 3,
+          "definition_roles": 0,
+          "reference_roles": 0,
+          "symbol_kinds": 0,
+          "selectors": 1,
+          "cases": 1,
+          "checks": 18,
+          "passed": 18
         }
-      },
-      "blockers": [
-        "no-declaration-captures",
-        "navigation-declaration-captures-missing"
-      ],
-      "blocker_note": "Parser-profile CST exposes flat ID/operator/literal leaves."
+      }
     },
     {
       "id": "racket",

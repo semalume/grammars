@@ -1,0 +1,25 @@
+semalume_semantic_lint "1.0" language r {
+  title "R semantic-lint profile"
+  description "Declarative semantic checks for R: duplicate top-level assignments."
+
+  rule check_duplicate_assignment {
+    severity warning
+    title "Duplicate assignment"
+    message "assignment '{name}' is defined more than once"
+    description "Two top-level assignments bind the same name; the later assignment replaces the earlier one."
+    kind duplicate-declaration
+    normalize exact
+    declarations {
+      selector path "**.assignmentDecl.ID"
+    }
+  }
+
+  catalogue {
+    entry check_duplicate_assignment {
+      status implemented
+      severity warning
+      title "Duplicate assignment"
+      notes "Selects assignmentDecl left-hand identifiers through CST parser paths."
+    }
+  }
+}

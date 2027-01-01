@@ -1,0 +1,29 @@
+{
+  "kind": "semalume.semantic-lint-cases",
+  "schema_version": "1.0.0",
+  "language": "clojure",
+  "profile": "clojure.smll",
+  "cases": [
+    {
+      "name": "clean_definition",
+      "tags": [
+        "clean"
+      ],
+      "input": "(defn foo [x] x)\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_definition",
+      "tags": [
+        "duplicate-declaration"
+      ],
+      "input": "(defn foo [x] x)\n(defn foo [y] y)\n",
+      "expect": [
+        {
+          "code": "check_duplicate_declaration",
+          "severity": "warning"
+        }
+      ]
+    }
+  ]
+}

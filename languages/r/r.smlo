@@ -2,7 +2,7 @@
   "kind": "semalume.semantic-overlay-source",
   "schema_version": "1.0.0",
   "title": "r semantic overlay",
-  "description": "Declarative scope and symbol-kind overlay for r, grounded in the r.smls role vocabulary and the r corpus delimiter set.",
+  "description": "Declarative scope and symbol-kind overlay for r over the semalume-cst CST parser paths.",
   "overlay": {
     "scopes": [
       {
@@ -18,11 +18,17 @@
         "close": "]"
       }
     ],
-    "reference_roles": [
-      "entity.name"
-    ],
-    "symbol_kinds": {
-      "entity.name": "variable"
-    }
+    "definition_roles": [],
+    "reference_roles": [],
+    "symbol_kinds": {},
+    "selectors": [
+      {
+        "path": [
+          "**.assignmentDecl.ID"
+        ],
+        "classification": "definition",
+        "symbol_kind": "variable"
+      }
+    ]
   }
 }

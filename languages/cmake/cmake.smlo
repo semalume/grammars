@@ -2,7 +2,7 @@
   "kind": "semalume.semantic-overlay-source",
   "schema_version": "1.0.0",
   "title": "cmake semantic overlay",
-  "description": "Declarative scope and symbol-kind overlay for cmake, grounded in the cmake.smls role vocabulary and the cmake corpus delimiter set.",
+  "description": "Declarative scope and symbol-kind overlay for cmake over the semalume-cst CST parser paths.",
   "overlay": {
     "scopes": [
       {
@@ -10,11 +10,24 @@
         "close": ")"
       }
     ],
-    "reference_roles": [
-      "entity.name"
-    ],
-    "symbol_kinds": {
-      "entity.name": "variable"
-    }
+    "definition_roles": [],
+    "reference_roles": [],
+    "symbol_kinds": {},
+    "selectors": [
+      {
+        "path": [
+          "**.function_decl.declName.Identifier"
+        ],
+        "classification": "definition",
+        "symbol_kind": "function"
+      },
+      {
+        "path": [
+          "**.macro_decl.declName.Identifier"
+        ],
+        "classification": "definition",
+        "symbol_kind": "function"
+      }
+    ]
   }
 }

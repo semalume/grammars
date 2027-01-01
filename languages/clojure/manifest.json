@@ -30,19 +30,23 @@
   "artifacts": {
     "grammar": {
       "path": "clojure.parg",
-      "source_hash": "sha256:4e623c00348cd2c4d60de6f53643e9f51048af1bd01555719bee872fd37957c7"
+      "source_hash": "sha256:e701343faef766154f4e51d7e8599eb823e5963fc467509a5b9ee5d62bcb062e"
     },
     "semantics": {
       "path": "clojure.smls",
-      "source_hash": "sha256:19e845f819155a2856b15058f914d35bb41d2fce944725931854fe2d30dd4e62"
+      "source_hash": "sha256:3a033540ee1182680fb7c4901b1898ed55ec1e39423dde1a71eb4c75f6068acc"
     },
     "semantic_overlay": {
       "path": "clojure.smlo",
-      "source_hash": "sha256:5bc402defea546eef74e1d7beeea1fcca0911f3886ecb0ceacdd0c30e66c8041"
+      "source_hash": "sha256:6cfd24253b84e434de5fbb3be9a6b02e24adf620e38d66a952746db4ff723547"
+    },
+    "semantic_lint": {
+      "path": "clojure.smll",
+      "source_hash": "sha256:58ccdf2c0ad9f9855cee4701f882f0a082a157030b518dc539f564101d7c4f9e"
     }
   },
   "vocabulary_version": "1.0.0",
-  "capability_tier": "parser",
+  "capability_tier": "semantic",
   "service_model": {
     "capabilities": {
       "highlighting": {
@@ -54,10 +58,12 @@
         "component": "parser"
       },
       "semantic_overlay": {
-        "status": "deferred"
+        "status": "available",
+        "component": "semantic_overlay"
       },
       "semantic_lint": {
-        "status": "deferred"
+        "status": "available",
+        "component": "semantic_lint"
       },
       "semantic_tokens": {
         "status": "deferred"
@@ -67,7 +73,7 @@
       },
       "navigation": {
         "status": "available",
-        "component": "lsp+smp:generic"
+        "component": "lsp+smp:overlay"
       },
       "recovery": {
         "status": "available"
@@ -95,6 +101,20 @@
         "version": "1.0.0",
         "capabilities": [
           "highlighting"
+        ]
+      },
+      {
+        "name": "semantic_lint",
+        "version": "1.0.0",
+        "capabilities": [
+          "diagnostics"
+        ]
+      },
+      {
+        "name": "semantic_overlay",
+        "version": "1.0.0",
+        "capabilities": [
+          "navigation"
         ]
       }
     ]
@@ -129,19 +149,19 @@
   "grammar_source": {
     "repository": "parsanol/grammars",
     "branch": "main",
-    "commit": "07e07c8fc29494d615f77ae1e7c818f6448b47b9",
+    "commit": "2a82b49fa17f6790fd83291ef41837c1b32dce62",
     "profile": "parser",
     "path": "grammars/clojure.parg",
-    "sha256": "sha256:1322551beea71c634126a2b6706fac8503d99d08d53eed0a25df1a1f84715d1a"
+    "sha256": "sha256:342c40c047787ea900e7e84f565c39d53ec0098d6120ac1542642abfa8c492e6"
   },
   "projection": {
     "tool": "semalume-rs tailor",
     "tool_version": "0.1.22",
-    "deep_grammar_sha256": "sha256:1322551beea71c634126a2b6706fac8503d99d08d53eed0a25df1a1f84715d1a",
-    "bindings_sha256": "sha256:19e845f819155a2856b15058f914d35bb41d2fce944725931854fe2d30dd4e62",
-    "derived_grammar_sha256": "sha256:4e623c00348cd2c4d60de6f53643e9f51048af1bd01555719bee872fd37957c7",
-    "selector_count": 35,
+    "deep_grammar_sha256": "sha256:342c40c047787ea900e7e84f565c39d53ec0098d6120ac1542642abfa8c492e6",
+    "bindings_sha256": "sha256:3a033540ee1182680fb7c4901b1898ed55ec1e39423dde1a71eb4c75f6068acc",
+    "derived_grammar_sha256": "sha256:e701343faef766154f4e51d7e8599eb823e5963fc467509a5b9ee5d62bcb062e",
+    "selector_count": 45,
     "embed_count": 0,
-    "report_digest": "sha256:c958dbe674831473bd79639900b92d52d1a7bb0f018c5219d23849e268f279a5"
+    "report_digest": "sha256:4c72dbfadee9d80f923003bbf601369b2817c06f03d3fcc8506bc0bbd318edfe"
   }
 }
