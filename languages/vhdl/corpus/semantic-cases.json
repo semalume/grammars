@@ -1,0 +1,50 @@
+{
+  "kind": "semalume.semantic-lint-cases",
+  "schema_version": "1.0.0",
+  "language": "vhdl",
+  "profile": "vhdl.smll",
+  "cases": [
+    {
+      "name": "clean_distinct_signals",
+      "tags": ["clean"],
+      "input": "entity e is\nend entity;\narchitecture rtl of e is\n  signal s : bit;\n  signal t : bit;\nbegin\nend architecture;\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_signal_same_architecture",
+      "tags": ["error"],
+      "input": "entity e is\nend entity;\narchitecture rtl of e is\n  signal s : bit;\n  signal s : bit;\nbegin\nend architecture;\n",
+      "expect": [
+        { "code": "check_duplicate_signal", "severity": "error" }
+      ]
+    },
+    {
+      "name": "duplicate_signal_case_insensitive",
+      "tags": ["error"],
+      "input": "entity e is\nend entity;\narchitecture rtl of e is\n  signal s : bit;\n  signal S : bit;\nbegin\nend architecture;\n",
+      "expect": [
+        { "code": "check_duplicate_signal", "severity": "error" }
+      ]
+    },
+    {
+      "name": "clean_same_signal_in_different_architectures",
+      "tags": ["clean"],
+      "input": "entity e1 is\nend entity;\nentity e2 is\nend entity;\narchitecture a1 of e1 is\n  signal s : bit;\nbegin\nend architecture;\narchitecture a2 of e2 is\n  signal s : bit;\nbegin\nend architecture;\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_port_same_entity",
+      "tags": ["error"],
+      "input": "entity e is\n  port (clk : in bit; clk : in bit);\nend entity;\n",
+      "expect": [
+        { "code": "check_duplicate_port", "severity": "error" }
+      ]
+    },
+    {
+      "name": "clean_same_port_in_different_entities",
+      "tags": ["clean"],
+      "input": "entity e1 is\n  port (clk : in bit);\nend entity;\nentity e2 is\n  port (clk : in bit);\nend entity;\n",
+      "expect": []
+    }
+  ]
+}

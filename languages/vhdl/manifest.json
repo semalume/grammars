@@ -24,19 +24,23 @@
   "artifacts": {
     "grammar": {
       "path": "vhdl.parg",
-      "source_hash": "sha256:845ccbeb7b57e312f31e7961cbe247c74cf1d5eac6d483ddd2937ee902d21134"
+      "source_hash": "sha256:41302433f6df4ccd32d3aa8156180f7642c38410268189eab7ed047670e9a04d"
     },
     "semantics": {
       "path": "vhdl.smls",
-      "source_hash": "sha256:ec6b0545b4857fb1e14196a7a6d5e3a23c0c874ecf2536f4b1c45043c2aa94d4"
+      "source_hash": "sha256:74ec2b81dac32d85c2f5c3a7057696ea10addb347c70eb22a6347016664acd34"
+    },
+    "semantic_lint": {
+      "path": "vhdl.smll",
+      "source_hash": "sha256:0342a02287548e801c18955f6b9ead392cdb2159e2003f5ab6ac8a2e58a24280"
     },
     "semantic_overlay": {
       "path": "vhdl.smlo",
-      "source_hash": "sha256:da6b2283f86e7e894be17629c729c90e83b86f1bd86a06796b2b874ef8abefe8"
+      "source_hash": "sha256:6e88d305c2de709131ec1ddc136819320666e4d6912466459c2c30b86412d2b2"
     }
   },
   "vocabulary_version": "1.0.0",
-  "capability_tier": "tokenizer",
+  "capability_tier": "semantic",
   "service_model": {
     "capabilities": {
       "highlighting": {
@@ -44,13 +48,16 @@
         "component": "syntax+classification"
       },
       "parser": {
-        "status": "deferred"
+        "status": "available",
+        "component": "parser"
       },
       "semantic_overlay": {
-        "status": "deferred"
+        "status": "available",
+        "component": "semantic_overlay"
       },
       "semantic_lint": {
-        "status": "deferred"
+        "status": "available",
+        "component": "semantic_lint"
       },
       "semantic_tokens": {
         "status": "deferred"
@@ -60,7 +67,7 @@
       },
       "navigation": {
         "status": "available",
-        "component": "lsp+smp:generic"
+        "component": "lsp+smp:overlay"
       },
       "recovery": {
         "status": "available"
@@ -88,6 +95,20 @@
         "version": "1.0.0",
         "capabilities": [
           "highlighting"
+        ]
+      },
+      {
+        "name": "semantic_lint",
+        "version": "1.0.0",
+        "capabilities": [
+          "diagnostics"
+        ]
+      },
+      {
+        "name": "semantic_overlay",
+        "version": "1.0.0",
+        "capabilities": [
+          "navigation"
         ]
       }
     ]
@@ -122,9 +143,19 @@
   "grammar_source": {
     "repository": "parsanol/grammars",
     "branch": "main",
-    "commit": "2e46292961aa874473a519cf32755f28df5288d0",
-    "profile": "tokenizer",
-    "path": "lite/grammars/vhdl.parg",
-    "sha256": "sha256:845ccbeb7b57e312f31e7961cbe247c74cf1d5eac6d483ddd2937ee902d21134"
+    "commit": "04d85d8dc5c3761755ea891a269eaea834435b12",
+    "profile": "parser",
+    "path": "grammars/vhdl_vhdl.parg",
+    "sha256": "sha256:4bd92384c988b2a4fc8ebba9895eac09bf493e92e56818eaf8e22a3d1f0b2428"
+  },
+  "projection": {
+    "tool": "semalume-rs tailor",
+    "tool_version": "0.1.47",
+    "deep_grammar_sha256": "sha256:4bd92384c988b2a4fc8ebba9895eac09bf493e92e56818eaf8e22a3d1f0b2428",
+    "bindings_sha256": "sha256:74ec2b81dac32d85c2f5c3a7057696ea10addb347c70eb22a6347016664acd34",
+    "derived_grammar_sha256": "sha256:41302433f6df4ccd32d3aa8156180f7642c38410268189eab7ed047670e9a04d",
+    "selector_count": 407,
+    "embed_count": 0,
+    "report_digest": "sha256:68882bb7e57a3ccd59052b84fd60a1a23f25605d4c37025d30dcc55b5a2c4185"
   }
 }

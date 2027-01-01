@@ -111,10 +111,10 @@
   "counts": {
     "languages": 733,
     "tiers": {
-      "tokenizer": 652,
-      "parser": 34,
+      "tokenizer": 650,
+      "parser": 33,
       "lint": 3,
-      "semantic": 44
+      "semantic": 47
     },
     "capabilities": {
       "highlighting": {
@@ -123,18 +123,18 @@
         "not-applicable": 0
       },
       "parser": {
-        "available": 78,
-        "deferred": 655,
+        "available": 80,
+        "deferred": 653,
         "not-applicable": 0
       },
       "semantic_overlay": {
-        "available": 49,
-        "deferred": 684,
+        "available": 50,
+        "deferred": 683,
         "not-applicable": 0
       },
       "semantic_lint": {
-        "available": 47,
-        "deferred": 686,
+        "available": 50,
+        "deferred": 683,
         "not-applicable": 0
       },
       "diagnostics": {
@@ -167,12 +167,12 @@
       "total": 50,
       "tier_target": "semantic",
       "tiers": {
-        "tokenizer": 5,
-        "parser": 1,
+        "tokenizer": 3,
+        "parser": 0,
         "lint": 2,
-        "semantic": 42
+        "semantic": 45
       },
-      "target_met": 42,
+      "target_met": 45,
       "capabilities": {
         "highlighting": {
           "available": 50,
@@ -180,18 +180,18 @@
           "not-applicable": 0
         },
         "parser": {
-          "available": 43,
-          "deferred": 7,
+          "available": 45,
+          "deferred": 5,
           "not-applicable": 0
         },
         "semantic_overlay": {
-          "available": 49,
-          "deferred": 1,
+          "available": 50,
+          "deferred": 0,
           "not-applicable": 0
         },
         "semantic_lint": {
-          "available": 44,
-          "deferred": 6,
+          "available": 47,
+          "deferred": 3,
           "not-applicable": 0
         },
         "diagnostics": {
@@ -220,18 +220,14 @@
           "not-applicable": 0
         }
       },
-      "blocked_languages": 8,
+      "blocked_languages": 5,
       "blockers_by_code": {
-        "cst-scopes-unavailable": 3,
-        "deep-grammar-coarse-embedded-regions": 1,
-        "deep-grammar-entry-mismatch": 1,
+        "cst-scopes-unavailable": 2,
         "deep-grammar-no-captures": 1,
         "deep-grammar-parse-failure": 1,
-        "deep-grammar-skips-tokens": 4,
+        "deep-grammar-skips-tokens": 3,
         "deep-grammar-unselected": 1,
-        "embedded-plan-blocks-retailoring": 1,
-        "navigation-declaration-captures-missing": 1,
-        "no-declaration-captures": 3
+        "no-declaration-captures": 1
       }
     }
   },
@@ -5808,19 +5804,19 @@
     },
     {
       "id": "html",
-      "tier": "tokenizer",
+      "tier": "semantic",
       "priority": {
         "member": true,
         "group": "markup-and-docs",
         "target_tier": "semantic"
       },
-      "grammar_profile": "tokenizer",
+      "grammar_profile": "parser",
       "navigation_mode": "overlay",
       "capabilities": {
         "highlighting": "available",
-        "parser": "deferred",
+        "parser": "available",
         "semantic_overlay": "available",
-        "semantic_lint": "deferred",
+        "semantic_lint": "available",
         "diagnostics": "available",
         "navigation": "available",
         "recovery": "available",
@@ -5828,6 +5824,18 @@
         "formatting": "deferred"
       },
       "evidence": {
+        "parser": {
+          "profile": "parser",
+          "deep": true,
+          "projection": true
+        },
+        "semantic_lint": {
+          "profile": "html.smll",
+          "rules": 1,
+          "cases": 5,
+          "checks": 31,
+          "passed": 31
+        },
         "semantic_overlay": {
           "overlay": "html.smlo",
           "scopes": 0,
@@ -5844,13 +5852,7 @@
             "embed"
           ]
         }
-      },
-      "blockers": [
-        "embedded-plan-blocks-retailoring",
-        "deep-grammar-coarse-embedded-regions",
-        "no-declaration-captures"
-      ],
-      "blocker_note": "html is an embedded compiled-plan language in semalume-rs; the deep grammar collapses script/style bodies into atomic SCRIPT_BODY/STYLE_BODY tokens covering the closing tag, losing embedded JS/CSS regions. Lite tag/attribute captures are flat with no tag/attribute scope."
+      }
     },
     {
       "id": "html_cheetah",
@@ -15536,19 +15538,19 @@
     },
     {
       "id": "vhdl",
-      "tier": "tokenizer",
+      "tier": "semantic",
       "priority": {
         "member": true,
         "group": "hardware-description",
         "target_tier": "semantic"
       },
-      "grammar_profile": "tokenizer",
-      "navigation_mode": "generic",
+      "grammar_profile": "parser",
+      "navigation_mode": "overlay",
       "capabilities": {
         "highlighting": "available",
-        "parser": "deferred",
-        "semantic_overlay": "deferred",
-        "semantic_lint": "deferred",
+        "parser": "available",
+        "semantic_overlay": "available",
+        "semantic_lint": "available",
         "diagnostics": "available",
         "navigation": "available",
         "recovery": "available",
@@ -15556,18 +15558,34 @@
         "formatting": "available"
       },
       "evidence": {
+        "parser": {
+          "profile": "parser",
+          "deep": true,
+          "projection": true
+        },
+        "semantic_lint": {
+          "profile": "vhdl.smll",
+          "rules": 2,
+          "cases": 6,
+          "checks": 36,
+          "passed": 36
+        },
+        "semantic_overlay": {
+          "overlay": "vhdl.smlo",
+          "scopes": 0,
+          "definition_roles": 0,
+          "reference_roles": 0,
+          "symbol_kinds": 0,
+          "selectors": 8,
+          "cases": 1,
+          "checks": 18,
+          "passed": 18
+        },
         "formatting": {
           "model": "formatting/vhdl.smlf",
           "checks": 44
         }
-      },
-      "blockers": [
-        "deep-grammar-entry-mismatch",
-        "deep-grammar-skips-tokens",
-        "no-declaration-captures",
-        "navigation-declaration-captures-missing"
-      ],
-      "blocker_note": "Deep vhdl grammar entry is abstract_literal and skips COMMENT; lite vhdl captures only keyword/type/attribute tokens with no identifier declarations."
+      }
     },
     {
       "id": "viml",
@@ -16355,7 +16373,7 @@
     },
     {
       "id": "yaml",
-      "tier": "parser",
+      "tier": "semantic",
       "priority": {
         "member": true,
         "group": "data-and-serialization",
@@ -16367,7 +16385,7 @@
         "highlighting": "available",
         "parser": "available",
         "semantic_overlay": "available",
-        "semantic_lint": "deferred",
+        "semantic_lint": "available",
         "diagnostics": "available",
         "navigation": "available",
         "recovery": "available",
@@ -16380,6 +16398,13 @@
           "deep": true,
           "projection": true
         },
+        "semantic_lint": {
+          "profile": "yaml.smll",
+          "rules": 1,
+          "cases": 7,
+          "checks": 41,
+          "passed": 41
+        },
         "semantic_overlay": {
           "overlay": "yaml.smlo",
           "scopes": 2,
@@ -16391,11 +16416,7 @@
           "checks": 18,
           "passed": 18
         }
-      },
-      "blockers": [
-        "cst-scopes-unavailable"
-      ],
-      "blocker_note": "Deep yaml grammar (PR #90) is tailored with parser profile and passing semantic-overlay navigation; duplicate-key/mapping-scope semantic lint is blocked because mapping keys lack nested block-scope anchors."
+      }
     },
     {
       "id": "yaml_jinja",
