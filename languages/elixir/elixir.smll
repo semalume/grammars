@@ -1,0 +1,25 @@
+semalume_semantic_lint "1.0" language elixir {
+  title "Elixir semantic-lint profile"
+  description "Declarative semantic checks for Elixir: duplicate module definitions."
+
+  rule check_duplicate_module_definition {
+    severity warning
+    title "Duplicate module definition"
+    message "module '{name}' is defined more than once"
+    description "Two defmodule definitions share a name; redefining a module replaces the earlier definition."
+    kind duplicate-declaration
+    normalize exact
+    declarations {
+      selector path "**.module_def.ALIAS"
+    }
+  }
+
+  catalogue {
+    entry check_duplicate_module_definition {
+      status implemented
+      severity warning
+      title "Duplicate module definition"
+      notes "Selects defmodule module_def ALIAS names through CST parser paths."
+    }
+  }
+}

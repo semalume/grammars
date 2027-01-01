@@ -26,19 +26,23 @@
   "artifacts": {
     "grammar": {
       "path": "elixir.parg",
-      "source_hash": "sha256:3edd0aadf847e7e519ae8cac938ca1de597631f4725d78db5bd22892592a7041"
+      "source_hash": "sha256:2ba36ddd0563a84b116751a1bdf0f032584d77fc64c02d94f186b1bad07cca6e"
     },
     "semantics": {
       "path": "elixir.smls",
-      "source_hash": "sha256:ecf24591b3f96800f911d5afdf895fd618b88d9026cc8e800c8f8340232e588d"
+      "source_hash": "sha256:4382005b9fa293855d50b9af683ff76eb46efb20884ad0dfa748a855a971511f"
     },
     "semantic_overlay": {
       "path": "elixir.smlo",
-      "source_hash": "sha256:679157ebaa1d7f7bfa3e15c2752915ef714bea11207caa9e3be0474806ae1a89"
+      "source_hash": "sha256:5a684f286b6607cbb86e4188d68c7d95585c163b2376f48850e60ef8e47992e3"
+    },
+    "semantic_lint": {
+      "path": "elixir.smll",
+      "source_hash": "sha256:7aa4dcfc25f51d26bfaadc0cd84f07a48f0cc1f78c2d58ebc926f7d505c410d0"
     }
   },
   "vocabulary_version": "1.0.0",
-  "capability_tier": "tokenizer",
+  "capability_tier": "semantic",
   "service_model": {
     "capabilities": {
       "highlighting": {
@@ -46,14 +50,16 @@
         "component": "syntax+classification"
       },
       "parser": {
-        "status": "deferred"
+        "status": "available",
+        "component": "parser"
       },
       "semantic_overlay": {
         "status": "available",
         "component": "semantic_overlay"
       },
       "semantic_lint": {
-        "status": "deferred"
+        "status": "available",
+        "component": "semantic_lint"
       },
       "semantic_tokens": {
         "status": "deferred"
@@ -98,6 +104,13 @@
         "capabilities": [
           "navigation"
         ]
+      },
+      {
+        "name": "semantic_lint",
+        "version": "1.0.0",
+        "capabilities": [
+          "diagnostics"
+        ]
       }
     ]
   },
@@ -131,9 +144,19 @@
   "grammar_source": {
     "repository": "parsanol/grammars",
     "branch": "main",
-    "commit": "2a82b49fa17f6790fd83291ef41837c1b32dce62",
-    "profile": "tokenizer",
-    "path": "lite/grammars/elixir.parg",
-    "sha256": "sha256:3edd0aadf847e7e519ae8cac938ca1de597631f4725d78db5bd22892592a7041"
+    "commit": "e9b89eabecb4a844b2a76cb9f3fffbebfefb1611",
+    "profile": "parser",
+    "path": "grammars/elixir.parg",
+    "sha256": "sha256:25339ad649ca69fad5ae913b54f9123a5af1c39d451de59309df98bd7653ab5f"
+  },
+  "projection": {
+    "tool": "semalume-rs tailor",
+    "tool_version": "0.1.22",
+    "deep_grammar_sha256": "sha256:25339ad649ca69fad5ae913b54f9123a5af1c39d451de59309df98bd7653ab5f",
+    "bindings_sha256": "sha256:4382005b9fa293855d50b9af683ff76eb46efb20884ad0dfa748a855a971511f",
+    "derived_grammar_sha256": "sha256:2ba36ddd0563a84b116751a1bdf0f032584d77fc64c02d94f186b1bad07cca6e",
+    "selector_count": 99,
+    "embed_count": 0,
+    "report_digest": "sha256:aae70eeadde3c9c41e12583eaf3434cd00f79ae46b7a0ae47498febae327c5b9"
   }
 }

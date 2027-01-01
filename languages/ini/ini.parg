@@ -1,0 +1,25 @@
+# Semalume tokenizer grammar extracted from a deep PARG grammar.
+# Generated deterministically by semalume-rs tailor from the deep grammar and .smls
+# appearance bindings -- edit the deep grammar or bindings, not this file.
+grammar Ini version "1.0.0" edition 2 {
+  crlf = ( %x0D %x0A )
+  lf = %x0A
+  ws = *( ( %x20 / %x09 ) )
+  ini = *( ( blank / comment / section / setting ) )
+  blank = ( ( ws newline ) ) as blank
+  comment = ( ( ws comment_mark [ comment_text ] [ newline ] ) ) as comment
+  comment_mark = ( ( %x3B / %x23 ) ) as comment_mark
+  comment_text = ( 1*( %x20-10FFFF ) ) as comment_text
+  section = ( ( ws lbracket ws section_name ws rbracket ws [ newline ] ) ) as section
+  section_name = ( 1*( name_char ) ) as name
+  setting = ( ( ws key ws [ setting_tail ] [ newline ] ) ) as setting
+  setting_tail = ( ( setting_separator ws [ setting_value ] ) ) as setting_tail
+  setting_separator = ( ( %x3D / %x3A ) ) as setting_separator
+  setting_value = ( 1*( %x20-10FFFF ) ) as setting_value
+  key = ( 1*( name_char ) ) as key
+  name_char = ( %x20-22 / %x24-39 / %x3C / %x3E-5A / %x5C / %x5E-10FFFF )
+  newline = ( ( crlf / lf ) ) as newline
+  lbracket = ( %x5B ) as lbracket
+  rbracket = ( %x5D ) as rbracket
+  entry main: ini
+}

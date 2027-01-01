@@ -2,7 +2,7 @@
   "kind": "semalume.semantic-overlay-source",
   "schema_version": "1.0.0",
   "title": "elixir semantic overlay",
-  "description": "Declarative scope and symbol-kind overlay for elixir, grounded in the elixir.smls role vocabulary and the elixir corpus delimiter set.",
+  "description": "Declarative scope and symbol-kind overlay for elixir over the semalume-cst CST parser paths.",
   "overlay": {
     "scopes": [
       {
@@ -14,10 +14,6 @@
         "close": ")"
       },
       {
-        "open": "[",
-        "close": "]"
-      },
-      {
         "open": "do",
         "close": "end"
       },
@@ -26,18 +22,17 @@
         "close": "end"
       }
     ],
-    "definition_roles": [
-      "entity.name.constant",
-      "entity.name.variable"
-    ],
-    "reference_roles": [
-      "entity.name"
-    ],
-    "symbol_kinds": {
-      "entity.name": "variable",
-      "entity.name.builtin.pseudo": "variable",
-      "entity.name.constant": "constant",
-      "entity.name.variable": "variable"
-    }
+    "definition_roles": [],
+    "reference_roles": [],
+    "symbol_kinds": {},
+    "selectors": [
+      {
+        "path": [
+          "**.module_def.ALIAS"
+        ],
+        "classification": "definition",
+        "symbol_kind": "module"
+      }
+    ]
   }
 }

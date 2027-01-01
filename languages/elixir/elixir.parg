@@ -1,0 +1,158 @@
+# Semalume tokenizer grammar extracted from a deep PARG grammar.
+# Generated deterministically by semalume-rs tailor from the deep grammar and .smls
+# appearance bindings -- edit the deep grammar or bindings, not this file.
+grammar ElixirParser version "1.0.0" edition 2 {
+  atomic __trivia_ws_SPACES = 1*( ( %x09 / %x20 ) )
+  trivia = 1*( ( __trivia_ws_SPACES / COMMENT ) )
+  parse = ( ( [ trivia ] block [ trivia ] !( ( %x00-D7FF / %xE000-10FFFF ) ) ) ) as parse
+  block = ( ( [ trivia ] [ ( [ trivia ] eoe ) ] [ ( [ trivia ] expression *( ( [ trivia ] eoe [ trivia ] expression ) ) ) ] [ ( [ trivia ] eoe ) ] ) ) as block
+  eoe = ( ( [ trivia ] 1*( ( [ trivia ] ( SCOL / NL ) ) ) ) ) as eoe
+  expression = ( ( expression [ trivia ] expression_tail !( ( !( ( %x00-D7FF / %xE000-10FFFF ) ) ( %x00-D7FF / %xE000-10FFFF ) ) ) ) / ( expression [ trivia ] [ ( [ trivia ] DOT ) ] [ trivia ] OPAR [ ( [ trivia ] expressions_ [ ( [ trivia ] COMMA *( ( [ trivia ] NL ) ) [ trivia ] options_ ) ] ) ] [ trivia ] CPAR !( ( !( ( %x00-D7FF / %xE000-10FFFF ) ) ( %x00-D7FF / %xE000-10FFFF ) ) ) ) / ( expression [ trivia ] [ ( [ trivia ] DOT ) ] [ trivia ] OPAR *( ( [ trivia ] NL ) ) [ trivia ] options_ *( ( [ trivia ] !( CPAR ) [ trivia ] NL ) ) [ trivia ] CPAR !( ( !( ( %x00-D7FF / %xE000-10FFFF ) ) ( %x00-D7FF / %xE000-10FFFF ) ) ) ) / ( ( [ trivia ] module_def ) ) as expression / ( ( [ trivia ] function_def ) ) as expression / ( ( [ trivia ] macro_def ) ) as expression / ( ( [ trivia ] for ) ) as expression / ( ( [ trivia ] with ) ) as expression / ( ( [ trivia ] try ) ) as expression / ( expression [ trivia ] expressions_ [ ( [ trivia ] COMMA *( ( [ trivia ] NL ) ) [ trivia ] options_ ) ] !( ( !( ( %x00-D7FF / %xE000-10FFFF ) ) ( %x00-D7FF / %xE000-10FFFF ) ) ) ) / ( expression [ trivia ] [ ( [ trivia ] options_ ) ] [ trivia ] expressions_ !( ( !( ( %x00-D7FF / %xE000-10FFFF ) ) ( %x00-D7FF / %xE000-10FFFF ) ) ) ) / ( expression [ trivia ] options_ !( ( !( ( %x00-D7FF / %xE000-10FFFF ) ) ( %x00-D7FF / %xE000-10FFFF ) ) ) ) / ( ( [ trivia ] anonymous_function ) ) as expression / ( ( [ trivia ] OPAR [ trivia ] expression [ trivia ] CPAR ) ) as expression / ( ( [ trivia ] AT [ trivia ] expression [ ( [ trivia ] options_ ) ] ) ) as expression / ( ( [ trivia ] unaryOp [ trivia ] expression ) ) as expression / ( expression [ trivia ] mulOp [ trivia ] expression !( ( !( ( %x00-D7FF / %xE000-10FFFF ) ) ( %x00-D7FF / %xE000-10FFFF ) ) ) ) / ( expression [ trivia ] addOp [ trivia ] expression !( ( !( ( %x00-D7FF / %xE000-10FFFF ) ) ( %x00-D7FF / %xE000-10FFFF ) ) ) ) / ( expression [ trivia ] listOp [ trivia ] expression !( ( !( ( %x00-D7FF / %xE000-10FFFF ) ) ( %x00-D7FF / %xE000-10FFFF ) ) ) ) / ( expression [ trivia ] inOp [ trivia ] expression !( ( !( ( %x00-D7FF / %xE000-10FFFF ) ) ( %x00-D7FF / %xE000-10FFFF ) ) ) ) / ( expression [ trivia ] PIPE_GT [ trivia ] expression !( ( !( ( %x00-D7FF / %xE000-10FFFF ) ) ( %x00-D7FF / %xE000-10FFFF ) ) ) ) / ( expression [ trivia ] otherOp [ trivia ] expression !( ( !( ( %x00-D7FF / %xE000-10FFFF ) ) ( %x00-D7FF / %xE000-10FFFF ) ) ) ) / ( expression [ trivia ] bitOp [ trivia ] expression !( ( !( ( %x00-D7FF / %xE000-10FFFF ) ) ( %x00-D7FF / %xE000-10FFFF ) ) ) ) / ( expression [ trivia ] relOp [ trivia ] expression !( ( !( ( %x00-D7FF / %xE000-10FFFF ) ) ( %x00-D7FF / %xE000-10FFFF ) ) ) ) / ( expression [ trivia ] eqOp [ trivia ] expression !( ( !( ( %x00-D7FF / %xE000-10FFFF ) ) ( %x00-D7FF / %xE000-10FFFF ) ) ) ) / ( expression [ trivia ] andOp [ trivia ] expression !( ( !( ( %x00-D7FF / %xE000-10FFFF ) ) ( %x00-D7FF / %xE000-10FFFF ) ) ) ) / ( expression [ trivia ] orOp [ trivia ] expression !( ( !( ( %x00-D7FF / %xE000-10FFFF ) ) ( %x00-D7FF / %xE000-10FFFF ) ) ) ) / ( expression [ trivia ] EQ [ trivia ] expression !( ( !( ( %x00-D7FF / %xE000-10FFFF ) ) ( %x00-D7FF / %xE000-10FFFF ) ) ) ) / ( ( [ trivia ] AMP [ trivia ] expression ) ) as expression / ( expression [ trivia ] PIPE [ trivia ] expression !( ( !( ( %x00-D7FF / %xE000-10FFFF ) ) ( %x00-D7FF / %xE000-10FFFF ) ) ) ) / ( expression [ trivia ] COL2 [ trivia ] expression !( ( !( ( %x00-D7FF / %xE000-10FFFF ) ) ( %x00-D7FF / %xE000-10FFFF ) ) ) ) / ( expression [ trivia ] WHEN [ trivia ] expression !( ( !( ( %x00-D7FF / %xE000-10FFFF ) ) ( %x00-D7FF / %xE000-10FFFF ) ) ) ) / ( expression [ trivia ] BSLASH2 [ trivia ] expression !( ( !( ( %x00-D7FF / %xE000-10FFFF ) ) ( %x00-D7FF / %xE000-10FFFF ) ) ) ) / ( expression [ trivia ] RARROW *( ( [ trivia ] NL ) ) [ trivia ] expression !( ( !( ( %x00-D7FF / %xE000-10FFFF ) ) ( %x00-D7FF / %xE000-10FFFF ) ) ) ) / ( expression [ trivia ] LARROW [ trivia ] expression !( ( !( ( %x00-D7FF / %xE000-10FFFF ) ) ( %x00-D7FF / %xE000-10FFFF ) ) ) ) / ( ( [ trivia ] list ) ) as expression / ( ( [ trivia ] tuple ) ) as expression / ( ( [ trivia ] map ) ) as expression / ( ( [ trivia ] bool_ ) ) as expression / ( ( [ trivia ] bitstring ) ) as expression / ( ( [ trivia ] case ) ) as expression / ( ( [ trivia ] cond ) ) as expression / ( ( [ trivia ] if ) ) as expression / ( ( [ trivia ] unless ) ) as expression / ( ( [ trivia ] operator ) ) as expression / ( ( [ trivia ] do_block ) ) as expression / ( ( [ trivia ] variables ) ) as expression / ( ( [ trivia ] ATOM ) ) as expression / ( ( [ trivia ] INTEGER ) ) as expression / ( ( [ trivia ] HEXADECIMAL ) ) as expression / ( ( [ trivia ] OCTAL ) ) as expression / ( ( [ trivia ] BINARY ) ) as expression / ( ( [ trivia ] FLOAT ) ) as expression / ( ( [ trivia ] SIGIL ) ) as expression / ( ( [ trivia ] SINGLE_LINE_STRING ) ) as expression / ( ( [ trivia ] MULTI_LINE_STRING ) ) as expression / ( ( [ trivia ] SINGLE_LINE_CHARLIST ) ) as expression / ( ( [ trivia ] MULTI_LINE_CHARLIST ) ) as expression / ( ( [ trivia ] ALIAS ) ) as expression / ( ( [ trivia ] CODEPOINT ) ) as expression / ( ( [ trivia ] NIL ) ) as expression )
+  unaryOp = ( ( ( [ trivia ] ADD ) / ( [ trivia ] SUB ) / ( [ trivia ] EXCL ) / ( [ trivia ] CARET ) / ( [ trivia ] NOT ) / ( [ trivia ] TILDE3 ) ) ) as unaryOp
+  mulOp = ( ( ( [ trivia ] MUL ) / ( [ trivia ] DIV ) ) ) as mulOp
+  addOp = ( ( ( [ trivia ] ADD ) / ( [ trivia ] SUB ) ) ) as addOp
+  listOp = ( ( ( [ trivia ] ADD3 ) / ( [ trivia ] SUB3 ) / ( [ trivia ] ADD2 ) / ( [ trivia ] SUB2 ) / ( [ trivia ] DOT2 ) / ( [ trivia ] LTGT ) ) ) as listOp
+  inOp = ( ( ( [ trivia ] IN ) / ( [ trivia ] NOT [ trivia ] IN ) ) ) as inOp
+  relOp = ( ( ( [ trivia ] LT_EQ ) / ( [ trivia ] GT_EQ ) / ( [ trivia ] LT ) / ( [ trivia ] GT ) ) ) as relOp
+  eqOp = ( ( ( [ trivia ] EQ3 ) / ( [ trivia ] EXCL_EQ2 ) / ( [ trivia ] EQ2 ) / ( [ trivia ] EXCL_EQ ) / ( [ trivia ] EQ_TILDE ) ) ) as eqOp
+  andOp = ( ( ( [ trivia ] AMP3 ) / ( [ trivia ] AND ) / ( [ trivia ] AMP2 ) ) ) as andOp
+  orOp = ( ( ( [ trivia ] PIPE3 ) / ( [ trivia ] PIPE2 ) / ( [ trivia ] OR ) ) ) as orOp
+  bitOp = ( ( ( [ trivia ] LT3 ) / ( [ trivia ] GT3 ) ) ) as bitOp
+  otherOp = ( ( ( [ trivia ] GT2_TILDE ) / ( [ trivia ] TILDE_GT2 ) / ( [ trivia ] LT_TILDE_GT ) / ( [ trivia ] LT_PIPE_GT ) / ( [ trivia ] LT_TILDE ) / ( [ trivia ] TILDE_GT ) ) ) as otherOp
+  operator = ( ( ( [ trivia ] unaryOp ) / ( [ trivia ] mulOp ) / ( [ trivia ] addOp ) / ( [ trivia ] listOp ) / ( [ trivia ] inOp ) / ( [ trivia ] relOp ) / ( [ trivia ] eqOp ) / ( [ trivia ] andOp ) / ( [ trivia ] orOp ) / ( [ trivia ] bitOp ) / ( [ trivia ] otherOp ) ) ) as operator
+  expression_tail = ( ( ( [ trivia ] OBRACK [ trivia ] expression [ trivia ] CBRACK ) / ( [ trivia ] DOT [ trivia ] expression ) ) ) as expression_tail
+  do_block = ( ( [ trivia ] DO *( ( [ trivia ] NL ) ) [ ( [ trivia ] block ) ] *( ( [ trivia ] NL ) ) [ ( [ trivia ] AFTER *( ( [ trivia ] NL ) ) [ trivia ] block *( ( [ trivia ] NL ) ) ) ] [ trivia ] END ) ) as do_block
+  bool_ = ( ( ( [ trivia ] TRUE ) / ( [ trivia ] FALSE ) ) ) as bool_
+  list = ( ( ( [ trivia ] OBRACK *( ( [ trivia ] NL ) ) [ trivia ] expressions_ [ ( [ trivia ] COMMA ) ] *( ( [ trivia ] !( CBRACK ) [ trivia ] NL ) ) [ trivia ] CBRACK ) / ( [ trivia ] OBRACK *( ( [ trivia ] NL ) ) [ ( [ trivia ] expressions_ [ ( [ trivia ] COMMA ) ] *( ( [ trivia ] NL ) ) ) ] [ trivia ] CBRACK ) / ( [ trivia ] OBRACK *( ( [ trivia ] NL ) ) [ trivia ] tuples [ ( [ trivia ] COMMA [ trivia ] short_map_entries ) ] *( ( [ trivia ] !( CBRACK ) [ trivia ] NL ) ) [ trivia ] CBRACK ) / ( [ trivia ] OBRACK *( ( [ trivia ] NL ) ) [ trivia ] short_map_entries *( ( [ trivia ] !( CBRACK ) [ trivia ] NL ) ) [ trivia ] CBRACK ) ) ) as list
+  tuples = ( ( [ trivia ] tuple *( ( [ trivia ] COMMA [ trivia ] tuple ) ) ) ) as tuples
+  tuple = ( ( [ trivia ] OBRACE [ ( [ trivia ] expressions_ [ ( [ trivia ] COMMA ) ] ) ] [ trivia ] CBRACE ) ) as tuple
+  map = ( ( ( [ trivia ] OMAP *( ( [ trivia ] !( CBRACE ) [ trivia ] NL ) ) [ trivia ] CBRACE ) / ( [ trivia ] OMAP *( ( [ trivia ] NL ) ) [ ( [ trivia ] expression [ trivia ] PIPE ) ] [ trivia ] map_entries [ ( [ trivia ] COMMA ) ] *( ( [ trivia ] !( CBRACE ) [ trivia ] NL ) ) [ trivia ] CBRACE ) / ( [ trivia ] OMAP *( ( [ trivia ] NL ) ) [ ( [ trivia ] expression [ trivia ] PIPE ) ] [ trivia ] short_map_entries [ ( [ trivia ] COMMA ) ] *( ( [ trivia ] !( CBRACE ) [ trivia ] NL ) ) [ trivia ] CBRACE ) / ( [ trivia ] OMAP *( ( [ trivia ] NL ) ) [ ( [ trivia ] expression [ trivia ] PIPE ) ] [ trivia ] map_entries [ ( [ trivia ] COMMA [ trivia ] short_map_entries ) ] [ ( [ trivia ] COMMA ) ] *( ( [ trivia ] !( CBRACE ) [ trivia ] NL ) ) [ trivia ] CBRACE ) ) ) as map
+  map_entries = ( ( [ trivia ] map_entry *( ( [ trivia ] COMMA [ trivia ] map_entry ) ) ) ) as map_entries
+  map_entry = ( ( [ trivia ] expression [ trivia ] ARROW [ trivia ] expression ) ) as map_entry
+  short_map_entries = ( ( [ trivia ] short_map_entry *( ( [ trivia ] COMMA *( ( [ trivia ] NL ) ) [ trivia ] short_map_entry ) ) ) ) as short_map_entries
+  short_map_entry = ( ( [ trivia ] variable [ trivia ] COL [ trivia ] expression ) ) as short_map_entry
+  anonymous_function = ( ( ( [ trivia ] FN *( ( [ trivia ] NL ) ) [ ( [ trivia ] expressions_ ) ] [ trivia ] RARROW *( ( [ trivia ] NL ) ) [ ( [ trivia ] block ) ] *( ( [ trivia ] !( END ) [ trivia ] NL ) ) [ trivia ] END ) / ( [ trivia ] FN [ trivia ] OPAR [ ( [ trivia ] expressions_ ) ] [ trivia ] CPAR [ trivia ] RARROW *( ( [ trivia ] NL ) ) [ ( [ trivia ] block ) ] *( ( [ trivia ] !( END ) [ trivia ] NL ) ) [ trivia ] END ) ) ) as anonymous_function
+  case = ( ( [ trivia ] CASE [ trivia ] expression [ trivia ] DO 1*( ( [ trivia ] NL ) ) 1*( ( [ trivia ] !( END ) [ trivia ] condition ) ) [ trivia ] END ) ) as case
+  condition = ( ( [ trivia ] expression [ trivia ] RARROW *( ( [ trivia ] NL ) ) [ trivia ] expression 1*( ( [ trivia ] NL ) ) ) ) as condition
+  cond = ( ( [ trivia ] COND [ trivia ] DO 1*( ( [ trivia ] NL ) ) 1*( ( [ trivia ] !( END ) [ trivia ] condition ) ) [ trivia ] END ) ) as cond
+  if = ( ( ( [ trivia ] IF [ trivia ] expression [ trivia ] DO *( ( [ trivia ] NL ) ) [ trivia ] block *( ( [ trivia ] NL ) ) [ ( [ trivia ] ELSE *( ( [ trivia ] NL ) ) [ trivia ] block *( ( [ trivia ] NL ) ) ) ] [ trivia ] END ) / ( [ trivia ] IF [ trivia ] expression [ trivia ] COMMA *( ( [ trivia ] !( DO ) [ trivia ] NL ) ) [ trivia ] DO [ trivia ] COL *( ( [ trivia ] NL ) ) [ trivia ] expression [ ( [ trivia ] COMMA *( ( [ trivia ] !( ELSE ) [ trivia ] NL ) ) [ trivia ] ELSE [ trivia ] COL *( ( [ trivia ] NL ) ) [ trivia ] expression ) ] ) ) ) as if
+  unless = ( ( [ trivia ] UNLESS [ trivia ] expression [ trivia ] do_block ) ) as unless
+  bitstring = ( ( [ trivia ] LT1 [ ( [ trivia ] expressions_ [ ( [ trivia ] COMMA ) ] ) ] [ trivia ] GT2 ) ) as bitstring
+  module_def = ( ( [ trivia ] DEFMODULE [ trivia ] ALIAS [ trivia ] do_block ) ) as module_def
+  function_def = ( ( ( [ trivia ] ( DEFP / DEF ) [ trivia ] variable 1*( ( [ trivia ] OPAR [ ( [ trivia ] expressions_ ) ] [ trivia ] CPAR ) ) [ ( [ trivia ] WHEN [ trivia ] expression ) ] [ trivia ] do_block ) / ( [ trivia ] ( DEFP / DEF ) [ trivia ] variable 1*( ( [ trivia ] OPAR [ ( [ trivia ] expressions_ ) ] [ trivia ] CPAR ) ) [ ( [ trivia ] WHEN [ trivia ] expression ) ] [ trivia ] COMMA [ trivia ] DO [ trivia ] COL [ trivia ] expression ) / ( [ trivia ] ( DEFP / DEF ) [ trivia ] variable [ trivia ] COMMA [ trivia ] DO [ trivia ] COL [ trivia ] expression ) ) ) as function_def
+  macro_def = ( ( ( [ trivia ] DEFMACRO [ trivia ] variable [ trivia ] OPAR [ ( [ trivia ] expressions_ ) ] [ trivia ] CPAR [ ( [ trivia ] WHEN [ trivia ] expression ) ] [ trivia ] do_block ) / ( [ trivia ] DEFMACRO [ trivia ] variable [ trivia ] OPAR [ ( [ trivia ] expressions_ ) ] [ trivia ] CPAR [ ( [ trivia ] WHEN [ trivia ] expression ) ] [ trivia ] COMMA [ trivia ] DO [ trivia ] COL [ trivia ] expression ) ) ) as macro_def
+  for = ( ( ( [ trivia ] FOR [ trivia ] expressions_ [ ( [ trivia ] COMMA *( ( [ trivia ] NL ) ) [ trivia ] options_ ) ] [ trivia ] do_block ) / ( [ trivia ] FOR [ trivia ] expressions_ [ ( [ trivia ] COMMA *( ( [ trivia ] NL ) ) [ trivia ] options_ ) ] [ trivia ] COMMA [ trivia ] DO [ trivia ] COL *( ( [ trivia ] NL ) ) [ trivia ] expression ) ) ) as for
+  options_ = ( ( [ trivia ] option *( ( [ trivia ] COMMA *( ( [ trivia ] NL ) ) [ trivia ] option ) ) ) ) as options_
+  option = ( ( [ trivia ] variable [ trivia ] COL [ trivia ] expression ) ) as option
+  with = ( ( [ trivia ] WITH [ trivia ] expressions_ [ trivia ] do_block ) ) as with
+  try = ( ( [ trivia ] TRY [ trivia ] DO *( ( [ trivia ] NL ) ) [ trivia ] block ( ( [ trivia ] RECUE ) / ( [ trivia ] CATCH ) / ( [ trivia ] AFTER ) ) *( ( [ trivia ] NL ) ) [ trivia ] expressions_ [ ( [ trivia ] *( ( [ trivia ] NL ) ) [ trivia ] block ) ] [ ( [ trivia ] *( ( [ trivia ] !( ELSE ) [ trivia ] NL ) ) [ trivia ] ELSE *( ( [ trivia ] NL ) ) [ trivia ] block ) ] *( ( [ trivia ] !( END ) [ trivia ] NL ) ) [ trivia ] END ) ) as try
+  expressions_ = ( ( [ trivia ] expression *( ( [ trivia ] COMMA *( ( [ trivia ] NL ) ) [ trivia ] expression ) ) ) ) as expressions_
+  variables = ( ( [ trivia ] variable *( ( [ trivia ] COMMA *( ( [ trivia ] !( variable ) [ trivia ] NL ) ) [ trivia ] variable ) ) ) ) as variables
+  variable = ( ( ( [ trivia ] VARIABLE ) / ( [ trivia ] DEFMODULE ) / ( [ trivia ] DEFMACRO ) / ( [ trivia ] UNLESS ) / ( [ trivia ] CASE ) / ( [ trivia ] COND ) / ( [ trivia ] DEFP ) / ( [ trivia ] WITH ) / ( [ trivia ] DEF ) / ( [ trivia ] FOR ) / ( [ trivia ] TRY ) / ( [ trivia ] IF ) ) ) as variable
+  atomic COMMENT = ( ( "#" *( ( %x00-09 / %x0B-0C / %x0E-D7FF / %xE000-10FFFF ) ) ) ) as COMMENT
+  atomic NL = ( ( ( [ "\r" ] "\n" ) / "\r" ) ) as NL
+  atomic SPACES = 1*( ( %x09 / %x20 ) )
+  atomic ATOM = ( ( ":" ( ( ( %x5F / %p{L} ) *( ( ( %x30-39 / %x40 / %x5F ) / %p{L} ) ) [ ( %x21 / %x3F ) ] ) / OPERATOR / SINGLE_LINE_STRING / SINGLE_LINE_CHARLIST ) ) ) as ATOM
+  atomic TRUE = ( "true" ) as TRUE
+  atomic FALSE = ( "false" ) as FALSE
+  atomic NIL = ( "nil" ) as NIL
+  atomic WHEN = ( "when" ) as WHEN
+  atomic AND = ( "and" ) as AND
+  atomic OR = ( "or" ) as OR
+  atomic NOT = ( "not" ) as NOT
+  atomic IN = ( "in" ) as IN
+  atomic FN = ( "fn" ) as FN
+  atomic DO = ( "do" ) as DO
+  atomic END = ( "end" ) as END
+  atomic CATCH = ( "catch" ) as CATCH
+  atomic RECUE = ( "rescue" ) as RECUE
+  atomic AFTER = ( "after" ) as AFTER
+  atomic ELSE = ( "else" ) as ELSE
+  atomic CASE = ( "case" ) as CASE
+  atomic COND = ( "cond" ) as COND
+  atomic IF = ( "if" ) as IF
+  atomic UNLESS = ( "unless" ) as UNLESS
+  atomic DEFMODULE = ( "defmodule" ) as DEFMODULE
+  atomic DEFMACRO = ( "defmacro" ) as DEFMACRO
+  atomic DEF = ( "def" ) as DEF
+  atomic DEFP = ( "defp" ) as DEFP
+  atomic FOR = ( "for" ) as FOR
+  atomic WITH = ( "with" ) as WITH
+  atomic TRY = ( "try" ) as TRY
+  atomic CODEPOINT = ( ( "?" ( ( "\\" ( %x00-D7FF / %xE000-10FFFF ) ) / ( %x00-5B / %x5D-D7FF / %xE000-10FFFF ) ) ) ) as CODEPOINT
+  atomic SIGIL = ( ( "~" ( %x41-5A / %x61-7A ) ( ( "/" *( ( ESCAPE / "\\/" / ( %x00-2E / %x30-5B / %x5D-D7FF / %xE000-10FFFF ) ) ) "/" ) / ( "|" *( ( ESCAPE / "\\|" / ( %x00-5B / %x5D-7B / %x7D-D7FF / %xE000-10FFFF ) ) ) "|" ) / SINGLE_LINE_STRING / MULTI_LINE_STRING / SINGLE_LINE_CHARLIST / MULTI_LINE_CHARLIST / ( "'" *( ( ESCAPE / "\\'" / ( %x00-26 / %x28-5B / %x5D-D7FF / %xE000-10FFFF ) ) ) "'" ) / ( "(" *( ( ESCAPE / "\\)" / ( %x00-28 / %x2A-5B / %x5D-D7FF / %xE000-10FFFF ) ) ) ")" ) / ( "[" *( ( ESCAPE / "\\]" / ( %x00-5B / %x5E-D7FF / %xE000-10FFFF ) ) ) "]" ) / ( "{" *( ( ESCAPE / "\\}" / ( %x00-5B / %x5D-7C / %x7E-D7FF / %xE000-10FFFF ) ) ) "}" ) / ( "<" *( ( ESCAPE / "\\>" / ( %x00-3D / %x3F-5B / %x5D-D7FF / %xE000-10FFFF ) ) ) ">" ) ) *( ( %x41-5A / %x61-7A ) ) ) ) as SIGIL
+  atomic HEXADECIMAL = ( ( "0x" 1*( HEX ) *( ( "_" 1*( HEX ) ) ) ) ) as HEXADECIMAL
+  atomic OCTAL = ( ( "0o" 1*( %x30-37 ) *( ( "_" 1*( %x30-37 ) ) ) ) ) as OCTAL
+  atomic BINARY = ( ( "0b" 1*( %x30-31 ) *( ( "_" 1*( %x30-31 ) ) ) ) ) as BINARY
+  atomic INTEGER = ( ( 1*( D ) *( ( "_" 1*( D ) ) ) ) ) as INTEGER
+  atomic FLOAT = ( ( 1*( D ) "." 1*( D ) [ EXPONENT ] ) ) as FLOAT
+  atomic SINGLE_LINE_STRING = ( ( "\"" *( ( ESCAPE / "\\\"" / ( %x00-21 / %x23-5B / %x5D-D7FF / %xE000-10FFFF ) ) ) "\"" ) ) as SINGLE_LINE_STRING
+  atomic MULTI_LINE_STRING = ( ( "\"\"\"" *?( ( %x00-D7FF / %xE000-10FFFF ) ) "\"\"\"" ) ) as MULTI_LINE_STRING
+  atomic SINGLE_LINE_CHARLIST = ( ( "'" *( ( ESCAPE / "\\'" / ( %x00-26 / %x28-5B / %x5D-D7FF / %xE000-10FFFF ) ) ) "'" ) ) as SINGLE_LINE_CHARLIST
+  atomic MULTI_LINE_CHARLIST = ( ( "'''" *?( ( %x00-D7FF / %xE000-10FFFF ) ) "'''" ) ) as MULTI_LINE_CHARLIST
+  atomic ALIAS = ( ( %x41-5A *( ( %x30-39 / %x41-5A / %x5F / %x61-7A ) ) ) ) as ALIAS
+  atomic VARIABLE = ( ( !( ( ( "true" / "false" / "nil" / "when" / "and" / "or" / "not" / "in" / "fn" / "do" / "end" / "catch" / "rescue" / "after" / "else" / "case" / "cond" / "if" / "unless" / "defmodule" / "defmacro" / "def" / "defp" / "for" / "with" / "try" ) !( ( %x30-39 / %x5F / %p{L} / "!" / "?" ) ) ) ) ( %x5F / %p{Ll} ) *( ( ( %x30-39 / %x5F ) / %p{L} ) ) [ ( %x21 / %x3F ) ] ) ) as VARIABLE
+  atomic AT = ( "@" ) as AT
+  atomic DOT = ( "." ) as DOT
+  atomic EXCL = ( "!" ) as EXCL
+  atomic CARET = ( "^" ) as CARET
+  atomic TILDE3 = ( "~~~" ) as TILDE3
+  atomic MUL = ( "*" ) as MUL
+  atomic DIV = ( "/" ) as DIV
+  atomic ADD = ( "+" ) as ADD
+  atomic SUB = ( "-" ) as SUB
+  atomic ADD2 = ( "++" ) as ADD2
+  atomic SUB2 = ( "--" ) as SUB2
+  atomic ADD3 = ( "+++" ) as ADD3
+  atomic SUB3 = ( "---" ) as SUB3
+  atomic DOT2 = ( ".." ) as DOT2
+  atomic LTGT = ( "<>" ) as LTGT
+  atomic PIPE_GT = ( "|>" ) as PIPE_GT
+  atomic LT3 = ( "<<<" ) as LT3
+  atomic GT3 = ( ">>>" ) as GT3
+  atomic GT2_TILDE = ( "<<~" ) as GT2_TILDE
+  atomic TILDE_GT2 = ( "~>>" ) as TILDE_GT2
+  atomic LT_TILDE = ( "<~" ) as LT_TILDE
+  atomic TILDE_GT = ( "~>" ) as TILDE_GT
+  atomic LT_TILDE_GT = ( "<~>" ) as LT_TILDE_GT
+  atomic LT_PIPE_GT = ( "<|>" ) as LT_PIPE_GT
+  atomic LT = ( "<" ) as LT
+  atomic GT = ( ">" ) as GT
+  atomic LT_EQ = ( "<=" ) as LT_EQ
+  atomic GT_EQ = ( ">=" ) as GT_EQ
+  atomic EQ2 = ( "==" ) as EQ2
+  atomic EXCL_EQ = ( "!=" ) as EXCL_EQ
+  atomic EQ_TILDE = ( "=~" ) as EQ_TILDE
+  atomic EQ3 = ( "===" ) as EQ3
+  atomic EXCL_EQ2 = ( "!==" ) as EXCL_EQ2
+  atomic AMP2 = ( "&&" ) as AMP2
+  atomic AMP3 = ( "&&&" ) as AMP3
+  atomic PIPE2 = ( "||" ) as PIPE2
+  atomic PIPE3 = ( "|||" ) as PIPE3
+  atomic EQ = ( "=" ) as EQ
+  atomic AMP = ( "&" ) as AMP
+  atomic ARROW = ( "=>" ) as ARROW
+  atomic PIPE = ( "|" ) as PIPE
+  atomic COL2 = ( "::" ) as COL2
+  atomic LARROW = ( "<-" ) as LARROW
+  atomic RARROW = ( "->" ) as RARROW
+  atomic BSLASH2 = ( "\\\\" ) as BSLASH2
+  atomic OPAR = ( "(" ) as OPAR
+  atomic CPAR = ( ")" ) as CPAR
+  atomic OBRACK = ( "[" ) as OBRACK
+  atomic CBRACK = ( "]" ) as CBRACK
+  atomic OBRACE = ( "{" ) as OBRACE
+  atomic CBRACE = ( "}" ) as CBRACE
+  atomic LT1 = ( "<<" ) as LT1
+  atomic GT2 = ( ">>" ) as GT2
+  atomic OMAP = ( ( "%" [ ( ( %x2E / %x41-5A / %x5F / %x61-7A ) *( ( %x2E / %x30-39 / %x41-5A / %x5F / %x61-7A ) ) ) ] "{" ) ) as OMAP
+  atomic COMMA = ( "," ) as COMMA
+  atomic COL = ( ":" ) as COL
+  atomic SCOL = ( ";" ) as SCOL
+  atomic OPERATOR = ( SUB3 / ADD3 / LT3 / GT3 / GT2_TILDE / TILDE_GT2 / LT_TILDE_GT / LT_PIPE_GT / EQ3 / EXCL_EQ2 / AMP3 / PIPE3 / ADD2 / SUB2 / DOT2 / LTGT / PIPE_GT / LT_TILDE / TILDE_GT / LT_EQ / GT_EQ / EQ2 / EXCL_EQ / EQ_TILDE / AMP2 / PIPE2 / COL2 / LARROW / RARROW / BSLASH2 / AT / DOT / EXCL / CARET / MUL / DIV / ADD / SUB / LT / GT / EQ / AMP / PIPE )
+  atomic D = %x30-39
+  atomic HEX = ( %x30-39 / %x41-46 / %x61-66 )
+  atomic EXPONENT = ( ( %x45 / %x65 ) [ ( %x2B / %x2D ) ] 1*( D ) )
+  atomic ESCAPE = ( "\\" ( ( %x30 / %x5C / %x61-62 / %x64-66 / %x6E / %x72-74 / %x76 ) / ( "x" HEX HEX ) / ( "u" HEX HEX HEX HEX ) / ( "u{" 1*( HEX ) "}" ) ) )
+  entry main: parse
+}
