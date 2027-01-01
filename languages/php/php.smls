@@ -6,16 +6,16 @@ semalume_semantics "1.0" language php {
   rule Array -> scope keyword
   rule As -> scope keyword
   rule Asterisk -> scope operator
-  rule AttributeStart -> scope operator
+  rule AttributeStart -> scope punctuation
   rule Autoload -> scope keyword
   rule BackQuoteString -> scope string
   rule Bang -> scope operator
   rule Binary -> scope operator
   rule BinaryCast -> scope keyword
-  rule BoolType -> scope keyword.constant
-  rule BooleanAnd -> scope keyword.constant
+  rule BoolType -> scope keyword.type
+  rule BooleanAnd -> scope operator
   rule BooleanConstant -> scope keyword.constant
-  rule BooleanOr -> scope keyword.constant
+  rule BooleanOr -> scope operator
   rule Break -> scope keyword
   rule Call -> scope keyword
   rule CallStatic -> scope keyword
@@ -33,12 +33,12 @@ semalume_semantics "1.0" language php {
   rule Colon -> scope punctuation
   rule Comma -> scope punctuation
   rule Concaequal -> scope operator
-  rule Const -> scope keyword.type
+  rule Const -> scope keyword.declaration
   rule Constructor -> scope keyword
   rule Continue -> scope keyword
   rule DebugInfo -> scope keyword
   rule Dec -> scope operator
-  rule Decimal -> scope keyword
+  rule Decimal -> scope number.integer
   rule Declare -> scope keyword
   rule Default -> scope keyword
   rule Destruct -> scope keyword
@@ -48,9 +48,9 @@ semalume_semantics "1.0" language php {
   rule Do -> scope keyword
   rule Dollar -> scope operator
   rule Dot -> scope punctuation
-  rule DoubleArrow -> scope number.float
-  rule DoubleCast -> scope keyword
-  rule DoubleColon -> scope number.float
+  rule DoubleArrow -> scope operator
+  rule DoubleCast -> scope keyword.type
+  rule DoubleColon -> scope operator
   rule DoubleQuote -> scope string
   rule DoubleType -> scope keyword.type
   rule Echo -> scope keyword
@@ -87,17 +87,17 @@ semalume_semantics "1.0" language php {
   rule HereDocEnd -> scope string
   rule HereDocText -> scope string
   rule Hex -> scope number.hex
-  rule HtmlClose -> scope operator
+  rule HtmlClose -> scope punctuation
   rule HtmlComment -> scope comment.line
   rule HtmlDecimal -> scope number.integer
   rule HtmlDoubleQuoteString -> scope string
-  rule HtmlDtd -> scope text
+  rule HtmlDtd -> scope comment.preprocessor
   rule HtmlEndDoubleQuoteString -> scope string
   rule HtmlEndQuoteString -> scope string
   rule HtmlEquals -> scope operator
   rule HtmlHex -> scope number.hex
-  rule HtmlName -> scope entity.name
-  rule HtmlOpen -> scope operator
+  rule HtmlName -> scope entity.name.tag
+  rule HtmlOpen -> scope punctuation
   rule HtmlQuoteString -> scope string
   rule HtmlScriptClose -> scope text
   rule HtmlScriptOpen -> scope text
@@ -106,7 +106,7 @@ semalume_semantics "1.0" language php {
   rule HtmlStartDoubleQuoteString -> scope string
   rule HtmlStartQuoteString -> scope string
   rule HtmlStyleOpen -> scope operator
-  rule HtmlText -> scope operator
+  rule HtmlText -> scope text
   rule If -> scope keyword
   rule Implements -> scope keyword
   rule Import -> scope keyword
@@ -118,18 +118,18 @@ semalume_semantics "1.0" language php {
   rule Int16Cast -> scope keyword.type
   rule Int64Type -> scope keyword.type
   rule Int8Cast -> scope keyword.type
-  rule IntType -> scope number.integer
+  rule IntType -> scope keyword.type
   rule Interface -> scope keyword
   rule Invoke -> scope keyword
   rule IsEqual -> scope operator
   rule IsGreaterOrEqual -> scope operator
-  rule IsIdentical -> scope entity.name
-  rule IsNoidentical -> scope entity.name
+  rule IsIdentical -> scope operator
+  rule IsNoidentical -> scope operator
   rule IsNotEq -> scope operator
   rule IsSet -> scope keyword
   rule IsSet__ -> scope keyword
   rule IsSmallerOrEqual -> scope operator
-  rule Label -> scope entity.name.label
+  rule Label -> scope entity.name
   rule LambdaFn -> scope keyword
   rule Less -> scope operator
   rule Lgeneric -> scope operator
@@ -145,23 +145,23 @@ semalume_semantics "1.0" language php {
   rule ModEqual -> scope operator
   rule MulEqual -> scope operator
   rule MultiLineComment -> scope comment.line
-  rule Namespace -> scope entity.name
-  rule NamespaceSeparator -> scope entity.name
-  rule Namespace__ -> scope entity.name
+  rule Namespace -> scope keyword.namespace
+  rule NamespaceSeparator -> scope punctuation
+  rule Namespace__ -> scope keyword.constant
   rule New -> scope keyword
   rule Null -> scope keyword.constant
   rule NullCoalescing -> scope operator
   rule NullCoalescingEqual -> scope operator
   rule ObjectOperator -> scope operator
-  rule ObjectType -> scope keyword
+  rule ObjectType -> scope keyword.type
   rule Octal -> scope number.octal
   rule OpenCurlyBracket -> scope punctuation
   rule OpenRoundBracket -> scope punctuation
   rule OpenSquareBracket -> scope punctuation
   rule OrEqual -> scope operator
   rule PHPEnd -> scope keyword
-  rule PHPStart -> scope operator
-  rule PHPStartEcho -> scope operator
+  rule PHPStart -> scope comment.preprocessor
+  rule PHPStartEcho -> scope comment.preprocessor
   rule Parent_ -> scope keyword
   rule Partial -> scope keyword
   rule Percent -> scope operator
@@ -177,10 +177,10 @@ semalume_semantics "1.0" language php {
   rule Public -> scope keyword
   rule QuestionMark -> scope operator
   rule Readonly -> scope keyword
-  rule Real -> scope punctuation
+  rule Real -> scope number.float
   rule Require -> scope keyword
   rule RequireOnce -> scope keyword
-  rule Resource -> scope keyword
+  rule Resource -> scope keyword.type
   rule Return -> scope keyword
   rule Rgeneric -> scope operator
   rule ScriptText -> scope text
@@ -197,34 +197,34 @@ semalume_semantics "1.0" language php {
   rule Spaceship -> scope operator
   rule StartHereDoc -> scope string
   rule StartNowDoc -> scope string
-  rule Static -> scope keyword.type
+  rule Static -> scope keyword
   rule StrictTypes -> scope keyword
   rule StringPart -> scope string
-  rule StringType -> scope string
-  rule StyleBody -> scope operator
+  rule StringType -> scope keyword.type
+  rule StyleBody -> scope text
   rule SuppressWarnings -> scope operator
   rule Switch -> scope keyword
   rule Throw -> scope keyword
   rule Ticks -> scope keyword
   rule Tilde -> scope operator
-  rule ToString__ -> scope string
+  rule ToString__ -> scope keyword
   rule Traic__ -> scope keyword
   rule Trait -> scope keyword
   rule Try -> scope keyword
   rule Typeof -> scope keyword
-  rule UintCast -> scope number.integer
+  rule UintCast -> scope keyword.type
   rule UnicodeCast -> scope keyword
   rule UnicodeEscape -> scope string.escape
   rule Unset -> scope keyword
   rule Unset__ -> scope keyword
   rule Use -> scope keyword
   rule Var -> scope keyword
-  rule VarName -> scope entity.name
+  rule VarName -> scope entity.name.variable
   rule Wakeup -> scope keyword
   rule While -> scope keyword
-  rule XmlClose -> scope text
+  rule XmlClose -> scope punctuation
   rule XmlStart -> scope operator
-  rule XmlText -> scope operator
+  rule XmlText -> scope text
   rule XorEqual -> scope operator
   rule Yield -> scope keyword
 
@@ -240,4 +240,5 @@ semalume_semantics "1.0" language php {
   rule namespaceStatement -> scope text
   rule statement -> scope text
   rule classEntryType -> scope text
+  embed HtmlText with grammar "../html/html.parg" entry "main"
 }
