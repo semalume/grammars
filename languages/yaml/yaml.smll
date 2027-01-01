@@ -1,0 +1,30 @@
+semalume_semantic_lint "1.0" language yaml {
+  title "YAML semantic-lint profile"
+  description "Declarative semantic checks for YAML: duplicate keys within one mapping."
+
+  rule check_duplicate_key {
+    severity error
+    title "Duplicate mapping key"
+    message "key '{name}' is declared more than once in the same mapping"
+    description "A YAML mapping repeats the same key name; YAML requires unique mapping keys."
+    kind duplicate-declaration
+    normalize unquoted
+    declarations {
+      selector path "**.mappingKey.key_plain_tok"
+      selector path "**.mappingKey.key_dq_tok"
+      selector path "**.mappingKey.key_sq_tok"
+    }
+    scope {
+      selector capture punct_colon
+    }
+  }
+
+  catalogue {
+    entry check_duplicate_key {
+      status implemented
+      severity error
+      title "Duplicate mapping key"
+      notes "Selects block mapping key tokens and scopes them to the enclosing nested mappingScope CST node via its punct_colon anchor, so equal keys in different nested mappings and sequence item mappings never collide; quoted and plain spellings compare after stripping matching quotes."
+    }
+  }
+}

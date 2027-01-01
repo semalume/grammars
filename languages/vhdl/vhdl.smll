@@ -1,0 +1,53 @@
+semalume_semantic_lint "1.0" language vhdl {
+  title "VHDL semantic-lint profile"
+  description "Declarative semantic checks for VHDL: duplicate signal and port declarations within one declarative scope."
+
+  rule check_duplicate_signal {
+    severity error
+    title "Duplicate signal declaration"
+    message "signal '{name}' is declared more than once in '{scope}'"
+    description "An architecture declarative part declares the same signal name more than once."
+    kind duplicate-declaration
+    normalize lowercase
+    declarations {
+      selector path "**.architecture_declarative_part.block_declarative_item.signal_declaration.identifier_list.identifier.BASIC_IDENTIFIER"
+      selector path "**.architecture_declarative_part.block_declarative_item.signal_declaration.identifier_list.identifier.EXTENDED_IDENTIFIER"
+    }
+    scope {
+      selector path "**.architecture_body.__cappos_architecture_body_identifier_1.identifier.BASIC_IDENTIFIER"
+      selector path "**.architecture_body.__cappos_architecture_body_identifier_1.identifier.EXTENDED_IDENTIFIER"
+    }
+  }
+
+  rule check_duplicate_port {
+    severity error
+    title "Duplicate port declaration"
+    message "port '{name}' is declared more than once in '{scope}'"
+    description "An entity port clause declares the same port name more than once."
+    kind duplicate-declaration
+    normalize lowercase
+    declarations {
+      selector path "**.entity_declaration.entity_header.port_clause.port_list.interface_port_list.interface_port_declaration.identifier_list.identifier.BASIC_IDENTIFIER"
+      selector path "**.entity_declaration.entity_header.port_clause.port_list.interface_port_list.interface_port_declaration.identifier_list.identifier.EXTENDED_IDENTIFIER"
+    }
+    scope {
+      selector path "**.entity_declaration.__cappos_entity_declaration_identifier_1.identifier.BASIC_IDENTIFIER"
+      selector path "**.entity_declaration.__cappos_entity_declaration_identifier_1.identifier.EXTENDED_IDENTIFIER"
+    }
+  }
+
+  catalogue {
+    entry check_duplicate_signal {
+      status implemented
+      severity error
+      title "Duplicate signal declaration"
+      notes "Selects signal identifier leaves under architecture_declarative_part and scopes them to the enclosing architecture_body name leaf; identifiers compare case-insensitively."
+    }
+    entry check_duplicate_port {
+      status implemented
+      severity error
+      title "Duplicate port declaration"
+      notes "Selects interface port identifier leaves under entity port clauses and scopes them to the enclosing entity_declaration name leaf; identifiers compare case-insensitively."
+    }
+  }
+}

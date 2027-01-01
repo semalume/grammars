@@ -2,24 +2,52 @@
   "kind": "semalume.semantic-overlay-source",
   "schema_version": "1.0.0",
   "title": "vhdl semantic overlay",
-  "description": "Declarative scope and symbol-kind overlay for vhdl, grounded in the vhdl.smls role vocabulary and the vhdl corpus delimiter set.",
+  "description": "Declarative scope and symbol-kind overlay for VHDL over the semalume-cst CST parser paths: entities, architectures, signals, ports and subprograms.",
   "overlay": {
-    "scopes": [
+    "scopes": [],
+    "definition_roles": [],
+    "reference_roles": [],
+    "symbol_kinds": {},
+    "selectors": [
       {
-        "open": "(",
-        "close": ")"
+        "path": ["**.entity_declaration.__cappos_entity_declaration_identifier_1.identifier.BASIC_IDENTIFIER"],
+        "classification": "definition",
+        "symbol_kind": "class"
+      },
+      {
+        "path": ["**.architecture_body.__cappos_architecture_body_identifier_1.identifier.BASIC_IDENTIFIER"],
+        "classification": "definition",
+        "symbol_kind": "module"
+      },
+      {
+        "path": ["**.architecture_body.__cappos_architecture_body_identifier_2.identifier.BASIC_IDENTIFIER"],
+        "classification": "reference",
+        "symbol_kind": "class"
+      },
+      {
+        "path": ["**.signal_declaration.identifier_list.identifier.BASIC_IDENTIFIER"],
+        "classification": "definition",
+        "symbol_kind": "variable"
+      },
+      {
+        "path": ["**.interface_port_declaration.identifier_list.identifier.BASIC_IDENTIFIER"],
+        "classification": "definition",
+        "symbol_kind": "variable"
+      },
+      {
+        "path": ["**.function_specification.designator.identifier.BASIC_IDENTIFIER"],
+        "classification": "definition",
+        "symbol_kind": "function"
+      },
+      {
+        "path": ["**.procedure_specification.designator.identifier.BASIC_IDENTIFIER"],
+        "classification": "definition",
+        "symbol_kind": "function"
+      },
+      {
+        "path": ["**.name.identifier.BASIC_IDENTIFIER"],
+        "classification": "reference"
       }
-    ],
-    "definition_roles": [
-      "entity.name.attribute"
-    ],
-    "reference_roles": [
-      "entity.name"
-    ],
-    "symbol_kinds": {
-      "entity.name": "variable",
-      "entity.name.attribute": "property",
-      "entity.name.builtin": "variable"
-    }
+    ]
   }
 }

@@ -1,0 +1,58 @@
+{
+  "kind": "semalume.semantic-lint-cases",
+  "schema_version": "1.0.0",
+  "language": "yaml",
+  "profile": "yaml.smll",
+  "cases": [
+    {
+      "name": "clean_distinct_keys",
+      "tags": ["clean"],
+      "input": "name: app\nversion: 1\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_top_level_key",
+      "tags": ["error"],
+      "input": "name: app\nname: other\n",
+      "expect": [
+        { "code": "check_duplicate_key", "severity": "error" }
+      ]
+    },
+    {
+      "name": "duplicate_nested_mapping_key",
+      "tags": ["error"],
+      "input": "config:\n  host: localhost\n  port: 8080\n  host: example\n",
+      "expect": [
+        { "code": "check_duplicate_key", "severity": "error" }
+      ]
+    },
+    {
+      "name": "same_key_in_different_mappings",
+      "tags": ["clean"],
+      "input": "first:\n  host: a\nsecond:\n  host: b\n",
+      "expect": []
+    },
+    {
+      "name": "quoted_and_plain_duplicate_key",
+      "tags": ["error"],
+      "input": "\"name\": app\nname: other\n",
+      "expect": [
+        { "code": "check_duplicate_key", "severity": "error" }
+      ]
+    },
+    {
+      "name": "clean_sequence_item_mappings",
+      "tags": ["clean"],
+      "input": "- name: Alice\n  age: 30\n- name: Bob\n  age: 40\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_in_sequence_item_mapping",
+      "tags": ["error"],
+      "input": "- name: Alice\n  name: Bob\n",
+      "expect": [
+        { "code": "check_duplicate_key", "severity": "error" }
+      ]
+    }
+  ]
+}
