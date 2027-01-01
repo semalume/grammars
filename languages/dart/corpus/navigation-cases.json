@@ -5,16 +5,18 @@
   "overlay": "dart.smlo",
   "cases": [
     {
-      "name": "class_definition_and_reference",
-      "input": "class Widget { Widget? other; }\n",
+      "name": "definition_and_reference",
+      "input": "class Widget { Widget() {} }\nWidget make() => Widget();\n",
       "symbol": "Widget",
       "kind": "class",
       "definition_offset": 6,
       "expected_offsets": [
         6,
-        15
+        15,
+        29,
+        46
       ],
-      "rename_new_name": "Gadget",
+      "rename_new_name": "WidgetRenamed",
       "reference_offset": 15
     }
   ]

@@ -30,23 +30,19 @@
   "artifacts": {
     "grammar": {
       "path": "rust.parg",
-      "source_hash": "sha256:9a713e71e361e6af9a53ccd374c98518a3e133efee08a7107f36a14bfb13d365"
+      "source_hash": "sha256:f1452731c755328f358b761bd55b299eb23b0438a453463f9d42d4509f161283"
     },
     "semantics": {
       "path": "rust.smls",
-      "source_hash": "sha256:d513001ce5dd23e6e59f6ad34850a35adf2b7c962952fced0c1237e9c62e5f28"
+      "source_hash": "sha256:e3e050947fff232dae40c2658ad3a5b7bcac098a4851832bafb3084612fffa16"
     },
     "semantic_overlay": {
       "path": "rust.smlo",
-      "source_hash": "sha256:1df3650222f245dc9fc8b11ad4082f95e5ea7e639abd3f4a68e8d8bd921054a3"
-    },
-    "semantic_lint": {
-      "path": "rust.smll",
-      "source_hash": "sha256:62fbe5f66644841aef546ba8e96bee8a947e0e7162d94d84c6974dbb556fd06c"
+      "source_hash": "sha256:e8dcbc9d828dc6b938de233ca8250ffc440e85d93c27bea302cf0ffe90500d77"
     }
   },
   "vocabulary_version": "1.0.0",
-  "capability_tier": "semantic",
+  "capability_tier": "tokenizer",
   "service_model": {
     "capabilities": {
       "highlighting": {
@@ -54,16 +50,14 @@
         "component": "syntax+classification"
       },
       "parser": {
-        "status": "available",
-        "component": "parser"
+        "status": "deferred"
       },
       "semantic_overlay": {
         "status": "available",
         "component": "semantic_overlay"
       },
       "semantic_lint": {
-        "status": "available",
-        "component": "semantic_lint"
+        "status": "deferred"
       },
       "semantic_tokens": {
         "status": "deferred"
@@ -109,13 +103,6 @@
         "capabilities": [
           "navigation"
         ]
-      },
-      {
-        "name": "semantic_lint",
-        "version": "1.0.0",
-        "capabilities": [
-          "diagnostics"
-        ]
       }
     ]
   },
@@ -154,18 +141,8 @@
     "repository": "parsanol/grammars",
     "branch": "main",
     "commit": "7c0b557e9daab30e49ced1365c6ac911f5716fbd",
-    "profile": "parser",
-    "path": "grammars/rust.parg",
-    "sha256": "sha256:88088aa5f02a0cb0313cd8cd201246e98ee1fda0730431d417231f11eab37844"
-  },
-  "projection": {
-    "tool": "semalume-rs tailor",
-    "tool_version": "0.1.22",
-    "deep_grammar_sha256": "sha256:88088aa5f02a0cb0313cd8cd201246e98ee1fda0730431d417231f11eab37844",
-    "bindings_sha256": "sha256:d513001ce5dd23e6e59f6ad34850a35adf2b7c962952fced0c1237e9c62e5f28",
-    "derived_grammar_sha256": "sha256:9a713e71e361e6af9a53ccd374c98518a3e133efee08a7107f36a14bfb13d365",
-    "selector_count": 130,
-    "embed_count": 0,
-    "report_digest": "sha256:e91e545f5a9ca6d1e7a5403365bd2435b47c31562bcae28e3ee07f8abd94a7a6"
+    "profile": "tokenizer",
+    "path": "lite/grammars/rust.parg",
+    "sha256": "sha256:f1452731c755328f358b761bd55b299eb23b0438a453463f9d42d4509f161283"
   }
 }

@@ -6,123 +6,76 @@
   "cases": [
     {
       "name": "clean_schema",
-      "tags": [
-        "clean"
-      ],
+      "tags": ["clean"],
       "input": "scalar Date\ninterface Node { id: ID! }\ntype User implements Node { id: ID! name: String born: Date }\nenum Role { ADMIN USER }\ninput Filter { role: Role }\nunion Search = User\ntype Query { user(id: ID!): User search(f: Filter): [Search!]! }\nquery Get($id: ID!) { user(id: $id) { id } }\n",
       "expect": []
     },
     {
       "name": "clean_builtins_and_lists",
-      "tags": [
-        "clean"
-      ],
+      "tags": ["clean"],
       "input": "type Query {\n  a: String\n  b: Int\n  c: Float\n  d: Boolean\n  e: ID\n  f: [String!]!\n}\n",
       "expect": []
     },
     {
       "name": "clean_schema_definition",
-      "tags": [
-        "clean"
-      ],
+      "tags": ["clean"],
       "input": "schema { query: Query }\ntype Query { a: String }\n",
       "expect": []
     },
     {
       "name": "clean_unicode_description",
-      "tags": [
-        "clean",
-        "unicode"
-      ],
-      "input": "type Query {\n  user(id: ID! = \"😀\"): User\n}\ntype User { id: ID! }\n",
+      "tags": ["clean", "unicode"],
+      "input": "\"\"\"\nОписание 😀\n\"\"\"\ntype Query {\n  user(id: ID! = \"😀\"): User\n}\ntype User { id: ID! }\n",
       "expect": []
     },
     {
       "name": "unresolved_field_type",
-      "tags": [
-        "unresolved-reference"
-      ],
+      "tags": ["unresolved-reference"],
       "input": "type Query { user: Missing }\n",
       "expect": [
-        {
-          "code": "check_unresolved_type_reference",
-          "severity": "error"
-        }
+        {"code": "check_unresolved_type_reference", "severity": "error"}
       ]
     },
     {
       "name": "unresolved_argument_and_union",
-      "tags": [
-        "unresolved-reference"
-      ],
+      "tags": ["unresolved-reference"],
       "input": "type Query { search(filter: ArgMissing): [Query!]! }\nunion Result = Query | Ghost | Profile\ntype Profile { id: ID! }\n",
       "expect": [
-        {
-          "code": "check_unresolved_type_reference",
-          "severity": "error"
-        },
-        {
-          "code": "check_unresolved_type_reference",
-          "severity": "error"
-        }
+        {"code": "check_unresolved_type_reference", "severity": "error"},
+        {"code": "check_unresolved_type_reference", "severity": "error"}
       ]
     },
     {
       "name": "unresolved_variable_type",
-      "tags": [
-        "unresolved-reference"
-      ],
+      "tags": ["unresolved-reference"],
       "input": "query Get($v: Nope) { user(id: $v) { id } }\ntype User { id: ID! }\n",
       "expect": [
-        {
-          "code": "check_unresolved_type_reference",
-          "severity": "error"
-        }
+        {"code": "check_unresolved_type_reference", "severity": "error"}
       ]
     },
     {
       "name": "unresolved_list_type",
-      "tags": [
-        "unresolved-reference"
-      ],
+      "tags": ["unresolved-reference"],
       "input": "type Query { xs: [Missing!]! }\n",
       "expect": [
-        {
-          "code": "check_unresolved_type_reference",
-          "severity": "error"
-        }
+        {"code": "check_unresolved_type_reference", "severity": "error"}
       ]
     },
     {
       "name": "unresolved_crlf",
-      "tags": [
-        "unresolved-reference",
-        "crlf"
-      ],
+      "tags": ["unresolved-reference", "crlf"],
       "input": "type Query {\r\n  user: Missing\r\n}\r\n",
       "expect": [
-        {
-          "code": "check_unresolved_type_reference",
-          "severity": "error"
-        }
+        {"code": "check_unresolved_type_reference", "severity": "error"}
       ]
     },
     {
       "name": "malformed_document",
-      "tags": [
-        "malformed",
-        "unresolved-reference"
-      ],
+      "tags": ["malformed", "unresolved-reference"],
       "input": "type Query { user: User\n}\ntype Query { x: Missing }\n",
       "expect": [
-        {
-          "code": "check_unresolved_type_reference",
-          "severity": "error"
-        },
-        {
-          "code": "check_unresolved_type_reference",
-          "severity": "error"
-        }
+        {"code": "check_unresolved_type_reference", "severity": "error"},
+        {"code": "check_unresolved_type_reference", "severity": "error"}
       ]
     }
   ]

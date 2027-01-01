@@ -2,20 +2,42 @@
   "kind": "semalume.semantic-overlay-source",
   "schema_version": "1.0.0",
   "title": "python semantic overlay",
-  "description": "Declarative scope and symbol-kind overlay for Python over the semalume-cst CST parser paths.",
+  "description": "Declarative scope and symbol-kind overlay for python, grounded in the python.smls role vocabulary and the python corpus delimiter set.",
   "overlay": {
     "scopes": [
-      { "open": "{", "close": "}" },
-      { "open": "(", "close": ")" },
-      { "open": "[", "close": "]" }
+      {
+        "open": "{",
+        "close": "}"
+      },
+      {
+        "open": "(",
+        "close": ")"
+      },
+      {
+        "open": "[",
+        "close": "]"
+      }
     ],
-    "definition_roles": [],
-    "reference_roles": [],
-    "symbol_kinds": {},
-    "selectors": [
-      { "path": ["**.funcdef.name.NAME"], "classification": "definition", "symbol_kind": "function" },
-      { "path": ["**.classdef.name.NAME"], "classification": "definition", "symbol_kind": "class" },
-      { "path": ["**.atom.name.NAME"], "classification": "reference", "symbol_kind": "variable" }
-    ]
+    "definition_roles": [
+      "entity.name.class",
+      "entity.name.decorator",
+      "entity.name.exception",
+      "entity.name.function",
+      "entity.name.namespace"
+    ],
+    "reference_roles": [
+      "entity.name"
+    ],
+    "symbol_kinds": {
+      "entity.name": "variable",
+      "entity.name.builtin": "variable",
+      "entity.name.builtin.pseudo": "variable",
+      "entity.name.class": "class",
+      "entity.name.decorator": "decorator",
+      "entity.name.exception": "exception",
+      "entity.name.function": "function",
+      "entity.name.namespace": "namespace",
+      "entity.name.other": "variable"
+    }
   }
 }
