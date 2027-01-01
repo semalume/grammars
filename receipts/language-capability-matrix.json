@@ -111,10 +111,10 @@
   "counts": {
     "languages": 733,
     "tiers": {
-      "tokenizer": 654,
+      "tokenizer": 653,
       "parser": 34,
       "lint": 3,
-      "semantic": 42
+      "semantic": 43
     },
     "capabilities": {
       "highlighting": {
@@ -123,8 +123,8 @@
         "not-applicable": 0
       },
       "parser": {
-        "available": 76,
-        "deferred": 657,
+        "available": 77,
+        "deferred": 656,
         "not-applicable": 0
       },
       "semantic_overlay": {
@@ -133,8 +133,8 @@
         "not-applicable": 0
       },
       "semantic_lint": {
-        "available": 45,
-        "deferred": 688,
+        "available": 46,
+        "deferred": 687,
         "not-applicable": 0
       },
       "diagnostics": {
@@ -158,8 +158,8 @@
         "not-applicable": 615
       },
       "formatting": {
-        "available": 32,
-        "deferred": 701,
+        "available": 33,
+        "deferred": 700,
         "not-applicable": 0
       }
     },
@@ -167,12 +167,12 @@
       "total": 50,
       "tier_target": "semantic",
       "tiers": {
-        "tokenizer": 7,
+        "tokenizer": 6,
         "parser": 1,
         "lint": 2,
-        "semantic": 40
+        "semantic": 41
       },
-      "target_met": 40,
+      "target_met": 41,
       "capabilities": {
         "highlighting": {
           "available": 50,
@@ -180,8 +180,8 @@
           "not-applicable": 0
         },
         "parser": {
-          "available": 41,
-          "deferred": 9,
+          "available": 42,
+          "deferred": 8,
           "not-applicable": 0
         },
         "semantic_overlay": {
@@ -190,8 +190,8 @@
           "not-applicable": 0
         },
         "semantic_lint": {
-          "available": 42,
-          "deferred": 8,
+          "available": 43,
+          "deferred": 7,
           "not-applicable": 0
         },
         "diagnostics": {
@@ -215,24 +215,24 @@
           "not-applicable": 47
         },
         "formatting": {
-          "available": 21,
-          "deferred": 29,
+          "available": 22,
+          "deferred": 28,
           "not-applicable": 0
         }
       },
-      "blocked_languages": 10,
+      "blocked_languages": 9,
       "blockers_by_code": {
-        "cst-scopes-unavailable": 5,
+        "cst-scopes-unavailable": 4,
         "deep-grammar-coarse-embedded-regions": 1,
         "deep-grammar-entry-mismatch": 1,
         "deep-grammar-no-captures": 1,
         "deep-grammar-parse-failure": 1,
         "deep-grammar-skips-tokens": 4,
         "deep-grammar-unselected": 1,
-        "embedded-plan-blocks-retailoring": 2,
+        "embedded-plan-blocks-retailoring": 1,
         "navigation-declaration-captures-missing": 1,
         "no-declaration-captures": 3,
-        "token-layer-no-parser-captures": 2
+        "token-layer-no-parser-captures": 1
       }
     }
   },
@@ -12645,44 +12645,54 @@
     },
     {
       "id": "ruby",
-      "tier": "tokenizer",
+      "tier": "semantic",
       "priority": {
         "member": true,
         "group": "general-purpose",
         "target_tier": "semantic"
       },
-      "grammar_profile": "tokenizer",
+      "grammar_profile": "parser",
       "navigation_mode": "overlay",
       "capabilities": {
         "highlighting": "available",
-        "parser": "deferred",
+        "parser": "available",
         "semantic_overlay": "available",
-        "semantic_lint": "deferred",
+        "semantic_lint": "available",
         "diagnostics": "available",
         "navigation": "available",
         "recovery": "available",
         "embedded_languages": "not-applicable",
-        "formatting": "deferred"
+        "formatting": "available"
       },
       "evidence": {
+        "parser": {
+          "profile": "parser",
+          "deep": true,
+          "projection": true
+        },
+        "semantic_lint": {
+          "profile": "ruby.smll",
+          "rules": 1,
+          "cases": 3,
+          "checks": 21,
+          "passed": 21
+        },
         "semantic_overlay": {
           "overlay": "ruby.smlo",
-          "scopes": 9,
-          "definition_roles": 7,
-          "reference_roles": 1,
-          "symbol_kinds": 9,
-          "selectors": 0,
+          "scopes": 0,
+          "definition_roles": 0,
+          "reference_roles": 0,
+          "symbol_kinds": 0,
+          "selectors": 4,
           "cases": 1,
           "checks": 18,
           "passed": 18
+        },
+        "formatting": {
+          "model": "formatting/ruby.smlf",
+          "checks": 53
         }
-      },
-      "blockers": [
-        "token-layer-no-parser-captures",
-        "embedded-plan-blocks-retailoring",
-        "cst-scopes-unavailable"
-      ],
-      "blocker_note": "Deep ruby grammar is token-layer with 0 `as` captures; ruby is also an embedded compiled-plan language. Lite fname_tok/class_name_tok repeat across classes and redefinition is legal."
+      }
     },
     {
       "id": "ruby_pygments",

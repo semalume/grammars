@@ -1,0 +1,28 @@
+semalume_semantic_lint "1.0" language ruby {
+  title "Ruby semantic-lint profile"
+  description "Declarative semantic checks for Ruby: duplicate method parameter names within one method definition."
+
+  rule check_duplicate_parameter {
+    severity error
+    title "Duplicate method parameter"
+    message "parameter '{name}' is declared more than once in '{scope}'"
+    description "A method definition declares the same parameter name more than once."
+    kind duplicate-declaration
+    normalize exact
+    declarations {
+      selector path "**.defExpr.paramListParen.paramList.param.IDENTIFIER"
+    }
+    scope {
+      selector path "**.defExpr.defTarget.methodNamePart.IDENTIFIER"
+    }
+  }
+
+  catalogue {
+    entry check_duplicate_parameter {
+      status implemented
+      severity error
+      title "Duplicate method parameter"
+      notes "Selects parameter identifiers through CST parser paths under defExpr parameter lists and scopes them to the enclosing method name leaf so equal parameter names in different methods never collide."
+    }
+  }
+}
