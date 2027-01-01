@@ -111,10 +111,10 @@
   "counts": {
     "languages": 733,
     "tiers": {
-      "tokenizer": 658,
+      "tokenizer": 657,
       "parser": 35,
       "lint": 3,
-      "semantic": 37
+      "semantic": 38
     },
     "capabilities": {
       "highlighting": {
@@ -123,8 +123,8 @@
         "not-applicable": 0
       },
       "parser": {
-        "available": 72,
-        "deferred": 661,
+        "available": 73,
+        "deferred": 660,
         "not-applicable": 0
       },
       "semantic_overlay": {
@@ -133,8 +133,8 @@
         "not-applicable": 0
       },
       "semantic_lint": {
-        "available": 40,
-        "deferred": 693,
+        "available": 41,
+        "deferred": 692,
         "not-applicable": 0
       },
       "diagnostics": {
@@ -153,9 +153,9 @@
         "not-applicable": 1
       },
       "embedded_languages": {
-        "available": 118,
+        "available": 117,
         "deferred": 0,
-        "not-applicable": 615
+        "not-applicable": 616
       },
       "formatting": {
         "available": 32,
@@ -167,12 +167,12 @@
       "total": 50,
       "tier_target": "semantic",
       "tiers": {
-        "tokenizer": 11,
+        "tokenizer": 10,
         "parser": 2,
         "lint": 2,
-        "semantic": 35
+        "semantic": 36
       },
-      "target_met": 35,
+      "target_met": 36,
       "capabilities": {
         "highlighting": {
           "available": 50,
@@ -180,8 +180,8 @@
           "not-applicable": 0
         },
         "parser": {
-          "available": 37,
-          "deferred": 13,
+          "available": 38,
+          "deferred": 12,
           "not-applicable": 0
         },
         "semantic_overlay": {
@@ -190,8 +190,8 @@
           "not-applicable": 0
         },
         "semantic_lint": {
-          "available": 37,
-          "deferred": 13,
+          "available": 38,
+          "deferred": 12,
           "not-applicable": 0
         },
         "diagnostics": {
@@ -210,9 +210,9 @@
           "not-applicable": 0
         },
         "embedded_languages": {
-          "available": 3,
+          "available": 2,
           "deferred": 0,
-          "not-applicable": 47
+          "not-applicable": 48
         },
         "formatting": {
           "available": 21,
@@ -220,14 +220,14 @@
           "not-applicable": 0
         }
       },
-      "blocked_languages": 15,
+      "blocked_languages": 14,
       "blockers_by_code": {
-        "cst-scopes-unavailable": 7,
+        "cst-scopes-unavailable": 6,
         "deep-grammar-coarse-embedded-regions": 1,
         "deep-grammar-entry-mismatch": 1,
         "deep-grammar-no-captures": 4,
         "deep-grammar-parse-failure": 1,
-        "deep-grammar-skips-tokens": 5,
+        "deep-grammar-skips-tokens": 4,
         "deep-grammar-unselected": 1,
         "embedded-plan-blocks-retailoring": 3,
         "navigation-declaration-captures-missing": 2,
@@ -10614,33 +10614,45 @@
     },
     {
       "id": "php",
-      "tier": "tokenizer",
+      "tier": "semantic",
       "priority": {
         "member": true,
         "group": "general-purpose",
         "target_tier": "semantic"
       },
-      "grammar_profile": "tokenizer",
+      "grammar_profile": "parser",
       "navigation_mode": "overlay",
       "capabilities": {
         "highlighting": "available",
-        "parser": "deferred",
+        "parser": "available",
         "semantic_overlay": "available",
-        "semantic_lint": "deferred",
+        "semantic_lint": "available",
         "diagnostics": "available",
         "navigation": "available",
         "recovery": "available",
-        "embedded_languages": "available",
+        "embedded_languages": "not-applicable",
         "formatting": "available"
       },
       "evidence": {
+        "parser": {
+          "profile": "parser",
+          "deep": true,
+          "projection": true
+        },
+        "semantic_lint": {
+          "profile": "php.smll",
+          "rules": 1,
+          "cases": 5,
+          "checks": 31,
+          "passed": 31
+        },
         "semantic_overlay": {
           "overlay": "php.smlo",
-          "scopes": 3,
-          "definition_roles": 6,
-          "reference_roles": 1,
-          "symbol_kinds": 8,
-          "selectors": 0,
+          "scopes": 0,
+          "definition_roles": 0,
+          "reference_roles": 0,
+          "symbol_kinds": 0,
+          "selectors": 3,
           "cases": 1,
           "checks": 18,
           "passed": 18
@@ -10648,18 +10660,8 @@
         "formatting": {
           "model": "formatting/php.smlf",
           "checks": 50
-        },
-        "embedded": {
-          "constructs": [
-            "embed"
-          ]
         }
-      },
-      "blockers": [
-        "deep-grammar-skips-tokens",
-        "cst-scopes-unavailable"
-      ],
-      "blocker_note": "Deep php grammar skip=trivia consumes PHPStart and HtmlComment (unparsed gaps/lost tokens). Lite p_name_class is declaration-only but conditional class declarations and multiple namespace blocks make document-wide duplicates unsound."
+      }
     },
     {
       "id": "php_pygments",

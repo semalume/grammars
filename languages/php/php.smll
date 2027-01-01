@@ -1,0 +1,29 @@
+semalume_semantic_lint "1.0" language php {
+  title "PHP semantic-lint profile"
+  description "Declarative semantic checks for PHP: duplicate parameter names in functions and methods."
+
+  rule check_duplicate_parameter {
+    severity error
+    title "Duplicate parameter name"
+    message "parameter '{name}' is declared more than once in '{scope}'"
+    description "A function or method declares two parameters with the same name; PHP forbids duplicate parameter names in one signature."
+    kind duplicate-declaration
+    normalize exact
+    declarations {
+      selector path "**.formalParameter.variableInitializer.VarName"
+    }
+    scope {
+      selector path "**.functionDeclaration.identifier.Label"
+      selector path "**.classStatement.identifier.Label"
+    }
+  }
+
+  catalogue {
+    entry check_duplicate_parameter {
+      status implemented
+      severity error
+      title "Duplicate parameter name"
+      notes "Selects formalParameter variable names through CST parser paths and scopes them to the enclosing functionDeclaration or classStatement method name so equal parameter names in different functions/methods never collide."
+    }
+  }
+}
