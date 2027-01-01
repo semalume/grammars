@@ -1,0 +1,29 @@
+{
+  "kind": "semalume.semantic-lint-cases",
+  "schema_version": "1.0.0",
+  "language": "properties",
+  "profile": "properties.smll",
+  "cases": [
+    {
+      "name": "clean_properties",
+      "tags": [
+        "clean"
+      ],
+      "input": "a=1\nb=2\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_key",
+      "tags": [
+        "duplicate-declaration"
+      ],
+      "input": "a=1\na=2\n",
+      "expect": [
+        {
+          "code": "check_duplicate_property_key",
+          "severity": "warning"
+        }
+      ]
+    }
+  ]
+}

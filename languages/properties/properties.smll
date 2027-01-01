@@ -1,0 +1,25 @@
+semalume_semantic_lint "1.0" language properties {
+  title "Properties semantic-lint profile"
+  description "Declarative semantic checks for Java properties: duplicate property keys."
+
+  rule check_duplicate_property_key {
+    severity warning
+    title "Duplicate property key"
+    message "property '{name}' is defined more than once"
+    description "Two rows in the document define the same property key; the later definition overrides the earlier one."
+    kind duplicate-declaration
+    normalize exact
+    declarations {
+      selector path "**.row.line.key.CHARACTER"
+    }
+  }
+
+  catalogue {
+    entry check_duplicate_property_key {
+      status implemented
+      severity warning
+      title "Duplicate property key"
+      notes "Selects row key nodes through CST parser paths; keys are grouped per properties file."
+    }
+  }
+}

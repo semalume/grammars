@@ -111,10 +111,10 @@
   "counts": {
     "languages": 733,
     "tiers": {
-      "tokenizer": 666,
-      "parser": 39,
-      "lint": 5,
-      "semantic": 23
+      "tokenizer": 663,
+      "parser": 38,
+      "lint": 4,
+      "semantic": 28
     },
     "capabilities": {
       "highlighting": {
@@ -123,18 +123,18 @@
         "not-applicable": 0
       },
       "parser": {
-        "available": 62,
-        "deferred": 671,
+        "available": 66,
+        "deferred": 667,
         "not-applicable": 0
       },
       "semantic_overlay": {
-        "available": 42,
-        "deferred": 691,
+        "available": 43,
+        "deferred": 690,
         "not-applicable": 0
       },
       "semantic_lint": {
-        "available": 28,
-        "deferred": 705,
+        "available": 32,
+        "deferred": 701,
         "not-applicable": 0
       },
       "diagnostics": {
@@ -167,12 +167,12 @@
       "total": 50,
       "tier_target": "semantic",
       "tiers": {
-        "tokenizer": 19,
-        "parser": 6,
-        "lint": 4,
-        "semantic": 21
+        "tokenizer": 16,
+        "parser": 5,
+        "lint": 3,
+        "semantic": 26
       },
-      "target_met": 21,
+      "target_met": 26,
       "capabilities": {
         "highlighting": {
           "available": 50,
@@ -180,18 +180,18 @@
           "not-applicable": 0
         },
         "parser": {
-          "available": 27,
-          "deferred": 23,
+          "available": 31,
+          "deferred": 19,
           "not-applicable": 0
         },
         "semantic_overlay": {
-          "available": 42,
-          "deferred": 8,
+          "available": 43,
+          "deferred": 7,
           "not-applicable": 0
         },
         "semantic_lint": {
-          "available": 25,
-          "deferred": 25,
+          "available": 29,
+          "deferred": 21,
           "not-applicable": 0
         },
         "diagnostics": {
@@ -220,19 +220,19 @@
           "not-applicable": 0
         }
       },
-      "blocked_languages": 30,
+      "blocked_languages": 25,
       "blockers_by_code": {
-        "cst-scopes-unavailable": 11,
+        "cst-scopes-unavailable": 9,
         "deep-grammar-coarse-embedded-regions": 1,
-        "deep-grammar-entry-mismatch": 3,
+        "deep-grammar-entry-mismatch": 1,
         "deep-grammar-missing-token-captures": 2,
         "deep-grammar-no-captures": 4,
         "deep-grammar-parse-failure": 2,
-        "deep-grammar-skips-tokens": 9,
+        "deep-grammar-skips-tokens": 6,
         "deep-grammar-unselected": 1,
-        "embedded-plan-blocks-retailoring": 4,
-        "navigation-declaration-captures-missing": 8,
-        "no-declaration-captures": 14,
+        "embedded-plan-blocks-retailoring": 3,
+        "navigation-declaration-captures-missing": 7,
+        "no-declaration-captures": 12,
         "token-layer-no-parser-captures": 4
       }
     }
@@ -3368,17 +3368,17 @@
     },
     {
       "id": "dart",
-      "tier": "lint",
+      "tier": "semantic",
       "priority": {
         "member": true,
         "group": "general-purpose",
         "target_tier": "semantic"
       },
-      "grammar_profile": "tokenizer",
+      "grammar_profile": "parser",
       "navigation_mode": "overlay",
       "capabilities": {
         "highlighting": "available",
-        "parser": "deferred",
+        "parser": "available",
         "semantic_overlay": "available",
         "semantic_lint": "available",
         "diagnostics": "available",
@@ -3388,20 +3388,25 @@
         "formatting": "available"
       },
       "evidence": {
+        "parser": {
+          "profile": "parser",
+          "deep": true,
+          "projection": true
+        },
         "semantic_lint": {
           "profile": "dart.smll",
           "rules": 1,
-          "cases": 8,
-          "checks": 46,
-          "passed": 46
+          "cases": 5,
+          "checks": 31,
+          "passed": 31
         },
         "semantic_overlay": {
           "overlay": "dart.smlo",
           "scopes": 3,
-          "definition_roles": 5,
-          "reference_roles": 1,
-          "symbol_kinds": 6,
-          "selectors": 0,
+          "definition_roles": 0,
+          "reference_roles": 0,
+          "symbol_kinds": 0,
+          "selectors": 2,
           "cases": 1,
           "checks": 18,
           "passed": 18
@@ -3410,11 +3415,7 @@
           "model": "formatting/dart.smlf",
           "checks": 47
         }
-      },
-      "blockers": [
-        "deep-grammar-entry-mismatch"
-      ],
-      "blocker_note": "Deep dart grammar main entry is additiveExpression, not a whole-document rule; trivia also skips comments."
+      }
     },
     {
       "id": "dasm16",
@@ -11117,19 +11118,19 @@
     },
     {
       "id": "properties",
-      "tier": "parser",
+      "tier": "semantic",
       "priority": {
         "member": true,
         "group": "data-and-serialization",
         "target_tier": "semantic"
       },
       "grammar_profile": "parser",
-      "navigation_mode": "generic",
+      "navigation_mode": "overlay",
       "capabilities": {
         "highlighting": "available",
         "parser": "available",
-        "semantic_overlay": "deferred",
-        "semantic_lint": "deferred",
+        "semantic_overlay": "available",
+        "semantic_lint": "available",
         "diagnostics": "available",
         "navigation": "available",
         "recovery": "available",
@@ -11141,13 +11142,26 @@
           "profile": "parser",
           "deep": true,
           "projection": true
+        },
+        "semantic_lint": {
+          "profile": "properties.smll",
+          "rules": 1,
+          "cases": 2,
+          "checks": 16,
+          "passed": 16
+        },
+        "semantic_overlay": {
+          "overlay": "properties.smlo",
+          "scopes": 0,
+          "definition_roles": 0,
+          "reference_roles": 0,
+          "symbol_kinds": 0,
+          "selectors": 1,
+          "cases": 1,
+          "checks": 18,
+          "passed": 18
         }
-      },
-      "blockers": [
-        "no-declaration-captures",
-        "navigation-declaration-captures-missing"
-      ],
-      "blocker_note": "Parser-profile CST is character-level CHARACTER/DELIMITER leaves; no key grouping or scope."
+      }
     },
     {
       "id": "protobuf",
@@ -11561,19 +11575,19 @@
     },
     {
       "id": "python",
-      "tier": "tokenizer",
+      "tier": "semantic",
       "priority": {
         "member": true,
         "group": "general-purpose",
         "target_tier": "semantic"
       },
-      "grammar_profile": "tokenizer",
+      "grammar_profile": "parser",
       "navigation_mode": "overlay",
       "capabilities": {
         "highlighting": "available",
-        "parser": "deferred",
+        "parser": "available",
         "semantic_overlay": "available",
-        "semantic_lint": "deferred",
+        "semantic_lint": "available",
         "diagnostics": "available",
         "navigation": "available",
         "recovery": "available",
@@ -11581,29 +11595,34 @@
         "formatting": "available"
       },
       "evidence": {
+        "parser": {
+          "profile": "parser",
+          "deep": true,
+          "projection": true
+        },
+        "semantic_lint": {
+          "profile": "python.smll",
+          "rules": 2,
+          "cases": 3,
+          "checks": 21,
+          "passed": 21
+        },
         "semantic_overlay": {
           "overlay": "python.smlo",
           "scopes": 3,
-          "definition_roles": 5,
-          "reference_roles": 1,
-          "symbol_kinds": 9,
-          "selectors": 0,
+          "definition_roles": 0,
+          "reference_roles": 0,
+          "symbol_kinds": 0,
+          "selectors": 3,
           "cases": 1,
           "checks": 18,
           "passed": 18
         },
         "formatting": {
           "model": "formatting/python.smlf",
-          "checks": 53
+          "checks": 56
         }
-      },
-      "blockers": [
-        "deep-grammar-entry-mismatch",
-        "embedded-plan-blocks-retailoring",
-        "deep-grammar-skips-tokens",
-        "cst-scopes-unavailable"
-      ],
-      "blocker_note": "Deep python grammar entry is single_input (interactive single statement) and skips SKIP_ trivia including comments; python is also an embedded compiled-plan language. Lite function_name_token/class_name_token repeat legally across classes/redefinitions."
+      }
     },
     {
       "id": "python2",
@@ -12872,19 +12891,19 @@
     },
     {
       "id": "scss",
-      "tier": "tokenizer",
+      "tier": "semantic",
       "priority": {
         "member": true,
         "group": "markup-and-docs",
         "target_tier": "semantic"
       },
-      "grammar_profile": "tokenizer",
+      "grammar_profile": "parser",
       "navigation_mode": "overlay",
       "capabilities": {
         "highlighting": "available",
-        "parser": "deferred",
+        "parser": "available",
         "semantic_overlay": "available",
-        "semantic_lint": "deferred",
+        "semantic_lint": "available",
         "diagnostics": "available",
         "navigation": "available",
         "recovery": "available",
@@ -12892,13 +12911,25 @@
         "formatting": "available"
       },
       "evidence": {
+        "parser": {
+          "profile": "parser",
+          "deep": true,
+          "projection": true
+        },
+        "semantic_lint": {
+          "profile": "scss.smll",
+          "rules": 1,
+          "cases": 3,
+          "checks": 21,
+          "passed": 21
+        },
         "semantic_overlay": {
           "overlay": "scss.smlo",
           "scopes": 3,
-          "definition_roles": 9,
-          "reference_roles": 1,
-          "symbol_kinds": 12,
-          "selectors": 0,
+          "definition_roles": 0,
+          "reference_roles": 0,
+          "symbol_kinds": 0,
+          "selectors": 3,
           "cases": 1,
           "checks": 18,
           "passed": 18
@@ -12907,12 +12938,7 @@
           "model": "formatting/scss.smlf",
           "checks": 47
         }
-      },
-      "blockers": [
-        "deep-grammar-skips-tokens",
-        "no-declaration-captures"
-      ],
-      "blocker_note": "Deep scss grammar skip=trivia consumes Comment/Space; lite variable_token mixes declarations and references."
+      }
     },
     {
       "id": "sed",
@@ -16344,19 +16370,19 @@
     },
     {
       "id": "zig",
-      "tier": "tokenizer",
+      "tier": "semantic",
       "priority": {
         "member": true,
         "group": "general-purpose",
         "target_tier": "semantic"
       },
-      "grammar_profile": "tokenizer",
+      "grammar_profile": "parser",
       "navigation_mode": "overlay",
       "capabilities": {
         "highlighting": "available",
-        "parser": "deferred",
+        "parser": "available",
         "semantic_overlay": "available",
-        "semantic_lint": "deferred",
+        "semantic_lint": "available",
         "diagnostics": "available",
         "navigation": "available",
         "recovery": "available",
@@ -16364,13 +16390,25 @@
         "formatting": "available"
       },
       "evidence": {
+        "parser": {
+          "profile": "parser",
+          "deep": true,
+          "projection": true
+        },
+        "semantic_lint": {
+          "profile": "zig.smll",
+          "rules": 1,
+          "cases": 3,
+          "checks": 21,
+          "passed": 21
+        },
         "semantic_overlay": {
           "overlay": "zig.smlo",
           "scopes": 3,
-          "definition_roles": 3,
-          "reference_roles": 1,
-          "symbol_kinds": 5,
-          "selectors": 0,
+          "definition_roles": 0,
+          "reference_roles": 0,
+          "symbol_kinds": 0,
+          "selectors": 3,
           "cases": 1,
           "checks": 18,
           "passed": 18
@@ -16379,12 +16417,7 @@
           "model": "formatting/zig.smlf",
           "checks": 47
         }
-      },
-      "blockers": [
-        "deep-grammar-skips-tokens",
-        "cst-scopes-unavailable"
-      ],
-      "blocker_note": "Deep zig grammar skip=trivia consumes Line_comment; lite function_name/variable_name captures are flat across nested containers."
+      }
     },
     {
       "id": "zone",

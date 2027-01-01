@@ -104,13 +104,6 @@
       ],
       "note": "Parser-profile CST exposes assignment and expression paths for overlay navigation, but no sound declaration-only captures for semantic-lint profiles."
     },
-    "properties": {
-      "blockers": [
-        "no-declaration-captures",
-        "navigation-declaration-captures-missing"
-      ],
-      "note": "Parser-profile CST is character-level CHARACTER/DELIMITER leaves; no key grouping or scope."
-    },
     "r": {
       "blockers": [
         "no-declaration-captures",
@@ -267,35 +260,6 @@
         "cst-scopes-unavailable"
       ],
       "note": "Deep yaml grammar (PR #90) is tailored with parser profile and passing semantic-overlay navigation; duplicate-key/mapping-scope semantic lint is blocked because mapping keys lack nested block-scope anchors."
-    },
-    "dart": {
-      "blockers": [
-        "deep-grammar-entry-mismatch"
-      ],
-      "note": "Deep dart grammar main entry is additiveExpression, not a whole-document rule; trivia also skips comments."
-    },
-    "python": {
-      "blockers": [
-        "deep-grammar-entry-mismatch",
-        "embedded-plan-blocks-retailoring",
-        "deep-grammar-skips-tokens",
-        "cst-scopes-unavailable"
-      ],
-      "note": "Deep python grammar entry is single_input (interactive single statement) and skips SKIP_ trivia including comments; python is also an embedded compiled-plan language. Lite function_name_token/class_name_token repeat legally across classes/redefinitions."
-    },
-    "scss": {
-      "blockers": [
-        "deep-grammar-skips-tokens",
-        "no-declaration-captures"
-      ],
-      "note": "Deep scss grammar skip=trivia consumes Comment/Space; lite variable_token mixes declarations and references."
-    },
-    "zig": {
-      "blockers": [
-        "deep-grammar-skips-tokens",
-        "cst-scopes-unavailable"
-      ],
-      "note": "Deep zig grammar skip=trivia consumes Line_comment; lite function_name/variable_name captures are flat across nested containers."
     }
   }
 }

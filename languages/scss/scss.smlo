@@ -2,49 +2,20 @@
   "kind": "semalume.semantic-overlay-source",
   "schema_version": "1.0.0",
   "title": "scss semantic overlay",
-  "description": "Declarative scope and symbol-kind overlay for scss, grounded in the scss.smls role vocabulary and the scss corpus delimiter set.",
+  "description": "Declarative scope and symbol-kind overlay for SCSS over the semalume-cst CST parser paths.",
   "overlay": {
     "scopes": [
-      {
-        "open": "{",
-        "close": "}"
-      },
-      {
-        "open": "(",
-        "close": ")"
-      },
-      {
-        "open": "[",
-        "close": "]"
-      }
+      { "open": "{", "close": "}" },
+      { "open": "(", "close": ")" },
+      { "open": "[", "close": "]" }
     ],
-    "definition_roles": [
-      "entity.name.attribute",
-      "entity.name.label",
-      "entity.name.class",
-      "entity.name.decorator",
-      "entity.name.function",
-      "entity.name.namespace",
-      "entity.name.variable",
-      "entity.name.tag",
-      "entity.name.constant"
-    ],
-    "reference_roles": [
-      "entity.name"
-    ],
-    "symbol_kinds": {
-      "entity.name": "variable",
-      "entity.name.attribute": "property",
-      "entity.name.builtin": "variable",
-      "entity.name.builtin.pseudo": "variable",
-      "entity.name.class": "class",
-      "entity.name.constant": "constant",
-      "entity.name.decorator": "decorator",
-      "entity.name.function": "function",
-      "entity.name.label": "property",
-      "entity.name.namespace": "namespace",
-      "entity.name.tag": "tag",
-      "entity.name.variable": "variable"
-    }
+    "definition_roles": [],
+    "reference_roles": [],
+    "symbol_kinds": {},
+    "selectors": [
+      { "path": ["**.variableDeclaration.variableName.identifier.Ident"], "classification": "definition", "symbol_kind": "variable" },
+      { "path": ["**.selectorSequence.className.identifier.Ident"], "classification": "definition", "symbol_kind": "class" },
+      { "path": ["**.propertyValue.value.variableName.identifier.Ident"], "classification": "reference", "symbol_kind": "variable" }
+    ]
   }
 }
