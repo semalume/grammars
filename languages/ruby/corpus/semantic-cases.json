@@ -1,0 +1,28 @@
+{
+  "kind": "semalume.semantic-lint-cases",
+  "schema_version": "1.0.0",
+  "language": "ruby",
+  "profile": "ruby.smll",
+  "cases": [
+    {
+      "name": "clean_distinct_parameters",
+      "tags": ["clean"],
+      "input": "def add(a, b)\n  a + b\nend\n",
+      "expect": []
+    },
+    {
+      "name": "clean_same_parameter_different_methods",
+      "tags": ["clean"],
+      "input": "class Foo\n  def bar(x)\n    x\n  end\n\n  def baz(x)\n    x\n  end\nend\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_method_parameter",
+      "tags": ["error"],
+      "input": "class Foo\n  def bar(x, x)\n    x\n  end\nend\n",
+      "expect": [
+        { "code": "check_duplicate_parameter", "severity": "error" }
+      ]
+    }
+  ]
+}

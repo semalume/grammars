@@ -3,25 +3,7 @@
   "schema_version": "1.0.0",
   "language": "ruby",
   "unsupported_constructs": [
-    "newline-delimited statement layout is not modeled",
-    "the Ruby grammar `label_tok` capture includes trailing whitespace; re-formatting spaced hash labels double-spaces today (see known_issues)"
-  ],
-  "known_issues": [
-    {
-      "case": "document/compact_hash",
-      "check": "idempotent",
-      "reason": "The formatter inserts a synthetic space after tokens whose text ends with whitespace; the Ruby grammar label_tok capture includes trailing whitespace, so re-formatting `h = { a: 1, b: 2 }` double-spaces after colons. Remove when semalume-rs handles trailing whitespace in token text."
-    },
-    {
-      "case": "document/already_formatted",
-      "check": "formatted",
-      "reason": "Ruby grammar label_tok captures trailing whitespace; formatting spaced hash labels produces double spaces (`h = { a:  1, b:  2 }`). Remove when semalume-rs handles trailing whitespace in token text."
-    },
-    {
-      "case": "document/already_formatted",
-      "check": "idempotent",
-      "reason": "Same trailing-whitespace label capture issue: the first pass emits double spaces and a second pass is not a no-op."
-    }
+    "newline-delimited statement layout is not modeled"
   ],
   "document_cases": [
     {

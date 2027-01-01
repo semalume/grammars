@@ -46,19 +46,23 @@
   "artifacts": {
     "grammar": {
       "path": "ruby.parg",
-      "source_hash": "sha256:56485552c967cf0d9be410b4b1a5879776568c7ef41f61f52a953fd3cbc4b3ff"
+      "source_hash": "sha256:cfdb3a468e53f96843d34798618ed0decf48f7e12eee221799395ce9b34c8b02"
     },
     "semantics": {
       "path": "ruby.smls",
-      "source_hash": "sha256:dc395f829fd72237254b8234bd48501980e8e08b30181431689a1670352a696c"
+      "source_hash": "sha256:dab002fb6a3edd20deab578a75497117ed17be48a6670eaf85fc44e922a8e7b7"
+    },
+    "semantic_lint": {
+      "path": "ruby.smll",
+      "source_hash": "sha256:647c96ddc3bdd63431ab10073877a45495462dd5f1f3c4bdaeb925d7cd5959b7"
     },
     "semantic_overlay": {
       "path": "ruby.smlo",
-      "source_hash": "sha256:4cd0f4ed847b3159b313e54506fe7a5698e0e1290909c61cd88d85fd3f5ad09e"
+      "source_hash": "sha256:78470ae18238a8c24264704cd62a2c34777603ab83bc9e3614ce9956cd6171da"
     }
   },
   "vocabulary_version": "1.0.0",
-  "capability_tier": "tokenizer",
+  "capability_tier": "semantic",
   "service_model": {
     "capabilities": {
       "highlighting": {
@@ -66,14 +70,16 @@
         "component": "syntax+classification"
       },
       "parser": {
-        "status": "deferred"
+        "status": "available",
+        "component": "parser"
       },
       "semantic_overlay": {
         "status": "available",
         "component": "semantic_overlay"
       },
       "semantic_lint": {
-        "status": "deferred"
+        "status": "available",
+        "component": "semantic_lint"
       },
       "semantic_tokens": {
         "status": "deferred"
@@ -92,7 +98,8 @@
         "status": "not-applicable"
       },
       "formatting": {
-        "status": "deferred"
+        "status": "available",
+        "component": "formatting"
       }
     },
     "components": [
@@ -117,6 +124,13 @@
         "version": "1.0.0",
         "capabilities": [
           "navigation"
+        ]
+      },
+      {
+        "name": "semantic_lint",
+        "version": "1.0.0",
+        "capabilities": [
+          "diagnostics"
         ]
       }
     ]
@@ -156,9 +170,19 @@
   "grammar_source": {
     "repository": "parsanol/grammars",
     "branch": "main",
-    "commit": "f1be13d19b87e1206454712dc7678df552c18f2c",
-    "profile": "tokenizer",
-    "path": "lite/grammars/ruby.parg",
-    "sha256": "sha256:56485552c967cf0d9be410b4b1a5879776568c7ef41f61f52a953fd3cbc4b3ff"
+    "commit": "06f262d0ea32f1c0d40ee0a98d7e686df36f1b3f",
+    "profile": "parser",
+    "path": "grammars/ruby.parg",
+    "sha256": "sha256:57e16d08f78b75d81e6cf099af22557c77e71c748d33309c8f116e3a40dded8b"
+  },
+  "projection": {
+    "tool": "semalume-rs tailor",
+    "tool_version": "0.1.47",
+    "deep_grammar_sha256": "sha256:57e16d08f78b75d81e6cf099af22557c77e71c748d33309c8f116e3a40dded8b",
+    "bindings_sha256": "sha256:dab002fb6a3edd20deab578a75497117ed17be48a6670eaf85fc44e922a8e7b7",
+    "derived_grammar_sha256": "sha256:cfdb3a468e53f96843d34798618ed0decf48f7e12eee221799395ce9b34c8b02",
+    "selector_count": 244,
+    "embed_count": 0,
+    "report_digest": "sha256:e2e9fd389f6bdd1b81cd33de16cd59be167bb9161b262e1ee9a0da5ce8d15430"
   }
 }
