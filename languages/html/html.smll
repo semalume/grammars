@@ -1,0 +1,28 @@
+semalume_semantic_lint "1.0" language html {
+  title "HTML semantic-lint profile"
+  description "Declarative semantic checks for HTML: duplicate attributes on one element."
+
+  rule check_duplicate_attribute {
+    severity error
+    title "Duplicate attribute"
+    message "attribute '{name}' is declared more than once on '{scope}'"
+    description "An HTML start tag repeats the same attribute name; HTML rejects duplicate attributes on one element."
+    kind duplicate-declaration
+    normalize lowercase
+    declarations {
+      selector path "**.htmlAttribute.TAG_NAME"
+    }
+    scope {
+      selector path "**.htmlElement.*.TAG_NAME"
+    }
+  }
+
+  catalogue {
+    entry check_duplicate_attribute {
+      status implemented
+      severity error
+      title "Duplicate attribute"
+      notes "Selects htmlAttribute TAG_NAME leaves and scopes them to the enclosing htmlElement open tag name leaf so equal attribute names on different elements never collide; names compare case-insensitively."
+    }
+  }
+}

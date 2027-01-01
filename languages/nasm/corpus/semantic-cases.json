@@ -1,0 +1,28 @@
+{
+  "kind": "semalume.semantic-lint-cases",
+  "schema_version": "1.0.0",
+  "language": "nasm",
+  "profile": "nasm.smll",
+  "cases": [
+    {
+      "name": "clean_distinct_global_labels",
+      "tags": ["clean"],
+      "input": "_start:\n  ret\ndone:\n  ret\n",
+      "expect": []
+    },
+    {
+      "name": "clean_repeated_local_labels_in_scopes",
+      "tags": ["clean"],
+      "input": "first:\n.loop:\n  jmp .loop\nsecond:\n.loop:\n  jmp .loop\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_global_label",
+      "tags": ["error"],
+      "input": "_start:\n  ret\n_start:\n  ret\n",
+      "expect": [
+        { "code": "check_duplicate_global_label", "severity": "error" }
+      ]
+    }
+  ]
+}

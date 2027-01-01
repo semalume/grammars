@@ -1,0 +1,25 @@
+semalume_semantic_lint "1.0" language nasm {
+  title "NASM semantic-lint profile"
+  description "Declarative semantic checks for NASM: duplicate global label definitions."
+
+  rule check_duplicate_global_label {
+    severity error
+    title "Duplicate global label"
+    message "global label '{name}' is defined more than once"
+    description "A non-local NASM label is defined more than once; global labels share one assembly-wide symbol namespace while local dot-labels are scoped to their preceding global label."
+    kind duplicate-declaration
+    normalize exact
+    declarations {
+      selector path "**.global_label.NAME"
+    }
+  }
+
+  catalogue {
+    entry check_duplicate_global_label {
+      status implemented
+      severity error
+      title "Duplicate global label"
+      notes "Selects only non-local global_label NAME leaves through CST parser paths, excluding local dot-label LOCAL_NAME captures so repeated local labels scoped to different global labels are never flagged; global labels share the assembly-wide symbol namespace."
+    }
+  }
+}

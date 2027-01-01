@@ -1,0 +1,44 @@
+{
+  "kind": "semalume.semantic-lint-cases",
+  "schema_version": "1.0.0",
+  "language": "html",
+  "profile": "html.smll",
+  "cases": [
+    {
+      "name": "clean_element_attributes",
+      "tags": ["clean"],
+      "input": "<div class=\"a\" id=\"b\">text</div>\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_same_element",
+      "tags": ["error"],
+      "input": "<div class=\"a\" class=\"b\">text</div>\n",
+      "expect": [
+        { "code": "check_duplicate_attribute", "severity": "error" }
+      ]
+    },
+    {
+      "name": "duplicate_nested_element",
+      "tags": ["error"],
+      "input": "<div>\n  <span class=\"a\" class=\"b\">text</span>\n</div>\n",
+      "expect": [
+        { "code": "check_duplicate_attribute", "severity": "error" }
+      ]
+    },
+    {
+      "name": "same_attribute_different_elements",
+      "tags": ["clean"],
+      "input": "<div class=\"a\">one</div>\n<span class=\"b\">two</span>\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_case_insensitive",
+      "tags": ["error"],
+      "input": "<input type=\"text\" TYPE=\"password\">\n",
+      "expect": [
+        { "code": "check_duplicate_attribute", "severity": "error" }
+      ]
+    }
+  ]
+}
