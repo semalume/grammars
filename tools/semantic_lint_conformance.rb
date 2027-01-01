@@ -443,7 +443,7 @@ module SemanticLintConformance
       "languages" => entries,
     }
     line = if failures.empty?
-             "Semantic-lint conformance: #{entries.length} profiles, #{total_checks} checks passed"
+             "Semantic-lint conformance (#{entries.length} profiles): #{total_checks} checks passed"
            else
              "Semantic-lint conformance failures: #{failures.join(', ')}"
            end

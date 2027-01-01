@@ -332,11 +332,13 @@ semantic`), and the matrix receipt reports priority coverage under `counts.prior
 `mapping/semantic-depth-blockers.json` publishes why each remaining priority capability is
 `deferred` (`parser`, `semantic_lint`, `semantic_overlay`) with its owner (for example
 missing upstream deep grammars, deep-grammar entry/capture/skip defects, token-layer capture
-gaps, embedded compiled plans in semalume-rs, flat CSTs without declaration/scope captures,
-and the unwired semantic-overlay runtime); `tools/capability_matrix.rb --check` fails if a
+gaps, embedded compiled plans in semalume-rs, and flat CSTs without declaration/scope
+captures); `tools/capability_matrix.rb --check` fails if a
 deferred priority capability has no matching blocker or a blocker remains for an available
-capability. Priority semantic-lint profiles are present for `json`, `ini`, `markdown`,
-`graphql`, `protobuf` and `dart`.
+capability. Semantic-lint profiles are present for `dart`, `express`, `graphql`, `ini`,
+`json`, `ladl`, `markdown`, `mf2`, `protobuf`, `csharp`, `groovy`, `julia`, `powershell`,
+`scala` and `systemverilog`; navigation conformance covers the priority languages with a
+committed overlay and `corpus/navigation-cases.json` fixture (`receipts/navigation-conformance.json`).
 
 ```sh
 ruby tools/capability_matrix.rb --write-manifests  # sync claims/tier into every manifest
