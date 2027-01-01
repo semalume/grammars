@@ -2,23 +2,34 @@
   "kind": "semalume.semantic-overlay-source",
   "schema_version": "1.0.0",
   "title": "toml semantic overlay",
-  "description": "Declarative scope and symbol-kind overlay for toml, grounded in the toml.smls role vocabulary and the toml corpus delimiter set.",
+  "description": "Declarative scope and symbol-kind overlay for toml over the semalume-cst CST parser paths.",
   "overlay": {
-    "scopes": [
+    "scopes": [],
+    "definition_roles": [],
+    "reference_roles": [],
+    "symbol_kinds": {},
+    "selectors": [
       {
-        "open": "{",
-        "close": "}"
+        "path": [
+          "**.table_header.std_table_header.key.simple_key.bare_key"
+        ],
+        "classification": "definition",
+        "symbol_kind": "namespace"
       },
       {
-        "open": "[",
-        "close": "]"
+        "path": [
+          "**.table_header.std_table_header.key.simple_key.basic_string.basic_text"
+        ],
+        "classification": "definition",
+        "symbol_kind": "namespace"
+      },
+      {
+        "path": [
+          "**.table_header.std_table_header.key.simple_key.literal_string.literal_text"
+        ],
+        "classification": "definition",
+        "symbol_kind": "namespace"
       }
-    ],
-    "reference_roles": [
-      "entity.name"
-    ],
-    "symbol_kinds": {
-      "entity.name": "variable"
-    }
+    ]
   }
 }

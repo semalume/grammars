@@ -111,10 +111,10 @@
   "counts": {
     "languages": 733,
     "tiers": {
-      "tokenizer": 661,
+      "tokenizer": 659,
       "parser": 35,
       "lint": 3,
-      "semantic": 34
+      "semantic": 36
     },
     "capabilities": {
       "highlighting": {
@@ -123,18 +123,18 @@
         "not-applicable": 0
       },
       "parser": {
-        "available": 69,
-        "deferred": 664,
+        "available": 71,
+        "deferred": 662,
         "not-applicable": 0
       },
       "semantic_overlay": {
-        "available": 46,
-        "deferred": 687,
+        "available": 47,
+        "deferred": 686,
         "not-applicable": 0
       },
       "semantic_lint": {
-        "available": 37,
-        "deferred": 696,
+        "available": 39,
+        "deferred": 694,
         "not-applicable": 0
       },
       "diagnostics": {
@@ -167,12 +167,12 @@
       "total": 50,
       "tier_target": "semantic",
       "tiers": {
-        "tokenizer": 14,
+        "tokenizer": 12,
         "parser": 2,
         "lint": 2,
-        "semantic": 32
+        "semantic": 34
       },
-      "target_met": 32,
+      "target_met": 34,
       "capabilities": {
         "highlighting": {
           "available": 50,
@@ -180,18 +180,18 @@
           "not-applicable": 0
         },
         "parser": {
-          "available": 34,
-          "deferred": 16,
+          "available": 36,
+          "deferred": 14,
           "not-applicable": 0
         },
         "semantic_overlay": {
-          "available": 46,
-          "deferred": 4,
+          "available": 47,
+          "deferred": 3,
           "not-applicable": 0
         },
         "semantic_lint": {
-          "available": 34,
-          "deferred": 16,
+          "available": 36,
+          "deferred": 14,
           "not-applicable": 0
         },
         "diagnostics": {
@@ -220,20 +220,19 @@
           "not-applicable": 0
         }
       },
-      "blocked_languages": 19,
+      "blocked_languages": 17,
       "blockers_by_code": {
-        "cst-scopes-unavailable": 8,
+        "cst-scopes-unavailable": 7,
         "deep-grammar-coarse-embedded-regions": 1,
         "deep-grammar-entry-mismatch": 1,
-        "deep-grammar-missing-token-captures": 1,
         "deep-grammar-no-captures": 4,
         "deep-grammar-parse-failure": 1,
         "deep-grammar-skips-tokens": 5,
         "deep-grammar-unselected": 1,
         "embedded-plan-blocks-retailoring": 3,
-        "navigation-declaration-captures-missing": 4,
-        "no-declaration-captures": 8,
-        "token-layer-no-parser-captures": 4
+        "navigation-declaration-captures-missing": 3,
+        "no-declaration-captures": 7,
+        "token-layer-no-parser-captures": 3
       }
     }
   },
@@ -7809,19 +7808,19 @@
     },
     {
       "id": "kotlin",
-      "tier": "tokenizer",
+      "tier": "semantic",
       "priority": {
         "member": true,
         "group": "general-purpose",
         "target_tier": "semantic"
       },
-      "grammar_profile": "tokenizer",
+      "grammar_profile": "parser",
       "navigation_mode": "overlay",
       "capabilities": {
         "highlighting": "available",
-        "parser": "deferred",
+        "parser": "available",
         "semantic_overlay": "available",
-        "semantic_lint": "deferred",
+        "semantic_lint": "available",
         "diagnostics": "available",
         "navigation": "available",
         "recovery": "available",
@@ -7829,23 +7828,30 @@
         "formatting": "deferred"
       },
       "evidence": {
+        "parser": {
+          "profile": "parser",
+          "deep": true,
+          "projection": true
+        },
+        "semantic_lint": {
+          "profile": "kotlin.smll",
+          "rules": 1,
+          "cases": 3,
+          "checks": 21,
+          "passed": 21
+        },
         "semantic_overlay": {
           "overlay": "kotlin.smlo",
-          "scopes": 3,
-          "definition_roles": 6,
-          "reference_roles": 1,
-          "symbol_kinds": 7,
-          "selectors": 0,
+          "scopes": 0,
+          "definition_roles": 0,
+          "reference_roles": 0,
+          "symbol_kinds": 0,
+          "selectors": 2,
           "cases": 1,
           "checks": 18,
           "passed": 18
         }
-      },
-      "blockers": [
-        "token-layer-no-parser-captures",
-        "cst-scopes-unavailable"
-      ],
-      "blocker_note": "Deep kotlin_kotlin grammar is token-layer with 539 token captures inside `tokens { ... }` and no parser-rule captures; class_name/function_name in the lite grammar are flat across nested classes/overloads."
+      }
     },
     {
       "id": "kql",
@@ -14688,32 +14694,50 @@
     },
     {
       "id": "toml",
-      "tier": "tokenizer",
+      "tier": "semantic",
       "priority": {
         "member": true,
         "group": "data-and-serialization",
         "target_tier": "semantic"
       },
-      "grammar_profile": "tokenizer",
-      "navigation_mode": "generic",
+      "grammar_profile": "parser",
+      "navigation_mode": "overlay",
       "capabilities": {
         "highlighting": "available",
-        "parser": "deferred",
-        "semantic_overlay": "deferred",
-        "semantic_lint": "deferred",
+        "parser": "available",
+        "semantic_overlay": "available",
+        "semantic_lint": "available",
         "diagnostics": "available",
         "navigation": "available",
         "recovery": "available",
         "embedded_languages": "not-applicable",
         "formatting": "deferred"
       },
-      "evidence": {},
-      "blockers": [
-        "deep-grammar-missing-token-captures",
-        "no-declaration-captures",
-        "navigation-declaration-captures-missing"
-      ],
-      "blocker_note": "Deep toml grammar does not capture punctuation (`=`, `.`, `[`, `]`, `,`, `{`, `}`) or string delimiters/date separators, so projection leaves unparsed gaps; lite `name` conflates table headers and keys with no table scope."
+      "evidence": {
+        "parser": {
+          "profile": "parser",
+          "deep": true,
+          "projection": true
+        },
+        "semantic_lint": {
+          "profile": "toml.smll",
+          "rules": 1,
+          "cases": 6,
+          "checks": 36,
+          "passed": 36
+        },
+        "semantic_overlay": {
+          "overlay": "toml.smlo",
+          "scopes": 0,
+          "definition_roles": 0,
+          "reference_roles": 0,
+          "symbol_kinds": 0,
+          "selectors": 3,
+          "cases": 1,
+          "checks": 18,
+          "passed": 18
+        }
+      }
     },
     {
       "id": "trafficscript",

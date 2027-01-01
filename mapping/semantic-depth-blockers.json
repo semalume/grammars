@@ -127,13 +127,6 @@
       ],
       "note": "html is an embedded compiled-plan language in semalume-rs; the deep grammar collapses script/style bodies into atomic SCRIPT_BODY/STYLE_BODY tokens covering the closing tag, losing embedded JS/CSS regions. Lite tag/attribute captures are flat with no tag/attribute scope."
     },
-    "kotlin": {
-      "blockers": [
-        "token-layer-no-parser-captures",
-        "cst-scopes-unavailable"
-      ],
-      "note": "Deep kotlin_kotlin grammar is token-layer with 539 token captures inside `tokens { ... }` and no parser-rule captures; class_name/function_name in the lite grammar are flat across nested classes/overloads."
-    },
     "nasm": {
       "blockers": [
         "token-layer-no-parser-captures",
@@ -181,14 +174,6 @@
         "deep-grammar-skips-tokens"
       ],
       "note": "Deep systemverilog grammar skips BLOCK_COMMENT/LINE_COMMENT; lite sv_name_tok is generic and class/label captures have no package/module scope."
-    },
-    "toml": {
-      "blockers": [
-        "deep-grammar-missing-token-captures",
-        "no-declaration-captures",
-        "navigation-declaration-captures-missing"
-      ],
-      "note": "Deep toml grammar does not capture punctuation (`=`, `.`, `[`, `]`, `,`, `{`, `}`) or string delimiters/date separators, so projection leaves unparsed gaps; lite `name` conflates table headers and keys with no table scope."
     },
     "verilog": {
       "blockers": [

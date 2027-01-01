@@ -1,0 +1,28 @@
+semalume_semantic_lint "1.0" language kotlin {
+  title "Kotlin semantic-lint profile"
+  description "Declarative semantic checks for Kotlin: duplicate function parameter names."
+
+  rule check_duplicate_parameter {
+    severity error
+    title "Duplicate parameter name"
+    message "parameter '{name}' is declared more than once in function '{scope}'"
+    description "A function declares two value parameters with the same name; Kotlin forbids duplicate parameter names in one function signature."
+    kind duplicate-declaration
+    normalize exact
+    declarations {
+      selector path "**.functionValueParameter.parameter.simpleIdentifier.Inside_Identifier"
+    }
+    scope {
+      selector path "**.functionDeclaration.simpleIdentifier.Identifier"
+    }
+  }
+
+  catalogue {
+    entry check_duplicate_parameter {
+      status implemented
+      severity error
+      title "Duplicate parameter name"
+      notes "Selects function value-parameter names through CST parser paths and scopes them to the enclosing function declaration name so equal parameter names in different functions never collide."
+    }
+  }
+}

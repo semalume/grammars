@@ -1,58 +1,38 @@
+# TOML appearance bindings for the deep parser grammar (parsanol/grammars
+# grammars/toml.parg). Composite value captures span whole tokens; punctuation,
+# string parts, keys and comments are bound to their own roles.
 semalume_semantics "1.0" language toml {
   grammar "toml.parg" entry "main"
 
-  rule spacing            -> scope text
-  rule eq_ws              -> scope whitespace
-  rule table_ws           -> scope whitespace
-  rule inline_ws          -> scope whitespace
-  rule comment_line       -> scope comment
+  rule comment -> scope comment.line
 
-  rule name               -> scope entity.name
-  rule dot                -> scope punctuation
-  rule table_dot          -> scope keyword
+  rule eq -> scope operator
+  rule dot -> scope punctuation
+  rule comma -> scope punctuation
+  rule lbracket -> scope punctuation
+  rule rbracket -> scope punctuation
+  rule lbrace -> scope punctuation
+  rule rbrace -> scope punctuation
+  rule ldouble_bracket -> scope punctuation
+  rule rdouble_bracket -> scope punctuation
 
-  rule string_dq_open     -> scope string
-  rule string_dq_close    -> scope string
-  rule string_dq_text     -> scope string
-  rule string_dq_escape   -> scope string.escape
-  rule string_dq_backslash -> scope invalid
-  rule string_dq_nl       -> scope invalid
+  rule dquote_open -> scope string
+  rule dquote_close -> scope string
+  rule squote_open -> scope string
+  rule squote_close -> scope string
+  rule ml_dquote_open -> scope string
+  rule ml_dquote_close -> scope string
+  rule ml_squote_open -> scope string
+  rule ml_squote_close -> scope string
+  rule basic_text -> scope string
+  rule literal_text -> scope string
+  rule ml_basic_text -> scope string
+  rule ml_literal_text -> scope string
+  rule string_escape -> scope string.escape
 
-  rule string_sq_open     -> scope string
-  rule string_sq_close    -> scope string
-  rule string_sq_text     -> scope string
-  rule string_sq_nl       -> scope invalid
-
-  rule string_mdq_open    -> scope string
-  rule string_mdq_close   -> scope string
-  rule string_mdq_text    -> scope string
-  rule string_mdq_quote   -> scope string
-  rule string_mdq_escape  -> scope string.escape
-  rule string_mdq_backslash -> scope invalid
-
-  rule string_msq_open    -> scope string
-  rule string_msq_close   -> scope string
-  rule string_msq_text    -> scope string
-  rule string_msq_quote   -> scope string
-
-  rule date_literal       -> scope literal.date
-  rule number_float       -> scope number.float
-  rule number_hex         -> scope number.hex
-  rule number_octal       -> scope number.octal
-  rule number_binary      -> scope number.binary
-  rule number_integer     -> scope number.integer
-  rule keyword_constant   -> scope keyword.constant
-
-  rule eq                 -> scope operator
-  rule inline_eq          -> scope punctuation
-  rule array_open         -> scope punctuation
-  rule array_close        -> scope punctuation
-  rule array_comma        -> scope punctuation
-  rule inline_open        -> scope punctuation
-  rule inline_close       -> scope punctuation
-  rule inline_comma       -> scope punctuation
-  rule table_open         -> scope keyword
-  rule table_close        -> scope keyword
-
-  rule error_char         -> scope invalid
+  rule bare_key -> scope entity.name.attribute
+  rule bool -> scope keyword.constant
+  rule integer -> scope number.integer
+  rule float -> scope number.float
+  rule date_time -> scope literal.date
 }

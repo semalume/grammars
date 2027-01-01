@@ -23,19 +23,23 @@
   "artifacts": {
     "grammar": {
       "path": "kotlin.parg",
-      "source_hash": "sha256:4d6481ac5b1dce149d51bca97f8e1089494e787ce9867918f6126056e70c3c75"
+      "source_hash": "sha256:148d3bf54b4ca40372ca1babc7fad41ea5ae07d76015423dc5e3599b60f031ac"
     },
     "semantics": {
       "path": "kotlin.smls",
-      "source_hash": "sha256:edd73c074bc9c41a227d2f7bcd4482d31bdb2c459e70744e09ffa47ea8d88274"
+      "source_hash": "sha256:91af2c8e9978c7772c8bcbbf0c2cb4a976efad437768428b0c690b989c36b155"
     },
     "semantic_overlay": {
       "path": "kotlin.smlo",
-      "source_hash": "sha256:3dda4c5e405c61b80cf7311b07ea2a300840b64034533fb0b1698bb68fc16ab2"
+      "source_hash": "sha256:0e578d93a8d095b1ba0522f1320c147b24a0d0fde574873eaec60a6041ca8b6f"
+    },
+    "semantic_lint": {
+      "path": "kotlin.smll",
+      "source_hash": "sha256:e9dc7e5faad8cf4448fbb9ff5d220397ecc2092e5cab2de52d9b08ea0b47c264"
     }
   },
   "vocabulary_version": "1.0.0",
-  "capability_tier": "tokenizer",
+  "capability_tier": "semantic",
   "service_model": {
     "capabilities": {
       "highlighting": {
@@ -43,14 +47,16 @@
         "component": "syntax+classification"
       },
       "parser": {
-        "status": "deferred"
+        "status": "available",
+        "component": "parser"
       },
       "semantic_overlay": {
         "status": "available",
         "component": "semantic_overlay"
       },
       "semantic_lint": {
-        "status": "deferred"
+        "status": "available",
+        "component": "semantic_lint"
       },
       "semantic_tokens": {
         "status": "deferred"
@@ -95,6 +101,13 @@
         "capabilities": [
           "navigation"
         ]
+      },
+      {
+        "name": "semantic_lint",
+        "version": "1.0.0",
+        "capabilities": [
+          "diagnostics"
+        ]
       }
     ]
   },
@@ -128,9 +141,19 @@
   "grammar_source": {
     "repository": "parsanol/grammars",
     "branch": "main",
-    "commit": "e9b89eabecb4a844b2a76cb9f3fffbebfefb1611",
-    "profile": "tokenizer",
-    "path": "lite/grammars/kotlin.parg",
-    "sha256": "sha256:4d6481ac5b1dce149d51bca97f8e1089494e787ce9867918f6126056e70c3c75"
+    "commit": "83ea41877c81b40a259af9f5eb0cc1014e3cd338",
+    "profile": "parser",
+    "path": "grammars/kotlin_kotlin.parg",
+    "sha256": "sha256:690fbfc6872e92ce1e29f60df22971e0700860f4df53a038b143a13e7fa027d4"
+  },
+  "projection": {
+    "tool": "semalume-rs tailor",
+    "tool_version": "0.1.47",
+    "deep_grammar_sha256": "sha256:690fbfc6872e92ce1e29f60df22971e0700860f4df53a038b143a13e7fa027d4",
+    "bindings_sha256": "sha256:91af2c8e9978c7772c8bcbbf0c2cb4a976efad437768428b0c690b989c36b155",
+    "derived_grammar_sha256": "sha256:148d3bf54b4ca40372ca1babc7fad41ea5ae07d76015423dc5e3599b60f031ac",
+    "selector_count": 540,
+    "embed_count": 0,
+    "report_digest": "sha256:7fbdecf47f88d745350792116fe73893fcc4480e251235f60f8d56d3e64f2d9b"
   }
 }

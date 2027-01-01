@@ -1,0 +1,37 @@
+{
+  "kind": "semalume.semantic-lint-cases",
+  "schema_version": "1.0.0",
+  "language": "kotlin",
+  "profile": "kotlin.smll",
+  "cases": [
+    {
+      "name": "clean_function_parameters",
+      "tags": [
+        "clean"
+      ],
+      "input": "fun foo(a: Int, b: String) {\n}\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_parameter",
+      "tags": [
+        "duplicate-declaration"
+      ],
+      "input": "fun foo(a: Int, a: String) {\n}\n",
+      "expect": [
+        {
+          "code": "check_duplicate_parameter",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "same_parameter_name_across_functions",
+      "tags": [
+        "clean"
+      ],
+      "input": "fun foo(a: Int) {\n}\nfun bar(a: String) {\n}\n",
+      "expect": []
+    }
+  ]
+}

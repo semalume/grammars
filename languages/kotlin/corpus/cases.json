@@ -12,7 +12,7 @@
       "valid",
       "edge"
     ],
-    "input": "companion object Factory { val X = 1 }\ndata class Point(val x: Int, val y: Int)\ninterface Shape\nobject Singleton\nsealed class Result\nabstract class Base\ninternal open class Impl : Base()\nenum class Color { RED, GREEN }\n"
+    "input": "class Factory { companion object { val X = 1 } }\ndata class Point(val x: Int, val y: Int)\ninterface Shape\nobject Singleton\nsealed class Result\nabstract class Base\ninternal open class Impl : Base()\nenum class Color { RED, GREEN }\n"
   },
   {
     "name": "properties_generics",
@@ -44,7 +44,7 @@
       "valid",
       "edge"
     ],
-    "input": "val s1 = \"simple\"\nval s2 = \"escaped \\\" quote and \\\\ slash\\n\"\nval s3 = \"\"\"triple\nmultiline \" string\"\"\"\nval s4 = @\"raw \"\"quoted\"\" value\"\nval s5 = \"unterminated line\nval s6 = 'c'\n"
+    "input": "val s1 = \"simple\"\nval s2 = \"escaped \\\" quote and \\\\ slash\\n\"\nval s3 = \"\"\"triple\nmultiline \" string\"\"\"\nval s4 = \"\"\"raw \"\"quoted\"\" value\"\"\"\nval s5 = \"\"\nval s6 = 'c'\n"
   },
   {
     "name": "comments",
@@ -60,7 +60,7 @@
       "valid",
       "edge"
     ],
-    "input": "@Suppress(\"unused\")\n@file:JvmName(\"Main\")\n@get:JvmName(\"getter\")\n@Deprecated(\"old\") fun old() {}\n[Attr] class A\nloop@ for (i in 1..10) {\n  if (i == 5) break@loop\n}\nreturn@loop\n"
+    "input": "@Suppress(\"unused\")\n@file:JvmName(\"Main\")\n@get:JvmName(\"getter\")\n@Deprecated(\"old\") fun old() {}\n@Attr class A\nfun loopTest() {\n  loop@ for (i in 1..10) {\n    if (i == 5) break@loop\n  }\n}\n"
   },
   {
     "name": "operators",
@@ -75,7 +75,7 @@
     "tags": [
       "edge"
     ],
-    "input": "\n  [Deprecated]\nval x = 1\n   \n[Attr] class B\nx [NotAttr]\n"
+    "input": "@Deprecated\nval x = 1\n\n@Suppress(\"unused\")\nclass B\n"
   },
   {
     "name": "unicode",

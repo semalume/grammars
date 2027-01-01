@@ -1,0 +1,71 @@
+{
+  "kind": "semalume.semantic-lint-cases",
+  "schema_version": "1.0.0",
+  "language": "toml",
+  "profile": "toml.smll",
+  "cases": [
+    {
+      "name": "clean_document",
+      "tags": [
+        "clean"
+      ],
+      "input": "title = \"TOML\"\n[server]\nport = 8080\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_standard_table",
+      "tags": [
+        "duplicate-declaration"
+      ],
+      "input": "[server]\nport = 1\n[server]\nport = 2\n",
+      "expect": [
+        {
+          "code": "check_duplicate_table_header",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "duplicate_quoted_and_bare_table",
+      "tags": [
+        "duplicate-declaration"
+      ],
+      "input": "[server]\nport = 1\n[\"server\"]\nport = 2\n",
+      "expect": [
+        {
+          "code": "check_duplicate_table_header",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "repeated_array_of_tables",
+      "tags": [
+        "clean"
+      ],
+      "input": "[[products]]\nname = \"Hammer\"\n[[products]]\nname = \"Nail\"\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_standard_table_with_array_tables",
+      "tags": [
+        "duplicate-declaration"
+      ],
+      "input": "[[products]]\nname = \"a\"\n[server]\nport = 1\n[[products]]\nname = \"b\"\n[server]\nport = 2\n",
+      "expect": [
+        {
+          "code": "check_duplicate_table_header",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "dotted_table_components_do_not_collide",
+      "tags": [
+        "clean"
+      ],
+      "input": "[a.b]\nx = 1\n[a.c]\ny = 2\n",
+      "expect": []
+    }
+  ]
+}
