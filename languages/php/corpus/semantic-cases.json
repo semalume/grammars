@@ -1,0 +1,58 @@
+{
+  "kind": "semalume.semantic-lint-cases",
+  "schema_version": "1.0.0",
+  "language": "php",
+  "profile": "php.smll",
+  "cases": [
+    {
+      "name": "clean_function_parameters",
+      "tags": [
+        "clean"
+      ],
+      "input": "<?php\nfunction foo($a, $b) {\n  return $a;\n}\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_parameter",
+      "tags": [
+        "duplicate-declaration"
+      ],
+      "input": "<?php\nfunction foo($a, $a) {\n  return $a;\n}\n",
+      "expect": [
+        {
+          "code": "check_duplicate_parameter",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "same_parameter_name_across_functions",
+      "tags": [
+        "clean"
+      ],
+      "input": "<?php\nfunction foo($a) {\n  return $a;\n}\nfunction bar($a) {\n  return $a;\n}\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_method_parameter",
+      "tags": [
+        "duplicate-declaration"
+      ],
+      "input": "<?php\nclass C {\n  public function bar($x, $x) {\n    return $x;\n  }\n}\n",
+      "expect": [
+        {
+          "code": "check_duplicate_parameter",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "same_parameter_name_across_methods",
+      "tags": [
+        "clean"
+      ],
+      "input": "<?php\nclass C {\n  public function a($x) { return $x; }\n  public function b($x) { return $x; }\n}\n",
+      "expect": []
+    }
+  ]
+}
