@@ -1,0 +1,32 @@
+# Julia semantic-lint profile.
+#
+# `class_name` captures declared struct/type names; ordinary type references and
+# constructors use `name_tok`, and method definitions use `func_name` (which is
+# intentionally not checked: Julia methods overload by signature, so repeated
+# function names are expected).
+
+semalume_semantic_lint "1.0" language julia {
+  title "Julia semantic-lint profile"
+  description "Declarative semantic checks for Julia over the julia.parg CST: duplicate type declarations."
+
+  rule check_duplicate_type_declaration {
+    severity error
+    title "Duplicate type declaration"
+    message "duplicate type declaration '{name}'"
+    description "Two type declarations in the same Julia source unit declare the same type name; Julia forbids redefining a type name."
+    kind duplicate-declaration
+    normalize exact
+    declarations {
+      selector capture class_name
+    }
+  }
+
+  catalogue {
+    entry check_duplicate_type_declaration {
+      status implemented
+      severity error
+      title "Duplicate type declaration"
+      notes "class_name captures declared struct/type names only; constructor calls and annotations use name_tok and method definitions use func_name, so overloaded methods do not collide. Module-scoped duplicate type names are grouped document-wide; structural module captures are recorded as a follow-up."
+    }
+  }
+}

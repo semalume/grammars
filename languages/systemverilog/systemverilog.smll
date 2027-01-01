@@ -1,0 +1,30 @@
+# SystemVerilog semantic-lint profile.
+#
+# `sv_class_name_tok` captures declared class names; type references use
+# `sv_name_tok`, so repeated references never collide with the declaration.
+
+semalume_semantic_lint "1.0" language systemverilog {
+  title "SystemVerilog semantic-lint profile"
+  description "Declarative semantic checks for SystemVerilog over the systemverilog.parg CST: duplicate class declarations."
+
+  rule check_duplicate_class_declaration {
+    severity error
+    title "Duplicate class declaration"
+    message "duplicate class declaration '{name}'"
+    description "Two SystemVerilog class declarations in the same source unit declare the same class name."
+    kind duplicate-declaration
+    normalize exact
+    declarations {
+      selector capture sv_class_name_tok
+    }
+  }
+
+  catalogue {
+    entry check_duplicate_class_declaration {
+      status implemented
+      severity error
+      title "Duplicate class declaration"
+      notes "sv_class_name_tok captures declared class names after the class keyword; type references use sv_name_tok and extends clauses use sv_extends_name_tok. Classes in separate packages are not distinguished by the tokenizer CST; package-scoped captures are recorded as a follow-up."
+    }
+  }
+}

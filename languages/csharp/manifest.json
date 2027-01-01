@@ -31,13 +31,17 @@
       "path": "csharp.smls",
       "source_hash": "sha256:e11eaa0629f06ebec6a3a2eb71c8ea27f16d058fc3042c939ec2ad3994d62182"
     },
+    "semantic_lint": {
+      "path": "csharp.smll",
+      "source_hash": "sha256:6fb7dbf640c4265f5a9a2d36cfd8094ab08607e850d985f3602c2a0361c3fff2"
+    },
     "semantic_overlay": {
       "path": "csharp.smlo",
       "source_hash": "sha256:ba350f748335b67f325af9523cb2e39bdb682ebd91a3db30ed0147d47a280e8c"
     }
   },
   "vocabulary_version": "1.0.0",
-  "capability_tier": "tokenizer",
+  "capability_tier": "lint",
   "service_model": {
     "capabilities": {
       "highlighting": {
@@ -52,7 +56,8 @@
         "component": "semantic_overlay"
       },
       "semantic_lint": {
-        "status": "deferred"
+        "status": "available",
+        "component": "semantic_lint"
       },
       "semantic_tokens": {
         "status": "deferred"
@@ -97,6 +102,13 @@
         "version": "1.0.0",
         "capabilities": [
           "navigation"
+        ]
+      },
+      {
+        "name": "semantic_lint",
+        "version": "1.0.0",
+        "capabilities": [
+          "diagnostics"
         ]
       }
     ]

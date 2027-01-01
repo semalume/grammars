@@ -30,13 +30,17 @@
       "path": "scala.smls",
       "source_hash": "sha256:eb51a21ab7e37f0bd5829a5b9e1b81892d0b07456bb4c60aca8e5de4950fac9e"
     },
+    "semantic_lint": {
+      "path": "scala.smll",
+      "source_hash": "sha256:563b979f1a6ff42edfe1895b185914923d80c99be643df66901a8489bcb1c1d6"
+    },
     "semantic_overlay": {
       "path": "scala.smlo",
       "source_hash": "sha256:634f57ac1d7055a3bb8e8385af426beac24550b37eaa19b583730914f0330b94"
     }
   },
   "vocabulary_version": "1.0.0",
-  "capability_tier": "tokenizer",
+  "capability_tier": "lint",
   "service_model": {
     "capabilities": {
       "highlighting": {
@@ -51,7 +55,8 @@
         "component": "semantic_overlay"
       },
       "semantic_lint": {
-        "status": "deferred"
+        "status": "available",
+        "component": "semantic_lint"
       },
       "semantic_tokens": {
         "status": "deferred"
@@ -95,6 +100,13 @@
         "version": "1.0.0",
         "capabilities": [
           "navigation"
+        ]
+      },
+      {
+        "name": "semantic_lint",
+        "version": "1.0.0",
+        "capabilities": [
+          "diagnostics"
         ]
       }
     ]

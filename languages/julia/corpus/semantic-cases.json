@@ -1,0 +1,42 @@
+{
+  "kind": "semalume.semantic-lint-cases",
+  "schema_version": "1.0.0",
+  "language": "julia",
+  "profile": "julia.smll",
+  "cases": [
+    {
+      "name": "clean_type_and_overloaded_methods",
+      "tags": ["clean"],
+      "input": "struct Widget\n  x::Int\nend\nwidget(w::Widget) = w.x\nwidget(x::Int) = x\nw = Widget(1)\n",
+      "expect": []
+    },
+    {
+      "name": "clean_multiple_types",
+      "tags": ["clean"],
+      "input": "abstract type Shape end\nstruct Circle <: Shape\n  r::Float64\nend\n",
+      "expect": []
+    },
+    {
+      "name": "clean_unicode_comment",
+      "tags": ["clean", "unicode"],
+      "input": "# Комментарий 😀\nstruct Widget end\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_struct",
+      "tags": ["duplicate-declaration"],
+      "input": "struct Widget end\nstruct Widget end\n",
+      "expect": [
+        {"code": "check_duplicate_type_declaration", "severity": "error"}
+      ]
+    },
+    {
+      "name": "duplicate_struct_crlf",
+      "tags": ["duplicate-declaration", "crlf"],
+      "input": "struct Widget end\r\nstruct Widget end\r\n",
+      "expect": [
+        {"code": "check_duplicate_type_declaration", "severity": "error"}
+      ]
+    }
+  ]
+}
