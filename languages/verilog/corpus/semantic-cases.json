@@ -1,0 +1,37 @@
+{
+  "kind": "semalume.semantic-lint-cases",
+  "schema_version": "1.0.0",
+  "language": "verilog",
+  "profile": "verilog.smll",
+  "cases": [
+    {
+      "name": "clean_module",
+      "tags": [
+        "clean"
+      ],
+      "input": "module foo;\n  wire x;\nendmodule\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_module",
+      "tags": [
+        "duplicate-declaration"
+      ],
+      "input": "module foo;\nendmodule\nmodule foo;\nendmodule\n",
+      "expect": [
+        {
+          "code": "check_duplicate_module",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "distinct_modules",
+      "tags": [
+        "clean"
+      ],
+      "input": "module foo;\nendmodule\nmodule bar;\nendmodule\n",
+      "expect": []
+    }
+  ]
+}
