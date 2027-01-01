@@ -1,47 +1,95 @@
 semalume_semantics "1.0" language matlab {
   grammar "matlab.parg" entry "main"
+  rule ARGUMENTS -> scope text
   rule ARRAYDIV -> scope operator
   rule ARRAYMUL -> scope operator
   rule ARRAYPOW -> scope operator
   rule ARRAYRDIV -> scope operator
+  rule BLOCK_COMMENT -> scope comment.block
   rule BREAK -> scope keyword
   rule CLEAR -> scope keyword
   rule CONSTANT -> scope number
+  rule CONTINUATION -> scope text
   rule CR -> scope text
+  rule DSTRING_LITERAL -> scope string
   rule ELSE -> scope keyword
   rule ELSEIF -> scope keyword
   rule END -> scope keyword
   rule EQ_OP -> scope operator
   rule FOR -> scope keyword
+  rule FUNCTION -> scope keyword
   rule GE_OP -> scope operator
   rule GLOBAL -> scope keyword
   rule IDENTIFIER -> scope entity.name
   rule IF -> scope keyword
   rule LE_OP -> scope operator
+  rule LINE_COMMENT -> scope comment.line
   rule NCTRANSPOSE -> scope operator
   rule NE_OP -> scope operator
+  rule RAW_CHAR -> scope invalid
   rule RETURN -> scope keyword
+  rule SHELL_COMMAND -> scope string.other
   rule STRING_LITERAL -> scope string
   rule TRANSPOSE -> scope operator
   rule WHILE -> scope keyword
-  rule WS -> scope text
+  rule additive_expression -> scope text
   rule amp -> scope operator
+  rule and_expression -> scope text
+  rule argument_line -> scope text
+  rule arguments_statement -> scope text
+  rule array_element -> scope text
+  rule array_expression -> scope text
+  rule array_list -> scope text
+  rule assignmentTarget -> scope text
+  rule assignment_expression -> scope text
+  rule assignment_statement -> scope text
   rule backslash -> scope operator
   rule caret -> scope operator
+  rule clear_statement -> scope text
   rule colon -> scope punctuation
   rule comma -> scope punctuation
+  rule elseif_clause -> scope text
+  rule eostmt -> scope text
+  rule equality_expression -> scope text
   rule equals -> scope operator
+  rule expression -> scope text
+  rule expression_statement -> scope text
+  rule file_ -> scope text
+  rule func_ident_list -> scope text
+  rule func_return_list -> scope text
+  rule functionDeclName -> scope text
+  rule function_declare -> scope text
+  rule function_declare_lhs -> scope text
+  rule global_statement -> scope text
   rule gt -> scope operator
+  rule identifier_list -> scope text
+  rule index_expression -> scope text
+  rule index_expression_list -> scope text
+  rule iteration_statement -> scope text
+  rule jump_statement -> scope text
   rule lbracket -> scope punctuation
   rule lparen -> scope punctuation
   rule lt -> scope operator
   rule minus -> scope operator
+  rule multiplicative_expression -> scope text
+  rule or_expression -> scope text
   rule pipe -> scope operator
   rule plus -> scope operator
+  rule postfix_expression -> scope text
+  rule power_expression -> scope text
+  rule primary_expression -> scope text
   rule rbracket -> scope punctuation
+  rule relational_expression -> scope text
   rule rparen -> scope punctuation
+  rule selection_statement -> scope text
   rule semicolon -> scope punctuation
+  rule shell_statement -> scope text
   rule slash -> scope operator
   rule star -> scope operator
+  rule statement -> scope text
+  rule statement_list -> scope text
   rule tilde -> scope operator
+  rule translation_unit -> scope text
+  rule unary_expression -> scope text
+  rule unary_operator -> scope text
 }

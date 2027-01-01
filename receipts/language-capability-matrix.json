@@ -112,9 +112,9 @@
     "languages": 733,
     "tiers": {
       "tokenizer": 654,
-      "parser": 35,
+      "parser": 34,
       "lint": 3,
-      "semantic": 41
+      "semantic": 42
     },
     "capabilities": {
       "highlighting": {
@@ -133,8 +133,8 @@
         "not-applicable": 0
       },
       "semantic_lint": {
-        "available": 44,
-        "deferred": 689,
+        "available": 45,
+        "deferred": 688,
         "not-applicable": 0
       },
       "diagnostics": {
@@ -168,11 +168,11 @@
       "tier_target": "semantic",
       "tiers": {
         "tokenizer": 7,
-        "parser": 2,
+        "parser": 1,
         "lint": 2,
-        "semantic": 39
+        "semantic": 40
       },
-      "target_met": 39,
+      "target_met": 40,
       "capabilities": {
         "highlighting": {
           "available": 50,
@@ -190,8 +190,8 @@
           "not-applicable": 0
         },
         "semantic_lint": {
-          "available": 41,
-          "deferred": 9,
+          "available": 42,
+          "deferred": 8,
           "not-applicable": 0
         },
         "diagnostics": {
@@ -220,7 +220,7 @@
           "not-applicable": 0
         }
       },
-      "blocked_languages": 11,
+      "blocked_languages": 10,
       "blockers_by_code": {
         "cst-scopes-unavailable": 5,
         "deep-grammar-coarse-embedded-regions": 1,
@@ -231,7 +231,7 @@
         "deep-grammar-unselected": 1,
         "embedded-plan-blocks-retailoring": 2,
         "navigation-declaration-captures-missing": 1,
-        "no-declaration-captures": 4,
+        "no-declaration-captures": 3,
         "token-layer-no-parser-captures": 2
       }
     }
@@ -8810,7 +8810,7 @@
     },
     {
       "id": "matlab",
-      "tier": "parser",
+      "tier": "semantic",
       "priority": {
         "member": true,
         "group": "general-purpose",
@@ -8822,7 +8822,7 @@
         "highlighting": "available",
         "parser": "available",
         "semantic_overlay": "available",
-        "semantic_lint": "deferred",
+        "semantic_lint": "available",
         "diagnostics": "available",
         "navigation": "available",
         "recovery": "available",
@@ -8835,6 +8835,13 @@
           "deep": true,
           "projection": true
         },
+        "semantic_lint": {
+          "profile": "matlab.smll",
+          "rules": 1,
+          "cases": 3,
+          "checks": 21,
+          "passed": 21
+        },
         "semantic_overlay": {
           "overlay": "matlab.smlo",
           "scopes": 0,
@@ -8846,11 +8853,7 @@
           "checks": 18,
           "passed": 18
         }
-      },
-      "blockers": [
-        "no-declaration-captures"
-      ],
-      "blocker_note": "Parser-profile CST exposes assignment and expression paths for overlay navigation, but no sound declaration-only captures for semantic-lint profiles."
+      }
     },
     {
       "id": "matlab_pygments",
