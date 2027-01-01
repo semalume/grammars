@@ -1,0 +1,28 @@
+{
+  "kind": "semalume.semantic-lint-cases",
+  "schema_version": "1.0.0",
+  "language": "matlab",
+  "profile": "matlab.smll",
+  "cases": [
+    {
+      "name": "clean_distinct_parameters",
+      "tags": ["clean"],
+      "input": "function y = compute(x, z)\n  y = x + z;\nend\n",
+      "expect": []
+    },
+    {
+      "name": "clean_same_parameter_different_functions",
+      "tags": ["clean"],
+      "input": "function y = f(x)\n  y = x;\nend\nfunction y = g(x)\n  y = x;\nend\n",
+      "expect": []
+    },
+    {
+      "name": "duplicate_parameter_signature",
+      "tags": ["error"],
+      "input": "function y = compute(x, x)\n  y = x;\nend\n",
+      "expect": [
+        { "code": "check_duplicate_parameter", "severity": "error" }
+      ]
+    }
+  ]
+}

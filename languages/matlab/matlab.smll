@@ -1,0 +1,29 @@
+semalume_semantic_lint "1.0" language matlab {
+  title "MATLAB semantic-lint profile"
+  description "Declarative semantic checks for MATLAB: duplicate function parameter names within one function signature."
+
+  rule check_duplicate_parameter {
+    severity error
+    title "Duplicate function parameter"
+    message "parameter '{name}' is declared more than once in '{scope}'"
+    description "A MATLAB function signature declares the same input parameter name more than once."
+    kind duplicate-declaration
+    normalize exact
+    declarations {
+      selector path "**.function_declare_lhs.func_ident_list.IDENTIFIER"
+      selector path "**.function_declare_lhs.IDENTIFIER"
+    }
+    scope {
+      selector path "**.function_declare_lhs.functionDeclName.IDENTIFIER"
+    }
+  }
+
+  catalogue {
+    entry check_duplicate_parameter {
+      status implemented
+      severity error
+      title "Duplicate function parameter"
+      notes "Selects input parameter identifiers through CST parser paths under function_declare_lhs and scopes them to the enclosing functionDeclName identifier leaf so equal parameter names in different functions never collide."
+    }
+  }
+}
