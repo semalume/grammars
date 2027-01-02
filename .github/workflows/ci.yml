@@ -534,3 +534,58 @@ jobs:
             --bin "$RUNNER_TEMP/semalume-rs/target/release/semalume-rs" \
             --build-dir "$RUNNER_TEMP/semalume-roots/build/artifacts" \
             --check
+
+  token-fixture-parity:
+    # Builds the full compiled artifact tree with the current semalume-ruby
+    # compiler and checks that the committed token-stream corpus and
+    # full-registry digest fixtures match what the shared engine emits. This
+    # catches stale conformance fixtures on grammar/profile changes before
+    # they reach the runtime repositories, whose CI consumes these fixtures.
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+
+      - name: Materialize grammar sources from parsanol/grammars
+        run: ruby tools/parsanol_sync.rb --fetch-pin "$RUNNER_TEMP/parsanol-grammars" --materialize --check
+
+      - name: Check out compiler and theme siblings
+        run: |
+          set -euo pipefail
+          git clone --depth 1 https://github.com/semalume/semalume-ruby.git "$RUNNER_TEMP/semalume-ruby"
+          git clone --depth 1 https://github.com/semalume/themes.git "$RUNNER_TEMP/themes"
+
+      - name: Build semalume-ruby native extension
+        working-directory: ${{ runner.temp }}/semalume-ruby
+        run: |
+          set -euo pipefail
+          gem install --no-document rb_sys rake rake-compiler parsanol
+          rake compile
+
+      - name: Build compiled artifacts for fixture verification
+        run: |
+          set -euo pipefail
+          ROOTS="$RUNNER_TEMP/semalume-roots"
+          mkdir -p "$ROOTS"
+          ln -s "$GITHUB_WORKSPACE" "$ROOTS/grammars"
+          ln -s "$RUNNER_TEMP/themes" "$ROOTS/themes"
+          ruby -I "$RUNNER_TEMP/semalume-ruby/lib" "$RUNNER_TEMP/semalume-ruby/exe/semalume" build \
+            --roots "$ROOTS" --jobs 1 \
+            --vocabulary "$GITHUB_WORKSPACE/vocabulary/semalume-vocabulary.json"
+
+      - name: Verify token-stream corpus and digest fixtures
+        run: |
+          set -euo pipefail
+          ARTIFACTS="$RUNNER_TEMP/semalume-roots/build/artifacts"
+          ruby -I "$RUNNER_TEMP/semalume-ruby/lib" tools/build_token_stream_corpus.rb \
+            --artifacts "$ARTIFACTS" --check
+          ruby -I "$RUNNER_TEMP/semalume-ruby/lib" tools/build_token_stream_digests.rb \
+            --artifacts "$ARTIFACTS" --check
+          ruby tools/token_stream_parity.rb --check
+          ruby tools/token_stream_digest_parity.rb --check
