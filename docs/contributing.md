@@ -29,7 +29,7 @@ trailers (see `docs/governance.md` and SML 14).
 
 ## Prerequisites
 
-- Ruby 3.4+ (CI uses Ruby 3.4 for the registry jobs).
+- Ruby 4.1+ (CI uses Ruby 4.1 for the registry jobs).
 - `git fetch origin` so the worktree is based on `origin/main`.
 - Optional engine toolchain for building golden corpora and projection
   checks (the static gates work without it):
